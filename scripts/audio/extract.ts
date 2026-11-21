@@ -31,7 +31,10 @@ export function extractQuestionTexts(questions: Question[]): string[] {
         texts.push(question.speechTextEn);
         break;
       case "choice":
-        // Các từ tiếng Anh của lựa chọn; bỏ qua questionEn (tiếng Việt-hóa).
+        // Các từ tiếng Anh của lựa chọn. questionEn chỉ lấy khi câu dùng tranh
+        // làm đề (khi đó là câu tiếng Anh thật, vd "What is this?"); câu không
+        // tranh có questionEn tiếng Việt-hóa nên bỏ qua.
+        if (question.promptImage) texts.push(question.questionEn);
         for (const option of question.options) {
           texts.push(option.textEn);
         }
@@ -49,7 +52,8 @@ export function extractQuestionTexts(questions: Question[]): string[] {
         texts.push(question.answerEn);
         break;
       case "fill":
-        // Không có văn bản tiếng Anh độc lập để phát.
+        // Câu có tranh: đọc câu hỏi tiếng Anh ("What is this?"), không lộ đáp án.
+        if (question.promptImage) texts.push(question.questionEn);
         break;
       case "picture-choice":
         // Không phát âm; dùng tranh.

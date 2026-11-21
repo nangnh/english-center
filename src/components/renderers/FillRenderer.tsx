@@ -7,13 +7,26 @@ export function FillRenderer({
   draft,
   onDraftChange,
   locked,
+  correct,
 }: RendererProps<FillQuestion>) {
   const value = draft?.kind === "fill" ? draft.text : "";
+  const border = !locked
+    ? "border-garden-grass focus:ring-4 focus:ring-garden-grass/25"
+    : correct
+    ? "border-garden-grass bg-garden-mint"
+    : "border-garden-sun bg-garden-cream";
   return (
     <div>
-      <p className="mb-3 text-lg font-semibold">{question.questionEn}</p>
+      {/* Câu có tranh: tranh + "What is this?" nằm trên thẻ đề bài (PlayClient). */}
+      {!question.promptImage && (
+        <p className="mb-4 text-2xl font-black text-garden-ink">
+          {question.questionEn}
+        </p>
+      )}
       <label className="block">
-        <span className="mb-1 block text-base">Gõ từ tiếng Anh:</span>
+        <span className="mb-2 block text-lg font-bold text-garden-soil">
+          Gõ từ tiếng Anh:
+        </span>
         <input
           type="text"
           inputMode="text"
@@ -23,12 +36,13 @@ export function FillRenderer({
           disabled={locked}
           value={value}
           onChange={(e) => onDraftChange({ kind: "fill", text: e.target.value })}
-          className="w-full min-h-[48px] rounded-bubble border-2 border-garden-leaf px-4 py-3 text-xl"
-          placeholder="Ví dụ: cat"
+          className={`w-full min-h-[64px] rounded-3xl border-[3px] bg-white px-5 py-3 text-2xl font-extrabold text-garden-ink outline-none ${border}`}
+          placeholder="Gõ ở đây…"
           aria-label="Ô nhập từ tiếng Anh"
+          lang="en"
         />
       </label>
-      <p className="mt-2 text-sm text-garden-soil">
+      <p className="mt-2 text-sm font-semibold text-garden-soil">
         Không cần viết hoa. Khoảng trắng thừa sẽ được bỏ qua.
       </p>
     </div>

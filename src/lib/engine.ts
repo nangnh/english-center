@@ -95,6 +95,19 @@ export function engineReducer(attempt: Attempt, action: EngineAction): Attempt {
       if (!attempt.questionIds.includes(action.questionId)) return attempt;
 
       const evaluation = evaluate(action.question, action.answer);
+      const retryIds = attempt.retryIds ?? [];
+      // Sai lần 1: chưa chấm, cho làm lại (không lộ đáp án).
+      // Lần 2 (đúng hay sai) mới chấm; đúng ở lần 2 vẫn được đủ điểm.
+      if (!evaluation.correct && !retryIds.includes(action.questionId)) {
+        return {
+          ...attempt,
+          answersById: {
+            ...attempt.answersById,
+            [action.questionId]: action.answer,
+          },
+          retryIds: [...retryIds, action.questionId],
+        };
+      }
       return {
         ...attempt,
         answersById: {

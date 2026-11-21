@@ -9,10 +9,10 @@ export function ProgressBar({ value, max, label }: ProgressBarProps) {
   return (
     <div>
       {label && (
-        <div className="mb-1 text-sm font-semibold text-garden-ink">{label}</div>
+        <div className="mb-1 text-sm font-bold text-garden-ink">{label}</div>
       )}
       <div
-        className="h-4 w-full overflow-hidden rounded-full bg-garden-sky"
+        className="h-3.5 w-full overflow-hidden rounded-full bg-garden-line"
         role="progressbar"
         aria-valuenow={value}
         aria-valuemin={0}

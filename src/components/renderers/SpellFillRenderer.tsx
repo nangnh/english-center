@@ -9,6 +9,7 @@ export function SpellFillRenderer({
   draft,
   onDraftChange,
   locked,
+  correct,
 }: RendererProps<SpellFillQuestion>) {
   const cells = useMemo(
     () => maskedWord(question.answerEn, question.blankIndexes),
@@ -23,12 +24,22 @@ export function SpellFillRenderer({
     onDraftChange({ kind: "spell-fill", letters: next });
   }
 
+  const inputTone = !locked
+    ? "border-garden-grass bg-white focus:ring-4 focus:ring-garden-grass/25"
+    : correct
+    ? "border-garden-grass bg-garden-mint"
+    : "border-garden-sun bg-garden-cream";
+
   return (
     <div>
-      <p className="mb-3 text-base">
+      <p className="mb-4 text-lg font-bold text-garden-soil">
         Gõ chữ cái còn thiếu vào các ô trống.
       </p>
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Các chữ cái của từ">
+      <div
+        className="flex flex-wrap items-center gap-2 sm:gap-3"
+        role="group"
+        aria-label="Các chữ cái của từ"
+      >
         {cells.map((ch, idx) =>
           ch === null ? (
             <input
@@ -43,20 +54,20 @@ export function SpellFillRenderer({
               value={letters[idx] ?? ""}
               onChange={(e) => setLetter(idx, e.target.value)}
               aria-label={`Chữ cái vị trí ${idx + 1}`}
-              className="h-14 w-12 rounded-bubble border-2 border-garden-leaf text-center text-2xl font-bold uppercase"
+              className={`h-16 w-14 rounded-2xl border-[3px] text-center text-3xl font-black uppercase text-garden-ink outline-none ${inputTone}`}
             />
           ) : (
             <span
               key={idx}
               aria-hidden
-              className="flex h-14 w-12 items-center justify-center rounded-bubble bg-garden-sky text-2xl font-bold uppercase"
+              className="flex h-16 w-14 items-center justify-center rounded-2xl bg-garden-mint text-3xl font-black uppercase text-garden-deep"
             >
               {ch}
             </span>
           )
         )}
       </div>
-      <p className="mt-2 text-sm text-garden-soil">
+      <p className="mt-3 text-sm font-semibold text-garden-soil">
         Không cần viết hoa.
       </p>
     </div>

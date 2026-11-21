@@ -77,9 +77,9 @@ describe("AudioButton (native-pronunciation task 7.2)", () => {
     // Lớp đặt tường minh trên AudioButton.
     expect(btn.className).toContain("min-w-11");
     expect(btn.className).toContain("min-h-11");
-    // Lớp 44px kế thừa từ Button cơ sở.
-    expect(btn.className).toContain("min-h-[44px]");
-    expect(btn.className).toContain("min-w-[44px]");
+    // Button cơ sở (thiết kế v2) đặt vùng chạm 48px (≥ 44px yêu cầu).
+    expect(btn.className).toContain("min-h-[48px]");
+    expect(btn.className).toContain("min-w-[48px]");
   });
 
   it("phím Enter kích hoạt phát với đúng text (R6.2)", async () => {

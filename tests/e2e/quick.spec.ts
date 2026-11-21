@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("luyện nhanh: làm 5 câu và xem kết quả", async ({ page }) => {
-  await page.goto("/play/quick-animals");
+  await page.goto("/play/?round=quick-animals");
   await expect(page.getByText(/Câu 1\/5/)).toBeVisible();
   await answerAllQuestions(page, 5);
   await expect(page).toHaveURL(/\/results\//);
@@ -16,7 +16,7 @@ test("luyện nhanh: làm 5 câu và xem kết quả", async ({ page }) => {
 });
 
 test("luyện nhanh không ảnh hưởng mở khóa vòng", async ({ page }) => {
-  await page.goto("/play/quick-colors");
+  await page.goto("/play/?round=quick-colors");
   await answerAllQuestions(page, 5);
   await expect(page).toHaveURL(/\/results\//);
   await page.goto("/rounds");

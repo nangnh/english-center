@@ -4,9 +4,12 @@ import { assembleUnscramble, buildScrambledTiles, normalizeLetter } from "./lett
 
 export const CORRECT_SCORE = 10;
 
-/** Chuẩn hoá đáp án điền: trim + lowercase, không strip ký tự tuỳ tiện. */
+/**
+ * Chuẩn hoá đáp án điền: trim + lowercase + gộp khoảng trắng liên tiếp
+ * (khớp hướng dẫn "Khoảng trắng thừa sẽ được bỏ qua"), không strip ký tự khác.
+ */
 export function normalizeFill(text: string): string {
-  return text.trim().toLowerCase();
+  return text.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
 /**

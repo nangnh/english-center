@@ -3,6 +3,13 @@ import { useMemo } from "react";
 import type { PictureChoiceQuestion } from "@/types";
 import { stableShuffle } from "@/lib/shuffle";
 import type { RendererProps } from "./types";
+import {
+  LetterBadge,
+  OPTION_LETTERS,
+  ResultBadge,
+  optionTone,
+  pictureTileClass,
+} from "./optionStyles";
 
 export function PictureChoiceRenderer({
   question,
@@ -19,26 +26,37 @@ export function PictureChoiceRenderer({
 
   return (
     <div>
-      <p className="mb-3 text-lg font-semibold">{question.questionEn}</p>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="list">
-        {options.map((o) => {
-          const isSelected = selected === o.id;
-          const isCorrect = o.id === question.correctOptionId;
+      {/* Câu hỏi tiếng Anh (questionEn) hiển thị trên thẻ đề bài ở PlayClient. */}
+      <ul
+        className="grid grid-cols-3 gap-3 pt-2 sm:gap-5"
+        role="list"
+        aria-label={question.questionEn}
+      >
+        {options.map((o, i) => {
+          const tone = optionTone(locked, selected === o.id, o.id === question.correctOptionId);
           return (
             <li key={o.id}>
               <button
                 type="button"
                 disabled={locked}
-                aria-pressed={isSelected}
+                aria-pressed={selected === o.id}
                 aria-label={o.alt}
                 onClick={() =>
                   onDraftChange({ kind: "picture-choice", optionId: o.id })
                 }
-                className={pictureClass(locked, isSelected, isCorrect)}
+                className={pictureTileClass(tone)}
               >
+                <LetterBadge letter={OPTION_LETTERS[i]} tone={tone} placement="corner" />
                 {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={o.asset} alt={o.alt} width={96} height={96} className="h-24 w-24" />
+                <img
+                  src={o.asset}
+                  alt={o.alt}
+                  width={160}
+                  height={160}
+                  className="h-full max-h-40 w-full max-w-40 object-contain"
+                />
+                <ResultBadge tone={tone} />
               </button>
             </li>
           );
@@ -46,20 +64,4 @@ export function PictureChoiceRenderer({
       </ul>
     </div>
   );
-}
-
-function pictureClass(
-  locked: boolean,
-  selected: boolean,
-  correct: boolean
-): string {
-  const base =
-    "flex min-h-[44px] w-full items-center justify-center rounded-bubble border-2 p-2 transition-colors";
-  if (locked) {
-    if (correct) return `${base} border-garden-leaf bg-garden-grass/30`;
-    if (selected) return `${base} border-garden-petal bg-garden-petal/20`;
-    return `${base} border-gray-300 bg-white opacity-70`;
-  }
-  if (selected) return `${base} border-garden-leaf bg-garden-sky`;
-  return `${base} border-gray-300 bg-white hover:bg-garden-sky`;
 }

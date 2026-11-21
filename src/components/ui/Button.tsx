@@ -1,28 +1,49 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "sun" | "secondary" | "ghost";
+type Size = "md" | "lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
+  size?: Size;
 }
 
+// Nút dạng viên thuốc, vùng chạm ≥ 48px (design system: Squishy Action Buttons).
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-bubble font-bold " +
-  "min-h-[44px] min-w-[44px] px-5 py-3 text-lg transition-colors " +
-  "disabled:opacity-50 disabled:cursor-not-allowed";
+  "eg-press inline-flex items-center justify-center gap-2 rounded-full font-extrabold " +
+  "min-h-[48px] min-w-[48px] transition-colors " +
+  "disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0";
 
-const variants: Record<Variant, string> = {
-  primary: "bg-garden-leaf text-white hover:bg-[#276f3e]",
-  secondary: "bg-white text-garden-ink border-2 border-garden-leaf hover:bg-garden-sky",
-  ghost: "bg-transparent text-garden-ink hover:bg-white/60",
+const sizes: Record<Size, string> = {
+  md: "px-5 py-2.5 text-lg",
+  lg: "min-h-[60px] px-8 py-3 text-xl",
 };
 
+export const BUTTON_VARIANTS: Record<Variant, string> = {
+  primary: "bg-garden-deep text-white shadow-press hover:bg-[#075a39]",
+  sun: "bg-garden-sun text-garden-ink shadow-press-sun hover:bg-[#e2bc3a]",
+  secondary:
+    "border-2 border-garden-line bg-white text-garden-deep shadow-press-soft hover:bg-garden-mint",
+  ghost: "bg-transparent text-garden-deep hover:bg-white/70",
+};
+
+export function buttonClass(
+  variant: Variant = "primary",
+  size: Size = "md",
+  extra = ""
+): string {
+  return `${base} ${sizes[size]} ${BUTTON_VARIANTS[variant]} ${extra}`;
+}
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  function Button({ variant = "primary", className = "", ...props }, ref) {
+  function Button(
+    { variant = "primary", size = "md", className = "", ...props },
+    ref
+  ) {
     return (
       <button
         ref={ref}
-        className={`${base} ${variants[variant]} ${className}`}
+        className={buttonClass(variant, size, className)}
         {...props}
       />
     );

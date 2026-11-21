@@ -4,8 +4,12 @@
     "kind": "choice",
     "topic": "animals",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “con mèo”?",
-    "questionEn": "Choose the word for \"con mèo\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/cat.svg",
+      "alt": "Con mèo màu cam"
+    },
     "options": [
       {
         "id": "o1",
@@ -25,15 +29,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“con mèo” trong tiếng Anh là “cat”."
+    "explanationVi": "Đây là “con mèo”, tiếng Anh là “cat”."
   },
   {
     "id": "c-002",
     "kind": "choice",
     "topic": "animals",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “con chó”?",
-    "questionEn": "Choose the word for \"con chó\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/dog.svg",
+      "alt": "Con chó màu nâu"
+    },
     "options": [
       {
         "id": "o1",
@@ -53,15 +61,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“con chó” trong tiếng Anh là “dog”."
+    "explanationVi": "Đây là “con chó”, tiếng Anh là “dog”."
   },
   {
     "id": "c-003",
     "kind": "choice",
     "topic": "animals",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “con chim”?",
-    "questionEn": "Choose the word for \"con chim\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bird.svg",
+      "alt": "Con chim màu xanh"
+    },
     "options": [
       {
         "id": "o1",
@@ -81,15 +93,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“con chim” trong tiếng Anh là “bird”."
+    "explanationVi": "Đây là “con chim”, tiếng Anh là “bird”."
   },
   {
     "id": "c-004",
     "kind": "choice",
     "topic": "animals",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “con cá”?",
-    "questionEn": "Choose the word for \"con cá\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/fish.svg",
+      "alt": "Con cá màu cam"
+    },
     "options": [
       {
         "id": "o1",
@@ -109,15 +125,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“con cá” trong tiếng Anh là “fish”."
+    "explanationVi": "Đây là “con cá”, tiếng Anh là “fish”."
   },
   {
     "id": "c-005",
     "kind": "choice",
     "topic": "animals",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “con vịt”?",
-    "questionEn": "Choose the word for \"con vịt\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/duck.svg",
+      "alt": "Con vịt màu vàng"
+    },
     "options": [
       {
         "id": "o1",
@@ -137,15 +157,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“con vịt” trong tiếng Anh là “duck”."
+    "explanationVi": "Đây là “con vịt”, tiếng Anh là “duck”."
   },
   {
     "id": "c-006",
     "kind": "choice",
     "topic": "animals",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “con ếch”?",
-    "questionEn": "Choose the word for \"con ếch\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/frog.svg",
+      "alt": "Con ếch màu xanh lá"
+    },
     "options": [
       {
         "id": "o1",
@@ -165,79 +189,109 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“con ếch” trong tiếng Anh là “frog”."
+    "explanationVi": "Đây là “con ếch”, tiếng Anh là “frog”."
   },
   {
     "id": "f-007",
     "kind": "fill",
     "topic": "animals",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “con mèo”.",
-    "questionEn": "con mèo → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/cat.svg",
+      "alt": "Con mèo màu cam"
+    },
     "acceptedAnswers": [
-      "cat"
+      "cat",
+      "a cat"
     ],
-    "explanationVi": "Đáp án: “cat” nghĩa là “con mèo”."
+    "explanationVi": "Đây là “con mèo”, tiếng Anh là “cat”."
   },
   {
     "id": "f-008",
     "kind": "fill",
     "topic": "animals",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “con chó”.",
-    "questionEn": "con chó → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/dog.svg",
+      "alt": "Con chó màu nâu"
+    },
     "acceptedAnswers": [
-      "dog"
+      "dog",
+      "a dog"
     ],
-    "explanationVi": "Đáp án: “dog” nghĩa là “con chó”."
+    "explanationVi": "Đây là “con chó”, tiếng Anh là “dog”."
   },
   {
     "id": "f-009",
     "kind": "fill",
     "topic": "animals",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “con chim”.",
-    "questionEn": "con chim → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bird.svg",
+      "alt": "Con chim màu xanh"
+    },
     "acceptedAnswers": [
-      "bird"
+      "bird",
+      "a bird"
     ],
-    "explanationVi": "Đáp án: “bird” nghĩa là “con chim”."
+    "explanationVi": "Đây là “con chim”, tiếng Anh là “bird”."
   },
   {
     "id": "f-010",
     "kind": "fill",
     "topic": "animals",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “con cá”.",
-    "questionEn": "con cá → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/fish.svg",
+      "alt": "Con cá màu cam"
+    },
     "acceptedAnswers": [
-      "fish"
+      "fish",
+      "a fish"
     ],
-    "explanationVi": "Đáp án: “fish” nghĩa là “con cá”."
+    "explanationVi": "Đây là “con cá”, tiếng Anh là “fish”."
   },
   {
     "id": "f-011",
     "kind": "fill",
     "topic": "animals",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “con vịt”.",
-    "questionEn": "con vịt → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/duck.svg",
+      "alt": "Con vịt màu vàng"
+    },
     "acceptedAnswers": [
-      "duck"
+      "duck",
+      "a duck"
     ],
-    "explanationVi": "Đáp án: “duck” nghĩa là “con vịt”."
+    "explanationVi": "Đây là “con vịt”, tiếng Anh là “duck”."
   },
   {
     "id": "f-012",
     "kind": "fill",
     "topic": "animals",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “con ếch”.",
-    "questionEn": "con ếch → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/frog.svg",
+      "alt": "Con ếch màu xanh lá"
+    },
     "acceptedAnswers": [
-      "frog"
+      "frog",
+      "a frog"
     ],
-    "explanationVi": "Đáp án: “frog” nghĩa là “con ếch”."
+    "explanationVi": "Đây là “con ếch”, tiếng Anh là “frog”."
   },
   {
     "id": "l-013",
@@ -828,8 +882,12 @@
     "kind": "choice",
     "topic": "food",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “cơm”?",
-    "questionEn": "Choose the word for \"cơm\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/rice.svg",
+      "alt": "Một bát cơm trắng"
+    },
     "options": [
       {
         "id": "o1",
@@ -849,15 +907,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“cơm” trong tiếng Anh là “rice”."
+    "explanationVi": "Đây là “cơm”, tiếng Anh là “rice”."
   },
   {
     "id": "c-042",
     "kind": "choice",
     "topic": "food",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “bánh mì”?",
-    "questionEn": "Choose the word for \"bánh mì\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bread.svg",
+      "alt": "Một ổ bánh mì"
+    },
     "options": [
       {
         "id": "o1",
@@ -877,15 +939,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“bánh mì” trong tiếng Anh là “bread”."
+    "explanationVi": "Đây là “bánh mì”, tiếng Anh là “bread”."
   },
   {
     "id": "c-043",
     "kind": "choice",
     "topic": "food",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “quả chuối”?",
-    "questionEn": "Choose the word for \"quả chuối\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/banana.svg",
+      "alt": "Một quả chuối vàng"
+    },
     "options": [
       {
         "id": "o1",
@@ -905,15 +971,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“quả chuối” trong tiếng Anh là “banana”."
+    "explanationVi": "Đây là “quả chuối”, tiếng Anh là “banana”."
   },
   {
     "id": "c-044",
     "kind": "choice",
     "topic": "food",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “sữa”?",
-    "questionEn": "Choose the word for \"sữa\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/milk.svg",
+      "alt": "Một hộp sữa"
+    },
     "options": [
       {
         "id": "o1",
@@ -933,15 +1003,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“sữa” trong tiếng Anh là “milk”."
+    "explanationVi": "Đây là “sữa”, tiếng Anh là “milk”."
   },
   {
     "id": "c-045",
     "kind": "choice",
     "topic": "food",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “quả táo”?",
-    "questionEn": "Choose the word for \"quả táo\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/apple.svg",
+      "alt": "Một quả táo đỏ"
+    },
     "options": [
       {
         "id": "o1",
@@ -961,15 +1035,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“quả táo” trong tiếng Anh là “apple”."
+    "explanationVi": "Đây là “quả táo”, tiếng Anh là “apple”."
   },
   {
     "id": "c-046",
     "kind": "choice",
     "topic": "food",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “quả trứng”?",
-    "questionEn": "Choose the word for \"quả trứng\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/egg.svg",
+      "alt": "Một quả trứng"
+    },
     "options": [
       {
         "id": "o1",
@@ -989,79 +1067,106 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“quả trứng” trong tiếng Anh là “egg”."
+    "explanationVi": "Đây là “quả trứng”, tiếng Anh là “egg”."
   },
   {
     "id": "f-047",
     "kind": "fill",
     "topic": "food",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “cơm”.",
-    "questionEn": "cơm → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/rice.svg",
+      "alt": "Một bát cơm trắng"
+    },
     "acceptedAnswers": [
       "rice"
     ],
-    "explanationVi": "Đáp án: “rice” nghĩa là “cơm”."
+    "explanationVi": "Đây là “cơm”, tiếng Anh là “rice”."
   },
   {
     "id": "f-048",
     "kind": "fill",
     "topic": "food",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “bánh mì”.",
-    "questionEn": "bánh mì → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bread.svg",
+      "alt": "Một ổ bánh mì"
+    },
     "acceptedAnswers": [
       "bread"
     ],
-    "explanationVi": "Đáp án: “bread” nghĩa là “bánh mì”."
+    "explanationVi": "Đây là “bánh mì”, tiếng Anh là “bread”."
   },
   {
     "id": "f-049",
     "kind": "fill",
     "topic": "food",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “quả chuối”.",
-    "questionEn": "quả chuối → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/banana.svg",
+      "alt": "Một quả chuối vàng"
+    },
     "acceptedAnswers": [
-      "banana"
+      "banana",
+      "a banana"
     ],
-    "explanationVi": "Đáp án: “banana” nghĩa là “quả chuối”."
+    "explanationVi": "Đây là “quả chuối”, tiếng Anh là “banana”."
   },
   {
     "id": "f-050",
     "kind": "fill",
     "topic": "food",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “sữa”.",
-    "questionEn": "sữa → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/milk.svg",
+      "alt": "Một hộp sữa"
+    },
     "acceptedAnswers": [
       "milk"
     ],
-    "explanationVi": "Đáp án: “milk” nghĩa là “sữa”."
+    "explanationVi": "Đây là “sữa”, tiếng Anh là “milk”."
   },
   {
     "id": "f-051",
     "kind": "fill",
     "topic": "food",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “quả táo”.",
-    "questionEn": "quả táo → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/apple.svg",
+      "alt": "Một quả táo đỏ"
+    },
     "acceptedAnswers": [
-      "apple"
+      "apple",
+      "an apple"
     ],
-    "explanationVi": "Đáp án: “apple” nghĩa là “quả táo”."
+    "explanationVi": "Đây là “quả táo”, tiếng Anh là “apple”."
   },
   {
     "id": "f-052",
     "kind": "fill",
     "topic": "food",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “quả trứng”.",
-    "questionEn": "quả trứng → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/egg.svg",
+      "alt": "Một quả trứng"
+    },
     "acceptedAnswers": [
-      "egg"
+      "egg",
+      "an egg"
     ],
-    "explanationVi": "Đáp án: “egg” nghĩa là “quả trứng”."
+    "explanationVi": "Đây là “quả trứng”, tiếng Anh là “egg”."
   },
   {
     "id": "l-053",
@@ -1653,8 +1758,12 @@
     "kind": "choice",
     "topic": "school-things",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “bút mực”?",
-    "questionEn": "Choose the word for \"bút mực\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pen.svg",
+      "alt": "Một cây bút mực màu xanh"
+    },
     "options": [
       {
         "id": "o1",
@@ -1674,15 +1783,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“bút mực” trong tiếng Anh là “pen”."
+    "explanationVi": "Đây là “bút mực”, tiếng Anh là “pen”."
   },
   {
     "id": "c-082",
     "kind": "choice",
     "topic": "school-things",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “bút chì”?",
-    "questionEn": "Choose the word for \"bút chì\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pencil.svg",
+      "alt": "Một cây bút chì vàng"
+    },
     "options": [
       {
         "id": "o1",
@@ -1702,15 +1815,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“bút chì” trong tiếng Anh là “pencil”."
+    "explanationVi": "Đây là “bút chì”, tiếng Anh là “pencil”."
   },
   {
     "id": "c-083",
     "kind": "choice",
     "topic": "school-things",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “thước kẻ”?",
-    "questionEn": "Choose the word for \"thước kẻ\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/ruler.svg",
+      "alt": "Một cây thước kẻ vàng"
+    },
     "options": [
       {
         "id": "o1",
@@ -1730,15 +1847,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“thước kẻ” trong tiếng Anh là “ruler”."
+    "explanationVi": "Đây là “thước kẻ”, tiếng Anh là “ruler”."
   },
   {
     "id": "c-084",
     "kind": "choice",
     "topic": "school-things",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “cặp sách”?",
-    "questionEn": "Choose the word for \"cặp sách\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bag.svg",
+      "alt": "Một chiếc cặp sách đỏ"
+    },
     "options": [
       {
         "id": "o1",
@@ -1758,15 +1879,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“cặp sách” trong tiếng Anh là “bag”."
+    "explanationVi": "Đây là “cặp sách”, tiếng Anh là “bag”."
   },
   {
     "id": "c-085",
     "kind": "choice",
     "topic": "school-things",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “quyển sách”?",
-    "questionEn": "Choose the word for \"quyển sách\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/book.svg",
+      "alt": "Một quyển sách xanh"
+    },
     "options": [
       {
         "id": "o1",
@@ -1786,67 +1911,92 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“quyển sách” trong tiếng Anh là “book”."
+    "explanationVi": "Đây là “quyển sách”, tiếng Anh là “book”."
   },
   {
     "id": "f-086",
     "kind": "fill",
     "topic": "school-things",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “bút mực”.",
-    "questionEn": "bút mực → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pen.svg",
+      "alt": "Một cây bút mực màu xanh"
+    },
     "acceptedAnswers": [
-      "pen"
+      "pen",
+      "a pen"
     ],
-    "explanationVi": "Đáp án: “pen” nghĩa là “bút mực”."
+    "explanationVi": "Đây là “bút mực”, tiếng Anh là “pen”."
   },
   {
     "id": "f-087",
     "kind": "fill",
     "topic": "school-things",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “bút chì”.",
-    "questionEn": "bút chì → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pencil.svg",
+      "alt": "Một cây bút chì vàng"
+    },
     "acceptedAnswers": [
-      "pencil"
+      "pencil",
+      "a pencil"
     ],
-    "explanationVi": "Đáp án: “pencil” nghĩa là “bút chì”."
+    "explanationVi": "Đây là “bút chì”, tiếng Anh là “pencil”."
   },
   {
     "id": "f-088",
     "kind": "fill",
     "topic": "school-things",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “thước kẻ”.",
-    "questionEn": "thước kẻ → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/ruler.svg",
+      "alt": "Một cây thước kẻ vàng"
+    },
     "acceptedAnswers": [
-      "ruler"
+      "ruler",
+      "a ruler"
     ],
-    "explanationVi": "Đáp án: “ruler” nghĩa là “thước kẻ”."
+    "explanationVi": "Đây là “thước kẻ”, tiếng Anh là “ruler”."
   },
   {
     "id": "f-089",
     "kind": "fill",
     "topic": "school-things",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “cặp sách”.",
-    "questionEn": "cặp sách → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bag.svg",
+      "alt": "Một chiếc cặp sách đỏ"
+    },
     "acceptedAnswers": [
-      "bag"
+      "bag",
+      "a bag"
     ],
-    "explanationVi": "Đáp án: “bag” nghĩa là “cặp sách”."
+    "explanationVi": "Đây là “cặp sách”, tiếng Anh là “bag”."
   },
   {
     "id": "f-090",
     "kind": "fill",
     "topic": "school-things",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “quyển sách”.",
-    "questionEn": "quyển sách → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/book.svg",
+      "alt": "Một quyển sách xanh"
+    },
     "acceptedAnswers": [
-      "book"
+      "book",
+      "a book"
     ],
-    "explanationVi": "Đáp án: “book” nghĩa là “quyển sách”."
+    "explanationVi": "Đây là “quyển sách”, tiếng Anh là “book”."
   },
   {
     "id": "l-091",
@@ -2331,8 +2481,12 @@
     "kind": "choice",
     "topic": "colors",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “màu xanh lá”?",
-    "questionEn": "Choose the word for \"màu xanh lá\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-green.svg",
+      "alt": "Hình tròn màu xanh lá"
+    },
     "options": [
       {
         "id": "o1",
@@ -2352,15 +2506,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“màu xanh lá” trong tiếng Anh là “green”."
+    "explanationVi": "Đây là “màu xanh lá”, tiếng Anh là “green”."
   },
   {
     "id": "c-115",
     "kind": "choice",
     "topic": "colors",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “màu vàng”?",
-    "questionEn": "Choose the word for \"màu vàng\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-yellow.svg",
+      "alt": "Hình tròn màu vàng"
+    },
     "options": [
       {
         "id": "o1",
@@ -2380,15 +2538,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“màu vàng” trong tiếng Anh là “yellow”."
+    "explanationVi": "Đây là “màu vàng”, tiếng Anh là “yellow”."
   },
   {
     "id": "c-116",
     "kind": "choice",
     "topic": "colors",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “màu xanh dương”?",
-    "questionEn": "Choose the word for \"màu xanh dương\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-blue.svg",
+      "alt": "Hình tròn màu xanh dương"
+    },
     "options": [
       {
         "id": "o1",
@@ -2408,15 +2570,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“màu xanh dương” trong tiếng Anh là “blue”."
+    "explanationVi": "Đây là “màu xanh dương”, tiếng Anh là “blue”."
   },
   {
     "id": "c-117",
     "kind": "choice",
     "topic": "colors",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “màu đỏ”?",
-    "questionEn": "Choose the word for \"màu đỏ\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-red.svg",
+      "alt": "Hình tròn màu đỏ"
+    },
     "options": [
       {
         "id": "o1",
@@ -2436,15 +2602,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“màu đỏ” trong tiếng Anh là “red”."
+    "explanationVi": "Đây là “màu đỏ”, tiếng Anh là “red”."
   },
   {
     "id": "c-118",
     "kind": "choice",
     "topic": "colors",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “màu cam”?",
-    "questionEn": "Choose the word for \"màu cam\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-orange.svg",
+      "alt": "Hình tròn màu cam"
+    },
     "options": [
       {
         "id": "o1",
@@ -2464,15 +2634,19 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“màu cam” trong tiếng Anh là “orange”."
+    "explanationVi": "Đây là “màu cam”, tiếng Anh là “orange”."
   },
   {
     "id": "c-119",
     "kind": "choice",
     "topic": "colors",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “màu hồng”?",
-    "questionEn": "Choose the word for \"màu hồng\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-pink.svg",
+      "alt": "Hình tròn màu hồng"
+    },
     "options": [
       {
         "id": "o1",
@@ -2492,79 +2666,103 @@
       }
     ],
     "correctOptionId": "o1",
-    "explanationVi": "“màu hồng” trong tiếng Anh là “pink”."
+    "explanationVi": "Đây là “màu hồng”, tiếng Anh là “pink”."
   },
   {
     "id": "f-120",
     "kind": "fill",
     "topic": "colors",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “màu xanh lá”.",
-    "questionEn": "màu xanh lá → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-green.svg",
+      "alt": "Hình tròn màu xanh lá"
+    },
     "acceptedAnswers": [
       "green"
     ],
-    "explanationVi": "Đáp án: “green” nghĩa là “màu xanh lá”."
+    "explanationVi": "Đây là “màu xanh lá”, tiếng Anh là “green”."
   },
   {
     "id": "f-121",
     "kind": "fill",
     "topic": "colors",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “màu vàng”.",
-    "questionEn": "màu vàng → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-yellow.svg",
+      "alt": "Hình tròn màu vàng"
+    },
     "acceptedAnswers": [
       "yellow"
     ],
-    "explanationVi": "Đáp án: “yellow” nghĩa là “màu vàng”."
+    "explanationVi": "Đây là “màu vàng”, tiếng Anh là “yellow”."
   },
   {
     "id": "f-122",
     "kind": "fill",
     "topic": "colors",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “màu xanh dương”.",
-    "questionEn": "màu xanh dương → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-blue.svg",
+      "alt": "Hình tròn màu xanh dương"
+    },
     "acceptedAnswers": [
       "blue"
     ],
-    "explanationVi": "Đáp án: “blue” nghĩa là “màu xanh dương”."
+    "explanationVi": "Đây là “màu xanh dương”, tiếng Anh là “blue”."
   },
   {
     "id": "f-123",
     "kind": "fill",
     "topic": "colors",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “màu đỏ”.",
-    "questionEn": "màu đỏ → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-red.svg",
+      "alt": "Hình tròn màu đỏ"
+    },
     "acceptedAnswers": [
       "red"
     ],
-    "explanationVi": "Đáp án: “red” nghĩa là “màu đỏ”."
+    "explanationVi": "Đây là “màu đỏ”, tiếng Anh là “red”."
   },
   {
     "id": "f-124",
     "kind": "fill",
     "topic": "colors",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “màu cam”.",
-    "questionEn": "màu cam → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-orange.svg",
+      "alt": "Hình tròn màu cam"
+    },
     "acceptedAnswers": [
       "orange"
     ],
-    "explanationVi": "Đáp án: “orange” nghĩa là “màu cam”."
+    "explanationVi": "Đây là “màu cam”, tiếng Anh là “orange”."
   },
   {
     "id": "f-125",
     "kind": "fill",
     "topic": "colors",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “màu hồng”.",
-    "questionEn": "màu hồng → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What color is this?",
+    "promptImage": {
+      "asset": "/illustrations/colour-pink.svg",
+      "alt": "Hình tròn màu hồng"
+    },
     "acceptedAnswers": [
       "pink"
     ],
-    "explanationVi": "Đáp án: “pink” nghĩa là “màu hồng”."
+    "explanationVi": "Đây là “màu hồng”, tiếng Anh là “pink”."
   },
   {
     "id": "l-126",

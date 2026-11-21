@@ -1,27 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { mockSpeech } from "./helpers";
+import { mockSpeech, answerCurrent } from "./helpers";
 import questions from "../../src/data/questions.json";
+import { pickQuickMixed, type PickableQuestion } from "../../src/lib/quickPick";
 
 type Q = (typeof questions)[number];
 
-// Lặp lại pickQuick để biết câu đầu của quick-<topic>.
-function pickQuick(ids: string[], n: number, seed: string): string[] {
-  if (ids.length <= n) return [...ids];
-  let h = 0;
-  for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) | 0;
-  const start = Math.abs(h) % ids.length;
-  const out: string[] = [];
-  for (let i = 0; i < n; i += 1) out.push(ids[(start + i) % ids.length]);
-  return out;
-}
-
+// Dùng đúng hàm chọn câu của app để biết câu đầu của quick-<topic>.
 function firstQuickQuestion(topic: string): Q {
   const pool = (questions as Q[]).filter((q) => q.topic === topic);
-  const ids = pickQuick(
-    pool.map((q) => q.id),
-    5,
-    `quick-${topic}`
-  );
+  const ids = pickQuickMixed(pool as PickableQuestion[], 5, `quick-${topic}`);
   return (questions as Q[]).find((q) => q.id === ids[0])!;
 }
 
@@ -30,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("có nút bật/tắt âm thanh và đổi được trạng thái", async ({ page }) => {
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
   const toggle = page.getByRole("button", { name: /âm thanh/i });
   await expect(toggle).toBeVisible();
   const before = await toggle.getAttribute("aria-pressed");
@@ -40,24 +27,38 @@ test("có nút bật/tắt âm thanh và đổi được trạng thái", async (
 });
 
 test("trả lời đúng hiện hiệu ứng tung hoa", async ({ page }) => {
-  // Tìm một chủ đề mà câu đầu quick là dạng choice để chọn đúng xác định.
-  const topics = ["animals", "food", "colors", "numbers", "family"];
+  // Tìm một chủ đề mà câu đầu quick có đáp án xác định để trả lời đúng
+  // (choice: bấm đáp án; spell-fill: gõ đúng chữ còn thiếu).
+  const topics = [
+    "alphabet", "colors", "animals", "family", "school-things", "numbers", "food",
+  ];
   let chosen: { topic: string; q: Q } | null = null;
   for (const t of topics) {
     const q = firstQuickQuestion(t);
-    if (q.kind === "choice") {
+    if (q.kind === "choice" || q.kind === "spell-fill") {
       chosen = { topic: t, q };
       break;
     }
   }
-  expect(chosen, "cần ít nhất một chủ đề có câu choice đầu tiên").not.toBeNull();
+  expect(chosen, "cần một chủ đề có câu đầu dạng choice hoặc spell-fill").not.toBeNull();
 
   const { topic, q } = chosen!;
-  await page.goto(`/play/quick-${topic}`);
+  await page.goto(`/play/?round=quick-${topic}`);
 
-  // Chọn đúng đáp án theo correctOptionId.
-  const correct = q.options!.find((o) => o.id === q.correctOptionId)!;
-  await page.getByRole("button", { name: correct.textEn, exact: true }).click();
+  if (q.kind === "choice") {
+    const correct = q.options!.find((o) => o.id === q.correctOptionId)!;
+    await page.getByRole("button", { name: correct.textEn, exact: true }).click();
+  } else {
+    // Ô nhập theo thứ tự vị trí khuyết tăng dần.
+    const answer = q.answerEn!;
+    const blanks = [...q.blankIndexes!].sort((a, b) => a - b);
+    const inputs = page
+      .getByRole("group", { name: "Các chữ cái của từ" })
+      .getByRole("textbox");
+    for (let k = 0; k < blanks.length; k += 1) {
+      await inputs.nth(k).fill(answer[blanks[k]]);
+    }
+  }
   await page.getByRole("button", { name: "Kiểm tra" }).click();
 
   // Hiệu ứng tung hoa xuất hiện (overlay testid=confetti) và phản hồi đúng.
@@ -68,7 +69,7 @@ test("trả lời đúng hiện hiệu ứng tung hoa", async ({ page }) => {
 test("câu nhập chữ tự động focus vào ô nhập (fill hoặc spell-fill)", async ({
   page,
 }) => {
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
 
   let focusedOk = false;
   for (let i = 0; i < 20; i += 1) {
@@ -88,25 +89,48 @@ test("câu nhập chữ tự động focus vào ô nhập (fill hoặc spell-fil
       break;
     }
 
-    // Không phải dạng nhập: trả lời nhanh rồi sang câu kế.
-    const firstOption = page
-      .locator('ul[role="list"] button:not([disabled])')
-      .first();
-    if (await firstOption.isVisible().catch(() => false)) {
-      await firstOption.click();
-    } else {
-      // matching/unscramble: bỏ qua bằng cách nối/ghép tối thiểu không cần;
-      // chọn mọi nút khả dụng để có thể Kiểm tra.
-      const anyBtn = page.locator("main button:not([disabled])").first();
-      await anyBtn.click();
-    }
-    const check = page.getByRole("button", { name: "Kiểm tra" });
-    if (await check.isEnabled().catch(() => false)) await check.click();
-    await page
-      .getByRole("button", { name: /Tiếp theo|Xem kết quả/ })
-      .click()
-      .catch(() => {});
+    // Không phải dạng nhập: trả lời (kể cả làm lại) rồi sang câu kế.
+    await answerCurrent(page);
+    await page.getByRole("button", { name: /Tiếp theo|Xem kết quả/ }).click();
   }
 
   expect(focusedOk).toBe(true);
+});
+
+test("sai lần 1: mời thử lại, chưa lộ đáp án; thử lại đúng được đủ 10 điểm", async ({
+  page,
+}) => {
+  const topics = [
+    "alphabet", "colors", "animals", "family", "school-things", "numbers", "food",
+  ];
+  let chosen: { topic: string; q: Q } | null = null;
+  for (const t of topics) {
+    const q = firstQuickQuestion(t);
+    if (q.kind === "choice" || q.kind === "picture-choice") {
+      chosen = { topic: t, q };
+      break;
+    }
+  }
+  expect(chosen, "cần một chủ đề có câu đầu dạng choice/picture-choice").not.toBeNull();
+  const { topic, q } = chosen!;
+  type Opt = { id: string; textEn?: string; alt?: string };
+  const opts = q.options as Opt[];
+  const label = (o: Opt) => (q.kind === "picture-choice" ? o.alt! : o.textEn!);
+  const correct = opts.find((o) => o.id === q.correctOptionId)!;
+  const wrong = opts.find((o) => o.id !== q.correctOptionId)!;
+
+  await page.goto(`/play/?round=quick-${topic}`);
+  await page.getByRole("button", { name: label(wrong), exact: true }).click();
+  await page.getByRole("button", { name: "Kiểm tra" }).click();
+
+  await expect(page.getByText("Chưa đúng, bé thử lại nhé!")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Tiếp theo/ })).toHaveCount(0);
+  await expect(page.getByText(/Tuyệt vời/)).toHaveCount(0);
+
+  await page.getByRole("button", { name: /Thử lại/ }).click();
+  await page.getByRole("button", { name: label(correct), exact: true }).click();
+  await page.getByRole("button", { name: "Kiểm tra" }).click();
+
+  await expect(page.getByText(/Tuyệt vời/)).toBeVisible();
+  await expect(page.getByText("⭐ 10")).toBeVisible();
 });

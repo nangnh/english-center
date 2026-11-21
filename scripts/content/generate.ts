@@ -46,11 +46,31 @@ function optionIds(n: number): string[] {
   return Array.from({ length: n }, (_, i) => `o${i + 1}`);
 }
 
-// --- choice: chọn từ tiếng Anh đúng cho nghĩa tiếng Việt ---
+// Câu hỏi tiếng Anh khi dùng tranh làm đề.
+function pictureQuestionEn(topic: Topic): string {
+  return topic === "colors" ? "What color is this?" : "What is this?";
+}
+
+// --- choice: chọn từ tiếng Anh đúng ---
+// Từ có tranh: tranh làm đề ("What is this?"). Từ chưa có tranh: giữ dạng nghĩa Việt.
 function makeChoice(topic: Topic, item: WordItem, diff: Difficulty): Question {
   const wrong = distractors(topic, [item.en], 3);
   const all = [item, ...wrong];
   const ids = optionIds(all.length);
+  if (item.asset && item.alt) {
+    return {
+      id: nextId("c"),
+      kind: "choice",
+      topic,
+      difficulty: diff,
+      promptVi: "Nhìn tranh, chọn từ tiếng Anh đúng.",
+      questionEn: pictureQuestionEn(topic),
+      promptImage: { asset: item.asset, alt: item.alt },
+      options: all.map((w, i) => ({ id: ids[i], textEn: w.en })),
+      correctOptionId: ids[0],
+      explanationVi: `Đây là “${item.vi}”, tiếng Anh là “${item.en}”.`,
+    };
+  }
   return {
     id: nextId("c"),
     kind: "choice",
@@ -107,7 +127,31 @@ function makeMatching(topic: Topic, items: WordItem[], diff: Difficulty): Questi
 }
 
 // --- fill: điền từ tiếng Anh còn thiếu ---
+// Danh từ không đếm được: không nhận "a/an" (vd "a rice" là sai).
+const UNCOUNTABLE = new Set(["rice", "bread", "milk"]);
+
+// Đáp án chấp nhận cho câu điền có tranh: từ đơn và dạng có mạo từ đúng
+// ("cat", "a cat"; "apple", "an apple"). Màu sắc chỉ nhận từ đơn.
+function pictureFillAnswers(topic: Topic, en: string): string[] {
+  if (topic === "colors" || UNCOUNTABLE.has(en)) return [en];
+  const article = /^[aeiou]/i.test(en) ? "an" : "a";
+  return [en, `${article} ${en}`];
+}
+
 function makeFill(topic: Topic, item: WordItem, diff: Difficulty): Question {
+  if (item.asset && item.alt) {
+    return {
+      id: nextId("f"),
+      kind: "fill",
+      topic,
+      difficulty: diff,
+      promptVi: "Điền từ tiếng Anh thích hợp với tranh.",
+      questionEn: pictureQuestionEn(topic),
+      promptImage: { asset: item.asset, alt: item.alt },
+      acceptedAnswers: pictureFillAnswers(topic, item.en),
+      explanationVi: `Đây là “${item.vi}”, tiếng Anh là “${item.en}”.`,
+    };
+  }
   return {
     id: nextId("f"),
     kind: "fill",

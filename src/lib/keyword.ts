@@ -5,6 +5,50 @@ import type { Question } from "@/types";
  * Trả về chuỗi tiếng Anh nên đọc khi câu hiển thị, hoặc null nếu không nên
  * tự phát (dạng listening tự quản audio riêng để không lộ đáp án).
  */
+const VI_CHARS =
+  /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+
+/** Chuỗi chỉ gồm tiếng Anh (không có chữ cái tiếng Việt có dấu). */
+export function isEnglishOnly(text: string): boolean {
+  return !VI_CHARS.test(text);
+}
+
+/**
+ * Văn bản cho nút "Nghe" trên thẻ đề bài (trước khi nộp). Chỉ trả về khi
+ * chuỗi thuần tiếng Anh để giọng đọc tiếng Anh không đọc sai chữ Việt.
+ */
+export function cardListenText(question: Question): string | null {
+  const text = autoSpeakText(question);
+  return text && isEnglishOnly(text) ? text : null;
+}
+
+/**
+ * Văn bản cho nút "Nghe lại" trong khung phản hồi (SAU khi nộp): lúc này đọc
+ * từ đích không còn làm lộ đáp án.
+ */
+export function replayText(question: Question): string | null {
+  let text: string | null;
+  switch (question.kind) {
+    case "listening-choice":
+      text = question.speechTextEn;
+      break;
+    case "fill":
+      text = question.acceptedAnswers[0] ?? null;
+      break;
+    case "spell-fill":
+    case "unscramble":
+      text = question.answerEn;
+      break;
+    case "choice":
+    case "picture-choice":
+      text = autoSpeakText(question);
+      break;
+    default:
+      text = null;
+  }
+  return text && isEnglishOnly(text) ? text : null;
+}
+
 export function autoSpeakText(question: Question): string | null {
   switch (question.kind) {
     case "choice":
@@ -13,8 +57,9 @@ export function autoSpeakText(question: Question): string | null {
     case "picture-choice":
       return question.questionEn;
     case "fill":
-      // Không đọc (đáp án chính là từ cần điền) -> tránh lộ đáp án.
-      return null;
+      // Câu có tranh: đọc "What is this?" (không lộ đáp án).
+      // Câu không tranh: không đọc (tránh lộ đáp án).
+      return question.promptImage ? question.questionEn : null;
     case "spell-fill":
       // Không đọc toàn bộ từ (sẽ lộ chữ cái cần điền).
       return null;

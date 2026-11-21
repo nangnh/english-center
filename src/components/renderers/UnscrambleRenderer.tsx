@@ -9,6 +9,7 @@ export function UnscrambleRenderer({
   draft,
   onDraftChange,
   locked,
+  correct,
 }: RendererProps<UnscrambleQuestion>) {
   const tiles = useMemo(
     () => buildScrambledTiles(question.answerEn, question.id),
@@ -29,20 +30,28 @@ export function UnscrambleRenderer({
     onDraftChange({ kind: "unscramble", order: next });
   }
 
+  const slotTone = !locked
+    ? "border-garden-grass bg-white"
+    : correct
+    ? "border-garden-grass bg-garden-mint"
+    : "border-garden-sun bg-garden-cream";
+
   return (
     <div>
-      <p className="mb-2 text-base">
+      <p className="mb-3 text-lg font-bold text-garden-soil">
         Bấm các chữ cái theo thứ tự để ghép thành từ. Bấm vào ô đã ghép để bỏ ra.
       </p>
 
       {/* Khu vực từ đang ghép */}
       <div
-        className="mb-4 flex min-h-[56px] flex-wrap items-center gap-2 rounded-bubble border-2 border-dashed border-garden-leaf p-2"
+        className={`mb-5 flex min-h-[80px] flex-wrap items-center gap-2 rounded-3xl border-[3px] border-dashed p-3 ${slotTone}`}
         role="list"
         aria-label="Từ đang ghép"
       >
         {order.length === 0 && (
-          <span className="text-garden-soil">Chưa có chữ nào.</span>
+          <span className="px-2 text-base font-semibold text-garden-soil">
+            Chưa có chữ nào.
+          </span>
         )}
         {order.map((id, pos) => (
           <button
@@ -51,7 +60,7 @@ export function UnscrambleRenderer({
             disabled={locked}
             onClick={() => removeAt(pos)}
             aria-label={`Bỏ chữ ${byId.get(id)} khỏi từ`}
-            className="flex h-12 w-10 items-center justify-center rounded-bubble bg-garden-grass/30 text-2xl font-bold uppercase"
+            className="flex h-14 w-12 items-center justify-center rounded-2xl bg-garden-deep text-3xl font-black uppercase text-white shadow-press disabled:cursor-default"
           >
             {byId.get(id)}
           </button>
@@ -59,7 +68,7 @@ export function UnscrambleRenderer({
       </div>
 
       {/* Các ô chữ cái xáo trộn */}
-      <div className="flex flex-wrap gap-2" role="list" aria-label="Chữ cái để chọn">
+      <div className="flex flex-wrap gap-3" role="list" aria-label="Chữ cái để chọn">
         {tiles.map((t) => (
           <button
             key={t.id}
@@ -67,10 +76,10 @@ export function UnscrambleRenderer({
             disabled={locked || used.has(t.id)}
             onClick={() => addTile(t.id)}
             aria-label={`Thêm chữ ${t.letter}`}
-            className={`flex h-14 w-12 items-center justify-center rounded-bubble border-2 text-2xl font-bold uppercase transition-colors ${
+            className={`eg-press flex h-16 w-14 items-center justify-center rounded-2xl border-[3px] text-3xl font-black uppercase transition-colors ${
               used.has(t.id)
-                ? "border-gray-200 bg-gray-100 text-gray-300"
-                : "border-garden-leaf bg-white hover:bg-garden-sky"
+                ? "border-garden-line bg-[#eef2f0] text-[#b8c4bd] shadow-none"
+                : "border-garden-grass bg-white text-garden-ink shadow-press-soft hover:bg-garden-mint"
             }`}
           >
             {t.letter}

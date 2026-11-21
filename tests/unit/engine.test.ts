@@ -82,6 +82,56 @@ describe("engine lượt vòng (R3)", () => {
     expect(a.evaluationsById["q1"].correct).toBe(true);
   });
 
+  it("sai lần 1: chưa chấm, ghi nhận làm lại; đúng lần 2 được đủ 10 điểm", () => {
+    let a = startRound();
+    const question = q("q1", "o1");
+    a = engineReducer(a, {
+      type: "SUBMIT_ANSWER",
+      questionId: "q1",
+      answer: { kind: "choice", optionId: "o2" },
+      question,
+    });
+    expect(a.evaluationsById["q1"]).toBeUndefined();
+    expect(a.retryIds).toEqual(["q1"]);
+    expect(totalScore(a)).toBe(0);
+
+    a = engineReducer(a, {
+      type: "SUBMIT_ANSWER",
+      questionId: "q1",
+      answer: { kind: "choice", optionId: "o1" },
+      question,
+    });
+    expect(a.evaluationsById["q1"]).toEqual({ correct: true, score: 10 });
+    expect(totalScore(a)).toBe(10);
+  });
+
+  it("sai cả 2 lần: chấm 0 điểm và khoá câu", () => {
+    let a = startRound();
+    const question = q("q1", "o1");
+    for (let i = 0; i < 3; i += 1) {
+      a = engineReducer(a, {
+        type: "SUBMIT_ANSWER",
+        questionId: "q1",
+        answer: { kind: "choice", optionId: "o2" },
+        question,
+      });
+    }
+    expect(a.evaluationsById["q1"]).toEqual({ correct: false, score: 0 });
+    expect(a.retryIds).toEqual(["q1"]);
+  });
+
+  it("lượt cũ không có retryIds vẫn chạy (dữ liệu trước khi có làm lại)", () => {
+    const old = { ...startRound() } as Attempt;
+    delete old.retryIds;
+    const a = engineReducer(old, {
+      type: "SUBMIT_ANSWER",
+      questionId: "q1",
+      answer: { kind: "choice", optionId: "o2" },
+      question: q("q1", "o1"),
+    });
+    expect(a.retryIds).toEqual(["q1"]);
+  });
+
   it("điểm tối đa 200 khi đúng cả 20 câu", () => {
     let a = startRound();
     for (const id of ids) {

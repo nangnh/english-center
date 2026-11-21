@@ -200,6 +200,26 @@ const questionArb: fc.Arbitrary<Question> = fc.oneof(
 
 const datasetArb = fc.array(questionArb, { minLength: 0, maxLength: 12 });
 
+describe("extract: câu dùng tranh làm đề", () => {
+  const base = { topic: "animals" as const, difficulty: 1 as const, promptVi: "Nhìn tranh", explanationVi: "Đây là con mèo" };
+  const img = { asset: "/illustrations/cat.svg", alt: "Con mèo màu cam" };
+
+  it("lấy questionEn tiếng Anh của choice/fill có tranh, không lấy đáp án fill", () => {
+    const texts = extractQuestionTexts([
+      { ...base, id: "c1", kind: "choice", questionEn: "What is this?", promptImage: img, options: [{ id: "o1", textEn: "cat" }], correctOptionId: "o1" },
+      { ...base, id: "f1", kind: "fill", questionEn: "What color is this?", promptImage: img, acceptedAnswers: ["red"] },
+    ]);
+    expect(texts).toEqual(["What is this?", "cat", "What color is this?"]);
+  });
+
+  it("câu không tranh vẫn bỏ qua questionEn (tiếng Việt-hóa)", () => {
+    const texts = extractQuestionTexts([
+      { ...base, id: "f2", kind: "fill", questionEn: "mẹ → ___", acceptedAnswers: ["mother"] },
+    ]);
+    expect(texts).toEqual([]);
+  });
+});
+
 describe("extract Pronounceable_Text (native-pronunciation, Property 17)", () => {
   it("every extracted text is non-empty after normalize and free of Vietnamese diacritics", () => {
     fc.assert(

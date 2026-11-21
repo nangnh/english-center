@@ -38,13 +38,25 @@ export async function answerAllQuestions(page: Page, count: number) {
   }
 }
 
-// Trả lời câu hiện tại theo dạng đang hiển thị.
+// Trả lời câu hiện tại rồi bấm Kiểm tra. Nếu sai lần 1 (hiện nút "Thử lại"),
+// bấm Thử lại và trả lời lần 2 để câu được chấm (có nút Tiếp theo).
 export async function answerCurrent(page: Page) {
+  await fillCurrent(page);
+  await clickCheck(page);
+  const retry = page.getByRole("button", { name: /Thử lại/ });
+  if (await retry.isVisible().catch(() => false)) {
+    await retry.click();
+    await fillCurrent(page);
+    await clickCheck(page);
+  }
+}
+
+// Điền/chọn đáp án cho câu hiện tại (chưa bấm Kiểm tra).
+async function fillCurrent(page: Page) {
   // fill?
   const fillInput = page.getByLabel(/Ô nhập từ tiếng Anh/);
   if (await fillInput.isVisible().catch(() => false)) {
     await fillInput.fill("test");
-    await clickCheck(page);
     return;
   }
 
@@ -54,7 +66,6 @@ export async function answerCurrent(page: Page) {
     const inputs = spellGroup.getByRole("textbox");
     const n = await inputs.count();
     for (let k = 0; k < n; k += 1) await inputs.nth(k).fill("a");
-    await clickCheck(page);
     return;
   }
 
@@ -73,7 +84,6 @@ export async function answerCurrent(page: Page) {
         await first.click();
       }
     }
-    await clickCheck(page);
     return;
   }
 
@@ -89,14 +99,12 @@ export async function answerCurrent(page: Page) {
       await lefts.nth(k).click();
       await rights.nth(k).click();
     }
-    await clickCheck(page);
     return;
   }
 
   // choice / picture / listening: chọn nút khả dụng đầu tiên trong danh sách.
   const firstOption = page.locator('ul[role="list"] button:not([disabled])').first();
   await firstOption.click();
-  await clickCheck(page);
 }
 
 async function clickCheck(page: Page) {

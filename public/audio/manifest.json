@@ -1,6 +1,7 @@
 {
   "version": 1,
   "byText": {
+    "What is this?": "/audio/0b12ba39ab4d0851.mp3",
     "cat": "/audio/77af778b51abd4a3.mp3",
     "dog": "/audio/cd6357efdd966de8.mp3",
     "bird": "/audio/7a5179eecc0fe187.mp3",
@@ -18,6 +19,7 @@
     "ruler": "/audio/5972814068a183e2.mp3",
     "bag": "/audio/c018019b6a8b01ab.mp3",
     "book": "/audio/92719fe0cf8cd515.mp3",
+    "What color is this?": "/audio/27c3c08a416f4117.mp3",
     "green": "/audio/ba4788b226aa8dc2.mp3",
     "yellow": "/audio/c685a2c9bab235cc.mp3",
     "blue": "/audio/16477688c0e00699.mp3",
@@ -50,6 +52,11 @@
     "You can do it!": "/audio/45c47017b00c2f82.mp3"
   },
   "byHash": {
+    "0b12ba39ab4d0851": {
+      "text": "What is this?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
     "77af778b51abd4a3": {
       "text": "cat",
       "voice": "en-US-AriaNeural",
@@ -132,6 +139,11 @@
     },
     "92719fe0cf8cd515": {
       "text": "book",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "27c3c08a416f4117": {
+      "text": "What color is this?",
       "voice": "en-US-AriaNeural",
       "rate": 85
     },

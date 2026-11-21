@@ -3,8 +3,14 @@ import { useMemo } from "react";
 import type { ListeningChoiceQuestion } from "@/types";
 import { stableShuffle } from "@/lib/shuffle";
 import { AudioButton } from "@/components/AudioButton";
-import { optionClass } from "./ChoiceRenderer";
 import type { RendererProps } from "./types";
+import {
+  LetterBadge,
+  OPTION_LETTERS,
+  ResultBadge,
+  optionTone,
+  textTileClass,
+} from "./optionStyles";
 
 interface ListeningProps extends RendererProps<ListeningChoiceQuestion> {
   onUseFallback: () => void;
@@ -29,53 +35,62 @@ export function ListeningRenderer({
     <div>
       {audioFallback ? (
         // Chế độ đọc thay thế: hiện đề đọc, KHÔNG phải bài nghe.
-        <div className="mb-3 rounded-bubble bg-garden-sky/60 p-3">
-          <p className="text-base font-semibold">
+        <div className="mb-4 rounded-3xl border-2 border-garden-line bg-garden-mint p-4">
+          <p className="text-base font-bold">
             {question.readingFallback.promptVi}
           </p>
-          <p className="mt-1 text-2xl font-bold">
+          <p className="mt-1 text-3xl font-black text-garden-deep">
             {question.readingFallback.questionEn}
           </p>
-          <p className="mt-1 text-sm text-garden-soil">
+          <p className="mt-1 text-sm font-semibold text-garden-soil">
             (Đây là bài đọc thay thế, không phải bài nghe.)
           </p>
         </div>
       ) : (
         // Chế độ nghe: KHÔNG hiển thị transcript làm lộ đáp án.
-        <div className="mb-3 flex flex-wrap items-center gap-3">
+        <div className="mb-5 flex flex-wrap items-center gap-4 rounded-3xl bg-garden-mint p-4">
           <AudioButton
             text={question.speechTextEn}
             onUnavailable={onUseFallback}
+            variant="round"
           />
-          {!locked && (
-            <button
-              type="button"
-              onClick={onUseFallback}
-              className="text-base text-garden-leaf underline"
-            >
-              Không nghe được? Dùng bài đọc thay thế
-            </button>
-          )}
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+            <p className="text-lg font-extrabold text-garden-ink">
+              Bấm Nghe, có thể nghe nhiều lần.
+            </p>
+            {!locked && (
+              <button
+                type="button"
+                onClick={onUseFallback}
+                className="min-h-[44px] text-left text-base font-bold text-garden-deep underline underline-offset-4"
+              >
+                Không nghe được? Dùng bài đọc thay thế
+              </button>
+            )}
+          </div>
         </div>
       )}
 
-      <p className="mb-2 text-base">Chọn nghĩa tiếng Việt đúng:</p>
-      <ul className="grid gap-3 sm:grid-cols-2" role="list">
-        {options.map((o) => {
-          const isSelected = selected === o.id;
-          const isCorrect = o.id === question.correctOptionId;
+      <p className="mb-3 text-lg font-bold text-garden-soil">
+        Chọn nghĩa tiếng Việt đúng:
+      </p>
+      <ul className="grid gap-4 sm:grid-cols-2" role="list">
+        {options.map((o, i) => {
+          const tone = optionTone(locked, selected === o.id, o.id === question.correctOptionId);
           return (
             <li key={o.id}>
               <button
                 type="button"
                 disabled={locked}
-                aria-pressed={isSelected}
+                aria-pressed={selected === o.id}
                 onClick={() =>
                   onDraftChange({ kind: "listening-choice", optionId: o.id })
                 }
-                className={optionClass(locked, isSelected, isCorrect)}
+                className={textTileClass(tone)}
               >
+                <LetterBadge letter={OPTION_LETTERS[i]} tone={tone} placement="inside" />
                 {o.textEn}
+                <ResultBadge tone={tone} />
               </button>
             </li>
           );

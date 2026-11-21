@@ -25,13 +25,16 @@ import {
 } from "@/lib/storage";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Timer } from "@/components/Timer";
 import { QuestionRenderer } from "@/components/QuestionRenderer";
 import { Confetti } from "@/components/Confetti";
+import { AudioButton } from "@/components/AudioButton";
+import { ProgressDots } from "@/components/ProgressDots";
+import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
 import { getBrowserSpeechEnv, speak, cancelSpeech } from "@/lib/speech";
-import { autoSpeakText } from "@/lib/keyword";
+import { autoSpeakText, cardListenText, replayText } from "@/lib/keyword";
+import { QUESTION_KIND_LABELS_VI } from "@/types";
 import { playCorrectSound, playWrongSound, pickEncouragement } from "@/lib/sound";
 import {
   playEncouragement,
@@ -67,6 +70,8 @@ export function PlayClient({ param }: PlayClientProps) {
   const persistedRef = useRef(false);
   const [confetti, setConfetti] = useState(false);
   const [encouragement, setEncouragement] = useState<string | null>(null);
+  // Đang hiện lời mời "Thử lại" sau khi sai lần 1 (chưa chấm điểm câu).
+  const [retryPrompt, setRetryPrompt] = useState(false);
   const inputFocusRef = useRef<HTMLDivElement | null>(null);
 
   // AudioEnv cho câu động viên được dựng LAZILY (chỉ khi trả lời sai), giống
@@ -202,6 +207,7 @@ export function PlayClient({ param }: PlayClientProps) {
   // Khi câu mới hiển thị (chưa nộp): tự phát từ khóa (trừ listening) và
   // auto-focus ô nhập nếu có. Reset hiệu ứng/lời động viên.
   useEffect(() => {
+    setRetryPrompt(false);
     if (!current || isSubmitted) return;
     setConfetti(false);
     setEncouragement(null);
@@ -234,6 +240,19 @@ export function PlayClient({ param }: PlayClientProps) {
     return () => cancelSpeech(getBrowserSpeechEnv());
   }, []);
 
+  // Sau khi nộp: đưa khung phản hồi vào tầm nhìn (khung nằm ngay dưới các ô
+  // đáp án nên bé vẫn thấy đáp án đúng được đánh dấu).
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!isSubmitted && !retryPrompt) return;
+    const el = feedbackRef.current;
+    if (!el || typeof el.scrollIntoView !== "function") return;
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [isSubmitted, retryPrompt, currentId]);
+
   const persistPlaying = useCallback(
     (next: Attempt) => {
       if (next.mode === "round") {
@@ -256,12 +275,11 @@ export function PlayClient({ param }: PlayClientProps) {
 
     // Phản hồi tương tác sau khi chấm.
     const result = next.evaluationsById[current.id];
-    if (result?.correct) {
-      setConfetti(true);
-      setEncouragement(null);
-      if (soundOn) playCorrectSound();
-    } else {
+    if (!result) {
+      // Sai lần 1: engine chưa chấm -> mời bé làm lại, KHÔNG lộ đáp án.
       setConfetti(false);
+      setDraft(undefined);
+      setRetryPrompt(true);
       const encouragementText = pickEncouragement(
         current.id.length + attempt.currentIndex
       );
@@ -270,8 +288,38 @@ export function PlayClient({ param }: PlayClientProps) {
       // Phát câu động viên tiếng Anh bản ngữ cho ĐÚNG chuỗi đang hiển thị
       // (non-blocking, không await, không đổi trạng thái câu hỏi theo kết quả — R8.2/R8.4).
       speakEncouragement(encouragementText);
+    } else if (result.correct) {
+      setRetryPrompt(false);
+      setConfetti(true);
+      setEncouragement(null);
+      if (soundOn) playCorrectSound();
+    } else {
+      // Sai lần 2: hiện đáp án đúng và giải thích, không còn mời "try again".
+      setRetryPrompt(false);
+      setConfetti(false);
+      setEncouragement(null);
+      if (soundOn) playWrongSound();
     }
   }, [attempt, current, draft, persistPlaying, soundOn, speakEncouragement]);
+
+  // Tạm khóa vùng trả lời (kể cả bàn phím) khi đang mời "Thử lại".
+  useEffect(() => {
+    const el = inputFocusRef.current;
+    if (!el) return;
+    if (retryPrompt) el.setAttribute("inert", "");
+    else el.removeAttribute("inert");
+  }, [retryPrompt]);
+
+  const handleRetry = useCallback(() => {
+    setRetryPrompt(false);
+    // Đưa con trỏ về ô nhập (fill/spell-fill) để bé gõ lại ngay.
+    requestAnimationFrame(() => {
+      const node = inputFocusRef.current?.querySelector<HTMLInputElement>(
+        "input[type='text']"
+      );
+      node?.focus();
+    });
+  }, []);
 
   const handleNext = useCallback(() => {
     if (!attempt) return;
@@ -334,49 +382,121 @@ export function PlayClient({ param }: PlayClientProps) {
   const remaining = remainingSeconds(attempt, nowMs);
   const index = attempt.currentIndex;
   const totalQ = attempt.questionIds.length;
+  const stageSize = Math.min(STAGE_SIZE, totalQ);
+  const posInStage = index % stageSize;
+  const progressLabel = `Câu ${index + 1}/${totalQ}${
+    attempt.mode === "round"
+      ? ` · Chặng ${currentStage(attempt) + 1}/${Math.ceil(totalQ / STAGE_SIZE)}`
+      : ""
+  }`;
+  const cardListen = cardListenText(current);
+  const promptImage =
+    current.kind === "choice" || current.kind === "fill"
+      ? current.promptImage
+      : undefined;
+  const replay = isSubmitted ? replayText(current) : null;
+  const correct = evaluation?.correct === true;
+  const isLast = index >= totalQ - 1;
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-6">
+    <div className="flex min-h-screen flex-col bg-garden-sky">
       <Confetti show={confetti} />
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <Button variant="ghost" onClick={handleExit} aria-label="Thoát bài">
-          ← Thoát
-        </Button>
-        <div className="flex items-center gap-2">
+
+      {/* Thanh trên: Thoát · hạt tiến độ · âm thanh; hàng phụ: điểm + đồng hồ */}
+      {/* Điện thoại: hàng 1 = Thoát · hạt · âm thanh, hàng 2 = điểm + giờ.
+          Từ sm: một hàng duy nhất. */}
+      <header className="z-30 rounded-b-[28px] sm:sticky sm:top-0 border-b-2 border-garden-line bg-white/95 shadow-sm backdrop-blur">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:px-5 sm:py-2.5">
           <button
             type="button"
-            onClick={toggleSound}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
-            title={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}
-            className="min-h-[44px] min-w-[44px] rounded-bubble bg-white px-3 py-1 text-xl"
+            onClick={handleExit}
+            aria-label="Thoát bài"
+            className="eg-press order-1 flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-full border-2 border-garden-line bg-white px-3 font-extrabold text-garden-ink shadow-press-soft hover:bg-garden-mint"
           >
-            {soundOn ? "🔊" : "🔇"}
+            <span aria-hidden className="text-xl text-garden-deep">
+              ←
+            </span>
+            <span className="hidden sm:inline">Thoát</span>
           </button>
-          <span className="rounded-bubble bg-white px-3 py-1 text-base font-bold">
-            ⭐ {totalScore(attempt)}
-          </span>
-          {attempt.mode === "round" && <Timer seconds={remaining} />}
+          <div className="order-2 flex flex-1 justify-center">
+            <ProgressDots
+              current={posInStage}
+              size={stageSize}
+              answeredInStage={posInStage + (isSubmitted ? 1 : 0)}
+              label={progressLabel}
+            />
+          </div>
+          <div className="order-4 flex w-full items-center justify-center gap-2 sm:order-3 sm:w-auto">
+            <span className="inline-flex h-10 items-center gap-1 rounded-full border-2 border-garden-sun/70 bg-garden-cream px-3 text-base font-black text-garden-ink sm:h-12">
+              <span className="sr-only">Điểm: </span>⭐ {totalScore(attempt)}
+            </span>
+            {attempt.mode === "round" && <Timer seconds={remaining} />}
+          </div>
+          <SoundToggle
+            soundOn={soundOn}
+            onToggle={toggleSound}
+            className="order-3 sm:order-4"
+          />
         </div>
-      </div>
+      </header>
 
-      <div className="mb-4">
-        <ProgressBar
-          value={index + 1}
-          max={totalQ}
-          label={`Câu ${index + 1}/${totalQ}${
-            attempt.mode === "round"
-              ? ` · Chặng ${currentStage(attempt) + 1}/${totalQ / STAGE_SIZE}`
-              : ""
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-5 sm:px-5">
+        {/* Thẻ đề bài */}
+        <section className="eg-card mb-5 p-5 sm:p-6" aria-labelledby="q-prompt">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-garden-mint px-3 py-1 text-sm font-extrabold text-garden-deep">
+                {QUESTION_KIND_LABELS_VI[current.kind]}
+              </span>
+              <h1
+                id="q-prompt"
+                className="mt-3 text-2xl font-black leading-snug text-garden-ink sm:text-3xl"
+              >
+                {current.promptVi}
+              </h1>
+              {(current.kind === "choice" ||
+                current.kind === "picture-choice" ||
+                (current.kind === "fill" && current.promptImage)) && (
+                <p
+                  className={`mt-2 font-bold ${
+                    promptImage ? "text-2xl text-garden-ink" : "text-lg text-garden-soil"
+                  }`}
+                >
+                  {current.questionEn}
+                </p>
+              )}
+            </div>
+            {cardListen && !isSubmitted && (
+              <AudioButton key={current.id} text={cardListen} variant="round" />
+            )}
+          </div>
+          {promptImage && (
+            <div className="mt-4 flex justify-center">
+              <div className="flex h-32 w-32 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3 sm:h-52 sm:w-52 sm:p-4">
+                {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={promptImage.asset}
+                  alt={promptImage.alt}
+                  width={176}
+                  height={176}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Vùng trả lời */}
+        {/* Khi đang mời "Thử lại": làm mờ và tạm khóa vùng trả lời (inert)
+            để bé bấm "Thử lại" trước; không đánh dấu đáp án đúng. */}
+        <div
+          ref={inputFocusRef}
+          className={`pb-4 transition-opacity ${
+            retryPrompt ? "pointer-events-none opacity-50" : ""
           }`}
-        />
-      </div>
-
-      <Card>
-        <h1 className="mb-3 text-xl font-bold text-garden-leaf">
-          {current.promptVi}
-        </h1>
-        <div ref={inputFocusRef}>
+          aria-hidden={retryPrompt || undefined}
+        >
           <QuestionRenderer
             question={current}
             draft={draft}
@@ -387,40 +507,109 @@ export function PlayClient({ param }: PlayClientProps) {
             onUseFallback={handleUseFallback}
           />
         </div>
+      </main>
 
-        {isSubmitted && (
-          <div
-            className={`mt-4 rounded-bubble p-3 ${
-              evaluation?.correct
-                ? "bg-garden-grass/30"
-                : "bg-garden-sun/30"
-            }`}
-            aria-live="polite"
-          >
-            <p className="text-lg font-bold">
-              {evaluation?.correct ? "Tuyệt vời! 🌟" : "Cùng xem lại nhé 🌼"}
-            </p>
-            {!evaluation?.correct && encouragement && (
-              <p className="mt-1 text-base font-semibold text-garden-leaf">
-                {encouragement}
-              </p>
-            )}
-            <p className="mt-1 text-base">{current.explanationVi}</p>
-          </div>
-        )}
-
-        <div className="mt-5 flex justify-end gap-3">
-          {!isSubmitted ? (
-            <Button onClick={handleSubmit} disabled={!draft}>
+      {/* Khung dưới: trước khi nộp là thanh "Kiểm tra" dính đáy màn hình;
+          sau khi nộp là khung phản hồi nằm ngay dưới đáp án (không che ô đúng). */}
+      <div
+        ref={feedbackRef}
+        className={`z-20 mt-2 w-full scroll-mb-4 ${
+          isSubmitted || retryPrompt ? "pb-6" : "sticky bottom-0"
+        }`}
+      >
+        <div
+          className={`max-w-3xl border-2 px-4 pb-5 pt-4 sm:px-6 ${
+            retryPrompt
+              ? "rounded-[32px] border-garden-sun/60 bg-gradient-to-r from-garden-cream via-[#fffdf5] to-garden-cream shadow-soft"
+              : !isSubmitted
+              ? "rounded-t-[32px] border-b-0 border-garden-line bg-white/95 shadow-[0_-12px_28px_-12px_rgba(26,46,36,0.18)]"
+              : correct
+              ? "rounded-[32px] border-garden-grass/40 bg-gradient-to-r from-garden-mint via-white to-garden-mint shadow-soft"
+              : "rounded-[32px] border-garden-sun/60 bg-gradient-to-r from-garden-cream via-[#fffdf5] to-garden-cream shadow-soft"
+          } ${isSubmitted || retryPrompt ? "mx-4 sm:mx-auto" : "mx-auto"}`}
+        >
+          {retryPrompt && (
+            <div className="mb-4 flex items-start gap-4" aria-live="polite">
+              <span
+                aria-hidden
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-garden-sun text-3xl shadow-md"
+              >
+                🌱
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-2xl font-black text-garden-ink">Chưa đúng, bé thử lại nhé!</p>
+                {encouragement && (
+                  <p
+                    className="mt-1 inline-block rounded-full border border-garden-sun bg-white/70 px-3 py-0.5 text-base font-extrabold text-garden-amber"
+                    lang="en"
+                  >
+                    {encouragement}
+                  </p>
+                )}
+                <p className="mt-1 text-base font-semibold text-garden-soil">
+                  Bé còn 1 lần nữa. Làm đúng vẫn được đủ điểm.
+                </p>
+              </div>
+            </div>
+          )}
+          {isSubmitted && (
+            <div className="mb-4 flex items-start gap-4" aria-live="polite">
+              <span
+                aria-hidden
+                className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-3xl shadow-md ${
+                  correct ? "bg-garden-deep text-white" : "bg-garden-sun"
+                }`}
+              >
+                {correct ? "✓" : "🌼"}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-2xl font-black text-garden-ink">
+                  {correct ? "Tuyệt vời! 🌟" : "Cùng xem lại nhé"}
+                </p>
+                {!correct && encouragement && (
+                  <p
+                    className="mt-1 inline-block rounded-full border border-garden-sun bg-white/70 px-3 py-0.5 text-base font-extrabold text-garden-amber"
+                    lang="en"
+                  >
+                    {encouragement}
+                  </p>
+                )}
+                <p className="mt-1 text-lg font-semibold text-garden-ink">
+                  {current.explanationVi}
+                </p>
+                {replay && (
+                  <div className="mt-2">
+                    <AudioButton
+                      key={`replay-${current.id}`}
+                      text={replay}
+                      label="Nghe lại"
+                      variant="small"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          {retryPrompt ? (
+            <Button size="lg" variant="sun" onClick={handleRetry} className="w-full">
+              ↺ Thử lại
+            </Button>
+          ) : !isSubmitted ? (
+            <Button
+              size="lg"
+              onClick={handleSubmit}
+              disabled={!draft}
+              className="w-full"
+            >
               Kiểm tra
             </Button>
           ) : (
-            <Button onClick={handleNext}>
-              {index >= totalQ - 1 ? "Xem kết quả" : "Tiếp theo →"}
+            <Button size="lg" onClick={handleNext} className="w-full">
+              {isLast ? "Xem kết quả" : "Tiếp theo →"}
             </Button>
           )}
         </div>
-      </Card>
-    </main>
+      </div>
+    </div>
   );
 }

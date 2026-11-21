@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("vòng có dạng điền chữ còn thiếu (spell-fill)", async ({ page }) => {
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
   let found = false;
   for (let i = 0; i < 20; i += 1) {
     const spellGroup = page.getByRole("group", { name: "Các chữ cái của từ" });
@@ -24,7 +24,7 @@ test("vòng có dạng điền chữ còn thiếu (spell-fill)", async ({ page }
 test("vòng có dạng sắp xếp chữ cái (unscramble), ghép được bằng click", async ({
   page,
 }) => {
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
   let found = false;
   for (let i = 0; i < 20; i += 1) {
     const tileList = page.getByRole("list", { name: "Chữ cái để chọn" });
@@ -42,8 +42,9 @@ test("vòng có dạng sắp xếp chữ cái (unscramble), ghép được bằn
         if (await enabled.isVisible().catch(() => false)) await enabled.click();
       }
       await page.getByRole("button", { name: "Kiểm tra" }).click();
+      // Đúng: hiện Tiếp theo. Sai lần 1: hiện Thử lại.
       await expect(
-        page.getByRole("button", { name: /Tiếp theo|Xem kết quả/ })
+        page.getByRole("button", { name: /Tiếp theo|Xem kết quả|Thử lại/ })
       ).toBeVisible();
       break;
     }

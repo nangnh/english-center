@@ -1,58 +1,48 @@
 "use client";
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/PageHeader";
 import { useProgress } from "@/components/useProgress";
 import { ROUNDS } from "@/data";
+import { computeHomeState, type RoundNode } from "@/lib/home";
 import { PASS_SCORE, MAX_ROUND_SCORE } from "@/lib/engine";
 
 export default function RoundsPage() {
   const { ready, progress } = useProgress();
+  const { nodes } = computeHomeState(progress, ROUNDS);
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
-      <Link href="/" className="text-garden-leaf underline">
-        ← Về trang chủ
-      </Link>
-      <h1 className="mt-3 text-3xl font-extrabold text-garden-leaf">
-        Vòng luyện 🏆
-      </h1>
-      <p className="mt-2 text-lg">
-        Mỗi vòng có 20 câu trong 30 phút. Đạt {PASS_SCORE}/{MAX_ROUND_SCORE} điểm
-        để mở vòng tiếp theo.
-      </p>
+    <main className="mx-auto max-w-3xl px-4 pb-12 pt-5 sm:px-6">
+      <PageHeader
+        title="Vòng luyện"
+        icon="🏆"
+        subtitle={`Mỗi vòng có 20 câu trong 30 phút. Đạt ${PASS_SCORE}/${MAX_ROUND_SCORE} điểm để mở vòng tiếp theo.`}
+      />
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-        {ROUNDS.map((round, i) => {
-          const unlocked = ready
-            ? progress.unlockedRoundIds.includes(round.id)
-            : i === 0;
-          const best = progress.bestByRound[round.id];
-          return (
-            <li key={round.id}>
-              {unlocked ? (
-                <Link
-                  href={`/play/?round=${round.id}`}
-                  className="block rounded-bubble focus-visible:outline-none"
-                  aria-label={`${round.titleVi}${
-                    best ? `, điểm tốt nhất ${best.score}` : ""
-                  }`}
-                >
-                  <Card className="hover:bg-garden-sky">
-                    <RoundBody
-                      title={round.titleVi}
-                      unlocked
-                      bestScore={best?.score}
-                    />
-                  </Card>
-                </Link>
-              ) : (
-                <Card aria-disabled className="opacity-70">
-                  <RoundBody title={round.titleVi} unlocked={false} />
-                </Card>
-              )}
-            </li>
-          );
-        })}
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {nodes.map((n) => (
+          <li key={n.id}>
+            {n.state === "locked" ? (
+              <div
+                aria-disabled
+                className="flex min-h-[96px] items-center gap-4 rounded-3xl border-2 border-garden-line bg-white/70 p-5"
+              >
+                <RoundBody n={n} />
+              </div>
+            ) : (
+              <Link
+                href={`/play/?round=${n.id}`}
+                aria-label={`${n.title}${
+                  n.bestScore !== undefined ? `, điểm tốt nhất ${n.bestScore}` : ""
+                }`}
+                className={`eg-press flex min-h-[96px] items-center gap-4 rounded-3xl border-2 bg-white p-5 shadow-press-soft hover:bg-garden-mint ${
+                  n.state === "current" ? "border-garden-sun" : "border-garden-line"
+                }`}
+              >
+                <RoundBody n={n} />
+              </Link>
+            )}
+          </li>
+        ))}
       </ul>
 
       {!ready && (
@@ -64,30 +54,43 @@ export default function RoundsPage() {
   );
 }
 
-function RoundBody({
-  title,
-  unlocked,
-  bestScore,
-}: {
-  title: string;
-  unlocked: boolean;
-  bestScore?: number;
-}) {
+function RoundBody({ n }: { n: RoundNode }) {
+  const circle =
+    n.state === "done"
+      ? "bg-garden-grass text-white"
+      : n.state === "current"
+      ? "bg-garden-sun text-garden-ink"
+      : n.state === "open"
+      ? "bg-garden-mint text-garden-deep"
+      : "bg-[#d5dde3] text-[#4f5b66]";
+  const status =
+    n.state === "locked"
+      ? "Chưa mở khóa"
+      : n.bestScore !== undefined
+      ? `Điểm tốt nhất: ${n.bestScore}/${MAX_ROUND_SCORE}`
+      : "Chưa làm lần nào";
   return (
-    <div className="flex items-center justify-between gap-3">
-      <div>
-        <div className="text-xl font-bold">{title}</div>
-        <div className="text-base text-garden-soil">
-          {unlocked
-            ? bestScore !== undefined
-              ? `Điểm tốt nhất: ${bestScore}/${MAX_ROUND_SCORE}`
-              : "Chưa làm lần nào"
-            : "Chưa mở khóa"}
-        </div>
-      </div>
-      <div className="text-3xl" aria-hidden>
-        {unlocked ? "▶️" : "🔒"}
-      </div>
-    </div>
+    <>
+      <span
+        aria-hidden
+        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-2xl font-black ${circle}`}
+      >
+        {n.state === "locked" ? "🔒" : n.number}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-xl font-black text-garden-ink">{n.title}</span>
+        <span className="text-base font-bold text-garden-soil">{status}</span>
+      </span>
+      {n.state === "done" && (
+        <span className="rounded-full bg-garden-mint px-3 py-1 text-sm font-black text-garden-deep">
+          ✓ Đã xong
+        </span>
+      )}
+      {n.state === "current" && (
+        <span className="rounded-full bg-garden-sun px-3 py-1 text-sm font-black text-garden-ink">
+          Đang học
+        </span>
+      )}
+    </>
   );
 }

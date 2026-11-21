@@ -46,6 +46,12 @@ export function validateQuestion(q: Question): string[] {
   if (!nonEmptyString(q.promptVi)) errors.push(`${where}: thiếu promptVi.`);
   if (!nonEmptyString(q.explanationVi))
     errors.push(`${where}: thiếu explanationVi.`);
+  if ((q.kind === "choice" || q.kind === "fill") && q.promptImage !== undefined) {
+    if (!nonEmptyString(q.promptImage.asset))
+      errors.push(`${where}: tranh đề bài thiếu asset SVG.`);
+    if (!nonEmptyString(q.promptImage.alt))
+      errors.push(`${where}: tranh đề bài thiếu alt truy cập.`);
+  }
 
   switch (q.kind) {
     case "choice":

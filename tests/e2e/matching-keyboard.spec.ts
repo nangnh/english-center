@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { mockSpeech } from "./helpers";
+import { mockSpeech, answerCurrent } from "./helpers";
 
 test("nối cặp bằng bàn phím trong vòng luyện", async ({ page }) => {
   await mockSpeech(page, true);
   // Vòng 1 chắc chắn có câu nối; duyệt tới khi gặp (hai danh sách cột).
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
 
   let foundMatching = false;
   for (let i = 0; i < 20; i += 1) {
@@ -24,23 +24,17 @@ test("nối cặp bằng bàn phím trong vòng luyện", async ({ page }) => {
         await page.keyboard.press("Enter");
       }
       await page.getByRole("button", { name: "Kiểm tra" }).click();
-      // Sau khi nộp có phản hồi nối đúng/sai.
-      await expect(
-        page.getByText(/Nối đúng cả 3 cặp|Chưa đủ 3 cặp/)
-      ).toBeVisible();
+      // Sau khi nộp có phản hồi: nối đúng, hoặc mời thử lại (sai lần 1).
+      const retry = page.getByRole("button", { name: /Thử lại/ });
+      if (await retry.isVisible().catch(() => false)) {
+        await expect(page.getByText(/thử lại nhé/i)).toBeVisible();
+      } else {
+        await expect(page.getByText(/Nối đúng cả 3 cặp/)).toBeVisible();
+      }
       break;
     }
-    // Không phải matching: chọn lựa chọn đầu rồi tiếp.
-    const fillInput = page.getByLabel(/Ô nhập từ tiếng Anh/);
-    if (await fillInput.isVisible().catch(() => false)) {
-      await fillInput.fill("x");
-    } else {
-      await page
-        .locator('ul[role="list"] button:not([disabled])')
-        .first()
-        .click();
-    }
-    await page.getByRole("button", { name: "Kiểm tra" }).click();
+    // Không phải matching: trả lời rồi sang câu kế.
+    await answerCurrent(page);
     await page.getByRole("button", { name: /Tiếp theo|Xem kết quả/ }).click();
   }
 

@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-rounded: "Nunito", "Segoe UI", system-ui, sans-serif;
+  /* Nunito nếu máy có sẵn; không tải font từ mạng (chạy local, không dịch vụ ngoài). */
+  --font-rounded: "Nunito", "Quicksand", ui-rounded, "Segoe UI", system-ui, sans-serif;
 }
 
 html {
@@ -11,17 +12,29 @@ html {
 }
 
 body {
-  background-color: theme("colors.garden.sky");
+  background-color: theme("colors.garden.meadow");
   color: theme("colors.garden.ink");
   font-family: var(--font-rounded);
   min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Vùng focus rõ ràng cho điều hướng bàn phím */
 :focus-visible {
-  outline: 3px solid theme("colors.garden.leaf");
-  outline-offset: 2px;
-  border-radius: 6px;
+  outline: 3px solid theme("colors.garden.deep");
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@layer components {
+  /* Thẻ trắng mềm (Surface Tier 1). */
+  .eg-card {
+    @apply rounded-card border-2 border-garden-line bg-white shadow-soft;
+  }
+  /* Nút bấm lún: dịch xuống khi nhấn, bỏ bớt bóng. */
+  .eg-press {
+    @apply transition-transform duration-100 active:translate-y-1 active:shadow-none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

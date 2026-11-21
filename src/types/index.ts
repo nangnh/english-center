@@ -74,11 +74,18 @@ export interface ChoiceOption {
   textEn: string;
 }
 
+// Tranh làm đề bài (vd "What is this?" kèm tranh con mèo). Tùy chọn.
+export interface PromptImage {
+  asset: string; // đường dẫn SVG trong /illustrations
+  alt: string; // mô tả truy cập
+}
+
 export interface ChoiceQuestion extends QuestionBase {
   kind: "choice";
   questionEn: string; // nội dung tiếng Anh của câu hỏi
   options: ChoiceOption[];
   correctOptionId: string;
+  promptImage?: PromptImage;
 }
 
 export interface PictureOption {
@@ -109,6 +116,7 @@ export interface FillQuestion extends QuestionBase {
   kind: "fill";
   questionEn: string; // câu có chỗ trống, dùng "___"
   acceptedAnswers: string[]; // các đáp án hợp lệ
+  promptImage?: PromptImage;
 }
 
 export interface ListeningChoiceQuestion extends QuestionBase {
@@ -187,6 +195,9 @@ export interface Attempt {
   endedAtMs?: number;
   status: AttemptStatus;
   audioFallbackIds: string[]; // câu nghe đã chuyển sang đọc thay thế
+  // Câu đã trả lời sai lần 1 và đang được làm lại (tối đa 2 lần/câu).
+  // Tùy chọn để dữ liệu cũ (không có trường này) vẫn đọc được.
+  retryIds?: string[];
 }
 
 export interface BestRecord {

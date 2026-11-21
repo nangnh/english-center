@@ -4,6 +4,9 @@ import {
   pickQuick,
   nextRoundIdOf,
 } from "@/lib/session";
+import { pickQuickMixed } from "@/lib/quickPick";
+import { getQuestion } from "@/data";
+import { TOPICS } from "@/types";
 
 describe("session resolver", () => {
   it("giải mã vòng hợp lệ", () => {
@@ -31,6 +34,34 @@ describe("session resolver", () => {
     const second = pickQuick(ids, 5, "quick-animals");
     expect(first).toEqual(second);
     expect(first.length).toBe(5);
+  });
+
+  it("luyện nhanh trộn dạng câu: mọi chủ đề có ≥3 dạng trong 5 câu, không lặp", () => {
+    for (const topic of TOPICS) {
+      const r = resolvePlayParam(`quick-${topic}`)!;
+      const ids = r.questionIds;
+      expect(new Set(ids).size).toBe(5);
+      const kinds = new Set(ids.map((id) => getQuestion(id)!.kind));
+      expect(kinds.size, topic).toBeGreaterThanOrEqual(3);
+      // Ổn định với cùng chủ đề.
+      expect(resolvePlayParam(`quick-${topic}`)!.questionIds).toEqual(ids);
+    }
+  });
+
+  it("pickQuickMixed: pool ≤ n trả nguyên pool; thiếu dạng vẫn đủ n câu", () => {
+    const pool = [
+      { id: "a", kind: "fill" as const },
+      { id: "b", kind: "fill" as const },
+      { id: "c", kind: "fill" as const },
+      { id: "d", kind: "choice" as const },
+      { id: "e", kind: "fill" as const },
+      { id: "f", kind: "fill" as const },
+    ];
+    const out = pickQuickMixed(pool, 5, "seed");
+    expect(out.length).toBe(5);
+    expect(new Set(out).size).toBe(5);
+    expect(out).toContain("d");
+    expect(pickQuickMixed(pool.slice(0, 3), 5, "x")).toEqual(["a", "b", "c"]);
   });
 
   it("nextRoundIdOf trả vòng kế, vòng cuối trả undefined", () => {

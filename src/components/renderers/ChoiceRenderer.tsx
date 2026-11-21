@@ -3,6 +3,13 @@ import { useMemo } from "react";
 import type { ChoiceQuestion } from "@/types";
 import { stableShuffle } from "@/lib/shuffle";
 import type { RendererProps } from "./types";
+import {
+  LetterBadge,
+  OPTION_LETTERS,
+  ResultBadge,
+  optionTone,
+  textTileClass,
+} from "./optionStyles";
 
 export function ChoiceRenderer({
   question,
@@ -18,21 +25,23 @@ export function ChoiceRenderer({
 
   return (
     <div>
-      <p className="mb-3 text-lg font-semibold">{question.questionEn}</p>
-      <ul className="grid gap-3 sm:grid-cols-2" role="list">
-        {options.map((o) => {
-          const isSelected = selected === o.id;
-          const isCorrect = o.id === question.correctOptionId;
+      {/* Câu hỏi tiếng Anh (questionEn) hiển thị trên thẻ đề bài ở PlayClient. */}
+      <ul className="grid gap-4 sm:grid-cols-2" role="list" aria-label={question.questionEn}>
+        {options.map((o, i) => {
+          const tone = optionTone(locked, selected === o.id, o.id === question.correctOptionId);
           return (
             <li key={o.id}>
               <button
                 type="button"
                 disabled={locked}
-                aria-pressed={isSelected}
+                aria-pressed={selected === o.id}
                 onClick={() => onDraftChange({ kind: "choice", optionId: o.id })}
-                className={optionClass(locked, isSelected, isCorrect)}
+                className={textTileClass(tone)}
+                lang="en"
               >
+                <LetterBadge letter={OPTION_LETTERS[i]} tone={tone} placement="inside" />
                 {o.textEn}
+                <ResultBadge tone={tone} />
               </button>
             </li>
           );
@@ -42,18 +51,11 @@ export function ChoiceRenderer({
   );
 }
 
+/** Giữ API cũ cho nơi khác còn import (class ô đáp án dạng chữ). */
 export function optionClass(
   locked: boolean,
   selected: boolean,
   correct: boolean
 ): string {
-  const base =
-    "w-full min-h-[44px] rounded-bubble border-2 px-4 py-3 text-lg font-semibold text-left transition-colors";
-  if (locked) {
-    if (correct) return `${base} border-garden-leaf bg-garden-grass/30`;
-    if (selected) return `${base} border-garden-petal bg-garden-petal/20`;
-    return `${base} border-gray-300 bg-white opacity-70`;
-  }
-  if (selected) return `${base} border-garden-leaf bg-garden-sky`;
-  return `${base} border-gray-300 bg-white hover:bg-garden-sky`;
+  return textTileClass(optionTone(locked, selected, correct));
 }

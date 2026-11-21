@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import { PageHeader } from "@/components/PageHeader";
 import { useProgress } from "@/components/useProgress";
 import { computeBadges, leaderboardRows } from "@/lib/badges";
 import { ROUNDS, getRound } from "@/data";
@@ -33,13 +33,8 @@ export default function ProgressPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
-      <Link href="/" className="text-garden-leaf underline">
-        ← Về trang chủ
-      </Link>
-      <h1 className="mt-3 text-3xl font-extrabold text-garden-leaf">
-        Tiến bộ 📈
-      </h1>
+    <main className="mx-auto max-w-3xl px-4 pb-12 pt-5 sm:px-6">
+      <PageHeader title="Tiến bộ" icon="⭐" />
 
       {!ready && (
         <p className="mt-2" aria-live="polite">
@@ -48,7 +43,7 @@ export default function ProgressPage() {
       )}
 
       {(mode === "memory" || message) && (
-        <Card className="mt-4 bg-garden-sun/20" role="status">
+        <Card className="mt-4 !border-garden-sun bg-garden-cream" role="status">
           <p className="text-base">
             {message ??
               "Đang dùng chế độ bộ nhớ tạm. Tiến bộ có thể không được giữ sau khi đóng tab."}
@@ -57,23 +52,28 @@ export default function ProgressPage() {
       )}
 
       <Card className="mt-4">
-        <p className="text-lg font-bold">Tổng quan (trên thiết bị này)</p>
-        <ul className="mt-2 space-y-1 text-base">
+        <p className="text-xl font-black">Tổng quan (trên thiết bị này)</p>
+        <ul className="mt-2 space-y-1 text-lg font-semibold">
           <li>Đã mở khóa: {unlocked}/{ROUNDS.length} vòng</li>
           <li>Số lượt đã chơi (gần đây): {progress.attempts.length}</li>
         </ul>
       </Card>
 
       <section aria-labelledby="badges-h" className="mt-6">
-        <h2 id="badges-h" className="text-xl font-bold">
+        <h2 id="badges-h" className="text-2xl font-black">
           Huy hiệu
         </h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {badges.map((b) => (
             <li key={b.id}>
-              <Card className={b.earned ? "" : "opacity-60"}>
+              <Card className={b.earned ? "" : "opacity-70"}>
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl" aria-hidden>
+                  <span
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-3xl ${
+                      b.earned ? "bg-garden-sun" : "bg-garden-mint"
+                    }`}
+                    aria-hidden
+                  >
                     {b.earned ? "🌸" : "🌱"}
                   </span>
                   <div>
@@ -92,7 +92,7 @@ export default function ProgressPage() {
       </section>
 
       <section aria-labelledby="board-h" className="mt-6">
-        <h2 id="board-h" className="text-xl font-bold">
+        <h2 id="board-h" className="text-2xl font-black">
           Bảng thành tích (Trên thiết bị này)
         </h2>
         {rows.length === 0 ? (
@@ -100,9 +100,9 @@ export default function ProgressPage() {
             Chưa có điểm nào. Hãy thử một vòng luyện!
           </p>
         ) : (
-          <table className="mt-3 w-full border-collapse text-left">
+          <table className="eg-card mt-3 w-full border-separate border-spacing-0 overflow-hidden text-left">
             <thead>
-              <tr className="border-b-2 border-garden-leaf">
+              <tr className="bg-garden-mint [&>th]:px-4">
                 <th className="py-2">Vòng</th>
                 <th className="py-2">Điểm tốt nhất</th>
                 <th className="py-2">Thời gian</th>
@@ -110,7 +110,7 @@ export default function ProgressPage() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.roundId} className="border-b border-gray-200">
+                <tr key={r.roundId} className="[&>td]:border-t [&>td]:border-garden-line [&>td]:px-4">
                   <td className="py-2">
                     {getRound(r.roundId)?.titleVi ?? r.roundId}
                   </td>
@@ -126,10 +126,10 @@ export default function ProgressPage() {
       </section>
 
       <section aria-labelledby="reset-h" className="mt-8">
-        <h2 id="reset-h" className="text-xl font-bold">
+        <h2 id="reset-h" className="text-2xl font-black">
           Dành cho phụ huynh: xóa dữ liệu
         </h2>
-        <Card className="mt-3 bg-garden-petal/10">
+        <Card className="mt-3 bg-[#f7fafc]">
           <p className="text-base">
             Thao tác này xóa toàn bộ điểm, huy hiệu và tiến bộ trên thiết bị này.
             Không thể hoàn tác.
@@ -152,7 +152,7 @@ export default function ProgressPage() {
         </Card>
       </section>
 
-      <footer className="mt-10 border-t border-gray-200 pt-4 text-sm text-garden-soil">
+      <footer className="mt-10 border-t border-garden-line pt-4 text-sm text-garden-soil">
         English Garden là sản phẩm luyện tập độc lập, nội dung và hình ảnh tự
         sáng tác. Không liên kết, không phải bản sao và không được tài trợ bởi
         IOE. Mọi dữ liệu chỉ lưu trên thiết bị này.

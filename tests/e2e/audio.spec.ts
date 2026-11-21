@@ -5,7 +5,7 @@ test("không có giọng tiếng Anh: câu nghe cho dùng bài đọc thay thế
   page,
 }) => {
   await mockSpeech(page, false); // không có giọng en
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
 
   // Duyệt qua các câu cho tới khi gặp câu nghe (có nút/đoạn liên quan nghe).
   let foundListening = false;

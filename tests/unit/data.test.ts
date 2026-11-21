@@ -78,6 +78,11 @@ describe("ngân hàng câu hỏi (R2)", () => {
   it("mọi tranh picture-choice đều có file SVG tồn tại", () => {
     const publicDir = join(process.cwd(), "public");
     for (const q of QUESTIONS) {
+      if ((q.kind === "choice" || q.kind === "fill") && q.promptImage) {
+        const p = join(publicDir, q.promptImage.asset);
+        expect(existsSync(p), `Thiếu SVG đề bài: ${q.promptImage.asset}`).toBe(true);
+        expect(q.promptImage.alt.length).toBeGreaterThan(0);
+      }
       if (q.kind === "picture-choice") {
         for (const o of q.options) {
           const p = join(publicDir, o.asset);

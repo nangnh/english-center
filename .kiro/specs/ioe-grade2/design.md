@@ -20,3 +20,11 @@ Tương tác âm thanh/hiệu ứng: một hook settings (bật/tắt âm thanh,
 ## Kiểm thử
 Unit: dữ liệu ≥160 câu/đủ 7 chủ đề/7 dạng, chấm 7 loại (gồm spell-fill và unscramble), normalize fill, matching sai một cặp, spell-fill điền sai/đủ, unscramble sai thứ tự, nộp trùng, ngưỡng 140/150/200, deadline reload/background, unlock, best retention, schema hỏng, storage chặn, giới hạn lịch sử, fallback audio.
 E2E: mobile 360px + desktop; luyện nhanh; vòng hoàn chỉnh; fail/pass/retry; reload giữa vòng; hết giờ bằng clock giả; xem tiến bộ; xác nhận reset; keyboard matching; audio unavailable fallback. Không dựa vào TTS thực trong CI: mock speech synthesis. Manual check Safari/Chrome thật cho voice và touch, ghi rõ nếu chưa kiểm tra.
+
+## Nhật ký quyết định — UI v2 (Stitch) và luyện tập (11/2026)
+- Giao diện theo design system "English Garden" trên Stitch (project 8225666561380369084). Token trong `tailwind.config.ts`; trạng thái sai dùng vàng kem + 🌼/🌱, không dùng đỏ/dấu X.
+- Khung phản hồi sau khi nộp nằm ngay dưới đáp án (không dính đáy) để không che ô đúng trên điện thoại. Thanh trên màn làm bài chỉ dính từ cỡ sm trở lên.
+- Làm lại (người dùng duyệt): mỗi câu tối đa 2 lần. Sai lần 1 chưa chấm, không lộ đáp án, mời "Thử lại"; lần 2 mới chấm. Đúng ở lần 2 vẫn được đủ 10 điểm. Lưu bằng trường tùy chọn `Attempt.retryIds` (cộng thêm, giữ `schemaVersion` 1). Phương án bị loại: 0 điểm hoặc 5 điểm ở lần 2.
+- Luyện nhanh trộn dạng câu (`src/lib/quickPick.ts`): xoay vòng theo dạng, ổn định theo seed, mỗi chủ đề ≥3 dạng trong 5 câu.
+- Đề tranh (người dùng duyệt): choice/fill có tranh dùng `promptImage` + "What is this?"/"What color is this?". 46 câu đổi (animals, food, school-things, colors); family/alphabet/numbers chưa có tranh nên giữ nguyên. Câu điền có tranh nhận cả "a/an + từ" (trừ danh từ không đếm được rice/bread/milk và màu sắc).
+- `normalizeFill` gộp khoảng trắng liên tiếp cho khớp hướng dẫn "Khoảng trắng thừa sẽ được bỏ qua".

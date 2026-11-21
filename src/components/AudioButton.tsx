@@ -15,6 +15,8 @@ interface AudioButtonProps {
   // Gọi khi phát hiện không phát được -> trang cho phép chuyển sang câu đọc.
   onUnavailable?: () => void;
   label?: string;
+  /** pill: nút viên mặc định; round: nút tròn lớn; small: viên nhỏ trong khung phản hồi. */
+  variant?: "pill" | "round" | "small";
 }
 
 // Trạng thái nút theo thiết kế (R6):
@@ -29,7 +31,12 @@ const UNAVAILABLE_MESSAGE =
   "Không phát được giọng tiếng Anh trên thiết bị này.";
 const ERROR_MESSAGE = "Không phát được âm thanh. Hãy thử lại.";
 
-export function AudioButton({ text, onUnavailable, label }: AudioButtonProps) {
+export function AudioButton({
+  text,
+  onUnavailable,
+  label,
+  variant = "pill",
+}: AudioButtonProps) {
   // AudioEnv được dựng LAZILY khi người dùng tương tác — KHÔNG tạo
   // HTMLAudioElement nào lúc mở trang (R5.5). Chỉ manifest JSON nhỏ được tải
   // (qua getAudioManifest), không bao giờ preload các tệp .mp3.
@@ -95,18 +102,39 @@ export function AudioButton({ text, onUnavailable, label }: AudioButtonProps) {
   const unavailable = status === "unavailable";
 
   return (
-    <div className="flex flex-col gap-1">
-      <Button
-        type="button"
-        variant="secondary"
-        onClick={handlePlay}
-        disabled={unavailable}
-        aria-busy={playing}
-        aria-label="Nghe phát âm tiếng Anh"
-        className="min-w-11 min-h-11"
-      >
-        <span aria-hidden="true">{playing ? "🔈" : "🔊"}</span> {label ?? "Nghe"}
-      </Button>
+    <div
+      className={`flex flex-col gap-1 ${
+        variant === "round" ? "items-center" : variant === "small" ? "items-start" : ""
+      }`}
+    >
+      {variant === "round" ? (
+        // Nút tròn lớn ≥72px cạnh đề bài (thiết kế màn làm bài).
+        <button
+          type="button"
+          onClick={handlePlay}
+          disabled={unavailable}
+          aria-busy={playing}
+          aria-label="Nghe phát âm tiếng Anh"
+          className="eg-press min-w-11 min-h-11 flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-garden-deep text-white shadow-press hover:bg-[#075a39] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <span aria-hidden="true" className="text-2xl leading-none">
+            {playing ? "🔈" : "🔊"}
+          </span>
+          <span className="text-sm font-black">{label ?? "Nghe"}</span>
+        </button>
+      ) : (
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={handlePlay}
+          disabled={unavailable}
+          aria-busy={playing}
+          aria-label="Nghe phát âm tiếng Anh"
+          className={`min-w-11 min-h-11 ${variant === "small" ? "!min-h-[44px] px-4 py-1.5 text-base" : ""}`}
+        >
+          <span aria-hidden="true">{playing ? "🔈" : "🔊"}</span> {label ?? "Nghe"}
+        </Button>
+      )}
       {/* Vùng role="status" luôn hiện diện cho trình đọc màn hình (R6.6, R6.7). */}
       <p className="text-base text-garden-soil" role="status">
         {unavailable

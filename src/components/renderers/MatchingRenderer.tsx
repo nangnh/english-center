@@ -42,11 +42,11 @@ export function MatchingRenderer({
 
   return (
     <div>
-      <p className="mb-3 text-base">
+      <p className="mb-4 text-lg font-bold text-garden-soil">
         Bấm một từ tiếng Anh, rồi bấm nghĩa tiếng Việt để nối. Dùng được cả bàn
         phím.
       </p>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5">
         <ul className="flex flex-col gap-3" role="list" aria-label="Từ tiếng Anh">
           {question.pairs.map((p) => {
             const linkedLabel = rightLabelFor(p.id);
@@ -61,10 +61,22 @@ export function MatchingRenderer({
                   onClick={() => setActiveLeft(isActive ? null : p.id)}
                   className={leftClass(isActive, locked, pairCorrect)}
                 >
-                  <span className="font-bold">{p.leftEn}</span>
+                  <span className="block text-xl font-black" lang="en">
+                    {p.leftEn}
+                  </span>
                   {linkedLabel && (
-                    <span className="mt-1 block text-sm text-garden-soil">
+                    <span className="mt-1 block text-sm font-bold text-garden-soil">
                       → {linkedLabel}
+                    </span>
+                  )}
+                  {locked && (
+                    <span
+                      aria-hidden
+                      className={`absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-sm font-black shadow ${
+                        pairCorrect ? "bg-garden-deep text-white" : "bg-garden-sun text-garden-ink"
+                      }`}
+                    >
+                      {pairCorrect ? "✓" : "🌱"}
                     </span>
                   )}
                 </button>
@@ -93,7 +105,7 @@ export function MatchingRenderer({
       </div>
 
       {locked && (
-        <p className="mt-3 text-base font-semibold" aria-live="polite">
+        <p className="mt-4 text-lg font-extrabold" aria-live="polite">
           {correct ? "Nối đúng cả 3 cặp! 🌟" : "Chưa đủ 3 cặp đúng."}
         </p>
       )}
@@ -101,23 +113,23 @@ export function MatchingRenderer({
   );
 }
 
+const TILE =
+  "relative w-full min-h-[64px] rounded-3xl border-[3px] px-4 py-3 text-left transition-colors disabled:cursor-default";
+
 function leftClass(active: boolean, locked: boolean, pairCorrect: boolean): string {
-  const base =
-    "w-full min-h-[44px] rounded-bubble border-2 px-4 py-3 text-left text-lg transition-colors";
   if (locked)
-    return `${base} ${
+    return `${TILE} ${
       pairCorrect
-        ? "border-garden-leaf bg-garden-grass/30"
-        : "border-garden-petal bg-garden-petal/20"
+        ? "border-garden-grass bg-garden-mint"
+        : "border-garden-sun bg-garden-cream"
     }`;
-  if (active) return `${base} border-garden-leaf bg-garden-sky`;
-  return `${base} border-gray-300 bg-white hover:bg-garden-sky`;
+  if (active) return `${TILE} border-garden-grass bg-garden-mint ring-4 ring-garden-grass/25`;
+  return `${TILE} border-garden-line bg-white hover:border-garden-grass hover:bg-garden-mint`;
 }
 
 function rightClass(used: boolean, selectable: boolean): string {
-  const base =
-    "w-full min-h-[44px] rounded-bubble border-2 px-4 py-3 text-lg transition-colors";
-  if (used) return `${base} border-garden-grass bg-garden-grass/20`;
-  if (selectable) return `${base} border-garden-leaf bg-white hover:bg-garden-sky`;
-  return `${base} border-gray-300 bg-white`;
+  const base = `${TILE} text-lg font-bold`;
+  if (used) return `${base} border-garden-grass bg-garden-mint/70`;
+  if (selectable) return `${base} border-garden-grass bg-white hover:bg-garden-mint`;
+  return `${base} border-garden-line bg-white`;
 }

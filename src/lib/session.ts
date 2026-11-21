@@ -2,6 +2,7 @@
 import type { Attempt, PlayMode, Topic } from "@/types";
 import { ROUNDS, QUESTIONS, getRound } from "@/data";
 import { createAttempt } from "./engine";
+import { pickQuickMixed } from "./quickPick";
 
 export interface ResolvedPlay {
   mode: PlayMode;
@@ -21,7 +22,8 @@ export function resolvePlayParam(param: string): ResolvedPlay | null {
     const topic = param.slice("quick-".length) as Topic;
     const pool = QUESTIONS.filter((q) => q.topic === topic);
     if (pool.length === 0) return null;
-    const picked = pickQuick(pool.map((q) => q.id), 5, param);
+    // Trộn dạng câu để 5 câu luyện nhanh đa dạng (không ra 5 câu cùng dạng).
+    const picked = pickQuickMixed(pool, 5, param);
     return {
       mode: "quick",
       topic,

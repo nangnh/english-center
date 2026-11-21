@@ -7,7 +7,7 @@ test("hết giờ bằng đồng hồ giả -> tự kết thúc sang kết quả
   await mockSpeech(page, true);
   // Cài đồng hồ giả trước khi tải trang.
   await page.clock.install();
-  await page.goto("/play/round-1");
+  await page.goto("/play/?round=round-1");
   await expect(page.getByText(/Câu 1\/20/)).toBeVisible();
 
   // Nhảy qua mốc 30 phút; engine TICK sẽ kết thúc lượt.
