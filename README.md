@@ -1,4 +1,4 @@
-# English Garden — Luyện tiếng Anh lớp 2
+# English for Tom — Luyện tiếng Anh lớp 2
 
 Website luyện tiếng Anh cho học sinh lớp 2 (7–8 tuổi), lấy cảm hứng từ mô hình
 vòng tự luyện của ioe.vn nhưng **nội dung, hình ảnh và nhận diện hoàn toàn tự
@@ -130,6 +130,23 @@ và báo lỗi nếu thiếu.
 4. Hoàn thành vòng để xem điểm; đạt ≥150 sẽ mở Vòng 2.
 5. Trang chủ → **Tiến bộ** để xem huy hiệu, bảng thành tích và nút xóa dữ liệu
    hai bước.
+
+## Quy trình AI Agent (orchestrator)
+
+Orchestrator (`tools/orchestrator/`, cấu hình trong `.ai/`) điều phối một feature qua state machine, có 4 điểm người dùng duyệt. Thiết kế: `.kiro/specs/ai-workflow-platform/design.md`.
+
+Làm một feature mới:
+
+1. Commit hoặc stash mọi thay đổi (working tree chính phải sạch trước khi tạo worktree).
+2. Viết yêu cầu vào một file markdown, rồi `npm run ai -- new <feature-id> --request <file.md>`.
+3. Nếu feature có giao diện (`has_ui`), agent `ui-designer` tạo tối thiểu 2 phương án UI/UX bằng Google Stitch. Xem `approvals/5-package.md` và ảnh trong `artifacts/designs/`, rồi chọn: `npm run ai -- approve <run-id> --checkpoint 5 --by <tên> --design <id>`. Muốn thiết kế lại thì `request-changes` kèm `--feedback`.
+4. `npm run ai -- advance <run-id>` chạy các bước tự động đến điểm dừng. `npm run ai -- next <run-id>` in hướng dẫn cho agent ở bước hiện tại (đưa cho Kiro hoặc agent khác làm). Agent chỉ ghi artifact ở `.ai/runs/<run-id>/artifacts/` hoặc sửa file trong worktree.
+5. Tại mỗi checkpoint, đọc `.ai/runs/<run-id>/approvals/<n>-package.md` rồi chạy `approve`, `request-changes` hoặc `reject` (hai lệnh sau bắt buộc `--feedback`). Quyết định gắn với hash của artifact; artifact đổi thì phải duyệt lại.
+6. Sau checkpoint #4, tự merge nhánh `ai/<feature-id>`, rồi `confirm-merged`. Orchestrator không merge và không deploy.
+
+`npm run ai` không có tham số in danh sách lệnh. Run bị `BLOCKED` (ngoài scope, gate đỏ lặp lại, hết ngân sách, quá thời gian) chỉ tiếp tục khi bạn chạy `resume` hoặc `cancel`.
+
+Giới hạn hiện tại: orchestrator chưa tự gọi agent (bạn hoặc Kiro thực hiện bước agent theo `next`); quyền của agent được thực thi bằng worktree riêng, allowlist file và kiểm tra diff, chưa có sandbox hệ điều hành; chưa chạy thử với một feature thật.
 
 ## Giới hạn đã biết (chưa kiểm thử)
 - Chưa chạy thủ công trên Safari/Chrome thật để xác nhận giọng TTS và thao tác

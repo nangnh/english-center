@@ -1,8 +1,8 @@
 ---
 inclusion: always
 ---
-# English Garden — Luyện tiếng Anh lớp 2
-Xây website luyện tiếng Anh cho học sinh lớp 2, lấy cảm hứng từ mô hình vòng tự luyện của ioe.vn, không phải bản sao hay sản phẩm liên kết IOE. Tên làm việc: English Garden.
+# English for Tom — Luyện tiếng Anh lớp 2
+Xây website luyện tiếng Anh cho học sinh lớp 2, lấy cảm hứng từ mô hình vòng tự luyện của ioe.vn, không phải bản sao hay sản phẩm liên kết IOE. Tên dự án: English for Tom (trước đây là tên làm việc English Garden; giao diện và code vẫn dùng tên cũ cho đến khi có yêu cầu đổi).
 
 ## Người dùng và trải nghiệm
 - Trẻ 7–8 tuổi; hướng dẫn tiếng Việt ngắn, nội dung học tiếng Anh đơn giản; phụ huynh xem tiến bộ trên cùng thiết bị.

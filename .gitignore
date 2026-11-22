@@ -31,3 +31,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI workflow runs (log lớn, không đưa vào git)
+/.ai/runs/
+
+# Ảnh xuất từ Stitch (bản gốc lưu trên Stitch, không đưa vào git)
+/.stitch/
