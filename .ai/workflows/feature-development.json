@@ -1,0 +1,65 @@
+{
+  "name": "feature-development",
+  "stages": [
+    {
+      "state": "ANALYZING",
+      "agents": [
+        "product-analyst"
+      ],
+      "outputs": [
+        "requirements.json"
+      ],
+      "instruction": "Đọc artifacts/request.md và ghi artifacts/requirements.json. Đặt has_ui = true nếu feature thêm hoặc đổi giao diện, ngược lại false."
+    },
+    {
+      "state": "DESIGNING",
+      "agents": [
+        "ui-designer"
+      ],
+      "outputs": [
+        "designs.json",
+        "designs/<id>/*.png"
+      ],
+      "instruction": "Chỉ khi requirements.has_ui = true: dùng Stitch tạo ít nhất 2 phương án UI/UX khác nhau, tải ảnh vào artifacts/designs/<id>/ và ghi artifacts/designs.json. Người dùng sẽ chọn một phương án ở checkpoint D."
+    },
+    {
+      "state": "PLANNING",
+      "agents": [
+        "architect"
+      ],
+      "outputs": [
+        "plan.json"
+      ],
+      "instruction": "Dựa trên requirements.json (và phương án thiết kế đã chọn nếu có UI), ghi artifacts/plan.json: allowlist scope.files, các cờ rủi ro, và design_ref = id phương án đã chọn khi feature có UI."
+    },
+    {
+      "state": "IMPLEMENTING",
+      "agents": [
+        "frontend-developer",
+        "qa-engineer"
+      ],
+      "outputs": [],
+      "instruction": "Làm các task trong plan đã duyệt, chỉ trong worktree của run và allowlist. Xong thì chạy advance."
+    },
+    {
+      "state": "REVIEWING",
+      "agents": [
+        "code-reviewer",
+        "design-auditor",
+        "content-reviewer"
+      ],
+      "outputs": [
+        "reviews/<agent>.json"
+      ],
+      "instruction": "Mỗi reviewer (phiên riêng) ghi artifacts/reviews/<agent>.json. design-auditor chỉ khi đổi UI; content-reviewer chỉ khi đổi nội dung học."
+    },
+    {
+      "state": "REMEDIATING",
+      "agents": [
+        "frontend-developer"
+      ],
+      "outputs": [],
+      "instruction": "Chỉ sửa các finding đã được duyệt trong remediation-plan.md hoặc trong scope. Xong thì chạy advance."
+    }
+  ]
+}

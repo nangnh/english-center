@@ -1,0 +1,23 @@
+{
+  "note": "Khuyến nghị, không bị ép: orchestrator không gọi model. Sửa giá trị trong 'tiers' thành tên model bạn có (ví dụ trong Kiro). 'auto' = để công cụ tự chọn.",
+  "tiers": {
+    "deep": "auto",
+    "standard": "auto",
+    "fast": "auto"
+  },
+  "assignments": {
+    "product-analyst": "standard",
+    "ui-designer": "standard",
+    "architect": "deep",
+    "frontend-developer": "standard",
+    "qa-engineer": "standard",
+    "code-reviewer": "deep",
+    "design-auditor": "standard",
+    "content-reviewer": "deep"
+  },
+  "stitch": {
+    "note": "Model riêng của Stitch (tham số modelId của generate_screen_from_text). Để trống = mặc định của Stitch.",
+    "modelId": ""
+  },
+  "warn_reviewer_same_model_as_implementer": true
+}

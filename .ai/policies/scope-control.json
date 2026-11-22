@@ -1,0 +1,15 @@
+{
+  "learning_content_paths": [
+    "src/data/",
+    "public/illustrations/",
+    "scripts/content/"
+  ],
+  "always_forbidden_paths": [
+    ".env",
+    ".env.local",
+    ".git/",
+    ".github/workflows/",
+    "next.config.mjs"
+  ],
+  "on_violation": "BLOCKED"
+}

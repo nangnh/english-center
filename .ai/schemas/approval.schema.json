@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "required": [
+    "run_id",
+    "checkpoint",
+    "artifact",
+    "artifact_sha256",
+    "decision",
+    "approver",
+    "at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkpoint": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "artifact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decision": {
+      "enum": [
+        "approve",
+        "reject",
+        "request_changes"
+      ]
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
+    },
+    "feedback": {
+      "type": "string"
+    },
+    "selected_design": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

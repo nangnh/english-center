@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "required": [
+    "project_id",
+    "options"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "design_system": {
+      "type": "string"
+    },
+    "recommended": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "approach",
+          "tradeoffs",
+          "screens"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approach": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tradeoffs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "screens": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "stitch_screen_id",
+                "preview"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stitch_screen_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "preview": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._/-]+\\.(png|jpg|jpeg|webp)$"
+                },
+                "html": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._/-]+\\.html$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

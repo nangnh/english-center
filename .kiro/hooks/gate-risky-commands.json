@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "HITL gate: lệnh rủi ro",
+      "trigger": "PreToolUse",
+      "description": "Hỏi người dùng trước khi chạy lệnh xóa, push, cài gói, triển khai hoặc đụng .env",
+      "matcher": "execute_bash|control_bash_process",
+      "action": {
+        "type": "command",
+        "command": "in=$(cat); if echo \"$in\" | grep -Eq 'rm -rf|git (reset --hard|push|clean)|npm (install|i |uninstall|publish)|wrangler|deploy|curl |\\.env'; then echo '{\"hookSpecificOutput\":{\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Lệnh rủi ro (xóa, git đẩy, cài gói, triển khai, .env). Cần người dùng duyệt.\"}}'; fi; exit 0"
+      }
+    }
+  ]
+}

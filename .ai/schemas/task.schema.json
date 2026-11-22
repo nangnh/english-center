@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "required": ["id", "title", "agent"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^T-\\d+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "agent": {
+      "enum": ["frontend-developer", "qa-engineer", "content-reviewer"]
+    },
+    "status": { "enum": ["todo", "in_progress", "done", "blocked"] },
+    "files": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "gates": [
+    { "name": "build", "command": "npx next build", "required": true, "note": "Không dùng npm run build: prebuild gọi audio:gen có thể cần dịch vụ TTS ngoài." },
+    { "name": "lint", "command": "npm run lint", "required": true, "quick": true },
+    { "name": "typecheck", "command": "npm run typecheck", "required": true, "quick": true },
+    { "name": "unit", "command": "npm test", "required": true, "quick": true },
+    { "name": "e2e", "command": "npm run test:e2e", "required": true, "when": "touches_user_journey" },
+    { "name": "content", "command": null, "required": true, "when": "touches_learning_content", "note": "Không chạy lệnh. Đánh giá bằng reviews/content-reviewer.json ở stage REVIEWING." }
+  ],
+  "severity": {
+    "P0": "chặn ngay (bảo mật, mất dữ liệu tiến bộ, nội dung dạy sai)",
+    "P1": "chặn delivery (sai chức năng, thiếu requirement)",
+    "P2": "sửa theo scope; ngoài scope cần duyệt"
+  }
+}

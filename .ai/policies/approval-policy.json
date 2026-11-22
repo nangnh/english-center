@@ -1,0 +1,14 @@
+{
+  "checkpoints": [
+    { "id": 1, "state": "WAITING_PLAN_APPROVAL", "artifact": "plan.json", "required": true },
+    { "id": 2, "state": "WAITING_IMPL_REVIEW", "artifact": "implementation-report.json", "required": "conditional" },
+    { "id": 3, "state": "WAITING_REMEDIATION_APPROVAL", "artifact": "remediation-plan.md", "required": true },
+    { "id": 4, "state": "WAITING_FINAL_APPROVAL", "artifact": "pr-summary.md", "required": true }
+  ],
+  "impl_review_required_when": [
+    "touches_learning_content",
+    "changes_storage_schema",
+    "changes_dependencies"
+  ],
+  "forbidden_for_agents": ["commit", "push", "merge", "deploy", "network"]
+}

@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "ai": "tsx tools/orchestrator/cli.ts",
     "deploy": "./scripts/deploy.sh"
   },
   "dependencies": {
