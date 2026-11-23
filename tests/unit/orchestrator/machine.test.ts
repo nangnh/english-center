@@ -16,7 +16,7 @@ const ALL_STATES: State[] = [
   "CREATED", "ANALYZING", "DESIGNING", "WAITING_DESIGN_SELECTION", "PLANNING", "WAITING_PLAN_APPROVAL", "PREPARING",
   "IMPLEMENTING", "IMPLEMENTATION_CHECK", "WAITING_IMPL_REVIEW", "TESTING",
   "REVIEWING", "TRIAGE", "WAITING_REMEDIATION_APPROVAL", "REMEDIATING",
-  "WAITING_FINAL_APPROVAL", "READY_TO_MERGE", "COMPLETED", "BLOCKED",
+  "WAITING_FINAL_APPROVAL", "RELEASING", "WAITING_RELEASE_ACCEPT", "READY_TO_MERGE", "COMPLETED", "BLOCKED",
   "FAILED", "CANCELLED",
 ];
 
@@ -26,7 +26,7 @@ const at = (state: State, extra: Partial<RunState> = {}): RunState => ({
   ...extra,
 });
 
-const approve = (checkpoint: 1 | 2 | 3 | 4 | 5, decision: "approve" | "reject" | "request_changes" = "approve", feedback?: string): Facts => ({
+const approve = (checkpoint: 1 | 2 | 3 | 4 | 5 | 6, decision: "approve" | "reject" | "request_changes" = "approve", feedback?: string): Facts => ({
   currentArtifactSha256: SHA,
   approval: { checkpoint, decision, artifactSha256: SHA, feedback },
 });
@@ -51,7 +51,9 @@ describe("state machine: đường đi hợp lệ", () => {
     r = step(r, "TESTING", {});
     r = step(r, "REVIEWING", { requiredGatesGreen: true });
     r = step(r, "WAITING_FINAL_APPROVAL", { reviewBlockers: 0, findings: cleanFindings });
-    r = step(r, "READY_TO_MERGE", { ...approve(4), findings: cleanFindings });
+    r = step(r, "RELEASING", { ...approve(4), findings: cleanFindings });
+    r = step(r, "WAITING_RELEASE_ACCEPT", { releaseValid: true });
+    r = step(r, "READY_TO_MERGE", { ...approve(6), findings: cleanFindings });
     r = step(r, "COMPLETED", { prMerged: true });
     expect(r.state).toBe("COMPLETED");
   });
@@ -142,6 +144,11 @@ describe("state machine: bảo vệ", () => {
     }
   });
 
+  it("không bỏ qua phát hành: cp4 không đi thẳng READY_TO_MERGE, RELEASING cần release hợp lệ", () => {
+    expect(applyTransition(at("WAITING_FINAL_APPROVAL"), "READY_TO_MERGE", { ...approve(4), findings: cleanFindings }, NOW).ok).toBe(false);
+    expect(applyTransition(at("RELEASING"), "WAITING_RELEASE_ACCEPT", {}, NOW).ok).toBe(false);
+    expect(applyTransition(at("WAITING_RELEASE_ACCEPT"), "READY_TO_MERGE", { ...approve(4), findings: cleanFindings }, NOW).ok).toBe(false);
+  });
   it("READY_TO_MERGE chưa merge thì không COMPLETED", () => {
     expect(applyTransition(at("READY_TO_MERGE"), "COMPLETED", {}, NOW).ok).toBe(false);
   });
@@ -173,7 +180,8 @@ describe("state machine: bảo vệ", () => {
   it("P0/P1 chưa xử lý chặn WAITING_FINAL_APPROVAL và READY_TO_MERGE", () => {
     const bad = { openP0: 0, openP1: 1, openP2: 0, allInScope: true };
     expect(applyTransition(at("REVIEWING"), "WAITING_FINAL_APPROVAL", { reviewBlockers: 0, findings: bad }, NOW).ok).toBe(false);
-    expect(applyTransition(at("WAITING_FINAL_APPROVAL"), "READY_TO_MERGE", { ...approve(4), findings: bad }, NOW).ok).toBe(false);
+    expect(applyTransition(at("WAITING_FINAL_APPROVAL"), "RELEASING", { ...approve(4), findings: bad }, NOW).ok).toBe(false);
+    expect(applyTransition(at("WAITING_RELEASE_ACCEPT"), "READY_TO_MERGE", { ...approve(6), findings: bad }, NOW).ok).toBe(false);
   });
 
   it("gate đỏ chặn TESTING → REVIEWING", () => {

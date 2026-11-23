@@ -24,9 +24,9 @@ npm run ai new ui-v2 --request path/to/request.md        # WRONG: "Thiếu --req
 |---|---|
 | `new <feature-id> --request <file.md>` | Create a run and copy the request into it |
 | `status [run-id]` | List runs, or show one run's state and next step (does not count as an agent call) |
-| `next <run-id> [--model <name>]` | Print the instructions, contract and recommended model for the agent at the current step. `--model` records the model you actually used in the audit log |
+| `next <run-id> [--model <name>] [--json]` | Print the instructions, contract and recommended model for the agent at the current step. `--model` records the model you actually used in the audit log. `--json` (put it last) prints machine-readable output with `kind`, `parallel`, `waves`, `checkpoint` |
 | `advance <run-id>` | Run all automatic steps until an agent, a checkpoint, or the end |
-| `approve <run-id> --checkpoint <1-5> --by <name>` | Approve a checkpoint (checkpoint 5 also needs `--design <id>`) |
+| `approve <run-id> --checkpoint <1-6> --by <name>` | Approve a checkpoint (checkpoint 5 = design, also needs `--design <id>`; 6 = accept release) |
 | `request-changes <run-id> --checkpoint <1-5> --by <name> --feedback "..."` | Send the work back |
 | `reject <run-id> --checkpoint <1-5> --by <name> --feedback "..."` | Reject; usually cancels the run |
 | `resume <run-id> --by <name>` | Continue a `BLOCKED` run from where it stopped |
@@ -53,9 +53,22 @@ new → advance
   REVIEWING   independent reviewers: code-reviewer (+ design-auditor, content-reviewer when relevant)
   TRIAGE / REMEDIATING   fix P0/P1 findings, then TESTING again
   ▶ Checkpoint 3: only if a finding is outside the approved scope
-  ▶ Checkpoint 4: final delivery (PR summary, gate evidence, known issues)
+  ▶ Checkpoint 4: verify output (PR summary, gate evidence, known issues)
+  RELEASING   agent: release-manager   → release.json + release-notes.md (local only, no deploy)
+  ▶ Checkpoint 6: accept release
   READY_TO_MERGE → you merge ai/<feature-id> → confirm-merged → COMPLETED
 ```
+
+## 3b. Autopilot mode (Kiro runs the loop)
+
+Instead of running `next` and `advance` yourself, send Kiro a feature request, for example "Chạy team cho tính năng: ..." (or write `.ai/requests/<id>.md` with the `feature-request` skill). Kiro activates the `team-conductor` skill and:
+
+1. runs `new`, then loops `advance` → `next <run-id> --json`,
+2. gives each agent step to a sub-agent (reviewers in parallel, each in a fresh session; tasks of the same plan `wave` in parallel),
+3. stops at human gates: design (5), plan (1), verify output (4), accept release (6), plus conditional gates 2 and 3,
+4. runs your decision (`approve` etc.) only after you state it in chat. A hook asks you to confirm again.
+
+Parallel tasks: `plan.json` tasks may carry `wave` and `files`. Tasks in one wave must not share files; the orchestrator rejects the plan otherwise.
 
 ## 4. A typical session
 
@@ -108,7 +121,7 @@ The worktree is at `../ioe-grade2-wt/<feature-id>`. `.ai/runs/` is git-ignored.
 | Tier | Agents (default) |
 |---|---|
 | deep | architect, code-reviewer, content-reviewer |
-| standard | product-analyst, ui-designer, frontend-developer, qa-engineer, design-auditor |
+| standard | product-analyst, ui-designer, frontend-developer, qa-engineer, design-auditor, release-manager |
 
 - All three tiers default to `auto` (the tool picks). Replace them with real model names you have, for example `"deep": "<your strongest model>"`.
 - This is a recommendation. The orchestrator never calls a model, so it cannot force one. Select the model in Kiro (or your agent tool) yourself.
@@ -157,3 +170,5 @@ Other waiting messages: "working tree chính chưa sạch" means commit or stash
 - `.ai/schemas/`: artifact formats
 - `.kiro/specs/ai-workflow-platform/`: requirements, design, tasks
 - `.kiro/steering/agent-workflow.md`: rules for ordinary Kiro sessions
+- `.kiro/steering/team-autopilot.md`, `.kiro/skills/team-conductor/`, `.kiro/skills/feature-request/`: autopilot rules and skills
+- `.kiro/hooks/human-only-gates.json`: asks you before any approve/reject/resume/cancel command

@@ -42,9 +42,9 @@ function makePorts(): Ports {
     commit: () => {
       sim.commits++;
       sim.changed = [];
-      return "c0ffee";
+      return "c0ffee1";
     },
-    headSha: () => "c0ffee",
+    headSha: () => "c0ffee1",
     fingerprint: () => sim.fp,
     runGate: (spec) => ({
       name: spec.name,
@@ -77,13 +77,29 @@ const write = (name: string, data: unknown) => writeJson(artifactPath(ctx.root, 
 const state = () => loadRun(ctx.root, RUN).state;
 const adv = () => advance(ctx, RUN);
 const decide = (
-  checkpoint: 1 | 2 | 3 | 4 | 5,
+  checkpoint: 1 | 2 | 3 | 4 | 5 | 6,
   decision: "approve" | "reject" | "request_changes",
   feedback?: string,
   design?: string
 ) =>
   recordDecision(ctx.root, RUN, { checkpoint, decision, approver: "tester", feedback, design }, new Date(sim.now).toISOString());
 
+const RELEASE = {
+  version: "1.2.0",
+  commit: "c0ffee1",
+  summary: "Thêm X",
+  changelog: ["Thêm X"],
+  verification: ["lint, typecheck, unit xanh"],
+  known_issues: [],
+  rollback: "không merge nhánh",
+};
+/** Từ RELEASING: agent release-manager ghi release, run sang chờ chấp nhận phát hành. */
+function toReleaseAccept(notes = "# Release notes\nThêm X") {
+  write("release.json", RELEASE);
+  writeFileSync(artifactPath(ctx.root, RUN, "release-notes.md"), notes);
+  adv();
+  expect(state()).toBe("WAITING_RELEASE_ACCEPT");
+}
 const REQS = {
   has_ui: false,
   requirements: [{ id: "REQ-1", text: "Làm X", acceptance_criteria: ["thấy X"] }],
@@ -188,6 +204,11 @@ describe("engine: đường chính", () => {
     expect(sim.commits).toBe(1);
 
     expect(decide(4, "approve").ok).toBe(true);
+    expect(state()).toBe("RELEASING");
+    r = adv();
+    expect(r.waitingFor).toMatch(/release-manager/);
+    toReleaseAccept();
+    expect(decide(6, "approve").ok).toBe(true);
     expect(state()).toBe("READY_TO_MERGE");
     r = adv();
     expect(r.state).toBe("READY_TO_MERGE");
@@ -475,6 +496,70 @@ describe("engine: remediation", () => {
   });
 });
 
+describe("engine: phát hành", () => {
+  function toReleasing() {
+    toImplementing(["src/feature.ts"]);
+    sim.changed = ["src/feature.ts"];
+    adv();
+    review("code-reviewer");
+    adv();
+    expect(decide(4, "approve").ok).toBe(true);
+    expect(state()).toBe("RELEASING");
+  }
+  it("release.json sai commit thì chờ, không trình duyệt", () => {
+    toReleasing();
+    write("release.json", { ...RELEASE, commit: "deadbee" });
+    writeFileSync(artifactPath(ctx.root, RUN, "release-notes.md"), "x");
+    const r = adv();
+    expect(r.state).toBe("RELEASING");
+    expect(r.waitingFor).toMatch(/commit/);
+  });
+  it("release.json sai schema thì chờ", () => {
+    toReleasing();
+    write("release.json", { ...RELEASE, version: "v1" });
+    writeFileSync(artifactPath(ctx.root, RUN, "release-notes.md"), "x");
+    expect(adv().waitingFor).toMatch(/không hợp lệ/);
+  });
+  it("request_changes ở #6 quay lại RELEASING và đòi release-notes mới", () => {
+    toReleasing();
+    toReleaseAccept();
+    const r = decide(6, "request_changes", "thiếu cách thử");
+    expect(r.ok && r.state).toBe("RELEASING");
+    expect(adv().waitingFor).toMatch(/chưa đổi/);
+    writeFileSync(artifactPath(ctx.root, RUN, "release-notes.md"), "# bản mới");
+    expect(adv().state).toBe("WAITING_RELEASE_ACCEPT");
+  });
+  it("reject ở #6 hủy run; không có approve thì không READY_TO_MERGE", () => {
+    toReleasing();
+    toReleaseAccept();
+    adv();
+    expect(state()).toBe("WAITING_RELEASE_ACCEPT");
+    expect(decide(6, "reject", "chưa muốn phát hành").ok).toBe(true);
+    expect(state()).toBe("CANCELLED");
+  });
+});
+describe("engine: task song song (wave)", () => {
+  it("plan có hai task cùng wave trùng file bị từ chối; khác file thì được nhận", () => {
+    adv();
+    write("requirements.json", REQS);
+    adv();
+    const task = (id: string, files: string[], wave = 1) => ({ id, title: id, agent: "frontend-developer", wave, files });
+    write("plan.json", { ...plan(["src/a.ts", "src/b.ts"]), tasks: [task("T-1", ["src/a.ts"]), task("T-2", ["src/a.ts"])] });
+    expect(adv().waitingFor).toMatch(/trùng file/);
+    write("plan.json", { ...plan(["src/a.ts", "src/b.ts"]), tasks: [task("T-1", ["src/a.ts"]), task("T-2", [])] });
+    expect(adv().waitingFor).toMatch(/phải khai báo files/);
+    write("plan.json", { ...plan(["src/a.ts", "src/b.ts"]), tasks: [task("T-1", ["src/a.ts"]), task("T-2", ["src/b.ts"])] });
+    expect(adv().state).toBe("WAITING_PLAN_APPROVAL");
+  });
+  it("next trả waves và đánh dấu reviewer chạy song song", () => {
+    const task = (id: string, files: string[], wave: number) => ({ id, title: id, agent: "frontend-developer", wave, files });
+    toImplementing(["src/a.ts", "src/b.ts", "src/c.ts"]);
+    write("plan.json", { ...plan(["src/a.ts", "src/b.ts", "src/c.ts"]), tasks: [task("T-1", ["src/a.ts"], 1), task("T-2", ["src/b.ts"], 1), task("T-3", ["src/c.ts"], 2)] });
+    const impl = nextAction(ctx, RUN, { record: false });
+    expect(impl.waves?.map((w) => w.tasks.length)).toEqual([2, 1]);
+    expect(impl.parallel).toBe(false);
+  });
+});
 describe("engine: bản giao", () => {
   it("request_changes ở #4 vào REMEDIATING và chờ thay đổi mới sau commit", () => {
     toImplementing(["src/feature.ts"]);
@@ -495,6 +580,8 @@ describe("engine: bản giao", () => {
     review("code-reviewer");
     adv();
     decide(4, "approve");
+    toReleaseAccept();
+    decide(6, "approve");
     expect(adv().state).toBe("READY_TO_MERGE");
     write("merged.json", { by: "tester" });
     expect(adv().state).toBe("COMPLETED");

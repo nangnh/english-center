@@ -15,7 +15,7 @@ import {
   writeText,
 } from "./util";
 
-export type Checkpoint = 1 | 2 | 3 | 4 | 5;
+export type Checkpoint = 1 | 2 | 3 | 4 | 5 | 6;
 
 export const CHECKPOINTS: Record<
   Checkpoint,
@@ -24,7 +24,8 @@ export const CHECKPOINTS: Record<
   1: { state: "WAITING_PLAN_APPROVAL", artifact: "plan.json", title: "Checkpoint #1: Duyệt plan" },
   2: { state: "WAITING_IMPL_REVIEW", artifact: "implementation-report.json", title: "Checkpoint #2: Duyệt implementation" },
   3: { state: "WAITING_REMEDIATION_APPROVAL", artifact: "remediation-plan.md", title: "Checkpoint #3: Duyệt remediation" },
-  4: { state: "WAITING_FINAL_APPROVAL", artifact: "pr-summary.md", title: "Checkpoint #4: Duyệt bản giao" },
+  4: { state: "WAITING_FINAL_APPROVAL", artifact: "pr-summary.md", title: "Checkpoint #4: Kiểm tra kết quả (verify output)" },
+  6: { state: "WAITING_RELEASE_ACCEPT", artifact: "release-notes.md", title: "Checkpoint #6: Chấp nhận phát hành (accept release)" },
   5: { state: "WAITING_DESIGN_SELECTION", artifact: "designs.json", title: "Checkpoint D: Chọn phương án thiết kế UI/UX (Stitch)" },
 };
 
@@ -107,7 +108,8 @@ const TARGET: Record<Checkpoint, Record<Decision, State>> = {
   1: { approve: "PREPARING", request_changes: "PLANNING", reject: "CANCELLED" },
   2: { approve: "TESTING", request_changes: "IMPLEMENTING", reject: "CANCELLED" },
   3: { approve: "REMEDIATING", request_changes: "TRIAGE", reject: "REVIEWING" },
-  4: { approve: "READY_TO_MERGE", request_changes: "REMEDIATING", reject: "CANCELLED" },
+  4: { approve: "RELEASING", request_changes: "REMEDIATING", reject: "CANCELLED" },
+  6: { approve: "READY_TO_MERGE", request_changes: "RELEASING", reject: "CANCELLED" },
   5: { approve: "PLANNING", request_changes: "DESIGNING", reject: "CANCELLED" },
 };
 
@@ -135,7 +137,7 @@ export function recordDecision(
   };
 
   const cp = CHECKPOINTS[input.checkpoint];
-  if (!cp) return fail("checkpoint phải từ 1 đến 4");
+  if (!cp) return fail("checkpoint phải từ 1 đến 6");
   const run = loadRun(root, runId);
   if (run.state !== cp.state) {
     return fail(`run đang ở ${run.state}, không phải ${cp.state}`);

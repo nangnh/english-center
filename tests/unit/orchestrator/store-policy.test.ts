@@ -70,11 +70,11 @@ describe("schemas trong .ai/schemas", () => {
     expect(validateWithSchema("requirements.schema.json", bad).length).toBeGreaterThan(0);
   });
 
-  it("approval: hash sai định dạng và checkpoint ngoài 1..5 bị từ chối", () => {
+  it("approval: hash sai định dạng và checkpoint ngoài 1..6 bị từ chối", () => {
     const base = { run_id: "r", checkpoint: 1, artifact: "plan.json", artifact_sha256: "a".repeat(64), decision: "approve", approver: "me", at: NOW };
     expect(validateWithSchema("approval.schema.json", base)).toEqual([]);
     expect(validateWithSchema("approval.schema.json", { ...base, artifact_sha256: "zz" }).length).toBeGreaterThan(0);
-    expect(validateWithSchema("approval.schema.json", { ...base, checkpoint: 6 }).length).toBeGreaterThan(0);
+    expect(validateWithSchema("approval.schema.json", { ...base, checkpoint: 7 }).length).toBeGreaterThan(0);
   });
 
   it("qa-report: severity ngoài P0..P2 bị từ chối", () => {

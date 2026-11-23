@@ -43,3 +43,10 @@ Ghi `artifacts/plan.json` theo `.ai/schemas/plan.schema.json`.
 - `tasks[].agent` chỉ là `frontend-developer`, `qa-engineer` hoặc `content-reviewer`.
 - `risks` nêu rủi ro thật (schema localStorage, nội dung học, tương thích), không liệt kê chung chung.
 - Đổi dữ liệu hoặc nội dung học phải đặt `touches_learning_content: true`.
+
+## Task chạy song song (wave)
+Mỗi task trong `plan.json` có thể có `wave` (số nguyên từ 1) và `files`. Task cùng wave sẽ do các sub-agent chạy đồng thời, nên:
+- Khai báo `files` cho mọi task thuộc wave có từ 2 task trở lên; các `files` không được trùng nhau. Orchestrator từ chối plan có trùng.
+- Task phụ thuộc kết quả của task khác thì để wave lớn hơn.
+- Test cho một task nằm cùng wave với task đó hoặc wave sau, và file test không trùng file khác.
+- Không chắc độc lập thì đặt wave khác nhau. Chạy tuần tự an toàn hơn chạy song song sai.

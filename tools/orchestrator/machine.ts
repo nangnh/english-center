@@ -17,6 +17,8 @@ export type State =
   | "WAITING_REMEDIATION_APPROVAL"
   | "REMEDIATING"
   | "WAITING_FINAL_APPROVAL"
+  | "RELEASING"
+  | "WAITING_RELEASE_ACCEPT"
   | "READY_TO_MERGE"
   | "COMPLETED"
   | "BLOCKED"
@@ -32,7 +34,7 @@ export const TERMINAL_STATES: readonly State[] = [
 export type Decision = "approve" | "reject" | "request_changes";
 
 export interface ApprovalFact {
-  checkpoint: 1 | 2 | 3 | 4 | 5;
+  checkpoint: 1 | 2 | 3 | 4 | 5 | 6;
   decision: Decision;
   artifactSha256: string;
   feedback?: string;
@@ -56,6 +58,8 @@ export interface Facts {
   designsValid?: boolean;
   /** Phương án thiết kế người dùng chọn có nằm trong designs.json. */
   designSelectionValid?: boolean;
+  /** release.json hợp lệ, khớp commit, có release-notes.md. */
+  releaseValid?: boolean;
   planValid?: boolean;
   planCoversAllRequirements?: boolean;
   /** sha256 hiện tại của artifact đang chờ duyệt. */
@@ -129,7 +133,7 @@ export function needsImplementationReview(f: Facts): boolean {
 
 /** Approval hợp lệ: đúng checkpoint, đúng quyết định, đúng hash artifact hiện tại. */
 const approval = (
-  checkpoint: 1 | 2 | 3 | 4 | 5,
+  checkpoint: 1 | 2 | 3 | 4 | 5 | 6,
   decision: Decision
 ): Guard =>
   all(
@@ -352,9 +356,33 @@ export const TRANSITIONS: readonly Transition[] = [
   T("REMEDIATING", "TESTING", "chạy lại gate sau khi sửa", () => null),
   T(
     "WAITING_FINAL_APPROVAL",
-    "READY_TO_MERGE",
-    "duyệt cuối",
+    "RELEASING",
+    "duyệt cuối, sang chuẩn bị phát hành",
     all(approval(4, "approve"), noOpenBlockers)
+  ),
+  T(
+    "RELEASING",
+    "WAITING_RELEASE_ACCEPT",
+    "release notes hợp lệ, trình duyệt phát hành",
+    need((_, f) => f.releaseValid === true, "release.json hoặc release-notes.md chưa hợp lệ")
+  ),
+  T(
+    "WAITING_RELEASE_ACCEPT",
+    "READY_TO_MERGE",
+    "chấp nhận phát hành",
+    all(approval(6, "approve"), noOpenBlockers)
+  ),
+  T(
+    "WAITING_RELEASE_ACCEPT",
+    "RELEASING",
+    "yêu cầu sửa release notes",
+    approval(6, "request_changes")
+  ),
+  T(
+    "WAITING_RELEASE_ACCEPT",
+    "CANCELLED",
+    "từ chối phát hành",
+    approval(6, "reject")
   ),
   T(
     "WAITING_FINAL_APPROVAL",
@@ -399,6 +427,8 @@ const ACTIVE_STATES: readonly State[] = [
   "WAITING_REMEDIATION_APPROVAL",
   "REMEDIATING",
   "WAITING_FINAL_APPROVAL",
+  "RELEASING",
+  "WAITING_RELEASE_ACCEPT",
   "READY_TO_MERGE",
 ];
 

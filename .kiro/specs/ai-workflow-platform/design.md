@@ -192,3 +192,10 @@ Rủi ro chính: agent sinh requirements và plan sai ngay từ đầu, người
 - Đây là khuyến nghị: orchestrator không gọi model nên không ép được. `next` in model khuyến nghị; `next --model <tên>` ghi model thực dùng vào audit (`agent_call`).
 - Cảnh báo (không chặn) khi reviewer dùng cùng model với bước implement. Chỉ biết model do người dùng khai.
 - Ép model thật cần adapter tự gọi agent (Phase 2, chưa làm).
+## 13. Bổ sung: team autopilot, song song, phát hành (v0.5, theo yêu cầu người dùng 23/11/2026)
+- **Conductor**: skill `team-conductor` + steering `team-autopilot` cho Kiro tự chạy vòng `advance` → `next --json` → giao sub-agent, chỉ dừng ở cổng của người. Orchestrator vẫn không gọi agent; "tự động" nằm ở executor (Kiro).
+- **Cổng người**: 5 thiết kế, 1 plan, 4 kiểm tra kết quả, 6 chấp nhận phát hành. Cổng 2 (nội dung học/schema/dependency) và 3 (finding ngoài scope) giữ lại vì `agent-workflow.md` bắt buộc dừng hỏi ở các trường hợp đó; chúng chỉ xuất hiện có điều kiện.
+- **Giai đoạn phát hành**: sau cổng 4 vào `RELEASING` (agent `release-manager`, chỉ ghi `release.json` + `release-notes.md`), rồi `WAITING_RELEASE_ACCEPT` (cổng 6) → `READY_TO_MERGE`. Phát hành chỉ là chuẩn bị local; merge và deploy vẫn do người. Loại bỏ: để release-manager sửa CHANGELOG/package.json trong repo (cần mở rộng scope, đụng dependency flag).
+- **Song song**: task trong plan có `wave` và `files`. Cùng wave chạy đồng thời bằng sub-agent; orchestrator từ chối plan có task cùng wave trùng file hoặc thiếu `files`. Reviewer luôn song song, mỗi người một sub-agent mới (giải quyết "phiên riêng"). Giới hạn: đây chỉ ngăn xung đột file khai báo; không phát hiện phụ thuộc ngầm giữa các task.
+- **Chặn agent tự duyệt**: hook `.kiro/hooks/human-only-gates.json` hỏi người dùng trước các lệnh `approve|request-changes|reject|confirm-merged|resume|cancel`. Chỉ là rào chắn ở Kiro, không phải cưỡng chế của orchestrator.
+- **Không đổi**: schema localStorage, dependency, `next.config.mjs`, workflow CI.

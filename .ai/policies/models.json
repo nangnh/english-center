@@ -13,7 +13,8 @@
     "qa-engineer": "standard",
     "code-reviewer": "deep",
     "design-auditor": "standard",
-    "content-reviewer": "deep"
+    "content-reviewer": "deep",
+    "release-manager": "standard"
   },
   "stitch": {
     "note": "Model riêng của Stitch (tham số modelId của generate_screen_from_text). Để trống = mặc định của Stitch.",

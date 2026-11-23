@@ -39,7 +39,7 @@
         "qa-engineer"
       ],
       "outputs": [],
-      "instruction": "Làm các task trong plan đã duyệt, chỉ trong worktree của run và allowlist. Xong thì chạy advance."
+      "instruction": "Làm các task trong plan đã duyệt, chỉ trong worktree của run và allowlist. Task cùng wave độc lập về file: giao cho sub-agent chạy song song (mỗi agent một phiên); giữa các wave chạy tuần tự. Xong thì chạy advance."
     },
     {
       "state": "REVIEWING",
@@ -51,7 +51,7 @@
       "outputs": [
         "reviews/<agent>.json"
       ],
-      "instruction": "Mỗi reviewer (phiên riêng) ghi artifacts/reviews/<agent>.json. design-auditor chỉ khi đổi UI; content-reviewer chỉ khi đổi nội dung học."
+      "instruction": "Mỗi reviewer chạy trong phiên riêng (sub-agent), các reviewer chạy song song; mỗi người ghi artifacts/reviews/<agent>.json. design-auditor chỉ khi đổi UI; content-reviewer chỉ khi đổi nội dung học."
     },
     {
       "state": "REMEDIATING",
@@ -60,6 +60,17 @@
       ],
       "outputs": [],
       "instruction": "Chỉ sửa các finding đã được duyệt trong remediation-plan.md hoặc trong scope. Xong thì chạy advance."
+    },
+    {
+      "state": "RELEASING",
+      "agents": [
+        "release-manager"
+      ],
+      "outputs": [
+        "release.json",
+        "release-notes.md"
+      ],
+      "instruction": "Chuẩn bị phát hành local cho commit đã qua review: ghi artifacts/release.json (đúng release.schema.json, commit khớp workspace.json) và artifacts/release-notes.md. Không sửa file repo, không deploy."
     }
   ]
 }

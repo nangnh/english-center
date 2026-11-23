@@ -219,7 +219,7 @@ describe("agent contract, workflow, template", () => {
     const agents = loadAllAgents();
     expect(agents.map((a) => a.name).sort()).toEqual([
       "architect", "code-reviewer", "content-reviewer", "design-auditor",
-      "frontend-developer", "product-analyst", "qa-engineer", "ui-designer",
+      "frontend-developer", "product-analyst", "qa-engineer", "release-manager", "ui-designer",
     ]);
     for (const a of agents) {
       expect(a.permissions.commit).toBe(false);

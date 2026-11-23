@@ -83,7 +83,7 @@ interface Plan {
     changes_storage_schema?: boolean;
     changes_dependencies?: boolean;
   };
-  tasks: { id: string; title: string; agent: string }[];
+  tasks: { id: string; title: string; agent: string; wave?: number; files?: string[] }[];
   risks: { description: string; level: string }[];
   out_of_scope: string[];
 }
@@ -110,7 +110,7 @@ const moved: Outcome = { moved: true };
 
 const AUTOMATIC: State[] = [
   "CREATED", "ANALYZING", "DESIGNING", "PLANNING", "PREPARING", "IMPLEMENTING",
-  "IMPLEMENTATION_CHECK", "TESTING", "REVIEWING", "TRIAGE", "REMEDIATING",
+  "IMPLEMENTATION_CHECK", "TESTING", "REVIEWING", "TRIAGE", "REMEDIATING", "RELEASING",
 ];
 
 // ---------- tiện ích ----------
@@ -151,7 +151,37 @@ function readPlan(ctx: Ctx, runId: string): Plan {
   if (data === undefined) throw new Error("Chưa có plan.json");
   const errors = validateWithSchema("plan.schema.json", data, ctx.aiDir);
   if (errors.length > 0) throw new Error(`plan.json không hợp lệ: ${errors.join("; ")}`);
+  const conflicts = waveConflicts(data as Plan);
+  if (conflicts.length > 0) throw new Error(`plan.json không hợp lệ: ${conflicts.join("; ")}`);
   return data as Plan;
+}
+
+const dirOf = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const overlaps = (a: string, b: string) => a === b || a.startsWith(dirOf(b)) || b.startsWith(dirOf(a));
+
+/** Task cùng wave chạy song song: phải khai báo files và không giẫm lên file của nhau. */
+export function waveConflicts(plan: Pick<Plan, "tasks">): string[] {
+  const out: string[] = [];
+  const byWave = new Map<number, Plan["tasks"]>();
+  for (const t of plan.tasks) {
+    if (t.wave === undefined) continue;
+    byWave.set(t.wave, [...(byWave.get(t.wave) ?? []), t]);
+  }
+  for (const [wave, tasks] of byWave) {
+    if (tasks.length < 2) continue;
+    for (const t of tasks) {
+      if (!t.files || t.files.length === 0) out.push(`task ${t.id} ở wave ${wave} chạy song song nên phải khai báo files`);
+    }
+    for (let i = 0; i < tasks.length; i++) {
+      for (let j = i + 1; j < tasks.length; j++) {
+        const clash = (tasks[i].files ?? []).flatMap((a) =>
+          (tasks[j].files ?? []).filter((b) => overlaps(a, b)).map((b) => `${a}~${b}`)
+        );
+        if (clash.length > 0) out.push(`wave ${wave}: ${tasks[i].id} và ${tasks[j].id} trùng file (${clash.join(", ")})`);
+      }
+    }
+  }
+  return out;
 }
 
 export function computeFlags(changed: string[], plan: Plan, scope: ScopeControl): Flags {
@@ -392,6 +422,30 @@ function summaryFor(ctx: Ctx, runId: string, cp: Checkpoint): string {
           "",
         ]),
         "Chọn bằng: `--design <id>` khi approve.",
+      ].join("\n");
+    }
+    case 6: {
+      const rel = readJson<{ version: string; summary: string; changelog: string[]; verification: string[]; known_issues: string[]; rollback: string }>(
+        art(ctx, runId, "release.json")
+      );
+      if (!rel) throw new Error("mất release.json");
+      return [
+        `## Phiên bản đề xuất: ${rel.version}`,
+        rel.summary,
+        "",
+        "## Changelog",
+        list(rel.changelog),
+        "",
+        "## Đã kiểm chứng",
+        list(rel.verification),
+        "",
+        "## Vấn đề đã biết",
+        list(rel.known_issues),
+        "",
+        "## Cách hoàn tác",
+        rel.rollback,
+        "",
+        "Chấp nhận nghĩa là cho phép merge nhánh. Agent không deploy; merge và triển khai do bạn làm.",
       ].join("\n");
     }
     default:
@@ -642,6 +696,35 @@ function handle(ctx: Ctx, runId: string): Outcome {
       return mv(ctx, runId, "TESTING", {});
     }
 
+    case "RELEASING": {
+      const ws = readWorkspace(ctx, runId);
+      if (!ws?.commit) return block(ctx, runId, "mất commit của nhánh feature (workspace.json)");
+      let data: unknown;
+      try {
+        data = readJson(art(ctx, runId, "release.json"));
+      } catch (e) {
+        return wait((e as Error).message);
+      }
+      const notes = art(ctx, runId, "release-notes.md");
+      if (data === undefined || !existsSync(notes)) {
+        return wait("release.json và release-notes.md (agent release-manager)");
+      }
+      const errors = validateWithSchema("release.schema.json", data, ctx.aiDir);
+      if (errors.length > 0) return wait(`release.json không hợp lệ: ${errors.join("; ")}`);
+      if ((data as { commit: string }).commit !== ws.commit) {
+        return wait(`release.json.commit phải là ${ws.commit} (commit đã qua review)`);
+      }
+      // Sau request_changes ở checkpoint 6: cần release-notes mới thì mới trình duyệt lại.
+      const prev = readJson<{ artifact_sha256: string }>(
+        path.join(runPath(ctx.root, runId), "approvals", "6-package.json")
+      );
+      if (prev && prev.artifact_sha256 === sha256File(notes)) {
+        return wait("release-notes.md chưa đổi sau yêu cầu sửa; agent cập nhật rồi chạy advance");
+      }
+      createApprovalPackage(ctx.root, runId, 6, summaryFor(ctx, runId, 6), ctx.ports.now(), ctx.aiDir);
+      return mv(ctx, runId, "WAITING_RELEASE_ACCEPT", { releaseValid: true });
+    }
+
     case "READY_TO_MERGE": {
       const ws = readWorkspace(ctx, runId);
       const confirmed = existsSync(art(ctx, runId, "merged.json"));
@@ -711,6 +794,12 @@ export interface NextAction {
   message: string;
   agents: { name: string; briefing: string; tier: string; model: string }[];
   warnings: string[];
+  /** Các agent trong `agents` độc lập nhau: giao cho sub-agent chạy song song, mỗi agent một phiên riêng. */
+  parallel?: boolean;
+  /** IMPLEMENTING/REMEDIATING: task nhóm theo wave. Trong một wave chạy song song, giữa các wave chạy tuần tự. */
+  waves?: { wave: number; tasks: { id: string; title: string; agent: string; files: string[] }[] }[];
+  /** Checkpoint cần người duyệt (kind = human). */
+  checkpoint?: number;
 }
 
 export function nextAction(
@@ -731,6 +820,7 @@ export function nextAction(
       message: `Chờ người dùng duyệt checkpoint ${cp}: đọc approvals/${cp}-package.md rồi chạy approve, request-changes hoặc reject.`,
       agents: [],
       warnings: [],
+      checkpoint: cp,
     };
   }
   const stage = stageFor(loadWorkflow("feature-development", ctx.aiDir), run.state);
@@ -796,12 +886,27 @@ export function nextAction(
       model_used: opts.model ?? null,
     });
   }
+  let waves: NextAction["waves"];
+  if (run.state === "IMPLEMENTING" || run.state === "REMEDIATING") {
+    try {
+      const groups = new Map<number, { id: string; title: string; agent: string; files: string[] }[]>();
+      readPlan(ctx, runId).tasks.forEach((t, i) => {
+        const w = t.wave ?? 1000 + i; // task không khai wave chạy riêng, theo thứ tự plan
+        groups.set(w, [...(groups.get(w) ?? []), { id: t.id, title: t.title, agent: t.agent, files: t.files ?? [] }]);
+      });
+      waves = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([wave, tasks]) => ({ wave, tasks }));
+    } catch {
+      waves = undefined;
+    }
+  }
   return {
     state: run.state,
     kind: "agent",
     message: `${stage.instruction}${where}${design} Artifacts: ${artifactsDir(ctx.root, runId)}. Khi xong chạy advance.`,
     agents,
     warnings,
+    parallel: run.state === "REVIEWING" && agents.length > 1,
+    ...(waves ? { waves } : {}),
   };
 }
 

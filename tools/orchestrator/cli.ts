@@ -47,11 +47,12 @@ const USAGE = `Dùng: npm run ai -- <lệnh>
 
   new <feature-id> --request <file.md>   Tạo run mới từ file yêu cầu
   status [run-id]                         Xem trạng thái (hoặc liệt kê run)
-  next <run-id> [--model <tên>]           Việc kế tiếp, hướng dẫn và model khuyến nghị cho agent
-                                          (--model: ghi model bạn thực sự dùng vào audit)
+  next <run-id> [--model <tên>] [--json]  Việc kế tiếp, hướng dẫn và model khuyến nghị cho agent
+                                          (--model: ghi model bạn thực sự dùng vào audit;
+                                           --json: dạng máy đọc, có parallel/waves/checkpoint)
   advance <run-id>                        Chạy các bước tự động đến điểm dừng
-  approve|request-changes|reject <run-id> --checkpoint <1-5> --by <tên> [--feedback "..."]
-                                          Checkpoint 5 = chọn thiết kế: approve cần --design <id>
+  approve|request-changes|reject <run-id> --checkpoint <1-6> --by <tên> [--feedback "..."]
+                                          Checkpoint 5 = chọn thiết kế (approve cần --design <id>), 6 = chấp nhận phát hành
   resume <run-id> --by <tên>              Tiếp tục run BLOCKED
   cancel <run-id> --by <tên>              Hủy run
   confirm-merged <run-id> --by <tên>      Xác nhận PR đã merge (sau khi bạn merge)
@@ -112,6 +113,12 @@ function main(argv: string[]): number {
     case "next": {
       const model = opt.model && opt.model !== "true" ? opt.model : undefined;
       const na = nextAction(makeCtx(), runIdArg(pos), { model });
+      if (opt.json === "true") {
+        // Dạng máy đọc cho conductor: bỏ briefing dài, chỉ giữ tên agent và đường dẫn contract.
+        const brief = na.agents.map(({ name, tier, model: m }) => ({ name, tier, model: m, contract: `.ai/agents/${name}.md` }));
+        console.log(JSON.stringify({ ...na, agents: brief }, null, 2));
+        return 0;
+      }
       console.log(`State: ${na.state} (${na.kind})\n${na.message}`);
       for (const w of na.warnings) console.log(`CẢNH BÁO: ${w}`);
       for (const a of na.agents) {
@@ -134,7 +141,7 @@ function main(argv: string[]): number {
       const runId = runIdArg(pos);
       const decision = (cmd === "approve" ? "approve" : cmd === "reject" ? "reject" : "request_changes") as Decision;
       const cp = Number(need(opt, "checkpoint"));
-      if (![1, 2, 3, 4, 5].includes(cp)) throw new Error("--checkpoint phải từ 1 đến 5 (5 = chọn thiết kế)");
+      if (![1, 2, 3, 4, 5, 6].includes(cp)) throw new Error("--checkpoint phải từ 1 đến 6 (5 = chọn thiết kế, 6 = chấp nhận phát hành)");
       const res = recordDecision(RUNS, runId, {
         checkpoint: cp as Checkpoint,
         decision,

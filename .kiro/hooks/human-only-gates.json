@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "HITL: quyết định checkpoint chỉ do người",
+      "trigger": "PreToolUse",
+      "description": "Agent không tự duyệt checkpoint: approve, request-changes, reject, confirm-merged, resume, cancel của orchestrator luôn hỏi người dùng.",
+      "matcher": "execute_bash|control_bash_process",
+      "action": {
+        "type": "command",
+        "command": "in=$(cat); if echo \"$in\" | grep -Eq 'ai --? ?(approve|request-changes|reject|confirm-merged|resume|cancel)|tools/orchestrator/cli.ts (approve|request-changes|reject|confirm-merged|resume|cancel)'; then echo '{\"hookSpecificOutput\":{\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Cổng duyệt của người (approve/request-changes/reject/confirm-merged/resume/cancel). Chỉ bạn quyết định; agent không tự chạy.\"}}'; fi; exit 0"
+      }
+    }
+  ]
+}
