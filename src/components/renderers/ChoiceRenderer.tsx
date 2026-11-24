@@ -26,7 +26,7 @@ export function ChoiceRenderer({
   return (
     <div>
       {/* Câu hỏi tiếng Anh (questionEn) hiển thị trên thẻ đề bài ở PlayClient. */}
-      <ul className="grid gap-4 sm:grid-cols-2" role="list" aria-label={question.questionEn}>
+      <ul className="eg-options grid gap-4 sm:grid-cols-2" role="list" aria-label={question.questionEn}>
         {options.map((o, i) => {
           const tone = optionTone(locked, selected === o.id, o.id === question.correctOptionId);
           return (

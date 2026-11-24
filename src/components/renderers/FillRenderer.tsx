@@ -24,7 +24,7 @@ export function FillRenderer({
         </p>
       )}
       <label className="block">
-        <span className="mb-2 block text-lg font-bold text-garden-soil">
+        <span className="eg-fill-label mb-2 block text-lg font-bold text-garden-soil">
           Gõ từ tiếng Anh:
         </span>
         <input
@@ -36,7 +36,7 @@ export function FillRenderer({
           disabled={locked}
           value={value}
           onChange={(e) => onDraftChange({ kind: "fill", text: e.target.value })}
-          className={`w-full min-h-[64px] rounded-3xl border-[3px] bg-white px-5 py-3 text-2xl font-extrabold text-garden-ink outline-none ${border}`}
+          className={`eg-fill-input w-full min-h-[64px] rounded-3xl border-[3px] bg-white px-5 py-3 text-2xl font-extrabold text-garden-ink outline-none ${border}`}
           placeholder="Gõ ở đây…"
           aria-label="Ô nhập từ tiếng Anh"
           lang="en"

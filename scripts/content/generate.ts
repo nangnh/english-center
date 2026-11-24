@@ -16,7 +16,10 @@ import { validateBank, bankCoverage } from "../../src/lib/validation.js";
 import { WORDS, type WordItem } from "./source.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUT_DIR = join(__dirname, "..", "..", "src", "data");
+// CONTENT_OUT_DIR chỉ dùng để sinh thử ra thư mục tạm; mặc định ghi src/data.
+const OUT_DIR = process.env.CONTENT_OUT_DIR
+  ? process.env.CONTENT_OUT_DIR
+  : join(__dirname, "..", "..", "src", "data");
 
 const TOPICS: Topic[] = [
   "animals",
@@ -48,7 +51,10 @@ function optionIds(n: number): string[] {
 
 // Câu hỏi tiếng Anh khi dùng tranh làm đề.
 function pictureQuestionEn(topic: Topic): string {
-  return topic === "colors" ? "What color is this?" : "What is this?";
+  if (topic === "colors") return "What color is this?";
+  if (topic === "family") return "Who is this?";
+  if (topic === "numbers") return "What number is this?";
+  return "What is this?";
 }
 
 // --- choice: chọn từ tiếng Anh đúng ---
@@ -69,6 +75,21 @@ function makeChoice(topic: Topic, item: WordItem, diff: Difficulty): Question {
       options: all.map((w, i) => ({ id: ids[i], textEn: w.en })),
       correctOptionId: ids[0],
       explanationVi: `Đây là “${item.vi}”, tiếng Anh là “${item.en}”.`,
+    };
+  }
+  if (item.promptAsset && item.promptAlt) {
+    // Tranh làm đề, giữ nguyên giải thích hiện có.
+    return {
+      id: nextId("c"),
+      kind: "choice",
+      topic,
+      difficulty: diff,
+      promptVi: "Nhìn tranh, chọn từ tiếng Anh đúng.",
+      questionEn: pictureQuestionEn(topic),
+      promptImage: { asset: item.promptAsset, alt: item.promptAlt },
+      options: all.map((w, i) => ({ id: ids[i], textEn: w.en })),
+      correctOptionId: ids[0],
+      explanationVi: `“${item.vi}” trong tiếng Anh là “${item.en}”.`,
     };
   }
   return {
@@ -150,6 +171,20 @@ function makeFill(topic: Topic, item: WordItem, diff: Difficulty): Question {
       promptImage: { asset: item.asset, alt: item.alt },
       acceptedAnswers: pictureFillAnswers(topic, item.en),
       explanationVi: `Đây là “${item.vi}”, tiếng Anh là “${item.en}”.`,
+    };
+  }
+  if (item.promptAsset && item.promptAlt) {
+    // Tranh làm đề, không thêm a/an, giữ nguyên giải thích hiện có.
+    return {
+      id: nextId("f"),
+      kind: "fill",
+      topic,
+      difficulty: diff,
+      promptVi: "Điền từ tiếng Anh thích hợp với tranh.",
+      questionEn: pictureQuestionEn(topic),
+      promptImage: { asset: item.promptAsset, alt: item.promptAlt },
+      acceptedAnswers: [item.en],
+      explanationVi: `Đáp án: “${item.en}” nghĩa là “${item.vi}”.`,
     };
   }
   return {

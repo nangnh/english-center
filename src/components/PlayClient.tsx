@@ -399,14 +399,14 @@ export function PlayClient({ param }: PlayClientProps) {
   const isLast = index >= totalQ - 1;
 
   return (
-    <div className="flex min-h-screen flex-col bg-garden-sky">
+    <div className="eg-play flex min-h-screen flex-col bg-garden-sky">
       <Confetti show={confetti} />
 
       {/* Thanh trên: Thoát · hạt tiến độ · âm thanh; hàng phụ: điểm + đồng hồ */}
       {/* Điện thoại: hàng 1 = Thoát · hạt · âm thanh, hàng 2 = điểm + giờ.
           Từ sm: một hàng duy nhất. */}
       <header className="z-30 rounded-b-[28px] sm:sticky sm:top-0 border-b-2 border-garden-line bg-white/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:px-5 sm:py-2.5">
+        <div className="eg-play-bar mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:px-5 sm:py-2.5">
           <button
             type="button"
             onClick={handleExit}
@@ -440,9 +440,9 @@ export function PlayClient({ param }: PlayClientProps) {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-5 sm:px-5">
+      <main className="eg-play-main mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-5 sm:px-5">
         {/* Thẻ đề bài */}
-        <section className="eg-card mb-5 p-5 sm:p-6" aria-labelledby="q-prompt">
+        <section className="eg-card eg-q-card mb-5 p-5 sm:p-6" aria-labelledby="q-prompt">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-garden-mint px-3 py-1 text-sm font-extrabold text-garden-deep">
@@ -450,7 +450,11 @@ export function PlayClient({ param }: PlayClientProps) {
               </span>
               <h1
                 id="q-prompt"
-                className="mt-3 text-2xl font-black leading-snug text-garden-ink sm:text-3xl"
+                className={`eg-q-title mt-3 leading-snug text-garden-ink ${
+                  promptImage
+                    ? "eg-q-title--pic text-xl font-extrabold sm:text-2xl"
+                    : "text-2xl font-black sm:text-3xl"
+                }`}
               >
                 {current.promptVi}
               </h1>
@@ -458,8 +462,10 @@ export function PlayClient({ param }: PlayClientProps) {
                 current.kind === "picture-choice" ||
                 (current.kind === "fill" && current.promptImage)) && (
                 <p
-                  className={`mt-2 font-bold ${
-                    promptImage ? "text-2xl text-garden-ink" : "text-lg text-garden-soil"
+                  className={`eg-q-en mt-2 ${
+                    promptImage
+                      ? "eg-q-en--pic text-3xl font-black text-garden-deep sm:text-4xl"
+                      : "text-lg font-bold text-garden-soil"
                   }`}
                 >
                   {current.questionEn}
@@ -471,8 +477,8 @@ export function PlayClient({ param }: PlayClientProps) {
             )}
           </div>
           {promptImage && (
-            <div className="mt-4 flex justify-center">
-              <div className="flex h-32 w-32 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3 sm:h-52 sm:w-52 sm:p-4">
+            <div className="eg-q-imgwrap mt-4 flex justify-center">
+              <div className="eg-q-img flex h-32 w-32 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3 sm:h-52 sm:w-52 sm:p-4">
                 {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -492,7 +498,7 @@ export function PlayClient({ param }: PlayClientProps) {
             để bé bấm "Thử lại" trước; không đánh dấu đáp án đúng. */}
         <div
           ref={inputFocusRef}
-          className={`pb-4 transition-opacity ${
+          className={`eg-answers pb-4 transition-opacity ${
             retryPrompt ? "pointer-events-none opacity-50" : ""
           }`}
           aria-hidden={retryPrompt || undefined}
@@ -513,12 +519,12 @@ export function PlayClient({ param }: PlayClientProps) {
           sau khi nộp là khung phản hồi nằm ngay dưới đáp án (không che ô đúng). */}
       <div
         ref={feedbackRef}
-        className={`z-20 mt-2 w-full scroll-mb-4 ${
+        className={`eg-feedback z-20 mt-2 w-full scroll-mb-4 ${
           isSubmitted || retryPrompt ? "pb-6" : "sticky bottom-0"
         }`}
       >
         <div
-          className={`max-w-3xl border-2 px-4 pb-5 pt-4 sm:px-6 ${
+          className={`eg-feedback-box max-w-3xl border-2 px-4 pb-5 pt-4 sm:px-6 ${
             retryPrompt
               ? "rounded-[32px] border-garden-sun/60 bg-gradient-to-r from-garden-cream via-[#fffdf5] to-garden-cream shadow-soft"
               : !isSubmitted
@@ -529,15 +535,15 @@ export function PlayClient({ param }: PlayClientProps) {
           } ${isSubmitted || retryPrompt ? "mx-4 sm:mx-auto" : "mx-auto"}`}
         >
           {retryPrompt && (
-            <div className="mb-4 flex items-start gap-4" aria-live="polite">
+            <div className="eg-fb-row mb-4 flex items-start gap-4" aria-live="polite">
               <span
                 aria-hidden
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-garden-sun text-3xl shadow-md"
+                className="eg-fb-icon flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-garden-sun text-3xl shadow-md"
               >
                 🌱
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-2xl font-black text-garden-ink">Chưa đúng, bé thử lại nhé!</p>
+                <p className="eg-fb-title text-2xl font-black text-garden-ink">Chưa đúng, bé thử lại nhé!</p>
                 {encouragement && (
                   <p
                     className="mt-1 inline-block rounded-full border border-garden-sun bg-white/70 px-3 py-0.5 text-base font-extrabold text-garden-amber"
@@ -553,17 +559,17 @@ export function PlayClient({ param }: PlayClientProps) {
             </div>
           )}
           {isSubmitted && (
-            <div className="mb-4 flex items-start gap-4" aria-live="polite">
+            <div className="eg-fb-row mb-4 flex items-start gap-4" aria-live="polite">
               <span
                 aria-hidden
-                className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-3xl shadow-md ${
+                className={`eg-fb-icon flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-3xl shadow-md ${
                   correct ? "bg-garden-deep text-white" : "bg-garden-sun"
                 }`}
               >
                 {correct ? "✓" : "🌼"}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-2xl font-black text-garden-ink">
+                <p className="eg-fb-title text-2xl font-black text-garden-ink">
                   {correct ? "Tuyệt vời! 🌟" : "Cùng xem lại nhé"}
                 </p>
                 {!correct && encouragement && (
@@ -574,7 +580,7 @@ export function PlayClient({ param }: PlayClientProps) {
                     {encouragement}
                   </p>
                 )}
-                <p className="mt-1 text-lg font-semibold text-garden-ink">
+                <p className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink">
                   {current.explanationVi}
                 </p>
                 {replay && (

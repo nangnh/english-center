@@ -26,6 +26,7 @@
     "red": "/audio/b1f51a511f1da0cd.mp3",
     "orange": "/audio/1b4c9133da73a711.mp3",
     "pink": "/audio/a67a41c8bc79d5da.mp3",
+    "Who is this?": "/audio/b7f28b09afe41628.mp3",
     "mother": "/audio/cf0622ef2a661cd2.mp3",
     "father": "/audio/88a1881f0025cf71.mp3",
     "sister": "/audio/1980d3927f07fec9.mp3",
@@ -39,6 +40,7 @@
     "E": "/audio/a9f51566bd6705f7.mp3",
     "F": "/audio/f67ab10ad4e4c531.mp3",
     "G": "/audio/333e0a1e27815d0c.mp3",
+    "What number is this?": "/audio/dba7788047db39e2.mp3",
     "one": "/audio/7692c3ad3540bb80.mp3",
     "two": "/audio/3fc4ccfe745870e2.mp3",
     "three": "/audio/8b5b9db0c13db242.mp3",
@@ -177,6 +179,11 @@
       "voice": "en-US-AriaNeural",
       "rate": 85
     },
+    "b7f28b09afe41628": {
+      "text": "Who is this?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
     "cf0622ef2a661cd2": {
       "text": "mother",
       "voice": "en-US-AriaNeural",
@@ -239,6 +246,11 @@
     },
     "333e0a1e27815d0c": {
       "text": "G",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "dba7788047db39e2": {
+      "text": "What number is this?",
       "voice": "en-US-AriaNeural",
       "rate": 85
     },

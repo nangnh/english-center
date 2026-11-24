@@ -3354,8 +3354,12 @@
     "kind": "choice",
     "topic": "family",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “mẹ”?",
-    "questionEn": "Choose the word for \"mẹ\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-mother.svg",
+      "alt": "A woman with long brown hair"
+    },
     "options": [
       {
         "id": "o1",
@@ -3382,8 +3386,12 @@
     "kind": "choice",
     "topic": "family",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “bố”?",
-    "questionEn": "Choose the word for \"bố\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-father.svg",
+      "alt": "A man with short hair and glasses"
+    },
     "options": [
       {
         "id": "o1",
@@ -3410,8 +3418,12 @@
     "kind": "choice",
     "topic": "family",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “chị/em gái”?",
-    "questionEn": "Choose the word for \"chị/em gái\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-sister.svg",
+      "alt": "A girl with two buns and pink bows"
+    },
     "options": [
       {
         "id": "o1",
@@ -3438,8 +3450,12 @@
     "kind": "choice",
     "topic": "family",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “anh/em trai”?",
-    "questionEn": "Choose the word for \"anh/em trai\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-brother.svg",
+      "alt": "A boy with short spiky hair"
+    },
     "options": [
       {
         "id": "o1",
@@ -3466,8 +3482,12 @@
     "kind": "choice",
     "topic": "family",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “em bé”?",
-    "questionEn": "Choose the word for \"em bé\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-baby.svg",
+      "alt": "A little child with a pacifier"
+    },
     "options": [
       {
         "id": "o1",
@@ -3494,8 +3514,12 @@
     "kind": "choice",
     "topic": "family",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “bà”?",
-    "questionEn": "Choose the word for \"bà\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-grandmother.svg",
+      "alt": "An older woman with gray hair and glasses"
+    },
     "options": [
       {
         "id": "o1",
@@ -3522,8 +3546,12 @@
     "kind": "fill",
     "topic": "family",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “mẹ”.",
-    "questionEn": "mẹ → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-mother.svg",
+      "alt": "A woman with long brown hair"
+    },
     "acceptedAnswers": [
       "mother"
     ],
@@ -3534,8 +3562,12 @@
     "kind": "fill",
     "topic": "family",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “bố”.",
-    "questionEn": "bố → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-father.svg",
+      "alt": "A man with short hair and glasses"
+    },
     "acceptedAnswers": [
       "father"
     ],
@@ -3546,8 +3578,12 @@
     "kind": "fill",
     "topic": "family",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “chị/em gái”.",
-    "questionEn": "chị/em gái → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-sister.svg",
+      "alt": "A girl with two buns and pink bows"
+    },
     "acceptedAnswers": [
       "sister"
     ],
@@ -3558,8 +3594,12 @@
     "kind": "fill",
     "topic": "family",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “anh/em trai”.",
-    "questionEn": "anh/em trai → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-brother.svg",
+      "alt": "A boy with short spiky hair"
+    },
     "acceptedAnswers": [
       "brother"
     ],
@@ -3570,8 +3610,12 @@
     "kind": "fill",
     "topic": "family",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “em bé”.",
-    "questionEn": "em bé → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-baby.svg",
+      "alt": "A little child with a pacifier"
+    },
     "acceptedAnswers": [
       "baby"
     ],
@@ -3582,8 +3626,12 @@
     "kind": "fill",
     "topic": "family",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “bà”.",
-    "questionEn": "bà → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-grandmother.svg",
+      "alt": "An older woman with gray hair and glasses"
+    },
     "acceptedAnswers": [
       "grandmother"
     ],
@@ -4647,8 +4695,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 1”?",
-    "questionEn": "Choose the word for \"số 1\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-1.svg",
+      "alt": "The number 1"
+    },
     "options": [
       {
         "id": "o1",
@@ -4675,8 +4727,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 1,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 2”?",
-    "questionEn": "Choose the word for \"số 2\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-2.svg",
+      "alt": "The number 2"
+    },
     "options": [
       {
         "id": "o1",
@@ -4703,8 +4759,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 3”?",
-    "questionEn": "Choose the word for \"số 3\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-3.svg",
+      "alt": "The number 3"
+    },
     "options": [
       {
         "id": "o1",
@@ -4731,8 +4791,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 2,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 4”?",
-    "questionEn": "Choose the word for \"số 4\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-4.svg",
+      "alt": "The number 4"
+    },
     "options": [
       {
         "id": "o1",
@@ -4759,8 +4823,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 5”?",
-    "questionEn": "Choose the word for \"số 5\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-5.svg",
+      "alt": "The number 5"
+    },
     "options": [
       {
         "id": "o1",
@@ -4787,8 +4855,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 10”?",
-    "questionEn": "Choose the word for \"số 10\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-10.svg",
+      "alt": "The number 10"
+    },
     "options": [
       {
         "id": "o1",
@@ -4815,8 +4887,12 @@
     "kind": "choice",
     "topic": "numbers",
     "difficulty": 3,
-    "promptVi": "Từ tiếng Anh nào có nghĩa là “số 20”?",
-    "questionEn": "Choose the word for \"số 20\".",
+    "promptVi": "Nhìn tranh, chọn từ tiếng Anh đúng.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-20.svg",
+      "alt": "The number 20"
+    },
     "options": [
       {
         "id": "o1",
@@ -4843,8 +4919,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 1”.",
-    "questionEn": "số 1 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-1.svg",
+      "alt": "The number 1"
+    },
     "acceptedAnswers": [
       "one"
     ],
@@ -4855,8 +4935,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 1,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 2”.",
-    "questionEn": "số 2 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-2.svg",
+      "alt": "The number 2"
+    },
     "acceptedAnswers": [
       "two"
     ],
@@ -4867,8 +4951,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 3”.",
-    "questionEn": "số 3 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-3.svg",
+      "alt": "The number 3"
+    },
     "acceptedAnswers": [
       "three"
     ],
@@ -4879,8 +4967,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 2,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 4”.",
-    "questionEn": "số 4 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-4.svg",
+      "alt": "The number 4"
+    },
     "acceptedAnswers": [
       "four"
     ],
@@ -4891,8 +4983,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 5”.",
-    "questionEn": "số 5 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-5.svg",
+      "alt": "The number 5"
+    },
     "acceptedAnswers": [
       "five"
     ],
@@ -4903,8 +4999,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 10”.",
-    "questionEn": "số 10 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-10.svg",
+      "alt": "The number 10"
+    },
     "acceptedAnswers": [
       "ten"
     ],
@@ -4915,8 +5015,12 @@
     "kind": "fill",
     "topic": "numbers",
     "difficulty": 3,
-    "promptVi": "Điền từ tiếng Anh nghĩa là “số 20”.",
-    "questionEn": "số 20 → ___",
+    "promptVi": "Điền từ tiếng Anh thích hợp với tranh.",
+    "questionEn": "What number is this?",
+    "promptImage": {
+      "asset": "/illustrations/number-20.svg",
+      "alt": "The number 20"
+    },
     "acceptedAnswers": [
       "twenty"
     ],

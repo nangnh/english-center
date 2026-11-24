@@ -31,7 +31,7 @@ const TONE_CLASS: Record<OptionTone, string> = {
 /** Ô đáp án dạng chữ (choice / listening). */
 export function textTileClass(tone: OptionTone): string {
   return (
-    "relative w-full min-h-[64px] rounded-3xl border-[3px] px-5 py-4 pl-12 " +
+    "eg-tile relative w-full min-h-[64px] rounded-3xl border-[3px] px-5 py-4 pl-12 " +
     "text-left text-xl font-extrabold text-garden-ink transition-colors " +
     "disabled:cursor-default " +
     TONE_CLASS[tone]
