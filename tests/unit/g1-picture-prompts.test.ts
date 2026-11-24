@@ -5,10 +5,12 @@ import { join } from "node:path";
 import { QUESTIONS } from "@/data";
 
 const ROOT = process.cwd();
+// Commit ngay trước G1. So với HEAD sẽ vô nghĩa sau khi G1 được commit/merge (HEAD đã chứa dữ liệu mới).
+const BASE = "f2c1782b13cc57e1b664161f03513e4a16af639d";
 
 function gitShow(path: string): string | null {
   try {
-    return execFileSync("git", ["show", `HEAD:${path}`], {
+    return execFileSync("git", ["show", `${BASE}:${path}`], {
       cwd: ROOT,
       encoding: "utf8",
       maxBuffer: 20 * 1024 * 1024,
@@ -33,7 +35,8 @@ interface Target {
   topic: "family" | "numbers";
   word: string;
   file: string;
-  altHas: string;
+  /** numbers: alt phải chứa chữ số. family: không dùng (alt không được nêu đáp án). */
+  altHas?: string;
   digit?: string;
 }
 
@@ -50,8 +53,8 @@ const NUMS: [string, string][] = [
 
 const TARGETS: Target[] = [];
 FAMILY.forEach((w, i) => {
-  TARGETS.push({ id: `c-${154 + i}`, kind: "choice", topic: "family", word: w, file: `family-${w}.svg`, altHas: w });
-  TARGETS.push({ id: `f-${160 + i}`, kind: "fill", topic: "family", word: w, file: `family-${w}.svg`, altHas: w });
+  TARGETS.push({ id: `c-${154 + i}`, kind: "choice", topic: "family", word: w, file: `family-${w}.svg` });
+  TARGETS.push({ id: `f-${160 + i}`, kind: "fill", topic: "family", word: w, file: `family-${w}.svg` });
 });
 NUMS.forEach(([w, d], i) => {
   TARGETS.push({ id: `c-${214 + i}`, kind: "choice", topic: "numbers", word: w, file: `number-${d}.svg`, altHas: d, digit: d });
@@ -89,7 +92,14 @@ describe("REQ: 26 câu có tranh đề (promptImage)", () => {
       expect(img!.alt.trim().length).toBeGreaterThan(0);
       // eslint-disable-next-line no-control-regex
       expect(/^[\x20-\x7e]+$/.test(img!.alt), `alt không phải ASCII: ${img!.alt}`).toBe(true);
-      expect(img!.alt.toLowerCase()).toContain(t.altHas);
+      if (t.altHas) expect(img!.alt.toLowerCase()).toContain(t.altHas);
+      if (t.topic === "family") {
+        // CR-1: alt mô tả hình, không đọc ra đáp án cho trình đọc màn hình.
+        const words = img!.alt.toLowerCase().split(/[^a-z]+/);
+        for (const w of [...FAMILY, "mom", "dad", "grandma"]) {
+          expect(words, `${t.id}: alt "${img!.alt}" lộ đáp án "${w}"`).not.toContain(w);
+        }
+      }
     });
   }
 });

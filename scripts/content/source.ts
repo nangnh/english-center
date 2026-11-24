@@ -46,12 +46,12 @@ export const WORDS: Record<string, WordItem[]> = {
     { en: "pink", vi: "màu hồng", asset: "/illustrations/colour-pink.svg", alt: "Hình tròn màu hồng" },
   ],
   family: [
-    { en: "mother", vi: "mẹ", promptAsset: "/illustrations/family-mother.svg", promptAlt: "A smiling mother" },
-    { en: "father", vi: "bố", promptAsset: "/illustrations/family-father.svg", promptAlt: "A smiling father" },
-    { en: "sister", vi: "chị/em gái", promptAsset: "/illustrations/family-sister.svg", promptAlt: "A smiling sister" },
-    { en: "brother", vi: "anh/em trai", promptAsset: "/illustrations/family-brother.svg", promptAlt: "A smiling brother" },
-    { en: "baby", vi: "em bé", promptAsset: "/illustrations/family-baby.svg", promptAlt: "A smiling baby" },
-    { en: "grandmother", vi: "bà", promptAsset: "/illustrations/family-grandmother.svg", promptAlt: "A smiling grandmother" },
+    { en: "mother", vi: "mẹ", promptAsset: "/illustrations/family-mother.svg", promptAlt: "A woman with long brown hair" },
+    { en: "father", vi: "bố", promptAsset: "/illustrations/family-father.svg", promptAlt: "A man with short hair and glasses" },
+    { en: "sister", vi: "chị/em gái", promptAsset: "/illustrations/family-sister.svg", promptAlt: "A girl with two buns and pink bows" },
+    { en: "brother", vi: "anh/em trai", promptAsset: "/illustrations/family-brother.svg", promptAlt: "A boy with short spiky hair" },
+    { en: "baby", vi: "em bé", promptAsset: "/illustrations/family-baby.svg", promptAlt: "A little child with a pacifier" },
+    { en: "grandmother", vi: "bà", promptAsset: "/illustrations/family-grandmother.svg", promptAlt: "An older woman with gray hair and glasses" },
   ],
   alphabet: [
     { en: "A", vi: "chữ A" },

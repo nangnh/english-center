@@ -450,7 +450,11 @@ export function PlayClient({ param }: PlayClientProps) {
               </span>
               <h1
                 id="q-prompt"
-                className="eg-q-title mt-3 text-2xl font-black leading-snug text-garden-ink sm:text-3xl"
+                className={`eg-q-title mt-3 leading-snug text-garden-ink ${
+                  promptImage
+                    ? "eg-q-title--pic text-xl font-extrabold sm:text-2xl"
+                    : "text-2xl font-black sm:text-3xl"
+                }`}
               >
                 {current.promptVi}
               </h1>
@@ -458,8 +462,10 @@ export function PlayClient({ param }: PlayClientProps) {
                 current.kind === "picture-choice" ||
                 (current.kind === "fill" && current.promptImage)) && (
                 <p
-                  className={`eg-q-en mt-2 font-bold ${
-                    promptImage ? "text-2xl text-garden-ink" : "text-lg text-garden-soil"
+                  className={`eg-q-en mt-2 ${
+                    promptImage
+                      ? "eg-q-en--pic text-3xl font-black text-garden-deep sm:text-4xl"
+                      : "text-lg font-bold text-garden-soil"
                   }`}
                 >
                   {current.questionEn}

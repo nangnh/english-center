@@ -77,6 +77,14 @@ body {
     margin-top: 2px;
     font-size: 1.25rem;
   }
+  /* DA-1: câu có tranh, câu hỏi tiếng Anh là dòng nổi bật nhất (phương án A). */
+  .eg-play .eg-q-title--pic {
+    font-size: 1.15rem;
+  }
+  .eg-play .eg-q-en--pic {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
   .eg-play .eg-q-imgwrap {
     margin-top: 8px;
   }

@@ -3358,7 +3358,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-mother.svg",
-      "alt": "A smiling mother"
+      "alt": "A woman with long brown hair"
     },
     "options": [
       {
@@ -3390,7 +3390,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-father.svg",
-      "alt": "A smiling father"
+      "alt": "A man with short hair and glasses"
     },
     "options": [
       {
@@ -3422,7 +3422,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-sister.svg",
-      "alt": "A smiling sister"
+      "alt": "A girl with two buns and pink bows"
     },
     "options": [
       {
@@ -3454,7 +3454,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-brother.svg",
-      "alt": "A smiling brother"
+      "alt": "A boy with short spiky hair"
     },
     "options": [
       {
@@ -3486,7 +3486,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-baby.svg",
-      "alt": "A smiling baby"
+      "alt": "A little child with a pacifier"
     },
     "options": [
       {
@@ -3518,7 +3518,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-grandmother.svg",
-      "alt": "A smiling grandmother"
+      "alt": "An older woman with gray hair and glasses"
     },
     "options": [
       {
@@ -3550,7 +3550,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-mother.svg",
-      "alt": "A smiling mother"
+      "alt": "A woman with long brown hair"
     },
     "acceptedAnswers": [
       "mother"
@@ -3566,7 +3566,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-father.svg",
-      "alt": "A smiling father"
+      "alt": "A man with short hair and glasses"
     },
     "acceptedAnswers": [
       "father"
@@ -3582,7 +3582,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-sister.svg",
-      "alt": "A smiling sister"
+      "alt": "A girl with two buns and pink bows"
     },
     "acceptedAnswers": [
       "sister"
@@ -3598,7 +3598,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-brother.svg",
-      "alt": "A smiling brother"
+      "alt": "A boy with short spiky hair"
     },
     "acceptedAnswers": [
       "brother"
@@ -3614,7 +3614,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-baby.svg",
-      "alt": "A smiling baby"
+      "alt": "A little child with a pacifier"
     },
     "acceptedAnswers": [
       "baby"
@@ -3630,7 +3630,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-grandmother.svg",
-      "alt": "A smiling grandmother"
+      "alt": "An older woman with gray hair and glasses"
     },
     "acceptedAnswers": [
       "grandmother"
