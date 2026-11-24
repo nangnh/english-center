@@ -137,7 +137,7 @@ A run becomes `BLOCKED` (state.json has `blockedReason`) when:
 | File changed outside the plan's allowlist, or a forbidden path (`.env`, `.github/workflows/`, `next.config.mjs`) | none |
 | Same gate failure repeats | 3 |
 | Remediation rounds used up | 3 |
-| One automatic stage takes too long | 30 min |
+| A stage the orchestrator runs itself (PREPARING, IMPLEMENTATION_CHECK, TESTING, TRIAGE) takes too long. Stages that wait for an agent or for you are not timed; they are limited by agent calls and repeated errors | 30 min |
 | Agent calls (`next`) in one run | 40 |
 | Baseline gates already red before any change | none |
 | UI files changed although `has_ui` is false | none |

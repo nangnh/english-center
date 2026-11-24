@@ -370,12 +370,34 @@ describe("engine: scope, nội dung, ngân sách", () => {
     expect(types).toContain("budget");
   });
 
-  it("stage tự động quá thời gian thì BLOCKED và ghi timeout", () => {
+  it("stage orchestrator tự chạy quá thời gian thì BLOCKED và ghi timeout", () => {
     adv();
-    expect(state()).toBe("ANALYZING");
+    write("requirements.json", REQS);
+    adv();
+    write("plan.json", plan(["src/feature.ts"]));
+    adv();
+    expect(decide(1, "approve").ok).toBe(true);
+    sim.clean = false; // PREPARING đứng chờ cây git sạch
+    expect(adv().state).toBe("PREPARING");
     sim.now = T0 + 31 * 60_000;
     expect(adv().state).toBe("BLOCKED");
     expect(readAudit(ctx.root, RUN).some((e) => e.type === "timeout")).toBe(true);
+  });
+  it("stage chờ agent hoặc người không bị tính giờ", () => {
+    adv();
+    expect(state()).toBe("ANALYZING");
+    sim.now = T0 + 5 * 60 * 60_000;
+    expect(adv().state).toBe("ANALYZING");
+    toImplementing(["src/feature.ts"]);
+    sim.now += 5 * 60 * 60_000;
+    expect(adv().state).toBe("IMPLEMENTING");
+    sim.changed = ["src/feature.ts"];
+    adv();
+    review("code-reviewer", [finding("CR-1", "P1")]);
+    expect(adv().state).toBe("REMEDIATING");
+    sim.now += 5 * 60 * 60_000;
+    expect(adv().state).toBe("REMEDIATING");
+    expect(readAudit(ctx.root, RUN).some((e) => e.type === "timeout")).toBe(false);
   });
 
   it("vượt số lượt gọi agent thì BLOCKED; status không tính lượt", () => {

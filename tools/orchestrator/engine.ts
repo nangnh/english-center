@@ -108,10 +108,13 @@ type Outcome = { moved: boolean; waitingFor?: string };
 const wait = (waitingFor: string): Outcome => ({ moved: false, waitingFor });
 const moved: Outcome = { moved: true };
 
-const AUTOMATIC: State[] = [
-  "CREATED", "ANALYZING", "DESIGNING", "PLANNING", "PREPARING", "IMPLEMENTING",
-  "IMPLEMENTATION_CHECK", "TESTING", "REVIEWING", "TRIAGE", "REMEDIATING", "RELEASING",
-];
+/**
+ * Stage có giới hạn thời gian: chỉ các bước orchestrator tự chạy (gate, worktree, triage).
+ * Stage chờ agent (ANALYZING, DESIGNING, PLANNING, IMPLEMENTING, REVIEWING, REMEDIATING,
+ * RELEASING) không tính giờ, vì thời gian đó gồm cả lúc agent làm việc và lúc chờ người trả lời;
+ * chúng đã bị giới hạn bởi số lượt gọi agent và số lần lặp lỗi.
+ */
+const TIMED_STAGES: State[] = ["CREATED", "PREPARING", "IMPLEMENTATION_CHECK", "TESTING", "TRIAGE"];
 
 // ---------- tiện ích ----------
 
@@ -766,7 +769,7 @@ export function advance(ctx: Ctx, runId: string): AdvanceResult {
   for (let i = 0; i < 40; i++) {
     let run = loadRun(ctx.root, runId);
     if (TERMINAL_STATES.includes(run.state)) break;
-    if (AUTOMATIC.includes(run.state) && stageTimedOut(run, ctx.ports.now(), ctx.budgets)) {
+    if (TIMED_STAGES.includes(run.state) && stageTimedOut(run, ctx.ports.now(), ctx.budgets)) {
       const reason = `stage ${run.state} quá ${ctx.budgets.max_stage_minutes} phút`;
       audit(ctx, runId, "timeout", reason);
       block(ctx, runId, reason);
