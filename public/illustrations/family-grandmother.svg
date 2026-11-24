@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">grandmother</title>
+  <desc id="d">A smiling grandmother with gray hair in a bun, round glasses and a shawl.</desc>
+  <circle cx="60" cy="22" r="13" fill="#c9ced3"/>
+  <path d="M14 120 q2-30 46-30 q44 0 46 30z" fill="#b48ad6"/>
+  <path d="M30 104 q30 10 60 0 l4 16 h-68z" fill="#d9c2ee"/>
+  <rect x="52" y="76" width="16" height="16" rx="6" fill="#efcfa8"/>
+  <circle cx="60" cy="52" r="24" fill="#efcfa8"/>
+  <path d="M36 52 q0-28 24-28 q24 0 24 28 q-8-14-24-14 q-16 0-24 14z" fill="#c9ced3"/>
+  <circle cx="51" cy="56" r="7.5" fill="none" stroke="#7a5a3a" stroke-width="2.5"/>
+  <circle cx="69" cy="56" r="7.5" fill="none" stroke="#7a5a3a" stroke-width="2.5"/>
+  <line x1="58" y1="56" x2="62" y2="56" stroke="#7a5a3a" stroke-width="2.5"/>
+  <circle cx="51" cy="56" r="2.6" fill="#1f3a2b"/>
+  <circle cx="69" cy="56" r="2.6" fill="#1f3a2b"/>
+  <path d="M38 62 q2 3 4 0 M82 62 q-2 3-4 0" fill="none" stroke="#c49a74" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="45" cy="66" r="3.5" fill="#f6a5a5" opacity="0.7"/>
+  <circle cx="75" cy="66" r="3.5" fill="#f6a5a5" opacity="0.7"/>
+  <path d="M52 68 q8 7 16 0" fill="none" stroke="#1f3a2b" stroke-width="3" stroke-linecap="round"/>
+</svg>

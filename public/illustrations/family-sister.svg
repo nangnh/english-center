@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">sister</title>
+  <desc id="d">A smiling little sister with two pigtails and pink bows.</desc>
+  <circle cx="26" cy="64" r="12" fill="#a0522d"/>
+  <circle cx="94" cy="64" r="12" fill="#a0522d"/>
+  <path d="M26 120 q2-24 34-24 q32 0 34 24z" fill="#ffd966"/>
+  <rect x="52" y="82" width="16" height="14" rx="6" fill="#f9d5b0"/>
+  <circle cx="60" cy="60" r="22" fill="#f9d5b0"/>
+  <path d="M38 58 q2-24 22-24 q20 0 22 24 q-12-4-22-14 q-10 10-22 14z" fill="#a0522d"/>
+  <path d="M30 46 l-8-6 v14z M30 46 l8-6 v14z" fill="#f08fa8"/>
+  <path d="M90 46 l-8-6 v14z M90 46 l8-6 v14z" fill="#f08fa8"/>
+  <circle cx="30" cy="46" r="3" fill="#d6567a"/>
+  <circle cx="90" cy="46" r="3" fill="#d6567a"/>
+  <circle cx="51" cy="62" r="3.5" fill="#1f3a2b"/>
+  <circle cx="69" cy="62" r="3.5" fill="#1f3a2b"/>
+  <circle cx="45" cy="69" r="3.5" fill="#f6a5a5" opacity="0.7"/>
+  <circle cx="75" cy="69" r="3.5" fill="#f6a5a5" opacity="0.7"/>
+  <path d="M53 71 q7 7 14 0" fill="none" stroke="#1f3a2b" stroke-width="3" stroke-linecap="round"/>
+</svg>

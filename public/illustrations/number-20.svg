@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">20</title>
+  <desc id="d">The number 20.</desc>
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#fff6dc"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#2f8f4e" stroke-width="20"><path d="M16 46 C16 22 58 22 58 46 C58 62 38 70 16 92 H62"/><path d="M90 28 C72 28 70 44 70 60 C70 76 72 92 90 92 C108 92 110 76 110 60 C110 44 108 28 90 28 Z"/></g>
+    <g stroke="#57c977" stroke-width="10"><path d="M16 46 C16 22 58 22 58 46 C58 62 38 70 16 92 H62"/><path d="M90 28 C72 28 70 44 70 60 C70 76 72 92 90 92 C108 92 110 76 110 60 C110 44 108 28 90 28 Z"/></g>
+  </g>
+</svg>

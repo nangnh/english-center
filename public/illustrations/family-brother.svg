@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">brother</title>
+  <desc id="d">A smiling little brother with short spiky hair and a green T-shirt.</desc>
+  <path d="M22 120 q2-24 38-24 q36 0 38 24z" fill="#7bc47f"/>
+  <path d="M50 96 q10 8 20 0" fill="none" stroke="#4c9a56" stroke-width="3"/>
+  <rect x="52" y="82" width="16" height="14" rx="6" fill="#e9c196"/>
+  <circle cx="60" cy="60" r="22" fill="#e9c196"/>
+  <path d="M38 58 l-2-10 l8 2 l2-10 l8 6 l4-10 l6 10 l8-6 l2 10 l8-2 l-2 10 q-8-10-22-10 q-14 0-20 10z" fill="#5a3a22"/>
+  <circle cx="51" cy="62" r="3.5" fill="#1f3a2b"/>
+  <circle cx="69" cy="62" r="3.5" fill="#1f3a2b"/>
+  <circle cx="45" cy="69" r="3.5" fill="#f6a5a5" opacity="0.7"/>
+  <circle cx="75" cy="69" r="3.5" fill="#f6a5a5" opacity="0.7"/>
+  <path d="M52 70 q8 8 16 0z" fill="#fff" stroke="#1f3a2b" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

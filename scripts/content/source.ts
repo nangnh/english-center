@@ -6,6 +6,10 @@ export interface WordItem {
   vi: string;
   asset?: string; // SVG trong /illustrations (nếu có)
   alt?: string; // mô tả truy cập cho tranh
+  // Tranh làm đề bài (promptImage) mà KHÔNG kích hoạt câu picture-choice.
+  // Khác với `asset`: không sinh thêm câu, không đổi id/đáp án/giải thích.
+  promptAsset?: string;
+  promptAlt?: string;
 }
 
 // Từ vựng theo chủ đề.
@@ -42,12 +46,12 @@ export const WORDS: Record<string, WordItem[]> = {
     { en: "pink", vi: "màu hồng", asset: "/illustrations/colour-pink.svg", alt: "Hình tròn màu hồng" },
   ],
   family: [
-    { en: "mother", vi: "mẹ" },
-    { en: "father", vi: "bố" },
-    { en: "sister", vi: "chị/em gái" },
-    { en: "brother", vi: "anh/em trai" },
-    { en: "baby", vi: "em bé" },
-    { en: "grandmother", vi: "bà" },
+    { en: "mother", vi: "mẹ", promptAsset: "/illustrations/family-mother.svg", promptAlt: "A smiling mother" },
+    { en: "father", vi: "bố", promptAsset: "/illustrations/family-father.svg", promptAlt: "A smiling father" },
+    { en: "sister", vi: "chị/em gái", promptAsset: "/illustrations/family-sister.svg", promptAlt: "A smiling sister" },
+    { en: "brother", vi: "anh/em trai", promptAsset: "/illustrations/family-brother.svg", promptAlt: "A smiling brother" },
+    { en: "baby", vi: "em bé", promptAsset: "/illustrations/family-baby.svg", promptAlt: "A smiling baby" },
+    { en: "grandmother", vi: "bà", promptAsset: "/illustrations/family-grandmother.svg", promptAlt: "A smiling grandmother" },
   ],
   alphabet: [
     { en: "A", vi: "chữ A" },
@@ -59,12 +63,12 @@ export const WORDS: Record<string, WordItem[]> = {
     { en: "G", vi: "chữ G" },
   ],
   numbers: [
-    { en: "one", vi: "số 1" },
-    { en: "two", vi: "số 2" },
-    { en: "three", vi: "số 3" },
-    { en: "four", vi: "số 4" },
-    { en: "five", vi: "số 5" },
-    { en: "ten", vi: "số 10" },
-    { en: "twenty", vi: "số 20" },
+    { en: "one", vi: "số 1", promptAsset: "/illustrations/number-1.svg", promptAlt: "The number 1" },
+    { en: "two", vi: "số 2", promptAsset: "/illustrations/number-2.svg", promptAlt: "The number 2" },
+    { en: "three", vi: "số 3", promptAsset: "/illustrations/number-3.svg", promptAlt: "The number 3" },
+    { en: "four", vi: "số 4", promptAsset: "/illustrations/number-4.svg", promptAlt: "The number 4" },
+    { en: "five", vi: "số 5", promptAsset: "/illustrations/number-5.svg", promptAlt: "The number 5" },
+    { en: "ten", vi: "số 10", promptAsset: "/illustrations/number-10.svg", promptAlt: "The number 10" },
+    { en: "twenty", vi: "số 20", promptAsset: "/illustrations/number-20.svg", promptAlt: "The number 20" },
   ],
 };
