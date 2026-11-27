@@ -20,3 +20,6 @@ Tự sáng tác toàn bộ câu hỏi, tranh SVG và giao diện. Không sao ch�
 - https://ioe.vn/huong-dan/faqdetails/127 : kết quả tìm kiếm công khai mô tả 4 bài chính + luyện nói tự chọn, đạt 75% mỗi bài, làm lại và lưu kết quả tốt nhất/bảng xếp hạng tuần; tải trực tiếp trả 404 nên đây chỉ là thông tin từ chỉ mục tìm kiếm.
 - https://vus.edu.vn/blog-vus/ioe-lop-2 : kết quả tìm kiếm mô tả dạng bài và chủ đề lớp 2; nguồn thứ cấp, không dùng để khẳng định quy chế thi.
 Thông số MVP là quyết định thiết kế riêng, KHÔNG phải cấu trúc hoặc quy định IOE chính thức.
+
+## Ngoại lệ thu thập tham khảo (27/11/2026)
+Nguyên tắc "tự sáng tác" giữ nguyên cho câu hỏi, tranh SVG và giao diện: dữ liệu thu thập chỉ để tham khảo/đối chiếu, mọi câu và hình vẫn viết lại, vẽ lại. Điều kiện chi tiết ở `tech.md`.

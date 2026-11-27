@@ -39,3 +39,11 @@ Mục tiêu là trẻ tiếp cận tiếng Anh trực tiếp, không dịch qua 
 
 ## Khi nào phải chạy review
 Trước khi coi là hoàn tất bất kỳ thay đổi nào tới `src/data/questions.json`, `src/data/rounds.json`, `src/data/lessons.json`, `src/data/lesson-questions.json`, `src/data/lesson-rounds.json`, hình minh họa trong `public/illustrations/`, hoặc văn bản học hiển thị, hãy chạy quy trình review nội dung (skill `content-review`) và báo cáo kết quả. Không khẳng định "nội dung đã đúng" nếu chưa kiểm được từng tiêu chí.
+
+## Kiểm duyệt nội dung thu thập (27/11/2026)
+Nội dung có nguồn từ web chỉ thành "đề xuất" và phải qua đủ các lớp theo thứ tự, trước khi vào `src/data`:
+1. Bộ lọc tự động: từ nằm trong tầm lớp 2; chặn từ nhạy cảm (bạo lực, tình dục, rượu bia, thuốc, chính trị, tôn giáo, thương hiệu), áp dụng cả cho từ nhiễu.
+2. Skill `content-review`: chuẩn Mỹ, một đáp án đúng, nhiễu cùng nhóm, English-first.
+3. Reviewer độc lập (`content-reviewer`, phiên mới).
+4. Người dùng duyệt từng đợt ở cổng nội dung. Không mở rộng chủ đề ngoài phạm vi đã chốt; nguồn web chỉ bổ sung hoặc đối chiếu.
+Mỗi mục nội dung phải truy ngược được tới nguồn trong `sources.md`.
