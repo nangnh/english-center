@@ -33,6 +33,22 @@ A broken build never reaches production. To enable, add two repo secrets
 > Use **one** path, not both, to avoid double deploys. If you use Actions, leave the
 > dashboard project's Git auto-build **off**.
 
+#### Deploy flag `[deploy]` (Option B only)
+Push code without shipping it: every push to `main` runs the gates and the build, but
+production is deployed **only when the head commit message contains `[deploy]`**.
+```bash
+git commit -m "feat: thêm tranh"            # push → gates only, no deploy
+git commit -m "feat: thêm tranh [deploy]"   # push → gates + deploy
+git commit --allow-empty -m "release [deploy]" && git push origin main   # ship current main
+```
+- Only the **head** commit of a push is checked. For a merge, put `[deploy]` in the merge
+  commit message (`git merge --no-ff -m "Merge ... [deploy]" <branch>`).
+- Manual run (Actions tab → Run workflow) has a **deploy** checkbox, on by default.
+- Pull requests always get a preview deploy (no effect on production).
+- The job summary says "Deploy: yes" or "Deploy: skipped".
+- Option A (dashboard Git integration) ignores this flag: if it is on, every push to
+  `main` still deploys.
+
 ### Local preview of the production build
 ```bash
 npm run build
@@ -60,7 +76,7 @@ Apex/root domains (`example.com`) work when the zone is on Cloudflare (CNAME fla
 ## 3. Version & deploy management
 
 Every deploy is **immutable** and tied to a **Git commit SHA**:
-- Each commit to `main` = one production deployment.
+- Each push to `main` whose head commit has `[deploy]` = one production deployment.
 - Each PR/branch = an isolated **preview deployment** at a unique
   `<hash>.english-for-tom.pages.dev` URL. Safe to share for review, no effect on production.
 
@@ -105,9 +121,10 @@ Pages project → **Deployments** → find the last known-good deployment →
 **⋯ menu** → **Rollback to this deployment**. Production points at it immediately.
 
 ### Git-based (keeps history honest)
-Revert the bad commit and let CI redeploy:
+Revert the bad commit and let CI redeploy (add `[deploy]` to the revert message):
 ```bash
-git revert <bad-sha>
+git revert <bad-sha>              # thêm -m 1 nếu <bad-sha> là commit merge
+git commit --amend -m "$(git log -1 --format=%B) [deploy]"
 git push origin main
 ```
 

@@ -1,7 +1,13 @@
 name: Deploy to Cloudflare Pages
 
-# Version-controlled deploys: every push to main ships a new immutable version.
-# Each deploy is tied to the commit SHA, so rollback = redeploy an older SHA.
+# Version-controlled deploys tied to the commit SHA, so rollback = redeploy an older SHA.
+#
+# Deploy flag (opt-in): every push to main runs the quality gates and the build,
+# but production is deployed ONLY when the head commit message contains "[deploy]".
+#   git commit -m "feat: ... [deploy]"           -> gates + deploy
+#   git commit -m "feat: ..."                    -> gates only, no deploy
+#   git commit --allow-empty -m "release [deploy]" -> deploy the current main
+# Manual runs (Actions tab) have a "deploy" checkbox, default on, for rollback.
 on:
   push:
     branches: [main]
@@ -10,6 +16,11 @@ on:
     branches: [main]
   # Allow manual re-deploy of any ref from the Actions tab (used for rollback).
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy after the quality gates pass"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -48,7 +59,30 @@ jobs:
       - name: Build static export
         run: npm run build
 
+      # PR previews always deploy (no effect on production). Pushes to main deploy
+      # only with "[deploy]" in the head commit message; manual runs follow the input.
+      - name: Decide deploy
+        id: flag
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_MSG: ${{ github.event.head_commit.message }}
+          INPUT_DEPLOY: ${{ inputs.deploy }}
+        run: |
+          deploy=false
+          case "$EVENT" in
+            pull_request) deploy=true ;;
+            push) case "$HEAD_MSG" in *"[deploy]"*) deploy=true ;; esac ;;
+            workflow_dispatch) [ "$INPUT_DEPLOY" = "true" ] && deploy=true ;;
+          esac
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+          if [ "$deploy" = "true" ]; then
+            echo "Deploy: yes ($EVENT)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Deploy: skipped. Quality gates and build passed; add [deploy] to the head commit message (or run manually) to ship." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Deploy to Cloudflare Pages
+        if: steps.flag.outputs.deploy == 'true'
         uses: cloudflare/wrangler-action@v3
         env:
           # wrangler reads these directly; redundant with the inputs below but
