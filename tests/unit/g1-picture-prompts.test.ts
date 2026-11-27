@@ -128,10 +128,20 @@ describe.skipIf(!gitOk)("so sánh với HEAD", () => {
   });
 
   it("alphabet (14 id) và mọi câu ngoài 26 id không đổi so với HEAD", () => {
+    // Đổi alt đã được người dùng duyệt (commit dfd5ce1: thay hình bằng Noto Emoji).
+    // Chỉ đúng các chuỗi alt này được phép khác BASE; mọi thay đổi khác vẫn bị bắt.
+    const APPROVED_ALT: Record<string, string> = {
+      "Con vịt màu vàng": "Con vịt đầu xanh",
+      "Con cá màu cam": "Con cá màu xanh",
+      "Một hộp sữa": "Một cốc sữa",
+      "Một cây thước kẻ vàng": "Một cây thước kẻ",
+    };
+    const withApprovedAlt = (q: Q): string =>
+      JSON.stringify(q, (k, v) => (k === "alt" && typeof v === "string" ? (APPROVED_ALT[v] ?? v) : v));
     const changed: string[] = [];
     for (const h of HEAD) {
       if (TARGET_IDS.has(h.id)) continue;
-      if (JSON.stringify(nowById.get(h.id)) !== JSON.stringify(h)) changed.push(h.id);
+      if (JSON.stringify(nowById.get(h.id)) !== withApprovedAlt(h)) changed.push(h.id);
     }
     expect(changed).toEqual([]);
     for (const id of ALPHABET_IDS) {
