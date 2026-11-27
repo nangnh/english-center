@@ -104,7 +104,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/fish.svg",
-      "alt": "Con cá màu cam"
+      "alt": "Con cá màu xanh"
     },
     "options": [
       {
@@ -136,7 +136,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/duck.svg",
-      "alt": "Con vịt màu vàng"
+      "alt": "Con vịt đầu xanh"
     },
     "options": [
       {
@@ -251,7 +251,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/fish.svg",
-      "alt": "Con cá màu cam"
+      "alt": "Con cá màu xanh"
     },
     "acceptedAnswers": [
       "fish",
@@ -268,7 +268,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/duck.svg",
-      "alt": "Con vịt màu vàng"
+      "alt": "Con vịt đầu xanh"
     },
     "acceptedAnswers": [
       "duck",
@@ -577,7 +577,7 @@
       {
         "id": "o1",
         "asset": "/illustrations/fish.svg",
-        "alt": "Con cá màu cam"
+        "alt": "Con cá màu xanh"
       },
       {
         "id": "o2",
@@ -604,7 +604,7 @@
       {
         "id": "o1",
         "asset": "/illustrations/duck.svg",
-        "alt": "Con vịt màu vàng"
+        "alt": "Con vịt đầu xanh"
       },
       {
         "id": "o2",
@@ -982,7 +982,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/milk.svg",
-      "alt": "Một hộp sữa"
+      "alt": "Một cốc sữa"
     },
     "options": [
       {
@@ -1127,7 +1127,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/milk.svg",
-      "alt": "Một hộp sữa"
+      "alt": "Một cốc sữa"
     },
     "acceptedAnswers": [
       "milk"
@@ -1452,7 +1452,7 @@
       {
         "id": "o1",
         "asset": "/illustrations/milk.svg",
-        "alt": "Một hộp sữa"
+        "alt": "Một cốc sữa"
       },
       {
         "id": "o2",
@@ -1826,7 +1826,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/ruler.svg",
-      "alt": "Một cây thước kẻ vàng"
+      "alt": "Một cây thước kẻ"
     },
     "options": [
       {
@@ -1956,7 +1956,7 @@
     "questionEn": "What is this?",
     "promptImage": {
       "asset": "/illustrations/ruler.svg",
-      "alt": "Một cây thước kẻ vàng"
+      "alt": "Một cây thước kẻ"
     },
     "acceptedAnswers": [
       "ruler",
@@ -2179,7 +2179,7 @@
       {
         "id": "o3",
         "asset": "/illustrations/ruler.svg",
-        "alt": "Một cây thước kẻ vàng"
+        "alt": "Một cây thước kẻ"
       }
     ],
     "correctOptionId": "o1",
@@ -2206,7 +2206,7 @@
       {
         "id": "o3",
         "asset": "/illustrations/ruler.svg",
-        "alt": "Một cây thước kẻ vàng"
+        "alt": "Một cây thước kẻ"
       }
     ],
     "correctOptionId": "o1",
@@ -2223,7 +2223,7 @@
       {
         "id": "o1",
         "asset": "/illustrations/ruler.svg",
-        "alt": "Một cây thước kẻ vàng"
+        "alt": "Một cây thước kẻ"
       },
       {
         "id": "o2",
