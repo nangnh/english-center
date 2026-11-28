@@ -77,6 +77,12 @@ export function evaluate(question: Question, answer: Answer | undefined): Evalua
       }
       break;
     }
+    case "odd-one-out": {
+      if (answer.kind === "odd-one-out") {
+        correct = answer.optionId === question.correctOptionId;
+      }
+      break;
+    }
     default: {
       const _exhaustive: never = question;
       void _exhaustive;

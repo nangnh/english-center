@@ -14,6 +14,11 @@ export const STAGE_SIZE = 5;
 export const MAX_ROUND_SCORE = 200;
 export const PASS_SCORE = 150;
 
+/** Id vòng bài học (lesson-01, lesson-02…). Vòng bài luôn mở và không nằm trong chuỗi mở khóa. */
+export function isLessonRoundId(roundId: string | undefined): boolean {
+  return roundId !== undefined && /^lesson-\d+$/.test(roundId);
+}
+
 export interface StartRoundInput {
   id: string;
   mode: PlayMode;

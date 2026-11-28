@@ -35,3 +35,5 @@ comment và metadata Adobe Illustrator; thay thẻ `<svg>` gốc bằng thẻ c�
 
 ## Tự vẽ
 Các file còn lại (`colour-pink.svg`, `family-*.svg`, `number-*.svg`) do dự án tự vẽ.
+
+Riêng 12 file `pasta.svg`, `popcorn.svg`, `pizza.svg`, `kite.svg`, `bike.svg`, `kitten.svg`, `sail.svg`, `sand.svg`, `sea.svg`, `rainbow.svg`, `river.svg`, `road.svg` (Unit 1–4, run lessons-and-mock-exam) cũng do dự án tự vẽ, không dùng nguồn ngoài.

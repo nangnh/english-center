@@ -3,7 +3,7 @@
 // Chạy ở build-time dưới tsx -> dùng import đường dẫn tương đối với đuôi ".js"
 // (cùng phong cách scripts/content/generate.ts).
 
-import type { Question } from "../../src/types/index.js";
+import type { Lesson, Question } from "../../src/types/index.js";
 import { ENCOURAGEMENTS } from "../../src/lib/encouragements.js";
 
 /**
@@ -58,14 +58,34 @@ export function extractQuestionTexts(questions: Question[]): string[] {
       case "picture-choice":
         // Không phát âm; dùng tranh.
         break;
+      case "odd-one-out":
+        // Các từ tiếng Anh của lựa chọn (nhóm nghĩa không phát âm).
+        for (const option of question.options) {
+          texts.push(option.textEn);
+        }
+        break;
       default: {
         const _exhaustive: never = question;
         void _exhaustive;
         break;
       }
     }
+
+    // Câu bài mới (English-first): đề bài và giải thích tiếng Anh.
+    if (question.promptEn) texts.push(question.promptEn);
+    if (question.explanationEn) texts.push(question.explanationEn);
   }
 
+  return texts;
+}
+
+/** Từ vựng và tên bài của các bài học mới (thẻ từ có nút Nghe). */
+export function extractLessonTexts(lessons: Lesson[]): string[] {
+  const texts: string[] = [];
+  for (const lesson of lessons) {
+    texts.push(lesson.titleEn);
+    for (const word of lesson.words) texts.push(word.en);
+  }
   return texts;
 }
 
@@ -74,6 +94,13 @@ export function extractQuestionTexts(questions: Question[]): string[] {
  * tiếng Anh (R8.5). Generator dùng hàm này làm nguồn đầu vào duy nhất, nhờ đó
  * mọi câu động viên hiển thị lúc runtime chắc chắn nằm trong tập tạo sẵn.
  */
-export function extractPronounceableTexts(questions: Question[]): string[] {
-  return [...extractQuestionTexts(questions), ...ENCOURAGEMENTS];
+export function extractPronounceableTexts(
+  questions: Question[],
+  lessons: Lesson[] = [],
+): string[] {
+  return [
+    ...extractQuestionTexts(questions),
+    ...extractLessonTexts(lessons),
+    ...ENCOURAGEMENTS,
+  ];
 }

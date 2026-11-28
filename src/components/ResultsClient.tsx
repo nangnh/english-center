@@ -143,9 +143,9 @@ export function ResultsClient({ attemptId }: { attemptId: string }) {
                     {!answered ? "Bỏ trống" : correct ? "Đúng ✅" : "Xem lại 🌼"}
                   </span>
                 </div>
-                <p className="mt-1 text-base">{q.promptVi}</p>
+                <p className="mt-1 text-base">{q.promptEn ?? q.promptVi}</p>
                 <p className="mt-1 text-base text-garden-soil">
-                  {q.explanationVi}
+                  {q.explanationEn ?? q.explanationVi}
                 </p>
               </Card>
             </li>

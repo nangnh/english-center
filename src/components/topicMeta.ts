@@ -11,6 +11,7 @@ export const TOPIC_LABELS_EN: Record<Topic, string> = {
   // U+2060 (word joiner) quanh gạch nối để "1–20" không bị ngắt dòng.
   numbers: "Numbers 1\u2060–\u206020",
   food: "Food",
+  lessons: "Lessons",
 };
 
 export const TOPIC_EMOJI: Record<Topic, string> = {
@@ -21,4 +22,5 @@ export const TOPIC_EMOJI: Record<Topic, string> = {
   "school-things": "🎒",
   numbers: "🔢",
   food: "🍎",
+  lessons: "📖",
 };

@@ -38,9 +38,24 @@ export function UnscrambleRenderer({
 
   return (
     <div>
-      <p className="mb-3 text-lg font-bold text-garden-soil">
-        Bấm các chữ cái theo thứ tự để ghép thành từ. Bấm vào ô đã ghép để bỏ ra.
-      </p>
+      <div className={question.hintAsset ? "mb-3 flex items-center gap-3" : ""}>
+        {question.hintAsset && (
+          <div className="eg-q-img flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1.5">
+            {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={question.hintAsset}
+              alt={question.hintAlt ?? ""}
+              width={72}
+              height={72}
+              className="h-full w-full object-contain"
+            />
+          </div>
+        )}
+        <p className={question.hintAsset ? "text-lg font-bold text-garden-soil" : "mb-3 text-lg font-bold text-garden-soil"}>
+          Bấm các chữ cái theo thứ tự để ghép thành từ. Bấm vào ô đã ghép để bỏ ra.
+        </p>
+      </div>
 
       {/* Khu vực từ đang ghép */}
       <div

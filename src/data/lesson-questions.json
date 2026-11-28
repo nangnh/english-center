@@ -1,0 +1,1927 @@
+[
+  {
+    "id": "g-001",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pasta.svg",
+      "alt": "A plate of pasta with red tomato sauce."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o2",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o3",
+        "textEn": "popcorn"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is pasta."
+  },
+  {
+    "id": "g-002",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/popcorn.svg",
+      "alt": "A red and white striped box full of fluffy popcorn."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o2",
+        "textEn": "popcorn"
+      },
+      {
+        "id": "o3",
+        "textEn": "pizza"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is popcorn."
+  },
+  {
+    "id": "g-003",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pizza.svg",
+      "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o2",
+        "textEn": "popcorn"
+      },
+      {
+        "id": "o3",
+        "textEn": "pizza"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a pizza."
+  },
+  {
+    "id": "g-004",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"p\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o2",
+        "textEn": "bike"
+      },
+      {
+        "id": "o3",
+        "textEn": "sand"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "\"pizza\" starts with \"p\"."
+  },
+  {
+    "id": "g-005",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the pasta.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is pasta."
+  },
+  {
+    "id": "g-006",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the popcorn.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is popcorn."
+  },
+  {
+    "id": "g-007",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the pizza.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a pizza."
+  },
+  {
+    "id": "g-008",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "pasta",
+        "rightAsset": "/illustrations/pasta.svg",
+        "rightAlt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "popcorn",
+        "rightAsset": "/illustrations/popcorn.svg",
+        "rightAlt": "A red and white striped box full of fluffy popcorn."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "pizza",
+        "rightAsset": "/illustrations/pizza.svg",
+        "rightAlt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-009",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "pasta",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o2",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o3",
+        "textEn": "popcorn"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "p a _ t a"
+    },
+    "explanationEn": "You heard \"pasta\"."
+  },
+  {
+    "id": "g-010",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "popcorn",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o2",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o3",
+        "textEn": "popcorn"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "p o p _ o r n"
+    },
+    "explanationEn": "You heard \"popcorn\"."
+  },
+  {
+    "id": "g-011",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "pizza",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o2",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o3",
+        "textEn": "popcorn"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "p i _ z a"
+    },
+    "explanationEn": "You heard \"pizza\"."
+  },
+  {
+    "id": "g-012",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "popcorn",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "k"
+      },
+      {
+        "id": "o2",
+        "textEn": "p"
+      },
+      {
+        "id": "o3",
+        "textEn": "s"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "popcorn"
+    },
+    "explanationEn": "\"popcorn\" starts with \"p\"."
+  },
+  {
+    "id": "g-013",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pasta.svg",
+      "alt": "A plate of pasta with red tomato sauce."
+    },
+    "acceptedAnswers": [
+      "pasta"
+    ],
+    "explanationEn": "This is pasta."
+  },
+  {
+    "id": "g-014",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/popcorn.svg",
+      "alt": "A red and white striped box full of fluffy popcorn."
+    },
+    "acceptedAnswers": [
+      "popcorn"
+    ],
+    "explanationEn": "This is popcorn."
+  },
+  {
+    "id": "g-015",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/pizza.svg",
+      "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+    },
+    "acceptedAnswers": [
+      "pizza",
+      "a pizza"
+    ],
+    "explanationEn": "This is a pizza."
+  },
+  {
+    "id": "g-016",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "pasta",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/pasta.svg",
+    "hintAlt": "A plate of pasta with red tomato sauce.",
+    "explanationEn": "The word is \"pasta\"."
+  },
+  {
+    "id": "g-017",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "popcorn",
+    "blankIndexes": [
+      3
+    ],
+    "hintAsset": "/illustrations/popcorn.svg",
+    "hintAlt": "A red and white striped box full of fluffy popcorn.",
+    "explanationEn": "The word is \"popcorn\"."
+  },
+  {
+    "id": "g-018",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "pizza",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/pizza.svg",
+    "hintAlt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+    "explanationEn": "The word is \"pizza\"."
+  },
+  {
+    "id": "g-019",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "pasta",
+    "hintAsset": "/illustrations/pasta.svg",
+    "hintAlt": "A plate of pasta with red tomato sauce.",
+    "explanationEn": "The word is \"pasta\"."
+  },
+  {
+    "id": "g-020",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "popcorn",
+    "hintAsset": "/illustrations/popcorn.svg",
+    "hintAlt": "A red and white striped box full of fluffy popcorn.",
+    "explanationEn": "The word is \"popcorn\"."
+  },
+  {
+    "id": "g-021",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "pizza",
+    "hintAsset": "/illustrations/pizza.svg",
+    "hintAlt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+    "explanationEn": "The word is \"pizza\"."
+  },
+  {
+    "id": "g-022",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/kite.svg",
+      "alt": "A red and yellow diamond kite with a long string and bows."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "bike"
+      },
+      {
+        "id": "o2",
+        "textEn": "kite"
+      },
+      {
+        "id": "o3",
+        "textEn": "kitten"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a kite."
+  },
+  {
+    "id": "g-023",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bike.svg",
+      "alt": "A bicycle with two wheels, a seat and handlebars."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kite"
+      },
+      {
+        "id": "o2",
+        "textEn": "kitten"
+      },
+      {
+        "id": "o3",
+        "textEn": "bike"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a bike."
+  },
+  {
+    "id": "g-024",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/kitten.svg",
+      "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kitten"
+      },
+      {
+        "id": "o2",
+        "textEn": "kite"
+      },
+      {
+        "id": "o3",
+        "textEn": "bike"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a kitten."
+  },
+  {
+    "id": "g-025",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"k\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sail"
+      },
+      {
+        "id": "o2",
+        "textEn": "kite"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "\"kite\" starts with \"k\"."
+  },
+  {
+    "id": "g-026",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the kite.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a kite."
+  },
+  {
+    "id": "g-027",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the bike.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a bike."
+  },
+  {
+    "id": "g-028",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the kitten.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a kitten."
+  },
+  {
+    "id": "g-029",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "kite",
+        "rightAsset": "/illustrations/kite.svg",
+        "rightAlt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "bike",
+        "rightAsset": "/illustrations/bike.svg",
+        "rightAlt": "A bicycle with two wheels, a seat and handlebars."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "kitten",
+        "rightAsset": "/illustrations/kitten.svg",
+        "rightAlt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-030",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "kite",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "bike"
+      },
+      {
+        "id": "o2",
+        "textEn": "kitten"
+      },
+      {
+        "id": "o3",
+        "textEn": "kite"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "k _ t e"
+    },
+    "explanationEn": "You heard \"kite\"."
+  },
+  {
+    "id": "g-031",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "bike",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "bike"
+      },
+      {
+        "id": "o2",
+        "textEn": "kite"
+      },
+      {
+        "id": "o3",
+        "textEn": "kitten"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "b _ k e"
+    },
+    "explanationEn": "You heard \"bike\"."
+  },
+  {
+    "id": "g-032",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "kitten",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kite"
+      },
+      {
+        "id": "o2",
+        "textEn": "kitten"
+      },
+      {
+        "id": "o3",
+        "textEn": "bike"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "k _ t t e n"
+    },
+    "explanationEn": "You heard \"kitten\"."
+  },
+  {
+    "id": "g-033",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "kitten",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "p"
+      },
+      {
+        "id": "o2",
+        "textEn": "r"
+      },
+      {
+        "id": "o3",
+        "textEn": "k"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "kitten"
+    },
+    "explanationEn": "\"kitten\" starts with \"k\"."
+  },
+  {
+    "id": "g-034",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/kite.svg",
+      "alt": "A red and yellow diamond kite with a long string and bows."
+    },
+    "acceptedAnswers": [
+      "kite",
+      "a kite"
+    ],
+    "explanationEn": "This is a kite."
+  },
+  {
+    "id": "g-035",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/bike.svg",
+      "alt": "A bicycle with two wheels, a seat and handlebars."
+    },
+    "acceptedAnswers": [
+      "bike",
+      "a bike"
+    ],
+    "explanationEn": "This is a bike."
+  },
+  {
+    "id": "g-036",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which one is a kitten?",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a kitten."
+  },
+  {
+    "id": "g-037",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "kite",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/kite.svg",
+    "hintAlt": "A red and yellow diamond kite with a long string and bows.",
+    "explanationEn": "The word is \"kite\"."
+  },
+  {
+    "id": "g-038",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "bike",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/bike.svg",
+    "hintAlt": "A bicycle with two wheels, a seat and handlebars.",
+    "explanationEn": "The word is \"bike\"."
+  },
+  {
+    "id": "g-039",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "kitten",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/kitten.svg",
+    "hintAlt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+    "explanationEn": "The word is \"kitten\"."
+  },
+  {
+    "id": "g-040",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "kite",
+    "hintAsset": "/illustrations/kite.svg",
+    "hintAlt": "A red and yellow diamond kite with a long string and bows.",
+    "explanationEn": "The word is \"kite\"."
+  },
+  {
+    "id": "g-041",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "bike",
+    "hintAsset": "/illustrations/bike.svg",
+    "hintAlt": "A bicycle with two wheels, a seat and handlebars.",
+    "explanationEn": "The word is \"bike\"."
+  },
+  {
+    "id": "g-042",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "kitten",
+    "hintAsset": "/illustrations/kitten.svg",
+    "hintAlt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+    "explanationEn": "The word is \"kitten\"."
+  },
+  {
+    "id": "g-043",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/sail.svg",
+      "alt": "A red boat with a big white sail and a yellow sail on blue water."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sand"
+      },
+      {
+        "id": "o2",
+        "textEn": "road"
+      },
+      {
+        "id": "o3",
+        "textEn": "sail"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a sail."
+  },
+  {
+    "id": "g-044",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/sand.svg",
+      "alt": "A pile of golden sand with tiny grains."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sand"
+      },
+      {
+        "id": "o2",
+        "textEn": "sea"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is sand."
+  },
+  {
+    "id": "g-045",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/sea.svg",
+      "alt": "Blue sea waves under a sunny sky."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sand"
+      },
+      {
+        "id": "o2",
+        "textEn": "sea"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is the sea."
+  },
+  {
+    "id": "g-046",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"s\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kite"
+      },
+      {
+        "id": "o2",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o3",
+        "textEn": "sand"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "\"sand\" starts with \"s\"."
+  },
+  {
+    "id": "g-047",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the sail.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sail.svg",
+        "alt": "A red boat with a big white sail and a yellow sail on blue water."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a sail."
+  },
+  {
+    "id": "g-048",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the sand.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sea.svg",
+        "alt": "Blue sea waves under a sunny sky."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is sand."
+  },
+  {
+    "id": "g-049",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the sea.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/sea.svg",
+        "alt": "Blue sea waves under a sunny sky."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is the sea."
+  },
+  {
+    "id": "g-050",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "sail",
+        "rightAsset": "/illustrations/sail.svg",
+        "rightAlt": "A red boat with a big white sail and a yellow sail on blue water."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "sand",
+        "rightAsset": "/illustrations/sand.svg",
+        "rightAlt": "A pile of golden sand with tiny grains."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "sea",
+        "rightAsset": "/illustrations/sea.svg",
+        "rightAlt": "Blue sea waves under a sunny sky."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-051",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "sail",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sail"
+      },
+      {
+        "id": "o2",
+        "textEn": "sand"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s _ i l"
+    },
+    "explanationEn": "You heard \"sail\"."
+  },
+  {
+    "id": "g-052",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "sand",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sea"
+      },
+      {
+        "id": "o2",
+        "textEn": "sand"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s _ n d"
+    },
+    "explanationEn": "You heard \"sand\"."
+  },
+  {
+    "id": "g-053",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "sea",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sand"
+      },
+      {
+        "id": "o2",
+        "textEn": "road"
+      },
+      {
+        "id": "o3",
+        "textEn": "sea"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s _ a"
+    },
+    "explanationEn": "You heard \"sea\"."
+  },
+  {
+    "id": "g-054",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "sail",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "s"
+      },
+      {
+        "id": "o2",
+        "textEn": "p"
+      },
+      {
+        "id": "o3",
+        "textEn": "k"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "sail"
+    },
+    "explanationEn": "\"sail\" starts with \"s\"."
+  },
+  {
+    "id": "g-055",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which one is a sail?",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/sail.svg",
+        "alt": "A red boat with a big white sail and a yellow sail on blue water."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a sail."
+  },
+  {
+    "id": "g-056",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/sand.svg",
+      "alt": "A pile of golden sand with tiny grains."
+    },
+    "acceptedAnswers": [
+      "sand"
+    ],
+    "explanationEn": "This is sand."
+  },
+  {
+    "id": "g-057",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/sea.svg",
+      "alt": "Blue sea waves under a sunny sky."
+    },
+    "acceptedAnswers": [
+      "sea",
+      "the sea"
+    ],
+    "explanationEn": "This is the sea."
+  },
+  {
+    "id": "g-058",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "sail",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/sail.svg",
+    "hintAlt": "A red boat with a big white sail and a yellow sail on blue water.",
+    "explanationEn": "The word is \"sail\"."
+  },
+  {
+    "id": "g-059",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "sand",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/sand.svg",
+    "hintAlt": "A pile of golden sand with tiny grains.",
+    "explanationEn": "The word is \"sand\"."
+  },
+  {
+    "id": "g-060",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "sea",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/sea.svg",
+    "hintAlt": "Blue sea waves under a sunny sky.",
+    "explanationEn": "The word is \"sea\"."
+  },
+  {
+    "id": "g-061",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "sail",
+    "hintAsset": "/illustrations/sail.svg",
+    "hintAlt": "A red boat with a big white sail and a yellow sail on blue water.",
+    "explanationEn": "The word is \"sail\"."
+  },
+  {
+    "id": "g-062",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "sand",
+    "hintAsset": "/illustrations/sand.svg",
+    "hintAlt": "A pile of golden sand with tiny grains.",
+    "explanationEn": "The word is \"sand\"."
+  },
+  {
+    "id": "g-063",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "sea",
+    "hintAsset": "/illustrations/sea.svg",
+    "hintAlt": "Blue sea waves under a sunny sky.",
+    "explanationEn": "The word is \"sea\"."
+  },
+  {
+    "id": "g-064",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/rainbow.svg",
+      "alt": "A rainbow with bright colors and two white clouds."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "rainbow"
+      },
+      {
+        "id": "o2",
+        "textEn": "river"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a rainbow."
+  },
+  {
+    "id": "g-065",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/river.svg",
+      "alt": "A blue river winding through green land with trees."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "road"
+      },
+      {
+        "id": "o2",
+        "textEn": "river"
+      },
+      {
+        "id": "o3",
+        "textEn": "rainbow"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a river."
+  },
+  {
+    "id": "g-066",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/road.svg",
+      "alt": "A gray road with white dashes going into the distance between green grass."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "river"
+      },
+      {
+        "id": "o2",
+        "textEn": "rainbow"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a road."
+  },
+  {
+    "id": "g-067",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"r\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "rainbow"
+      },
+      {
+        "id": "o2",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o3",
+        "textEn": "bike"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "\"rainbow\" starts with \"r\"."
+  },
+  {
+    "id": "g-068",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the rainbow.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/river.svg",
+        "alt": "A blue river winding through green land with trees."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/rainbow.svg",
+        "alt": "A rainbow with bright colors and two white clouds."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a rainbow."
+  },
+  {
+    "id": "g-069",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the river.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/rainbow.svg",
+        "alt": "A rainbow with bright colors and two white clouds."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/river.svg",
+        "alt": "A blue river winding through green land with trees."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a river."
+  },
+  {
+    "id": "g-070",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the road.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/river.svg",
+        "alt": "A blue river winding through green land with trees."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/rainbow.svg",
+        "alt": "A rainbow with bright colors and two white clouds."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a road."
+  },
+  {
+    "id": "g-071",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "rainbow",
+        "rightAsset": "/illustrations/rainbow.svg",
+        "rightAlt": "A rainbow with bright colors and two white clouds."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "river",
+        "rightAsset": "/illustrations/river.svg",
+        "rightAlt": "A blue river winding through green land with trees."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "road",
+        "rightAsset": "/illustrations/road.svg",
+        "rightAlt": "A gray road with white dashes going into the distance between green grass."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-072",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "rainbow",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "river"
+      },
+      {
+        "id": "o2",
+        "textEn": "rainbow"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "r a i _ b o w"
+    },
+    "explanationEn": "You heard \"rainbow\"."
+  },
+  {
+    "id": "g-073",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "river",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "road"
+      },
+      {
+        "id": "o2",
+        "textEn": "rainbow"
+      },
+      {
+        "id": "o3",
+        "textEn": "river"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "r _ v e r"
+    },
+    "explanationEn": "You heard \"river\"."
+  },
+  {
+    "id": "g-074",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "road",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "road"
+      },
+      {
+        "id": "o2",
+        "textEn": "river"
+      },
+      {
+        "id": "o3",
+        "textEn": "rainbow"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "r o _ d"
+    },
+    "explanationEn": "You heard \"road\"."
+  },
+  {
+    "id": "g-075",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "road",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "s"
+      },
+      {
+        "id": "o2",
+        "textEn": "r"
+      },
+      {
+        "id": "o3",
+        "textEn": "k"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "road"
+    },
+    "explanationEn": "\"road\" starts with \"r\"."
+  },
+  {
+    "id": "g-076",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/rainbow.svg",
+      "alt": "A rainbow with bright colors and two white clouds."
+    },
+    "acceptedAnswers": [
+      "rainbow",
+      "a rainbow"
+    ],
+    "explanationEn": "This is a rainbow."
+  },
+  {
+    "id": "g-077",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/river.svg",
+      "alt": "A blue river winding through green land with trees."
+    },
+    "acceptedAnswers": [
+      "river",
+      "a river"
+    ],
+    "explanationEn": "This is a river."
+  },
+  {
+    "id": "g-078",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/road.svg",
+      "alt": "A gray road with white dashes going into the distance between green grass."
+    },
+    "acceptedAnswers": [
+      "road",
+      "a road"
+    ],
+    "explanationEn": "This is a road."
+  },
+  {
+    "id": "g-079",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "rainbow",
+    "blankIndexes": [
+      3
+    ],
+    "hintAsset": "/illustrations/rainbow.svg",
+    "hintAlt": "A rainbow with bright colors and two white clouds.",
+    "explanationEn": "The word is \"rainbow\"."
+  },
+  {
+    "id": "g-080",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "river",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/river.svg",
+    "hintAlt": "A blue river winding through green land with trees.",
+    "explanationEn": "The word is \"river\"."
+  },
+  {
+    "id": "g-081",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "road",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/road.svg",
+    "hintAlt": "A gray road with white dashes going into the distance between green grass.",
+    "explanationEn": "The word is \"road\"."
+  },
+  {
+    "id": "g-082",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "rainbow",
+    "hintAsset": "/illustrations/rainbow.svg",
+    "hintAlt": "A rainbow with bright colors and two white clouds.",
+    "explanationEn": "The word is \"rainbow\"."
+  },
+  {
+    "id": "g-083",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "river",
+    "hintAsset": "/illustrations/river.svg",
+    "hintAlt": "A blue river winding through green land with trees.",
+    "explanationEn": "The word is \"river\"."
+  },
+  {
+    "id": "g-084",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "road",
+    "hintAsset": "/illustrations/road.svg",
+    "hintAlt": "A gray road with white dashes going into the distance between green grass.",
+    "explanationEn": "The word is \"road\"."
+  }
+]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+<title id="t">rainbow</title>
+<desc id="d">A rainbow with bright colors and two white clouds.</desc>
+<g fill="none" stroke-width="8">
+<path d="M10 100 A54 54 0 0 1 118 100" stroke="#e53935"/>
+<path d="M18 100 A46 46 0 0 1 110 100" stroke="#fb8c00"/>
+<path d="M26 100 A38 38 0 0 1 102 100" stroke="#fdd835"/>
+<path d="M34 100 A30 30 0 0 1 94 100" stroke="#43a047"/>
+<path d="M42 100 A22 22 0 0 1 86 100" stroke="#1e88e5"/>
+<path d="M50 100 A14 14 0 0 1 78 100" stroke="#8e24aa"/></g>
+<g fill="#fff" stroke="#b0c4d8" stroke-width="3"><path d="M2 108 C0 94 18 90 22 98 C30 90 46 96 42 108Z"/><path d="M86 108 C84 94 102 90 106 98 C114 90 130 96 126 108Z"/></g>
+</svg>

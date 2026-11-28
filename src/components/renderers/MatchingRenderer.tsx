@@ -37,14 +37,17 @@ export function MatchingRenderer({
     const rid = links[leftId];
     if (!rid) return null;
     const pair = question.pairs.find((p) => p.id === rid);
-    return pair ? pair.rightVi : null;
+    return pair ? (pair.rightVi ?? pair.rightAlt ?? null) : null;
   }
+
+  const hasPictures = question.pairs.some((p) => p.rightAsset);
 
   return (
     <div>
       <p className="mb-4 text-lg font-bold text-garden-soil">
-        Bấm một từ tiếng Anh, rồi bấm nghĩa tiếng Việt để nối. Dùng được cả bàn
-        phím.
+        {hasPictures
+          ? "Bấm một từ, rồi bấm hình để nối. Dùng được cả bàn phím."
+          : "Bấm một từ tiếng Anh, rồi bấm nghĩa tiếng Việt để nối. Dùng được cả bàn phím."}
       </p>
       <div className="grid grid-cols-2 gap-3 sm:gap-5">
         <ul className="flex flex-col gap-3" role="list" aria-label="Từ tiếng Anh">
@@ -85,7 +88,7 @@ export function MatchingRenderer({
           })}
         </ul>
 
-        <ul className="flex flex-col gap-3" role="list" aria-label="Nghĩa tiếng Việt">
+        <ul className="flex flex-col gap-3" role="list" aria-label={hasPictures ? "Pictures" : "Nghĩa tiếng Việt"}>
           {rights.map((p) => {
             const usedBy = Object.keys(links).find((k) => links[k] === p.id);
             return (
@@ -96,7 +99,16 @@ export function MatchingRenderer({
                   onClick={() => activeLeft && setLink(activeLeft, p.id)}
                   className={rightClass(Boolean(usedBy), activeLeft !== null && !locked)}
                 >
-                  {p.rightVi}
+                  {p.rightAsset ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={p.rightAsset}
+                      alt={p.rightAlt ?? ""}
+                      className="mx-auto h-16 w-16 object-contain"
+                    />
+                  ) : (
+                    p.rightVi
+                  )}
                 </button>
               </li>
             );

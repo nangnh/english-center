@@ -1,0 +1,362 @@
+[
+  {
+    "id": "o-001",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pasta",
+        "group": "food",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "o2",
+        "textEn": "pizza",
+        "group": "food",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      },
+      {
+        "id": "o3",
+        "textEn": "popcorn",
+        "group": "food",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn."
+      },
+      {
+        "id": "o4",
+        "textEn": "cat",
+        "group": "animals",
+        "asset": "/illustrations/cat.svg",
+        "alt": "An orange cat with a long tail."
+      }
+    ],
+    "correctOptionId": "o4",
+    "explanationEn": "Pasta, pizza and popcorn are food."
+  },
+  {
+    "id": "o-002",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pasta",
+        "group": "food",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "o2",
+        "textEn": "kite",
+        "group": "toys",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "id": "o3",
+        "textEn": "pizza",
+        "group": "food",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      },
+      {
+        "id": "o4",
+        "textEn": "bread",
+        "group": "food",
+        "asset": "/illustrations/bread.svg",
+        "alt": "A loaf of bread."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "Pasta, pizza and bread are food."
+  },
+  {
+    "id": "o-003",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "popcorn",
+        "group": "food",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn."
+      },
+      {
+        "id": "o2",
+        "textEn": "apple",
+        "group": "food",
+        "asset": "/illustrations/apple.svg",
+        "alt": "A red apple with a green leaf."
+      },
+      {
+        "id": "o3",
+        "textEn": "bike",
+        "group": "vehicles",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      },
+      {
+        "id": "o4",
+        "textEn": "banana",
+        "group": "food",
+        "asset": "/illustrations/banana.svg",
+        "alt": "A yellow banana."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "Popcorn, apples and bananas are food."
+  },
+  {
+    "id": "o-006",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "road",
+        "group": "places",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      },
+      {
+        "id": "o2",
+        "textEn": "kitten",
+        "group": "animals",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      },
+      {
+        "id": "o3",
+        "textEn": "dog",
+        "group": "animals",
+        "asset": "/illustrations/dog.svg",
+        "alt": "A brown and white dog."
+      },
+      {
+        "id": "o4",
+        "textEn": "duck",
+        "group": "animals",
+        "asset": "/illustrations/duck.svg",
+        "alt": "A duck with a green head."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "A kitten, a dog and a duck are animals."
+  },
+  {
+    "id": "o-007",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kitten",
+        "group": "animals",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      },
+      {
+        "id": "o2",
+        "textEn": "bird",
+        "group": "animals",
+        "asset": "/illustrations/bird.svg",
+        "alt": "A small blue bird."
+      },
+      {
+        "id": "o3",
+        "textEn": "frog",
+        "group": "animals",
+        "asset": "/illustrations/frog.svg",
+        "alt": "A green frog."
+      },
+      {
+        "id": "o4",
+        "textEn": "sand",
+        "group": "nature",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains."
+      }
+    ],
+    "correctOptionId": "o4",
+    "explanationEn": "A kitten, a bird and a frog are animals."
+  },
+  {
+    "id": "o-009",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "red",
+        "group": "colors",
+        "asset": "/illustrations/colour-red.svg",
+        "alt": "A red circle."
+      },
+      {
+        "id": "o2",
+        "textEn": "bike",
+        "group": "vehicles",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      },
+      {
+        "id": "o3",
+        "textEn": "blue",
+        "group": "colors",
+        "asset": "/illustrations/colour-blue.svg",
+        "alt": "A blue circle."
+      },
+      {
+        "id": "o4",
+        "textEn": "yellow",
+        "group": "colors",
+        "asset": "/illustrations/colour-yellow.svg",
+        "alt": "A yellow circle."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "Red, blue and yellow are colors."
+  },
+  {
+    "id": "o-010",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pen",
+        "group": "school things",
+        "asset": "/illustrations/pen.svg",
+        "alt": "A blue pen."
+      },
+      {
+        "id": "o2",
+        "textEn": "pencil",
+        "group": "school things",
+        "asset": "/illustrations/pencil.svg",
+        "alt": "A yellow pencil."
+      },
+      {
+        "id": "o3",
+        "textEn": "pasta",
+        "group": "food",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "id": "o4",
+        "textEn": "ruler",
+        "group": "school things",
+        "asset": "/illustrations/ruler.svg",
+        "alt": "A ruler."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "A pen, a pencil and a ruler are school things."
+  },
+  {
+    "id": "o-011",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sea",
+        "group": "nature",
+        "asset": "/illustrations/sea.svg",
+        "alt": "Blue sea waves under a sunny sky."
+      },
+      {
+        "id": "o2",
+        "textEn": "brother",
+        "group": "family",
+        "asset": "/illustrations/family-brother.svg",
+        "alt": "A boy with short spiky hair"
+      },
+      {
+        "id": "o3",
+        "textEn": "sister",
+        "group": "family",
+        "asset": "/illustrations/family-sister.svg",
+        "alt": "A girl with two buns and pink bows"
+      },
+      {
+        "id": "o4",
+        "textEn": "mother",
+        "group": "family",
+        "asset": "/illustrations/family-mother.svg",
+        "alt": "A woman with long brown hair"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "Brother, sister and mother are family."
+  },
+  {
+    "id": "o-012",
+    "kind": "odd-one-out",
+    "topic": "lessons",
+    "difficulty": 1,
+    "promptEn": "Find the odd one out.",
+    "questionEn": "Which one is different?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "one",
+        "group": "numbers",
+        "asset": "/illustrations/number-1.svg",
+        "alt": "The number 1"
+      },
+      {
+        "id": "o2",
+        "textEn": "two",
+        "group": "numbers",
+        "asset": "/illustrations/number-2.svg",
+        "alt": "The number 2"
+      },
+      {
+        "id": "o3",
+        "textEn": "three",
+        "group": "numbers",
+        "asset": "/illustrations/number-3.svg",
+        "alt": "The number 3"
+      },
+      {
+        "id": "o4",
+        "textEn": "kitten",
+        "group": "animals",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      }
+    ],
+    "correctOptionId": "o4",
+    "explanationEn": "One, two and three are numbers."
+  }
+]

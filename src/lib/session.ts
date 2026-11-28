@@ -1,7 +1,13 @@
 // Tạo lượt chơi từ dữ liệu (thuần, dùng chung client/test).
 import type { Attempt, PlayMode, Topic } from "@/types";
-import { ROUNDS, QUESTIONS, getRound } from "@/data";
-import { createAttempt } from "./engine";
+import {
+  ROUNDS,
+  QUESTIONS,
+  getRound,
+  getQuestionsByLesson,
+  getQuestionsForRound,
+} from "@/data";
+import { createAttempt, isLessonRoundId } from "./engine";
 import { pickQuickMixed } from "./quickPick";
 
 export interface ResolvedPlay {
@@ -18,6 +24,22 @@ export interface ResolvedPlay {
  * - "quick-animals" -> luyện nhanh 5 câu chủ đề animals.
  */
 export function resolvePlayParam(param: string): ResolvedPlay | null {
+  // Luyện nhanh theo bài: "quick-lesson-01" -> 5 câu từ bài (rỗng thì null).
+  if (param.startsWith("quick-lesson-")) {
+    const lessonRoundId = param.slice("quick-".length);
+    if (!isLessonRoundId(lessonRoundId)) return null;
+    const round = getRound(lessonRoundId);
+    const lessonId = round?.lessonId ?? lessonRoundId;
+    let pool = getQuestionsByLesson(lessonId);
+    if (pool.length === 0) pool = getQuestionsForRound(lessonRoundId);
+    if (pool.length === 0) return null;
+    return {
+      mode: "quick",
+      questionIds: pickQuickMixed(pool, 5, param),
+      titleVi: round?.titleVi ?? "Luyện nhanh",
+    };
+  }
+
   if (param.startsWith("quick-")) {
     const topic = param.slice("quick-".length) as Topic;
     const pool = QUESTIONS.filter((q) => q.topic === topic);
@@ -60,9 +82,11 @@ export function pickQuick(ids: string[], n: number, seed: string): string[] {
 }
 
 export function nextRoundIdOf(roundId: string): string | undefined {
-  const idx = ROUNDS.findIndex((r) => r.id === roundId);
-  if (idx === -1 || idx + 1 >= ROUNDS.length) return undefined;
-  return ROUNDS[idx + 1].id;
+  // Chỉ chuỗi vòng thi (kind 'exam' hoặc không ghi kind); vòng bài không có vòng kế.
+  const exams = ROUNDS.filter((r) => (r.kind ?? "exam") === "exam");
+  const idx = exams.findIndex((r) => r.id === roundId);
+  if (idx === -1 || idx + 1 >= exams.length) return undefined;
+  return exams[idx + 1].id;
 }
 
 export function newAttemptId(): string {

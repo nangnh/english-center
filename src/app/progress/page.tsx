@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { useProgress } from "@/components/useProgress";
 import { computeBadges, leaderboardRows } from "@/lib/badges";
-import { ROUNDS, getRound } from "@/data";
+import { ROUNDS, LESSONS, getRound } from "@/data";
 import { MAX_ROUND_SCORE } from "@/lib/engine";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -21,6 +21,11 @@ export default function ProgressPage() {
 
   const badges = computeBadges(progress);
   const rows = leaderboardRows(progress);
+  const lessonRows = LESSONS.map((l) => {
+    const best = progress.bestByRound[`lesson-${String(l.unit).padStart(2, "0")}`];
+    const badge = badges.find((b) => b.id === `lesson-${l.unit}-done`);
+    return { id: l.id, titleEn: l.titleEn, best, badge };
+  });
   const unlocked = progress.unlockedRoundIds.length;
 
   function handleClear() {
@@ -89,6 +94,37 @@ export default function ProgressPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="lessons-h" className="mt-6">
+        <h2 id="lessons-h" className="text-2xl font-black">
+          Bài học
+        </h2>
+        {lessonRows.length === 0 ? (
+          <p className="mt-2 text-base">Chưa có bài học.</p>
+        ) : (
+          <ul className="mt-3 space-y-3">
+            {lessonRows.map((r) => (
+              <li key={r.id}>
+                <Card>
+                  <p lang="en" className="text-lg font-bold">
+                    {r.titleEn}
+                  </p>
+                  <p className="text-base">
+                    Điểm tốt nhất:{" "}
+                    {r.best ? `${r.best.score}/${MAX_ROUND_SCORE}` : "Chưa làm"}
+                  </p>
+                  {r.badge && (
+                    <p className="text-base text-garden-soil">
+                      {r.badge.earned ? "🌸 " : "🌱 "}
+                      {r.badge.titleVi} {r.badge.earned ? "" : "(chưa đạt)"}
+                    </p>
+                  )}
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section aria-labelledby="board-h" className="mt-6">

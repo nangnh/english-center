@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+<title id="t">road</title>
+<desc id="d">A gray road with white dashes going into the distance between green grass.</desc>
+<rect x="4" y="4" width="120" height="68" rx="14" fill="#bfe9ff"/>
+<path d="M4 60 H124 V114 Q124 124 114 124 H14 Q4 124 4 114Z" fill="#7cb342"/>
+<path d="M58 60 H70 L112 124 H16Z" fill="#616161"/>
+<g fill="#fff"><path d="M63 64 H65 L65 70 H63Z"/><path d="M62 76 H66 L67 86 H61Z"/><path d="M60 94 H68 L70 108 H58Z"/></g>
+<path d="M4 60 H124" stroke="#558b2f" stroke-width="3"/>
+</svg>
