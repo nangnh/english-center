@@ -210,7 +210,10 @@ describe("extract: câu dùng tranh làm đề", () => {
       { ...base, id: "f1", kind: "fill", questionEn: "What color is this?", promptImage: img, acceptedAnswers: ["red"] },
     ]);
     // Gồm cả văn bản nút Nghe/Nghe lại (keyword.ts), vd đáp án fill sau khi nộp.
-    expect(texts).toEqual(expect.arrayContaining(["What is this?", "cat", "What color is this?"]));
+    expect(texts).toEqual([
+      "What is this?", "cat", "What is this?", "What is this?", "What is this?",
+      "What color is this?", "What color is this?", "red", "What color is this?",
+    ]);
   });
 
   it("câu không tranh vẫn bỏ qua questionEn (tiếng Việt-hóa)", () => {

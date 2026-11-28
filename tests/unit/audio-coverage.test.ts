@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   extractPronounceableTexts,
@@ -111,6 +111,24 @@ describe("Audio coverage (real data, no network)", () => {
     for (const [text, path] of entries) {
       expect(mp3Exists(path), `${text} -> ${path}`).toBe(true);
     }
+  });
+
+  it("byHash is consistent with byText and the mp3 files on disk", () => {
+    const hashes = Object.entries(
+      (manifest as unknown as { byHash: Record<string, { text: string }> }).byHash,
+    );
+    const mp3s = readdirSync(join(ROOT, "public", "audio")).filter((f) => f.endsWith(".mp3"));
+    const bad: string[] = [];
+    for (const [hash, entry] of hashes) {
+      const path = `/audio/${hash}.mp3`;
+      const key = normalizeText(entry.text);
+      if (!mp3Exists(path)) bad.push(`no mp3: ${hash} ${entry.text}`);
+      if (manifest.byText[key] !== path) bad.push(`byText mismatch: ${hash} ${entry.text}`);
+      if (!isEnglishOnly(entry.text)) bad.push(`not English-only: ${hash} ${entry.text}`);
+    }
+    expect(bad).toEqual([]);
+    expect(hashes.length).toBe(Object.keys(manifest.byText).length);
+    expect(hashes.length).toBe(mp3s.length);
   });
 
   it("keeps the 51 old keys from 05ebf7b with identical values", (ctx) => {
