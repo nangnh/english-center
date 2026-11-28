@@ -37,3 +37,6 @@ next-env.d.ts
 
 # Ảnh xuất từ Stitch (bản gốc lưu trên Stitch, không đưa vào git)
 /.stitch/
+
+# Bằng chứng kiểm thử cục bộ (video/ảnh), không đưa vào repo
+evidences/

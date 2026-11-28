@@ -59,3 +59,7 @@ Quyết định đã chốt: thiết kế B; đề thi thử 20 câu / 15 phút 
 - Giữ nguyên theo quyết định (không làm): CT-07 (chỉ chấp nhận từ của bài), CT-10 (tên bài seaside/countryside theo sách), CT-12 (cat và kitten có thể cùng đề thi thử, khác câu), OO-09 giữ với nguồn là câu cũ.
 - Chính sách: `max_remediation_rounds` tạm nâng 3 → 4 cho run này, đã trả về 3 sau run.
 - [x] Audio bài học: chuyển sang run `lesson-audio` (nền trên nhánh tính năng).
+  - Xong trong run `2026-11-28-lesson-audio` (merge 1fbca3d): 167 mp3 (51 cũ nguyên hash), mặc định không xóa mp3, `--prune` opt-in. Bằng chứng: `evidences/2026-11-28-lesson-audio-no-voice-360.mp4`.
+- [ ] Câu cũ `c-` "Choose the word for “chữ A..G”" vẫn đọc bằng Web Speech (không tạo mp3 vì có tiếng Việt); cần quyết định đọc gì cho các câu này.
+- [ ] 2 lời khen đề thi thử ("Good job! Keep going!", "Nice try! Let's practice more.") đã có mp3 nhưng app chưa phát; quyết định có đọc lời khen ở màn kết quả không.
+- Sự cố 28/11/2026: 7 chuỗi có tiếng Việt (câu "chữ A..G") từng bị gửi Edge TTS; đã xóa mp3/manifest và chặn bằng `isEnglishOnly` trong `scripts/audio/extract.ts`. Không có dữ liệu trẻ.
