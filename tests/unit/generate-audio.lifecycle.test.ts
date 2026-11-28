@@ -256,7 +256,7 @@ describe("generate-audio lifecycle (native-pronunciation, Property 4)", () => {
   // of remaining .mp3 files equals exactly the number of distinct normalized
   // Pronounceable_Text of the current dataset (no orphans left, no duplicates).
   // Validates: Requirements 7.4, 2.1
-  it("file count equals unique normalized text count and seeded orphans are removed", async () => {
+  it("with prune:true, file count equals unique normalized text count and seeded orphans are removed", async () => {
     await fc.assert(
       fc.asyncProperty(
         datasetArb,
@@ -276,7 +276,12 @@ describe("generate-audio lifecycle (native-pronunciation, Property 4)", () => {
           }
 
           const tts = new FakeTts();
-          const report = await generateAudio({ ...BASE_OPTS, ttsClient: tts, fs });
+          const report = await generateAudio({
+            ...BASE_OPTS,
+            prune: true,
+            ttsClient: tts,
+            fs,
+          });
 
           const remaining = fs.mp3Names();
           // Exactly one file per unique normalized text.
@@ -291,6 +296,86 @@ describe("generate-audio lifecycle (native-pronunciation, Property 4)", () => {
           // removedOrphans includes every seeded extra.
           for (const hex of seededOrphans) {
             expect(report.removedOrphans).toContain(hex);
+          }
+        }
+      ),
+      { numRuns: 100 }
+    );
+  });
+});
+
+describe("generate-audio lifecycle (lesson-audio, Property 4 without --prune)", () => {
+  // Default (no prune): never delete any .mp3, keep every old manifest entry,
+  // reuse existing files (no TTS), and still cover every current unique text.
+  it("keeps seeded orphan mp3s and old manifest entries; reuses duplicates; covers every unique text", async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        datasetArb,
+        fc.array(randomHex, { minLength: 0, maxLength: 6 }),
+        async (questions, orphanHexes) => {
+          const fs = new MemFs(questions);
+          const unique = distinctNormalized(questions);
+          const currentHashes = new Set([...unique].map((t) => hashText(t)));
+
+          // Run 1 creates files + manifest; then seed orphans AND old manifest entries.
+          await generateAudio({ ...BASE_OPTS, ttsClient: new FakeTts(), fs });
+          const manifest1 = (await fs.readManifest(MANIFEST_PATH))!;
+
+          const orphanBytes = new Map<string, Buffer>();
+          const seededOrphans: string[] = [];
+          for (const hex of new Set(orphanHexes)) {
+            if (currentHashes.has(hex)) continue;
+            const bytes = Buffer.from(`orphan:${hex}`);
+            fs.seedMp3(`${hex}.mp3`, bytes);
+            orphanBytes.set(hex, bytes);
+            seededOrphans.push(hex);
+          }
+          // Old manifest entries for the orphans (to be preserved after merge).
+          const oldManifest: AudioManifest = {
+            version: manifest1.version,
+            byText: { ...manifest1.byText },
+            byHash: { ...manifest1.byHash },
+          };
+          for (const hex of seededOrphans) {
+            oldManifest.byText[`old text ${hex}`] = `/audio/${hex}.mp3`;
+            oldManifest.byHash[hex] = {
+              text: `old text ${hex}`,
+              voice: "en-US-AriaNeural",
+              rate: 85,
+            };
+          }
+          await fs.writeTextFile(MANIFEST_PATH, JSON.stringify(oldManifest));
+
+          const filesBefore = new Map(fs.files);
+          const tts = new FakeTts();
+          const report = await generateAudio({ ...BASE_OPTS, ttsClient: tts, fs });
+
+          // Nothing synthesized: every current text already has a file (reuse).
+          expect(tts.calls.length).toBe(0);
+          expect(report.removedOrphans).toEqual([]);
+
+          // Every previously existing mp3 is still there with identical bytes.
+          for (const [path, bytes] of filesBefore) {
+            expect(fs.files.get(path)?.equals(bytes)).toBe(true);
+          }
+          for (const [hex, bytes] of orphanBytes) {
+            expect(fs.files.get(join(OUT_DIR, `${hex}.mp3`))?.equals(bytes)).toBe(true);
+          }
+          expect(fs.mp3Names().length).toBe(filesBefore.size);
+
+          // Old manifest entries all kept, values unchanged.
+          const merged = (await fs.readManifest(MANIFEST_PATH))!;
+          for (const [k, v] of Object.entries(oldManifest.byText)) {
+            expect(merged.byText[k]).toBe(v);
+          }
+          for (const [k, v] of Object.entries(oldManifest.byHash)) {
+            expect(merged.byHash[k]).toEqual(v);
+          }
+
+          // Current files cover every unique text.
+          for (const text of unique) {
+            expect(fs.files.has(join(OUT_DIR, `${hashText(text)}.mp3`))).toBe(true);
+            expect(merged.byText[text]).toBe(`/audio/${hashText(text)}.mp3`);
           }
         }
       ),
@@ -380,7 +465,14 @@ describe("generate-audio lifecycle (native-pronunciation, Property 5)", () => {
 
           fs.setQuestions(mutated as Question[]);
           const tts3 = new FakeTts();
-          const report3 = await generateAudio({ ...BASE_OPTS, ttsClient: tts3, fs });
+          // prune:true so the old mutated-away file is dropped and the exact
+          // file-count assertion below (unchanged) still holds.
+          const report3 = await generateAudio({
+            ...BASE_OPTS,
+            prune: true,
+            ttsClient: tts3,
+            fs,
+          });
 
           if (newHash !== null && !wasPresentBefore) {
             // The changed text's hash must be synthesized (created or regenerated).

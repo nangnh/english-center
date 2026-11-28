@@ -17,13 +17,13 @@ import { readFile, writeFile, unlink, readdir, mkdir } from "node:fs/promises";
 import { realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Question } from "../../src/types/index.js";
+import type { Lesson, Question } from "../../src/types/index.js";
 import {
   normalizeText,
   hashText,
   audioPathForHash,
 } from "../../src/lib/audio-key.js";
-import { extractPronounceableTexts } from "./extract.js";
+import { extractPronounceableTexts, MOCK_EXAM_ENCOURAGEMENTS } from "./extract.js";
 import { EdgeTtsClient, type TtsClient } from "./edge-tts-client.js";
 import { loadTtsConfig } from "./config.js";
 
@@ -61,6 +61,17 @@ export interface GenerateOptions {
   outDir: string;
   /** Đường dẫn manifest.json (vd public/audio/manifest.json). */
   manifestPath: string;
+  /** Các tệp câu hỏi bổ sung (lesson-questions.json, odd-questions.json...). Mặc định rỗng. */
+  extraQuestionsPaths?: string[];
+  /** Đường dẫn lessons.json (lấy word.en). Mặc định: không dùng. */
+  lessonsPath?: string;
+  /** Văn bản phát được bổ sung (vd lời khen mock exam). Mặc định rỗng. */
+  extraTexts?: string[];
+  /**
+   * Dọn tệp .mp3 mồ côi và bỏ mục manifest cũ (hành vi cũ). Mặc định TẮT:
+   * không xóa mp3 nào, giữ mọi mục manifest cũ (hợp nhất với mục mới).
+   */
+  prune?: boolean;
 }
 
 /** Báo cáo kết quả một lần chạy generator. */
@@ -210,8 +221,8 @@ export async function generateAudio(
   // --- 1. Nạp input + chuẩn hóa + bỏ trùng theo chuẩn hóa ---
   // extractPronounceableTexts đã gộp cả văn bản câu hỏi lẫn ENCOURAGEMENTS (R8.5),
   // nên mỗi câu động viên chắc chắn có mặt trong nguồn đầu vào duy nhất này.
-  const questions = await loadQuestions(fs, opts.questionsPath);
-  const rawTexts = extractPronounceableTexts(questions);
+  const rawTexts = await loadRawTexts(fs, opts);
+  const prune = opts.prune === true;
 
   // Map normalized -> hash. Hai văn bản chuẩn hóa trùng → cùng một hash → một tệp.
   const normalizedToHash = new Map<string, string>();
@@ -301,27 +312,33 @@ export async function generateAudio(
     }
   }
 
-  // --- 5. Dọn tệp mồ côi: xóa *.mp3 không thuộc tập hash hiện tại (R7.4) ---
-  const existingFiles = await fs.listMp3Files(opts.outDir);
-  for (const fileName of existingFiles) {
-    const hash = hashFromMp3FileName(fileName);
-    if (hash === null) continue; // bỏ qua tệp không đúng khuôn tên
-    if (!currentHashes.has(hash)) {
-      await fs.deleteFile(join(opts.outDir, fileName));
-      report.removedOrphans.push(hash);
+  // --- 5. Dọn tệp mồ côi (R7.4) CHỈ khi bật prune. Mặc định không xóa mp3 nào. ---
+  if (prune) {
+    const existingFiles = await fs.listMp3Files(opts.outDir);
+    for (const fileName of existingFiles) {
+      const hash = hashFromMp3FileName(fileName);
+      if (hash === null) continue; // bỏ qua tệp không đúng khuôn tên
+      if (!currentHashes.has(hash)) {
+        await fs.deleteFile(join(opts.outDir, fileName));
+        report.removedOrphans.push(hash);
+      }
     }
   }
 
   // --- 6. Ghi manifest.json SAU CÙNG (R2.3) ---
   // byText: mọi normalized → đường dẫn tĩnh của hash tương ứng (nhiều khóa có thể
   // trỏ chung một tệp khi chuẩn hóa trùng — R2.6). Chỉ ghi khóa có tệp hợp lệ.
-  const byText: Record<string, string> = {};
+  // Không prune: hợp nhất manifest cũ + mới (giữ mọi mục cũ, mục mới ghi đè).
+  const byText: Record<string, string> = prune ? {} : { ...(oldManifest?.byText ?? {}) };
+  const byHash: Record<string, ManifestEntry> = prune ? {} : { ...oldByHash };
   for (const [normalized, hash] of normalizedToHash) {
     if (validHashes.has(hash)) {
       byText[normalized] = audioPathForHash(hash);
+    } else {
+      // Văn bản hiện tại không có tệp hợp lệ: không để mục cũ trỏ vào tệp thiếu.
+      delete byText[normalized];
     }
   }
-  const byHash: Record<string, ManifestEntry> = {};
   for (const hash of validHashes) {
     if (entryByHash[hash]) byHash[hash] = entryByHash[hash];
   }
@@ -342,6 +359,28 @@ export async function generateAudio(
   }
 
   return report;
+}
+
+/**
+ * Nạp mọi nguồn văn bản thô qua FsLike: questions.json (+ các tệp câu hỏi bổ sung),
+ * lessons.json (word.en), ENCOURAGEMENTS và văn bản bổ sung. Nguồn mới đều tùy chọn.
+ */
+async function loadRawTexts(
+  fs: FsLike,
+  opts: Pick<
+    GenerateOptions,
+    "questionsPath" | "extraQuestionsPaths" | "lessonsPath" | "extraTexts"
+  >
+): Promise<string[]> {
+  const questions = await loadQuestions(fs, opts.questionsPath);
+  for (const path of opts.extraQuestionsPaths ?? []) {
+    questions.push(...(await loadQuestions(fs, path)));
+  }
+  let lessons: Lesson[] = [];
+  if (opts.lessonsPath) {
+    lessons = JSON.parse(await fs.readTextFile(opts.lessonsPath)) as Lesson[];
+  }
+  return extractPronounceableTexts(questions, lessons, opts.extraTexts ?? []);
 }
 
 /**
@@ -372,15 +411,22 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(SCRIPT_DIR, "..", "..");
 
 /** Phân giải GenerateOptions cho lần chạy build-time từ cấu hình + đường dẫn repo. */
-function resolveCliOptions(): GenerateOptions {
+function resolveCliOptions(argv: string[]): GenerateOptions {
   const { voice, ratePercent } = loadTtsConfig();
   const outDir = join(REPO_ROOT, "public", "audio");
   return {
     voice,
     ratePercent,
     questionsPath: join(REPO_ROOT, "src", "data", "questions.json"),
+    extraQuestionsPaths: [
+      join(REPO_ROOT, "src", "data", "lesson-questions.json"),
+      join(REPO_ROOT, "src", "data", "odd-questions.json"),
+    ],
+    lessonsPath: join(REPO_ROOT, "src", "data", "lessons.json"),
+    extraTexts: [...MOCK_EXAM_ENCOURAGEMENTS],
     outDir,
     manifestPath: join(outDir, "manifest.json"),
+    prune: argv.includes("--prune"),
   };
 }
 
@@ -396,11 +442,10 @@ async function countMp3Files(fs: FsLike, outDir: string): Promise<number> {
 /** Đếm số văn bản duy nhất (đã chuẩn hóa) của dataset hiện tại từ questions.json. */
 async function countUniqueTexts(
   fs: FsLike,
-  questionsPath: string
+  opts: GenerateOptions
 ): Promise<number> {
-  const questions = await loadQuestions(fs, questionsPath);
   const unique = new Set<string>();
-  for (const raw of extractPronounceableTexts(questions)) {
+  for (const raw of await loadRawTexts(fs, opts)) {
     const normalized = normalizeText(raw);
     if (normalized.length > 0) unique.add(normalized);
   }
@@ -413,7 +458,7 @@ async function countUniqueTexts(
  * caller gọi process.exit — tách phần quyết định khỏi hiệu ứng thoát giúp dễ đọc.
  */
 async function main(): Promise<number> {
-  const opts = resolveCliOptions();
+  const opts = resolveCliOptions(process.argv.slice(2));
   const fs = createNodeFs();
 
   const report = await generateAudio({ ...opts, fs });
@@ -451,11 +496,13 @@ async function main(): Promise<number> {
 
   // Cổng 3: bất biến số tệp .mp3 == số văn bản duy nhất (R7.4).
   const mp3Count = await countMp3Files(fs, opts.outDir);
-  const uniqueCount = await countUniqueTexts(fs, opts.questionsPath);
-  if (mp3Count !== uniqueCount) {
+  const uniqueCount = await countUniqueTexts(fs, opts);
+  // Có prune: phải bằng nhau. Không prune: mp3 cũ được giữ nên chỉ cần >=.
+  const countOk = opts.prune ? mp3Count === uniqueCount : mp3Count >= uniqueCount;
+  if (!countOk) {
     failed = true;
     console.error(
-      `\nLỖI: số tệp .mp3 (${mp3Count}) không bằng số văn bản duy nhất (${uniqueCount}).`
+      `\nLỖI: số tệp .mp3 (${mp3Count}) ${opts.prune ? "không bằng" : "ít hơn"} số văn bản duy nhất (${uniqueCount}).`
     );
   }
 

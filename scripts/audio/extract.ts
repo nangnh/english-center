@@ -5,6 +5,12 @@
 
 import type { Lesson, Question } from "../../src/types/index.js";
 import { ENCOURAGEMENTS } from "../../src/lib/encouragements.js";
+import {
+  autoSpeakText,
+  cardListenText,
+  isEnglishOnly,
+  replayText,
+} from "../../src/lib/keyword.js";
 
 /**
  * Văn bản thô (chưa chuẩn hóa) phát được, trích từ dataset câu hỏi, theo từng
@@ -72,6 +78,16 @@ export function extractQuestionTexts(questions: Question[]): string[] {
     }
 
     // Câu bài mới (English-first): đề bài và giải thích tiếng Anh.
+    // Đúng các văn bản mà nút Nghe / Nghe lại / tự phát đọc lúc runtime.
+    for (const t of [
+      cardListenText(question),
+      replayText(question),
+      autoSpeakText(question),
+    ]) {
+      // Chỉ gửi văn bản thuần tiếng Anh cho TTS (autoSpeakText có thể chứa tiếng Việt).
+      if (t && isEnglishOnly(t)) texts.push(t);
+    }
+
     if (question.promptEn) texts.push(question.promptEn);
     if (question.explanationEn) texts.push(question.explanationEn);
   }
@@ -79,15 +95,27 @@ export function extractQuestionTexts(questions: Question[]): string[] {
   return texts;
 }
 
-/** Từ vựng và tên bài của các bài học mới (thẻ từ có nút Nghe). */
+/**
+ * Từ vựng của các bài học mới (thẻ từ có nút Nghe). `titleEn` KHÔNG đưa vào vì
+ * không có AudioButton nào đọc tên bài (WordCard chỉ đọc `word.en`).
+ */
 export function extractLessonTexts(lessons: Lesson[]): string[] {
   const texts: string[] = [];
   for (const lesson of lessons) {
-    texts.push(lesson.titleEn);
     for (const word of lesson.words) texts.push(word.en);
   }
   return texts;
 }
+
+/**
+ * Hai lời khen tiếng Anh của bài thi thử (src/lib/mockExam.ts, mockEncouragement).
+ * Lặp lại chuỗi ở đây vì script không import alias "@/"; test T-3 bắt lệch.
+ * Không gồm "Time's up!" (không nơi nào đọc).
+ */
+export const MOCK_EXAM_ENCOURAGEMENTS: readonly string[] = [
+  "Good job! Keep going!",
+  "Nice try! Let's practice more.",
+];
 
 /**
  * Toàn bộ Pronounceable_Text thô: văn bản câu hỏi + mọi Encouragement_Message
@@ -97,10 +125,12 @@ export function extractLessonTexts(lessons: Lesson[]): string[] {
 export function extractPronounceableTexts(
   questions: Question[],
   lessons: Lesson[] = [],
+  extraTexts: readonly string[] = [],
 ): string[] {
   return [
     ...extractQuestionTexts(questions),
     ...extractLessonTexts(lessons),
     ...ENCOURAGEMENTS,
+    ...extraTexts,
   ];
 }
