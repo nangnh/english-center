@@ -37,7 +37,7 @@ export function ListeningRenderer({
         // Chế độ đọc thay thế: hiện đề đọc, KHÔNG phải bài nghe.
         <div className="mb-4 rounded-3xl border-2 border-garden-line bg-garden-mint p-4">
           <p className="text-base font-bold">
-            {question.readingFallback.promptVi}
+            {question.readingFallback.promptEn ?? question.readingFallback.promptVi}
           </p>
           <p className="mt-1 text-3xl font-black text-garden-deep">
             {question.readingFallback.questionEn}
@@ -55,6 +55,11 @@ export function ListeningRenderer({
             variant="round"
           />
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+            {question.questionEn && (
+              <p className="text-xl font-black text-garden-deep">
+                {question.questionEn}
+              </p>
+            )}
             <p className="text-lg font-extrabold text-garden-ink">
               Bấm Nghe, có thể nghe nhiều lần.
             </p>
@@ -72,7 +77,9 @@ export function ListeningRenderer({
       )}
 
       <p className="mb-3 text-lg font-bold text-garden-soil">
-        Chọn nghĩa tiếng Việt đúng:
+        {question.lessonId || question.promptEn
+          ? "Choose the right answer:"
+          : "Chọn nghĩa tiếng Việt đúng:"}
       </p>
       <ul className="grid gap-4 sm:grid-cols-2" role="list">
         {options.map((o, i) => {

@@ -70,6 +70,8 @@ export function autoSpeakText(question: Question): string | null {
       return null; // nhiều từ, không đọc tự động
     case "listening-choice":
       return null; // KHÔNG tự phát (R5)
+    case "odd-one-out":
+      return null; // đọc từ sẽ không có nghĩa; không có từ khóa gõ
     default: {
       const _exhaustive: never = question;
       void _exhaustive;

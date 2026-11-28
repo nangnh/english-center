@@ -8,7 +8,8 @@ export type Topic =
   | "family"
   | "school-things"
   | "numbers"
-  | "food";
+  | "food"
+  | "lessons"; // câu thuộc bài học Global Success; ẩn khỏi /topics
 
 export const TOPICS: Topic[] = [
   "alphabet",
@@ -28,6 +29,7 @@ export const TOPIC_LABELS_VI: Record<Topic, string> = {
   "school-things": "Đồ dùng học tập",
   numbers: "Số 1–20",
   food: "Thức ăn",
+  lessons: "Bài học",
 };
 
 export type QuestionKind =
@@ -37,8 +39,10 @@ export type QuestionKind =
   | "fill"
   | "listening-choice"
   | "spell-fill"
-  | "unscramble";
+  | "unscramble"
+  | "odd-one-out";
 
+// Bộ 7 dạng bắt buộc cho MỖI vòng (thi và bài). Không gồm odd-one-out.
 export const QUESTION_KINDS: QuestionKind[] = [
   "choice",
   "picture-choice",
@@ -49,6 +53,12 @@ export const QUESTION_KINDS: QuestionKind[] = [
   "unscramble",
 ];
 
+// Mọi dạng hợp lệ, gồm cả dạng mới (không bắt buộc trong mỗi vòng).
+export const ALL_QUESTION_KINDS: QuestionKind[] = [
+  ...QUESTION_KINDS,
+  "odd-one-out",
+];
+
 export const QUESTION_KIND_LABELS_VI: Record<QuestionKind, string> = {
   choice: "Chọn đáp án",
   "picture-choice": "Chọn tranh",
@@ -57,6 +67,7 @@ export const QUESTION_KIND_LABELS_VI: Record<QuestionKind, string> = {
   "listening-choice": "Nghe chọn đáp án",
   "spell-fill": "Điền chữ còn thiếu",
   unscramble: "Sắp xếp chữ cái",
+  "odd-one-out": "Tìm từ khác loại",
 };
 
 export type Difficulty = 1 | 2 | 3;
@@ -65,8 +76,13 @@ interface QuestionBase {
   id: string;
   topic: Topic;
   difficulty: Difficulty;
-  promptVi: string; // hướng dẫn tiếng Việt
-  explanationVi: string; // giải thích tiếng Việt ngắn
+  // Câu cũ: promptVi/explanationVi. Câu bài mới (id g-): promptEn/explanationEn.
+  // Validation: mỗi cặp phải có Vi HOẶC En.
+  promptVi?: string; // hướng dẫn tiếng Việt
+  explanationVi?: string; // giải thích tiếng Việt ngắn
+  promptEn?: string; // hướng dẫn tiếng Anh đơn giản
+  explanationEn?: string; // giải thích tiếng Anh đơn giản
+  lessonId?: string; // id bài (Lesson.id) mà câu thuộc về
 }
 
 export interface ChoiceOption {
@@ -104,7 +120,9 @@ export interface PictureChoiceQuestion extends QuestionBase {
 export interface MatchingPair {
   id: string;
   leftEn: string; // từ tiếng Anh
-  rightVi: string; // nghĩa tiếng Việt
+  rightVi?: string; // nghĩa tiếng Việt (nội dung cũ)
+  rightAsset?: string; // hoặc hình SVG (nội dung bài mới)
+  rightAlt?: string; // alt tiếng Anh của hình
 }
 
 export interface MatchingQuestion extends QuestionBase {
@@ -122,11 +140,13 @@ export interface FillQuestion extends QuestionBase {
 export interface ListeningChoiceQuestion extends QuestionBase {
   kind: "listening-choice";
   speechTextEn: string; // nội dung sẽ được đọc
+  questionEn?: string; // câu hỏi tiếng Anh bổ sung (vd câu nghe chữ cái đầu); tùy chọn
   options: ChoiceOption[];
   correctOptionId: string;
   // Đề đọc tương đương khi không phát được audio; KHÔNG lộ sớm đáp án.
   readingFallback: {
-    promptVi: string;
+    promptVi?: string;
+    promptEn?: string;
     questionEn: string;
   };
 }
@@ -135,11 +155,30 @@ export interface SpellFillQuestion extends QuestionBase {
   kind: "spell-fill";
   answerEn: string; // từ đầy đủ, vd "cat"
   blankIndexes: number[]; // vị trí (0-based) các chữ bị khuyết trong answerEn
+  hintAsset?: string; // hình gợi ý (SVG) của từ đích; tùy chọn, phải đi kèm hintAlt
+  hintAlt?: string; // mô tả hình gợi ý (tiếng Anh)
 }
 
 export interface UnscrambleQuestion extends QuestionBase {
   kind: "unscramble";
   answerEn: string; // từ đích; chữ cái xáo trộn do engine suy ra ổn định
+  hintAsset?: string; // hình gợi ý (SVG) của từ đích; tùy chọn, phải đi kèm hintAlt
+  hintAlt?: string; // mô tả hình gợi ý (tiếng Anh)
+}
+
+export interface OddOneOutOption {
+  id: string;
+  textEn: string;
+  group: string; // nhóm nghĩa (vd "animals"); nhiễu cùng nhóm, đáp án khác nhóm
+  asset?: string; // hình SVG của từ (tùy chọn); phải đi kèm alt
+  alt?: string; // mô tả hình (tiếng Anh)
+}
+
+export interface OddOneOutQuestion extends QuestionBase {
+  kind: "odd-one-out";
+  questionEn: string; // vd "Which one is different?"
+  options: OddOneOutOption[]; // >= 3
+  correctOptionId: string; // đúng một từ khác nhóm
 }
 
 export type Question =
@@ -149,11 +188,30 @@ export type Question =
   | FillQuestion
   | ListeningChoiceQuestion
   | SpellFillQuestion
-  | UnscrambleQuestion;
+  | UnscrambleQuestion
+  | OddOneOutQuestion;
+
+export type RoundKind = "exam" | "lesson";
+
+export interface LessonWord {
+  en: string;
+  asset: string; // SVG trong /illustrations
+  alt: string; // mô tả tiếng Anh; không có trường nghĩa tiếng Việt
+}
+
+export interface Lesson {
+  id: string;
+  unit: number;
+  titleEn: string;
+  phonics: string;
+  words: LessonWord[];
+}
 
 export interface Round {
   id: string;
   titleVi: string;
+  kind?: RoundKind; // mặc định "exam"; chuỗi mở khóa chỉ xét exam
+  lessonId?: string; // bắt buộc với kind "lesson"
   questionIds: string[]; // 20 câu
   stageSize: 5;
   durationSeconds: 1800;
@@ -174,7 +232,8 @@ export type Answer =
   | { kind: "fill"; text: string }
   | { kind: "listening-choice"; optionId: string }
   | { kind: "spell-fill"; letters: Record<number, string> } // vị trí khuyết -> chữ đã điền
-  | { kind: "unscramble"; order: string[] }; // danh sách id ô chữ đã chọn theo thứ tự
+  | { kind: "unscramble"; order: string[] } // danh sách id ô chữ đã chọn theo thứ tự
+  | { kind: "odd-one-out"; optionId: string };
 
 export interface Evaluation {
   correct: boolean;

@@ -25,8 +25,36 @@ function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, "utf8")) as T;
 }
 
-const questions = readJson<any[]>(QUESTIONS_PATH);
-const rounds = readJson<any[]>(ROUNDS_PATH);
+// File dữ liệu bài học mới: tùy chọn (có thể chưa tồn tại hoặc rỗng).
+const optionalArray = (rel: string): any[] => {
+  const path = resolve(ROOT, rel);
+  return existsSync(path) ? readJson<any[]>(path) : [];
+};
+const lessons = optionalArray("src/data/lessons.json");
+const lessonQuestions = optionalArray("src/data/lesson-questions.json");
+const lessonRounds = optionalArray("src/data/lesson-rounds.json");
+const oddQuestions = optionalArray("src/data/odd-questions.json");
+
+const questions = [
+  ...readJson<any[]>(QUESTIONS_PATH),
+  ...lessonQuestions,
+  ...oddQuestions,
+];
+const rounds = [...readJson<any[]>(ROUNDS_PATH), ...lessonRounds];
+
+// Ký tự tiếng Việt (chữ có dấu đặc trưng và đ). Nội dung bài mới là English-first.
+const VIET_RE =
+  /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const hasVietnamese = (v: unknown) => typeof v === "string" && VIET_RE.test(v);
+
+// Câu thuộc nội dung bài mới (English-first).
+const isNewContent = (q: any) =>
+  String(q?.id ?? "").startsWith("g-") ||
+  q?.topic === "lessons" ||
+  q?.kind === "odd-one-out" ||
+  typeof q?.lessonId === "string";
+
+const lessonIds = new Set<string>(lessons.map((l) => l?.id));
 
 const KNOWN_TOPICS = new Set([
   "alphabet",
@@ -36,6 +64,7 @@ const KNOWN_TOPICS = new Set([
   "school-things",
   "numbers",
   "food",
+  "lessons",
 ]);
 const KNOWN_KINDS = new Set([
   "choice",
@@ -45,7 +74,31 @@ const KNOWN_KINDS = new Set([
   "listening-choice",
   "spell-fill",
   "unscramble",
+  "odd-one-out",
 ]);
+
+// ---- Kiểm bài học (lessons.json) ----
+{
+  const seenLessons = new Set<string>();
+  for (const l of lessons) {
+    const id = l?.id ?? "(thiếu id bài)";
+    if (!l?.id) fail(id, "Bài thiếu id.");
+    if (seenLessons.has(id)) fail(id, "id bài bị trùng.");
+    seenLessons.add(id);
+    if (typeof l.titleEn !== "string" || l.titleEn.trim() === "") fail(id, "titleEn trống.");
+    else if (hasVietnamese(l.titleEn)) fail(id, "titleEn chứa ký tự tiếng Việt.");
+    if (!Array.isArray(l.words) || l.words.length === 0) fail(id, "Bài không có từ vựng.");
+    for (const w of l.words ?? []) {
+      if (!w.en || String(w.en).trim() === "") fail(id, "Từ thiếu en.");
+      if (hasVietnamese(w.en)) fail(id, `word.en chứa ký tự tiếng Việt: ${w.en}`);
+      if (!w.alt || String(w.alt).trim() === "") fail(id, `Từ ${w.en} thiếu alt.`);
+      else if (hasVietnamese(w.alt)) fail(id, `alt của ${w.en} chứa ký tự tiếng Việt.`);
+      if (!w.asset) fail(id, `Từ ${w.en} thiếu asset.`);
+      else if (!existsSync(resolve(ROOT, "public", String(w.asset).replace(/^\//, ""))))
+        fail(id, `Asset không tồn tại: ${w.asset}`);
+    }
+  }
+}
 
 // ---- Kiểm từng câu ----
 const seenIds = new Set<string>();
@@ -67,8 +120,23 @@ for (const q of questions) {
     if (typeof v !== "string" || v.trim() === "") fail(id, `${field} trống hoặc không phải chuỗi.`);
     else if (typeof v === "string" && v !== v.trim()) warn(id, `${field} có khoảng trắng thừa ở đầu/cuối.`);
   };
-  checkText("promptVi", q.promptVi);
-  checkText("explanationVi", q.explanationVi);
+  const newContent = isNewContent(q);
+  if (newContent) {
+    // English-first: bắt buộc promptEn/explanationEn, không có tiếng Việt.
+    checkText("promptEn", q.promptEn);
+    checkText("explanationEn", q.explanationEn);
+    for (const f of ["promptEn", "explanationEn", "promptVi", "explanationVi"])
+      if (hasVietnamese(q[f]) || (f.endsWith("Vi") && q[f] != null))
+        fail(id, `${f} không được dùng tiếng Việt trong nội dung bài mới (English-first).`);
+    if (q.lessonId != null && !lessonIds.has(q.lessonId))
+      fail(id, `lessonId '${q.lessonId}' không có trong lessons.json.`);
+  } else {
+    // Nội dung cũ: Vi, hoặc En nếu không có Vi.
+    if (q.promptVi == null && q.promptEn != null) checkText("promptEn", q.promptEn);
+    else checkText("promptVi", q.promptVi);
+    if (q.explanationVi == null && q.explanationEn != null) checkText("explanationEn", q.explanationEn);
+    else checkText("explanationVi", q.explanationVi);
+  }
 
   switch (q.kind) {
     case "choice":
@@ -84,6 +152,7 @@ for (const q of questions) {
       if (q.kind === "picture-choice") {
         for (const o of options) {
           if (!o.alt || String(o.alt).trim() === "") fail(id, `Phương án ${o.id} thiếu alt.`);
+          else if (newContent && hasVietnamese(o.alt)) fail(id, `alt của ${o.id} chứa tiếng Việt.`);
           if (o.asset) {
             const assetPath = resolve(ROOT, "public", String(o.asset).replace(/^\//, ""));
             if (!existsSync(assetPath)) fail(id, `Asset không tồn tại: ${o.asset}`);
@@ -92,13 +161,21 @@ for (const q of questions) {
           }
         }
       } else {
-        for (const o of options) checkText(`option ${o.id}.textEn`, o.textEn);
+        for (const o of options) {
+          checkText(`option ${o.id}.textEn`, o.textEn);
+          if (newContent && hasVietnamese(o.textEn)) fail(id, `option ${o.id}.textEn chứa tiếng Việt.`);
+        }
       }
 
       if (q.kind === "listening-choice") {
         checkText("speechTextEn", q.speechTextEn);
-        if (!q.readingFallback?.promptVi || !q.readingFallback?.questionEn)
-          fail(id, "readingFallback thiếu promptVi/questionEn.");
+        const fbPrompt = newContent
+          ? q.readingFallback?.promptEn
+          : q.readingFallback?.promptVi ?? q.readingFallback?.promptEn;
+        if (!fbPrompt || !q.readingFallback?.questionEn)
+          fail(id, "readingFallback thiếu prompt/questionEn.");
+        else if (newContent && (hasVietnamese(fbPrompt) || q.readingFallback?.promptVi != null))
+          fail(id, "readingFallback của bài mới phải dùng promptEn tiếng Anh.");
       } else {
         checkText("questionEn", q.questionEn);
       }
@@ -114,17 +191,61 @@ for (const q of questions) {
       const pairs: any[] = q.pairs ?? [];
       if (pairs.length !== 3) warn(id, `matching nên có đúng 3 cặp, hiện có ${pairs.length}.`);
       const leftSet = new Set(pairs.map((p) => p.leftEn));
-      const rightSet = new Set(pairs.map((p) => p.rightVi));
+      const rightKey = (p: any) => (p.rightAsset != null ? `asset:${p.rightAsset}` : p.rightVi);
+      const rightSet = new Set(pairs.map(rightKey));
       if (leftSet.size !== pairs.length) fail(id, "leftEn bị trùng trong cặp.");
-      if (rightSet.size !== pairs.length) fail(id, "rightVi bị trùng trong cặp.");
+      if (rightSet.size !== pairs.length)
+        fail(id, pairs.some((p) => p.rightAsset != null) ? "rightAsset bị trùng trong cặp." : "rightVi bị trùng trong cặp.");
       for (const p of pairs) {
         checkText(`pair ${p.id}.leftEn`, p.leftEn);
-        checkText(`pair ${p.id}.rightVi`, p.rightVi);
+        if (p.rightAsset != null) {
+          if (!p.rightAlt || String(p.rightAlt).trim() === "") fail(id, `pair ${p.id} thiếu rightAlt.`);
+          else if (hasVietnamese(p.rightAlt)) fail(id, `pair ${p.id}.rightAlt chứa tiếng Việt.`);
+          if (!existsSync(resolve(ROOT, "public", String(p.rightAsset).replace(/^\//, ""))))
+            fail(id, `rightAsset không tồn tại: ${p.rightAsset}`);
+          if (newContent && p.rightVi != null) fail(id, `pair ${p.id} bài mới không được có rightVi.`);
+        } else {
+          if (newContent) fail(id, `pair ${p.id} bài mới cần rightAsset/rightAlt (không dùng rightVi).`);
+          checkText(`pair ${p.id}.rightVi`, p.rightVi);
+        }
+        if (newContent && hasVietnamese(p.leftEn)) fail(id, `pair ${p.id}.leftEn chứa tiếng Việt.`);
+      }
+      break;
+    }
+    case "odd-one-out": {
+      checkText("questionEn", q.questionEn);
+      if (hasVietnamese(q.questionEn)) fail(id, "questionEn chứa tiếng Việt.");
+      const options: any[] = q.options ?? [];
+      if (options.length < 3) fail(id, "odd-one-out cần ít nhất 3 phương án.");
+      const optIds = options.map((o) => o.id);
+      if (new Set(optIds).size !== optIds.length) fail(id, "id phương án bị trùng.");
+      for (const o of options) {
+        checkText(`option ${o.id}.textEn`, o.textEn);
+        if (hasVietnamese(o.textEn)) fail(id, `option ${o.id}.textEn chứa tiếng Việt.`);
+        if (typeof o.group !== "string" || o.group.trim() === "") fail(id, `option ${o.id} thiếu group.`);
+        if (o.asset != null || o.alt != null) {
+          if (!o.asset || !o.alt || String(o.alt).trim() === "") fail(id, `option ${o.id}: asset phải đi kèm alt.`);
+          else {
+            if (hasVietnamese(o.alt)) fail(id, `option ${o.id}.alt chứa tiếng Việt.`);
+            if (!existsSync(resolve(ROOT, "public", String(o.asset).replace(/^\//, ""))))
+              fail(id, `option ${o.id}: asset không tồn tại: ${o.asset}`);
+          }
+        }
+      }
+      const correct = options.find((o) => o.id === q.correctOptionId);
+      if (!correct) fail(id, `correctOptionId '${q.correctOptionId}' không tồn tại trong options.`);
+      else {
+        // Đúng một đáp án khác nhóm; mọi nhiễu cùng một nhóm.
+        const others = options.filter((o) => o.id !== q.correctOptionId);
+        const groups = new Set(others.map((o) => o.group));
+        if (groups.size > 1) fail(id, "Các phương án nhiễu phải cùng một nhóm.");
+        if (groups.has(correct.group)) fail(id, "Đáp án đúng phải khác nhóm với các nhiễu.");
       }
       break;
     }
     case "fill": {
       checkText("questionEn", q.questionEn);
+      if (newContent && hasVietnamese(q.questionEn)) fail(id, "questionEn chứa tiếng Việt.");
       const blanks = (String(q.questionEn).match(/___/g) ?? []).length;
       if (q.promptImage) {
         // Đề tranh ("What is this?" + tranh): ô nhập là chỗ trống, đề không chứa "___".
@@ -151,12 +272,28 @@ for (const q of questions) {
         if (i < 0 || i >= len) fail(id, `blankIndex ${i} nằm ngoài độ dài answerEn (${len}).`);
       if (new Set(blanks).size !== blanks.length) fail(id, "blankIndexes có vị trí trùng.");
       if (blanks.length >= len) warn(id, "Khuyết hết hoặc gần hết chữ — quá khó cho lớp 2.");
+      if (q.hintAsset != null || q.hintAlt != null) {
+        if (typeof q.hintAsset !== "string" || q.hintAsset.trim() === "") fail(id, "hintAlt cần đi kèm hintAsset.");
+        else if (!existsSync(resolve(ROOT, "public", q.hintAsset.replace(/^\//, "")))) fail(id, `hintAsset không tồn tại: ${q.hintAsset}`);
+        if (typeof q.hintAlt !== "string" || q.hintAlt.trim() === "") fail(id, "hintAsset thiếu hintAlt.");
+        else if (hasVietnamese(q.hintAlt)) fail(id, "hintAlt chứa tiếng Việt.");
+      } else if (newContent) {
+        fail(id, "Câu mới thiếu hintAsset/hintAlt (CT-01).");
+      }
       break;
     }
     case "unscramble": {
       checkText("answerEn", q.answerEn);
       const len = String(q.answerEn ?? "").trim().length;
       if (len > 8) warn(id, `Từ dài ${len} ký tự — có thể quá khó để sắp xếp ở lớp 2.`);
+      if (q.hintAsset != null || q.hintAlt != null) {
+        if (typeof q.hintAsset !== "string" || q.hintAsset.trim() === "") fail(id, "hintAlt cần đi kèm hintAsset.");
+        else if (!existsSync(resolve(ROOT, "public", q.hintAsset.replace(/^\//, "")))) fail(id, `hintAsset không tồn tại: ${q.hintAsset}`);
+        if (typeof q.hintAlt !== "string" || q.hintAlt.trim() === "") fail(id, "hintAsset thiếu hintAlt.");
+        else if (hasVietnamese(q.hintAlt)) fail(id, "hintAlt chứa tiếng Việt.");
+      } else if (newContent) {
+        fail(id, "Câu mới thiếu hintAsset/hintAlt (CT-01).");
+      }
       break;
     }
   }
@@ -212,6 +349,8 @@ for (const r of rounds) {
   if (roundIds.has(id)) fail(id, "id round bị trùng.");
   roundIds.add(id);
 
+  if (r.kind === "lesson" && !lessonIds.has(r.lessonId))
+    fail(id, `Round bài học có lessonId '${r.lessonId}' không có trong lessons.json.`);
   const qids: string[] = r.questionIds ?? [];
   if (new Set(qids).size !== qids.length) fail(id, "Round có questionId trùng.");
   for (const qid of qids)
@@ -225,7 +364,7 @@ for (const r of rounds) {
 const fails = issues.filter((i) => i.level === "FAIL");
 const warns = issues.filter((i) => i.level === "WARN");
 
-console.log(`\nĐã kiểm: ${questions.length} câu hỏi, ${rounds.length} vòng.`);
+console.log(`\nĐã kiểm: ${questions.length} câu hỏi, ${rounds.length} vòng, ${lessons.length} bài.`);
 console.log(`Thư mục tranh: ${existsSync(ILLUSTRATIONS_DIR) ? "có" : "KHÔNG THẤY"}.`);
 
 if (issues.length === 0) {

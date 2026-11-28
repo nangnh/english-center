@@ -1,0 +1,94 @@
+[
+  {
+    "id": "lesson-01",
+    "unit": 1,
+    "titleEn": "At my birthday party",
+    "phonics": "p",
+    "words": [
+      {
+        "en": "pasta",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce."
+      },
+      {
+        "en": "popcorn",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn."
+      },
+      {
+        "en": "pizza",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices."
+      }
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "unit": 2,
+    "titleEn": "In the backyard",
+    "phonics": "k",
+    "words": [
+      {
+        "en": "kite",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "en": "bike",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      },
+      {
+        "en": "kitten",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers."
+      }
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "unit": 3,
+    "titleEn": "At the seaside",
+    "phonics": "s",
+    "words": [
+      {
+        "en": "sail",
+        "asset": "/illustrations/sail.svg",
+        "alt": "A red boat with a big white sail and a yellow sail on blue water."
+      },
+      {
+        "en": "sand",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains."
+      },
+      {
+        "en": "sea",
+        "asset": "/illustrations/sea.svg",
+        "alt": "Blue sea waves under a sunny sky."
+      }
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "unit": 4,
+    "titleEn": "In the countryside",
+    "phonics": "r",
+    "words": [
+      {
+        "en": "rainbow",
+        "asset": "/illustrations/rainbow.svg",
+        "alt": "A rainbow with bright colors and two white clouds."
+      },
+      {
+        "en": "river",
+        "asset": "/illustrations/river.svg",
+        "alt": "A blue river winding through green land with trees."
+      },
+      {
+        "en": "road",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass."
+      }
+    ]
+  }
+]

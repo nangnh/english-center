@@ -51,7 +51,123 @@
     "Keep going!": "/audio/dddfbaf114615e9f.mp3",
     "Almost there, try again!": "/audio/5d8e678e419f9f35.mp3",
     "Great effort!": "/audio/fa97eaccc05153c0.mp3",
-    "You can do it!": "/audio/45c47017b00c2f82.mp3"
+    "You can do it!": "/audio/45c47017b00c2f82.mp3",
+    "pasta": "/audio/a4c18ee0ada59e34.mp3",
+    "pizza": "/audio/9ed1515819dec61f.mp3",
+    "popcorn": "/audio/0a4ef253e3fef22c.mp3",
+    "Look and choose.": "/audio/265e1d2bd2a71e47.mp3",
+    "This is pasta.": "/audio/3bf173a14a6ab435.mp3",
+    "This is popcorn.": "/audio/a4151ca5daea0f37.mp3",
+    "This is a pizza.": "/audio/91082b5dfb8b0619.mp3",
+    "bike": "/audio/163c18e0068f0a59.mp3",
+    "sand": "/audio/f79d7d24558304d8.mp3",
+    "\"pizza\" starts with \"p\".": "/audio/fa950dce020b2cf0.mp3",
+    "Match the word to the picture.": "/audio/a40fd3e8fcd94376.mp3",
+    "Each word goes with its picture.": "/audio/e09d405532387d34.mp3",
+    "Listen and choose.": "/audio/0ffe7222a7b552e4.mp3",
+    "You heard \"pasta\".": "/audio/4faff395221cdd1a.mp3",
+    "You heard \"popcorn\".": "/audio/67758f4c37db5190.mp3",
+    "You heard \"pizza\".": "/audio/7a5db1f98168039c.mp3",
+    "\"popcorn\" starts with \"p\".": "/audio/5f380403a425242a.mp3",
+    "Look and write.": "/audio/37e1192a9ed8cfb1.mp3",
+    "Fill in the missing letter.": "/audio/6b81a65c999a7915.mp3",
+    "The word is \"pasta\".": "/audio/8683290535ff4dfa.mp3",
+    "The word is \"popcorn\".": "/audio/7c13eb2d8b510891.mp3",
+    "The word is \"pizza\".": "/audio/567de28f59d9d42b.mp3",
+    "Put the letters in order.": "/audio/76b8163567a43dbb.mp3",
+    "kite": "/audio/8e8c7d42b456c9e4.mp3",
+    "kitten": "/audio/58972659401cbee9.mp3",
+    "This is a kite.": "/audio/eb03a063ee764134.mp3",
+    "This is a bike.": "/audio/f1f4c440fc4a5d48.mp3",
+    "This is a kitten.": "/audio/baf38b5ab44a75b5.mp3",
+    "sail": "/audio/d0350a6064de8404.mp3",
+    "road": "/audio/362a284952d3a725.mp3",
+    "\"kite\" starts with \"k\".": "/audio/a56e58dd576f5c0f.mp3",
+    "You heard \"kite\".": "/audio/78283e63fb6083ec.mp3",
+    "You heard \"bike\".": "/audio/2f2c067fa839f303.mp3",
+    "You heard \"kitten\".": "/audio/f49492b4d82f6449.mp3",
+    "\"kitten\" starts with \"k\".": "/audio/0844c2183cdd7245.mp3",
+    "The word is \"kite\".": "/audio/9ceae839709b7185.mp3",
+    "The word is \"bike\".": "/audio/d0d5867a044b11ac.mp3",
+    "The word is \"kitten\".": "/audio/303e9968868fb959.mp3",
+    "This is a sail.": "/audio/40f9bb88733ffbaf.mp3",
+    "sea": "/audio/4a69f19c8c264850.mp3",
+    "This is sand.": "/audio/d4a156d255ab8ced.mp3",
+    "This is the sea.": "/audio/5358b6a962c3e2a8.mp3",
+    "\"sand\" starts with \"s\".": "/audio/c08ddec7b35d168e.mp3",
+    "You heard \"sail\".": "/audio/d20876e8351e8f31.mp3",
+    "You heard \"sand\".": "/audio/53843797bf26e8e0.mp3",
+    "You heard \"sea\".": "/audio/27495e04385b9841.mp3",
+    "\"sail\" starts with \"s\".": "/audio/8bf9213619ee44da.mp3",
+    "The word is \"sail\".": "/audio/dd04bc59f33c9d77.mp3",
+    "The word is \"sand\".": "/audio/6076c1f02ad0e9a3.mp3",
+    "The word is \"sea\".": "/audio/c68c3e530a5f42fd.mp3",
+    "rainbow": "/audio/8fced00b6ce28145.mp3",
+    "river": "/audio/5f5a8ed8f139be6d.mp3",
+    "This is a rainbow.": "/audio/0ac794a152d42a5b.mp3",
+    "This is a river.": "/audio/14303cc42bd2e651.mp3",
+    "This is a road.": "/audio/031447e344ae27cc.mp3",
+    "\"rainbow\" starts with \"r\".": "/audio/4376ab3a834cd1d7.mp3",
+    "You heard \"rainbow\".": "/audio/8590be9d5b3eb4c6.mp3",
+    "You heard \"river\".": "/audio/dcc76ffac6b56142.mp3",
+    "You heard \"road\".": "/audio/772db7caf50f5ff8.mp3",
+    "\"road\" starts with \"r\".": "/audio/8be6fd1e5baaa65a.mp3",
+    "The word is \"rainbow\".": "/audio/a8ec80efd3c9126b.mp3",
+    "The word is \"river\".": "/audio/d3ceaf4edcb87197.mp3",
+    "The word is \"road\".": "/audio/d321f784a414caa5.mp3",
+    "Find the odd one out.": "/audio/538d0f8a37a8f99d.mp3",
+    "Pasta, pizza and popcorn are food.": "/audio/b6161ca66bad6dc8.mp3",
+    "Pasta, pizza and bread are food.": "/audio/3aad61678d10a140.mp3",
+    "Popcorn, apples and bananas are food.": "/audio/847b81ba875abc3e.mp3",
+    "A kitten, a dog and a duck are animals.": "/audio/88dfa13becb8c987.mp3",
+    "A kitten, a bird and a frog are animals.": "/audio/cb308ddb2c69e472.mp3",
+    "Red, blue and yellow are colors.": "/audio/0c3e7441934693d5.mp3",
+    "A pen, a pencil and a ruler are school things.": "/audio/6d63e345a30b6382.mp3",
+    "Brother, sister and mother are family.": "/audio/cf5e02fff4af6f6f.mp3",
+    "One, two and three are numbers.": "/audio/a5b2b9740672380b.mp3",
+    "Good job! Keep going!": "/audio/a2cad481eab32422.mp3",
+    "Nice try! Let's practice more.": "/audio/aea407ade3744a94.mp3",
+    "Which picture shows \"cat\"?": "/audio/99bddd202c193af5.mp3",
+    "Which picture shows \"dog\"?": "/audio/34765675a7a19750.mp3",
+    "Which picture shows \"bird\"?": "/audio/0209ee839b0ecd6c.mp3",
+    "Which picture shows \"fish\"?": "/audio/f7d5ad34431fba92.mp3",
+    "Which picture shows \"duck\"?": "/audio/02edc6552aefca1d.mp3",
+    "Which picture shows \"frog\"?": "/audio/017bb7e2a5d63c4f.mp3",
+    "Which picture shows \"rice\"?": "/audio/fc80f2c862b79886.mp3",
+    "Which picture shows \"bread\"?": "/audio/feff53bbb3f18f2d.mp3",
+    "Which picture shows \"banana\"?": "/audio/94f26c84ca6beca7.mp3",
+    "Which picture shows \"milk\"?": "/audio/336d0f28646a147e.mp3",
+    "Which picture shows \"apple\"?": "/audio/22b31d1e4281c262.mp3",
+    "Which picture shows \"egg\"?": "/audio/7192329de0c3ada9.mp3",
+    "Which picture shows \"pen\"?": "/audio/483aa9d6daf3386f.mp3",
+    "Which picture shows \"pencil\"?": "/audio/2a18e4435ef9bb1e.mp3",
+    "Which picture shows \"ruler\"?": "/audio/6d565132f5778958.mp3",
+    "Which picture shows \"bag\"?": "/audio/bcc256a76f774f35.mp3",
+    "Which picture shows \"book\"?": "/audio/1b7263d6cabada10.mp3",
+    "Which picture shows \"green\"?": "/audio/fb36fab7452f9c60.mp3",
+    "Which picture shows \"yellow\"?": "/audio/3c9c37ee83aaa2f5.mp3",
+    "Which picture shows \"blue\"?": "/audio/1d710d5cec716b85.mp3",
+    "Which picture shows \"red\"?": "/audio/a7f981c07bb07b8f.mp3",
+    "Which picture shows \"orange\"?": "/audio/f9fd708763d128e8.mp3",
+    "Which picture shows \"pink\"?": "/audio/74940fd68761f16f.mp3",
+    "Which word starts with \"p\"?": "/audio/b3711c8d61547e64.mp3",
+    "Find the pasta.": "/audio/a2d27b2ba6f7a8ac.mp3",
+    "Find the popcorn.": "/audio/8912fa565ea20c5f.mp3",
+    "Find the pizza.": "/audio/5152e7192b2d6dfd.mp3",
+    "Which word starts with \"k\"?": "/audio/51453c0e556180fa.mp3",
+    "Find the kite.": "/audio/f848fa5b1ee6b171.mp3",
+    "Find the bike.": "/audio/c6609e7718477bd7.mp3",
+    "Find the kitten.": "/audio/a51cd82cd498c4e9.mp3",
+    "Which one is a kitten?": "/audio/e0dadcf86f45ded6.mp3",
+    "Which word starts with \"s\"?": "/audio/4b393f30c56c2841.mp3",
+    "Find the sail.": "/audio/f0cb3a9e87ac345d.mp3",
+    "Find the sand.": "/audio/35450aa6187a1b06.mp3",
+    "Find the sea.": "/audio/393c70c2128a2fc4.mp3",
+    "Which one is a sail?": "/audio/96e973d69b3a699c.mp3",
+    "Which word starts with \"r\"?": "/audio/0b6164f93df855d2.mp3",
+    "Find the rainbow.": "/audio/2d2d6f70aadfee5d.mp3",
+    "Find the river.": "/audio/762a0583e3826ad5.mp3",
+    "Find the road.": "/audio/a0798ec5914ef459.mp3"
   },
   "byHash": {
     "0b12ba39ab4d0851": {
@@ -306,6 +422,586 @@
     },
     "45c47017b00c2f82": {
       "text": "You can do it!",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a4c18ee0ada59e34": {
+      "text": "pasta",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9ed1515819dec61f": {
+      "text": "pizza",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0a4ef253e3fef22c": {
+      "text": "popcorn",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "265e1d2bd2a71e47": {
+      "text": "Look and choose.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3bf173a14a6ab435": {
+      "text": "This is pasta.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a4151ca5daea0f37": {
+      "text": "This is popcorn.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "91082b5dfb8b0619": {
+      "text": "This is a pizza.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "163c18e0068f0a59": {
+      "text": "bike",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f79d7d24558304d8": {
+      "text": "sand",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fa950dce020b2cf0": {
+      "text": "\"pizza\" starts with \"p\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a40fd3e8fcd94376": {
+      "text": "Match the word to the picture.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e09d405532387d34": {
+      "text": "Each word goes with its picture.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0ffe7222a7b552e4": {
+      "text": "Listen and choose.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4faff395221cdd1a": {
+      "text": "You heard \"pasta\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "67758f4c37db5190": {
+      "text": "You heard \"popcorn\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7a5db1f98168039c": {
+      "text": "You heard \"pizza\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5f380403a425242a": {
+      "text": "\"popcorn\" starts with \"p\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "37e1192a9ed8cfb1": {
+      "text": "Look and write.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6b81a65c999a7915": {
+      "text": "Fill in the missing letter.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8683290535ff4dfa": {
+      "text": "The word is \"pasta\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7c13eb2d8b510891": {
+      "text": "The word is \"popcorn\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "567de28f59d9d42b": {
+      "text": "The word is \"pizza\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "76b8163567a43dbb": {
+      "text": "Put the letters in order.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8e8c7d42b456c9e4": {
+      "text": "kite",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "58972659401cbee9": {
+      "text": "kitten",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "eb03a063ee764134": {
+      "text": "This is a kite.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f1f4c440fc4a5d48": {
+      "text": "This is a bike.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "baf38b5ab44a75b5": {
+      "text": "This is a kitten.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d0350a6064de8404": {
+      "text": "sail",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "362a284952d3a725": {
+      "text": "road",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a56e58dd576f5c0f": {
+      "text": "\"kite\" starts with \"k\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "78283e63fb6083ec": {
+      "text": "You heard \"kite\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2f2c067fa839f303": {
+      "text": "You heard \"bike\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f49492b4d82f6449": {
+      "text": "You heard \"kitten\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0844c2183cdd7245": {
+      "text": "\"kitten\" starts with \"k\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9ceae839709b7185": {
+      "text": "The word is \"kite\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d0d5867a044b11ac": {
+      "text": "The word is \"bike\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "303e9968868fb959": {
+      "text": "The word is \"kitten\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "40f9bb88733ffbaf": {
+      "text": "This is a sail.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4a69f19c8c264850": {
+      "text": "sea",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d4a156d255ab8ced": {
+      "text": "This is sand.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5358b6a962c3e2a8": {
+      "text": "This is the sea.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c08ddec7b35d168e": {
+      "text": "\"sand\" starts with \"s\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d20876e8351e8f31": {
+      "text": "You heard \"sail\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "53843797bf26e8e0": {
+      "text": "You heard \"sand\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "27495e04385b9841": {
+      "text": "You heard \"sea\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8bf9213619ee44da": {
+      "text": "\"sail\" starts with \"s\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "dd04bc59f33c9d77": {
+      "text": "The word is \"sail\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6076c1f02ad0e9a3": {
+      "text": "The word is \"sand\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c68c3e530a5f42fd": {
+      "text": "The word is \"sea\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8fced00b6ce28145": {
+      "text": "rainbow",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5f5a8ed8f139be6d": {
+      "text": "river",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0ac794a152d42a5b": {
+      "text": "This is a rainbow.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "14303cc42bd2e651": {
+      "text": "This is a river.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "031447e344ae27cc": {
+      "text": "This is a road.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4376ab3a834cd1d7": {
+      "text": "\"rainbow\" starts with \"r\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8590be9d5b3eb4c6": {
+      "text": "You heard \"rainbow\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "dcc76ffac6b56142": {
+      "text": "You heard \"river\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "772db7caf50f5ff8": {
+      "text": "You heard \"road\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8be6fd1e5baaa65a": {
+      "text": "\"road\" starts with \"r\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a8ec80efd3c9126b": {
+      "text": "The word is \"rainbow\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d3ceaf4edcb87197": {
+      "text": "The word is \"river\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d321f784a414caa5": {
+      "text": "The word is \"road\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "538d0f8a37a8f99d": {
+      "text": "Find the odd one out.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b6161ca66bad6dc8": {
+      "text": "Pasta, pizza and popcorn are food.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3aad61678d10a140": {
+      "text": "Pasta, pizza and bread are food.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "847b81ba875abc3e": {
+      "text": "Popcorn, apples and bananas are food.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "88dfa13becb8c987": {
+      "text": "A kitten, a dog and a duck are animals.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cb308ddb2c69e472": {
+      "text": "A kitten, a bird and a frog are animals.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0c3e7441934693d5": {
+      "text": "Red, blue and yellow are colors.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6d63e345a30b6382": {
+      "text": "A pen, a pencil and a ruler are school things.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cf5e02fff4af6f6f": {
+      "text": "Brother, sister and mother are family.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a5b2b9740672380b": {
+      "text": "One, two and three are numbers.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a2cad481eab32422": {
+      "text": "Good job! Keep going!",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "aea407ade3744a94": {
+      "text": "Nice try! Let's practice more.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "99bddd202c193af5": {
+      "text": "Which picture shows \"cat\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "34765675a7a19750": {
+      "text": "Which picture shows \"dog\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0209ee839b0ecd6c": {
+      "text": "Which picture shows \"bird\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f7d5ad34431fba92": {
+      "text": "Which picture shows \"fish\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "02edc6552aefca1d": {
+      "text": "Which picture shows \"duck\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "017bb7e2a5d63c4f": {
+      "text": "Which picture shows \"frog\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fc80f2c862b79886": {
+      "text": "Which picture shows \"rice\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "feff53bbb3f18f2d": {
+      "text": "Which picture shows \"bread\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "94f26c84ca6beca7": {
+      "text": "Which picture shows \"banana\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "336d0f28646a147e": {
+      "text": "Which picture shows \"milk\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "22b31d1e4281c262": {
+      "text": "Which picture shows \"apple\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7192329de0c3ada9": {
+      "text": "Which picture shows \"egg\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "483aa9d6daf3386f": {
+      "text": "Which picture shows \"pen\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2a18e4435ef9bb1e": {
+      "text": "Which picture shows \"pencil\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6d565132f5778958": {
+      "text": "Which picture shows \"ruler\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "bcc256a76f774f35": {
+      "text": "Which picture shows \"bag\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1b7263d6cabada10": {
+      "text": "Which picture shows \"book\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fb36fab7452f9c60": {
+      "text": "Which picture shows \"green\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3c9c37ee83aaa2f5": {
+      "text": "Which picture shows \"yellow\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1d710d5cec716b85": {
+      "text": "Which picture shows \"blue\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a7f981c07bb07b8f": {
+      "text": "Which picture shows \"red\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f9fd708763d128e8": {
+      "text": "Which picture shows \"orange\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "74940fd68761f16f": {
+      "text": "Which picture shows \"pink\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b3711c8d61547e64": {
+      "text": "Which word starts with \"p\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a2d27b2ba6f7a8ac": {
+      "text": "Find the pasta.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8912fa565ea20c5f": {
+      "text": "Find the popcorn.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5152e7192b2d6dfd": {
+      "text": "Find the pizza.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "51453c0e556180fa": {
+      "text": "Which word starts with \"k\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f848fa5b1ee6b171": {
+      "text": "Find the kite.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c6609e7718477bd7": {
+      "text": "Find the bike.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a51cd82cd498c4e9": {
+      "text": "Find the kitten.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e0dadcf86f45ded6": {
+      "text": "Which one is a kitten?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4b393f30c56c2841": {
+      "text": "Which word starts with \"s\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f0cb3a9e87ac345d": {
+      "text": "Find the sail.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "35450aa6187a1b06": {
+      "text": "Find the sand.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "393c70c2128a2fc4": {
+      "text": "Find the sea.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "96e973d69b3a699c": {
+      "text": "Which one is a sail?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0b6164f93df855d2": {
+      "text": "Which word starts with \"r\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2d2d6f70aadfee5d": {
+      "text": "Find the rainbow.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "762a0583e3826ad5": {
+      "text": "Find the river.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a0798ec5914ef459": {
+      "text": "Find the road.",
       "voice": "en-US-AriaNeural",
       "rate": 85
     }

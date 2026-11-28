@@ -3,12 +3,13 @@
 
 import type {
   Difficulty,
+  Lesson,
   Question,
   QuestionKind,
   Round,
   Topic,
 } from "@/types";
-import { QUESTION_KINDS, TOPICS } from "@/types";
+import { ALL_QUESTION_KINDS, QUESTION_KINDS, TOPICS } from "@/types";
 
 export interface ValidationResult {
   ok: boolean;
@@ -16,12 +17,12 @@ export interface ValidationResult {
 }
 
 function isTopic(value: unknown): value is Topic {
-  return typeof value === "string" && (TOPICS as string[]).includes(value);
+  return typeof value === "string" && ((TOPICS as string[]).includes(value) || value === "lessons");
 }
 
 function isKind(value: unknown): value is QuestionKind {
   return (
-    typeof value === "string" && (QUESTION_KINDS as string[]).includes(value)
+    typeof value === "string" && (ALL_QUESTION_KINDS as string[]).includes(value)
   );
 }
 
@@ -31,6 +32,25 @@ function isDifficulty(value: unknown): value is Difficulty {
 
 function nonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+const VIET_CHARS =
+  /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+/** hintAsset (tùy chọn) phải đi kèm hintAlt tiếng Anh; ngược lại cũng vậy. */
+function validateHint(
+  q: { hintAsset?: string; hintAlt?: string },
+  where: string
+): string[] {
+  const errors: string[] = [];
+  if (q.hintAsset === undefined && q.hintAlt === undefined) return errors;
+  if (!nonEmptyString(q.hintAsset))
+    errors.push(`${where}: hintAlt cần đi kèm hintAsset hợp lệ.`);
+  if (!nonEmptyString(q.hintAlt))
+    errors.push(`${where}: hintAsset thiếu hintAlt truy cập.`);
+  else if (VIET_CHARS.test(q.hintAlt))
+    errors.push(`${where}: hintAlt phải là tiếng Anh, không chứa tiếng Việt.`);
+  return errors;
 }
 
 /** Kiểm tra một câu hỏi đơn lẻ. Trả về danh sách lỗi (rỗng = hợp lệ). */
@@ -43,9 +63,12 @@ export function validateQuestion(q: Question): string[] {
   if (!isKind(q.kind)) errors.push(`${where}: kind không hợp lệ.`);
   if (!isDifficulty(q.difficulty))
     errors.push(`${where}: difficulty phải 1–3.`);
-  if (!nonEmptyString(q.promptVi)) errors.push(`${where}: thiếu promptVi.`);
-  if (!nonEmptyString(q.explanationVi))
-    errors.push(`${where}: thiếu explanationVi.`);
+  if (!nonEmptyString(q.promptVi) && !nonEmptyString(q.promptEn))
+    errors.push(`${where}: thiếu promptVi hoặc promptEn.`);
+  if (!nonEmptyString(q.explanationVi) && !nonEmptyString(q.explanationEn))
+    errors.push(`${where}: thiếu explanationVi hoặc explanationEn.`);
+  if (q.lessonId !== undefined && !nonEmptyString(q.lessonId))
+    errors.push(`${where}: lessonId rỗng.`);
   if ((q.kind === "choice" || q.kind === "fill") && q.promptImage !== undefined) {
     if (!nonEmptyString(q.promptImage.asset))
       errors.push(`${where}: tranh đề bài thiếu asset SVG.`);
@@ -63,7 +86,8 @@ export function validateQuestion(q: Question): string[] {
           errors.push(`${where}: thiếu speechTextEn.`);
         if (
           !q.readingFallback ||
-          !nonEmptyString(q.readingFallback.promptVi) ||
+          (!nonEmptyString(q.readingFallback.promptVi) &&
+            !nonEmptyString(q.readingFallback.promptEn)) ||
           !nonEmptyString(q.readingFallback.questionEn)
         )
           errors.push(`${where}: thiếu readingFallback đầy đủ.`);
@@ -112,8 +136,12 @@ export function validateQuestion(q: Question): string[] {
         if (!nonEmptyString(p.id)) errors.push(`${where}: cặp thiếu id.`);
         if (!nonEmptyString(p.leftEn))
           errors.push(`${where}: cặp "${p.id}" thiếu leftEn.`);
-        if (!nonEmptyString(p.rightVi))
-          errors.push(`${where}: cặp "${p.id}" thiếu rightVi.`);
+        const hasVi = nonEmptyString(p.rightVi);
+        const hasAsset = nonEmptyString(p.rightAsset);
+        if (!hasVi && !hasAsset)
+          errors.push(`${where}: cặp "${p.id}" thiếu rightVi hoặc rightAsset.`);
+        if (hasAsset && !nonEmptyString(p.rightAlt))
+          errors.push(`${where}: cặp "${p.id}" thiếu rightAlt truy cập.`);
         if (pairIds.has(p.id))
           errors.push(`${where}: trùng id cặp "${p.id}".`);
         pairIds.add(p.id);
@@ -151,6 +179,7 @@ export function validateQuestion(q: Question): string[] {
       // Không khuyết toàn bộ chữ (còn gợi ý tối thiểu 1 chữ) khi từ > 1 ký tự.
       if ((q.answerEn?.length ?? 0) > 1 && blanks.length >= q.answerEn.length)
         errors.push(`${where}: không nên khuyết toàn bộ chữ cái.`);
+      errors.push(...validateHint(q, where));
       break;
     }
     case "unscramble": {
@@ -158,6 +187,51 @@ export function validateQuestion(q: Question): string[] {
         errors.push(`${where}: thiếu answerEn.`);
       if ((q.answerEn?.length ?? 0) < 2)
         errors.push(`${where}: answerEn cần ít nhất 2 chữ cái để xáo trộn.`);
+      errors.push(...validateHint(q, where));
+      break;
+    }
+    case "odd-one-out": {
+      if (!nonEmptyString(q.questionEn))
+        errors.push(`${where}: thiếu questionEn.`);
+      const opts = q.options ?? [];
+      if (opts.length < 3)
+        errors.push(`${where}: tìm từ khác loại cần ít nhất 3 lựa chọn.`);
+      const optIds = new Set<string>();
+      const texts = new Set<string>();
+      for (const o of opts) {
+        if (!nonEmptyString(o.id)) errors.push(`${where}: option thiếu id.`);
+        if (!nonEmptyString(o.textEn))
+          errors.push(`${where}: option "${o.id}" thiếu textEn.`);
+        if (!nonEmptyString(o.group))
+          errors.push(`${where}: option "${o.id}" thiếu group.`);
+        if (optIds.has(o.id))
+          errors.push(`${where}: trùng option id "${o.id}".`);
+        if (o.asset !== undefined || o.alt !== undefined) {
+          if (!nonEmptyString(o.asset) || !nonEmptyString(o.alt))
+            errors.push(`${where}: option "${o.id}" có asset thì phải có alt (và ngược lại).`);
+          else if (VIET_CHARS.test(o.alt))
+            errors.push(`${where}: option "${o.id}" alt phải là tiếng Anh.`);
+        }
+        const t = (o.textEn ?? "").trim().toLowerCase();
+        if (texts.has(t)) errors.push(`${where}: trùng từ "${o.textEn}".`);
+        optIds.add(o.id);
+        texts.add(t);
+      }
+      const correct = opts.filter((o) => o.id === q.correctOptionId);
+      if (correct.length !== 1) {
+        errors.push(
+          `${where}: phải có đúng 1 đáp án đúng (hiện ${correct.length}).`
+        );
+      } else {
+        const others = opts.filter((o) => o.id !== q.correctOptionId);
+        const groups = new Set(others.map((o) => o.group));
+        if (groups.size > 1)
+          errors.push(`${where}: các từ nhiễu không cùng một nhóm.`);
+        if (others.some((o) => o.group === correct[0].group))
+          errors.push(
+            `${where}: có từ nhiễu cùng nhóm với đáp án, có thể có nhiều hơn 1 đáp án đúng.`
+          );
+      }
       break;
     }
     default: {
@@ -170,17 +244,46 @@ export function validateQuestion(q: Question): string[] {
   return errors;
 }
 
+export interface ValidateBankOptions {
+  /** Danh sách bài (kiểm unit duy nhất, asset, lessonId). */
+  lessons?: Lesson[];
+  /** Kiểm tra file SVG tồn tại (vd đường dẫn tương đối "/illustrations/x.svg"). */
+  assetExists?: (asset: string) => boolean;
+  /** Ngưỡng tỉ lệ câu thuộc bài trong vòng bài. Mặc định 0.7. */
+  lessonShare?: number;
+  /** Tập từ được phép dùng trong odd-one-out (chữ thường). Bỏ qua nếu không đưa. */
+  allowedWords?: Set<string>;
+}
+
+function collectAssets(q: Question): string[] {
+  const out: string[] = [];
+  if ((q.kind === "choice" || q.kind === "fill") && q.promptImage)
+    out.push(q.promptImage.asset);
+  if (q.kind === "picture-choice") out.push(...q.options.map((o) => o.asset));
+  if (q.kind === "odd-one-out")
+    for (const o of q.options ?? []) if (o.asset) out.push(o.asset);
+  if ((q.kind === "spell-fill" || q.kind === "unscramble") && q.hintAsset)
+    out.push(q.hintAsset);
+  if (q.kind === "matching")
+    for (const p of q.pairs) if (p.rightAsset) out.push(p.rightAsset);
+  return out.filter((a) => typeof a === "string" && a.length > 0);
+}
+
 /**
  * Kiểm tra toàn bộ ngân hàng + các vòng (R2):
- * - ID câu hỏi duy nhất
- * - mỗi câu hợp lệ
- * - mỗi vòng tham chiếu câu có thật, không lặp ID trong một vòng
+ * - ID câu hỏi duy nhất; mỗi câu hợp lệ
+ * - vòng (exam và lesson): 20 câu, 4 chặng x 5, đủ 7 dạng, không lặp
+ * - vòng lesson: lessonId hợp lệ, >= 70% câu thuộc bài
+ * - bài: id/unit duy nhất, asset tồn tại (khi có assetExists)
  */
 export function validateBank(
   questions: Question[],
-  rounds: Round[]
+  rounds: Round[],
+  options: ValidateBankOptions = {}
 ): ValidationResult {
   const errors: string[] = [];
+  const { lessons, assetExists, allowedWords } = options;
+  const share = options.lessonShare ?? 0.7;
 
   // ID câu hỏi duy nhất
   const seen = new Set<string>();
@@ -188,23 +291,70 @@ export function validateBank(
     if (seen.has(q.id)) errors.push(`Trùng ID câu hỏi "${q.id}".`);
     seen.add(q.id);
     errors.push(...validateQuestion(q));
+    if (assetExists) {
+      for (const a of collectAssets(q))
+        if (!assetExists(a))
+          errors.push(`Câu "${q.id}": asset không tồn tại "${a}".`);
+    }
+    if (q.kind === "odd-one-out" && allowedWords) {
+      for (const o of q.options ?? [])
+        if (!allowedWords.has((o.textEn ?? "").trim().toLowerCase()))
+          errors.push(
+            `Câu "${q.id}": từ "${o.textEn}" không có trong bài hoặc chủ đề cũ.`
+          );
+    }
   }
 
   const byId = new Map(questions.map((q) => [q.id, q]));
+
+  // Bài học
+  const lessonIds = new Set<string>();
+  if (lessons) {
+    const units = new Set<number>();
+    for (const l of lessons) {
+      const lw = `Bài "${l?.id}"`;
+      if (!nonEmptyString(l.id)) errors.push(`${lw}: thiếu id.`);
+      if (lessonIds.has(l.id)) errors.push(`${lw}: trùng id.`);
+      lessonIds.add(l.id);
+      if (!Number.isInteger(l.unit) || l.unit < 1)
+        errors.push(`${lw}: unit không hợp lệ.`);
+      if (units.has(l.unit)) errors.push(`${lw}: trùng unit ${l.unit}.`);
+      units.add(l.unit);
+      if (!nonEmptyString(l.titleEn)) errors.push(`${lw}: thiếu titleEn.`);
+      if (!nonEmptyString(l.phonics)) errors.push(`${lw}: thiếu phonics.`);
+      if (!l.words || l.words.length < 1) errors.push(`${lw}: chưa có từ.`);
+      for (const w of l.words ?? []) {
+        if (!nonEmptyString(w.en)) errors.push(`${lw}: từ thiếu en.`);
+        if (!nonEmptyString(w.asset))
+          errors.push(`${lw}: từ "${w.en}" thiếu asset.`);
+        else if (assetExists && !assetExists(w.asset))
+          errors.push(`${lw}: asset không tồn tại "${w.asset}".`);
+        if (!nonEmptyString(w.alt))
+          errors.push(`${lw}: từ "${w.en}" thiếu alt.`);
+      }
+    }
+    for (const q of questions) {
+      if (q.lessonId !== undefined && !lessonIds.has(q.lessonId))
+        errors.push(`Câu "${q.id}": lessonId "${q.lessonId}" không tồn tại.`);
+    }
+  }
 
   for (const r of rounds) {
     const rw = `Vòng "${r.id}"`;
     if (!nonEmptyString(r.id)) errors.push(`${rw}: thiếu id.`);
     if (!nonEmptyString(r.titleVi)) errors.push(`${rw}: thiếu titleVi.`);
+    if (r.kind !== undefined && r.kind !== "exam" && r.kind !== "lesson")
+      errors.push(`${rw}: kind phải là "exam" hoặc "lesson".`);
     if (r.questionIds.length !== 20)
       errors.push(`${rw}: phải có đúng 20 câu (hiện ${r.questionIds.length}).`);
-    if (r.stageSize !== 5) errors.push(`${rw}: stageSize phải là 5.`);
+    if (r.stageSize !== 5) errors.push(`${rw}: stageSize phải là 5 (4 chặng).`);
     if (r.durationSeconds !== 1800)
       errors.push(`${rw}: durationSeconds phải là 1800.`);
     if (r.passScore !== 150) errors.push(`${rw}: passScore phải là 150.`);
 
     const inRound = new Set<string>();
     const kindsInRound = new Set<QuestionKind>();
+    let inLesson = 0;
     for (const qid of r.questionIds) {
       if (inRound.has(qid))
         errors.push(`${rw}: lặp câu "${qid}" trong cùng vòng.`);
@@ -214,12 +364,29 @@ export function validateBank(
         errors.push(`${rw}: tham chiếu câu không tồn tại "${qid}".`);
       } else {
         kindsInRound.add(q.kind);
+        if (r.lessonId && q.lessonId === r.lessonId) inLesson++;
       }
     }
-    // Mỗi vòng phải đủ 5 dạng
+    // Mỗi vòng (exam và lesson) phải đủ 7 dạng bắt buộc
     for (const k of QUESTION_KINDS) {
       if (!kindsInRound.has(k))
         errors.push(`${rw}: thiếu dạng "${k}".`);
+    }
+
+    if (r.kind === "lesson") {
+      if (!nonEmptyString(r.lessonId)) {
+        errors.push(`${rw}: vòng bài thiếu lessonId.`);
+      } else {
+        if (lessons && !lessonIds.has(r.lessonId))
+          errors.push(`${rw}: lessonId "${r.lessonId}" không tồn tại.`);
+        const need = Math.ceil(r.questionIds.length * share);
+        if (inLesson < need)
+          errors.push(
+            `${rw}: chỉ ${inLesson}/${r.questionIds.length} câu thuộc bài, cần ít nhất ${need}.`
+          );
+      }
+    } else if (r.lessonId !== undefined) {
+      errors.push(`${rw}: vòng thi không được có lessonId.`);
     }
   }
 

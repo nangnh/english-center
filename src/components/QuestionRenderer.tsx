@@ -6,6 +6,7 @@ import { FillRenderer } from "./renderers/FillRenderer";
 import { ListeningRenderer } from "./renderers/ListeningRenderer";
 import { MatchingRenderer } from "./renderers/MatchingRenderer";
 import { SpellFillRenderer } from "./renderers/SpellFillRenderer";
+import { OddOneOutRenderer } from "./renderers/OddOneOutRenderer";
 import { UnscrambleRenderer } from "./renderers/UnscrambleRenderer";
 
 interface QuestionRendererProps {
@@ -93,6 +94,16 @@ export function QuestionRenderer({
     case "unscramble":
       return (
         <UnscrambleRenderer
+          question={question}
+          draft={draft}
+          onDraftChange={onDraftChange}
+          locked={locked}
+          correct={correct}
+        />
+      );
+    case "odd-one-out":
+      return (
+        <OddOneOutRenderer
           question={question}
           draft={draft}
           onDraftChange={onDraftChange}

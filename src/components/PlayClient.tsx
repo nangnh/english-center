@@ -456,7 +456,7 @@ export function PlayClient({ param }: PlayClientProps) {
                     : "text-2xl font-black sm:text-3xl"
                 }`}
               >
-                {current.promptVi}
+                {current.promptEn ?? current.promptVi}
               </h1>
               {(current.kind === "choice" ||
                 current.kind === "picture-choice" ||
@@ -581,7 +581,7 @@ export function PlayClient({ param }: PlayClientProps) {
                   </p>
                 )}
                 <p className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink">
-                  {current.explanationVi}
+                  {current.explanationEn ?? current.explanationVi}
                 </p>
                 {replay && (
                   <div className="mt-2">

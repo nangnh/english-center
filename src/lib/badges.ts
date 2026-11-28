@@ -1,7 +1,10 @@
 // Huy hiệu tính thuần từ Progress (R6). Chỉ trên thiết bị, không có bảng toàn quốc.
 import type { Progress } from "@/types";
 import { ROUNDS } from "@/data";
-import { MAX_ROUND_SCORE } from "./engine";
+import { MAX_ROUND_SCORE, PASS_SCORE, isLessonRoundId } from "./engine";
+
+/** Số bài học có huy hiệu (lesson-01…lesson-04). */
+export const LESSON_BADGE_COUNT = 4;
 
 export interface Badge {
   id: string;
@@ -11,11 +14,28 @@ export interface Badge {
 }
 
 export function computeBadges(progress: Progress): Badge[] {
-  const bests = Object.values(progress.bestByRound);
+  // Huy hiệu vòng thi chỉ tính vòng thi, không tính vòng bài.
+  const bests = Object.entries(progress.bestByRound)
+    .filter(([id]) => !isLessonRoundId(id))
+    .map(([, best]) => best);
   const passedCount = bests.filter((b) => b.score >= 150).length;
   const perfectCount = bests.filter((b) => b.score >= MAX_ROUND_SCORE).length;
   const unlockedCount = progress.unlockedRoundIds.length;
   const attemptCount = progress.attempts.length;
+
+  const lessonBadges: Badge[] = Array.from(
+    { length: LESSON_BADGE_COUNT },
+    (_, i) => {
+      const n = i + 1;
+      const best = progress.bestByRound[`lesson-${String(n).padStart(2, "0")}`];
+      return {
+        id: `lesson-${n}-done`,
+        titleVi: `Hoàn thành Bài ${n}`,
+        descriptionVi: `Đạt từ ${PASS_SCORE} điểm ở vòng Bài ${n}.`,
+        earned: !!best && best.score >= PASS_SCORE,
+      };
+    }
+  );
 
   return [
     {
@@ -54,6 +74,7 @@ export function computeBadges(progress: Progress): Badge[] {
       descriptionVi: "Mở khóa toàn bộ các vòng.",
       earned: unlockedCount >= ROUNDS.length,
     },
+    ...lessonBadges,
   ];
 }
 

@@ -209,14 +209,19 @@ describe("extract: câu dùng tranh làm đề", () => {
       { ...base, id: "c1", kind: "choice", questionEn: "What is this?", promptImage: img, options: [{ id: "o1", textEn: "cat" }], correctOptionId: "o1" },
       { ...base, id: "f1", kind: "fill", questionEn: "What color is this?", promptImage: img, acceptedAnswers: ["red"] },
     ]);
-    expect(texts).toEqual(["What is this?", "cat", "What color is this?"]);
+    // Gồm cả văn bản nút Nghe/Nghe lại (keyword.ts), vd đáp án fill sau khi nộp.
+    expect(texts).toEqual([
+      "What is this?", "cat", "What is this?", "What is this?", "What is this?",
+      "What color is this?", "What color is this?", "red", "What color is this?",
+    ]);
   });
 
   it("câu không tranh vẫn bỏ qua questionEn (tiếng Việt-hóa)", () => {
     const texts = extractQuestionTexts([
       { ...base, id: "f2", kind: "fill", questionEn: "mẹ → ___", acceptedAnswers: ["mother"] },
     ]);
-    expect(texts).toEqual([]);
+    // "mother" là đáp án đọc lại SAU khi nộp (replayText); questionEn Việt-hóa vẫn bị bỏ.
+    expect(texts).toEqual(["mother"]);
   });
 });
 

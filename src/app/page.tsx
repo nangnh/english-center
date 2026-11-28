@@ -133,6 +133,20 @@ export default function HomePage() {
       {/* 4. Hai ô phụ */}
       <nav aria-label="Lối vào khác" className="mt-6 grid gap-4 sm:grid-cols-2">
         <HomeTile
+          href="/lessons/"
+          icon="📖"
+          iconClass="bg-[#f0fff4] border-garden-grass"
+          title="Bài học"
+          sub="Xem từ, nghe và luyện tập"
+        />
+        <HomeTile
+          href="/mock-exam/"
+          icon="📝"
+          iconClass="bg-[#faf5ff] border-[#d6bcfa]"
+          title="Đề thi thử"
+          sub="Làm bài như thi thật"
+        />
+        <HomeTile
           href="/topics"
           icon="⚡"
           iconClass="bg-[#fefcbf] border-garden-sun"
@@ -205,7 +219,7 @@ export default function HomePage() {
           </p>
           <p className="mt-2">
             Có thể xem điểm chi tiết hoặc xóa dữ liệu ở trang{" "}
-            <Link href="/progress" className="font-bold text-garden-deep underline">
+            <Link href="/progress" className="inline-flex min-h-[44px] items-center font-bold text-garden-deep underline">
               Tiến bộ
             </Link>
             .

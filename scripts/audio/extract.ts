@@ -3,8 +3,14 @@
 // Chạy ở build-time dưới tsx -> dùng import đường dẫn tương đối với đuôi ".js"
 // (cùng phong cách scripts/content/generate.ts).
 
-import type { Question } from "../../src/types/index.js";
+import type { Lesson, Question } from "../../src/types/index.js";
 import { ENCOURAGEMENTS } from "../../src/lib/encouragements.js";
+import {
+  autoSpeakText,
+  cardListenText,
+  isEnglishOnly,
+  replayText,
+} from "../../src/lib/keyword.js";
 
 /**
  * Văn bản thô (chưa chuẩn hóa) phát được, trích từ dataset câu hỏi, theo từng
@@ -58,22 +64,73 @@ export function extractQuestionTexts(questions: Question[]): string[] {
       case "picture-choice":
         // Không phát âm; dùng tranh.
         break;
+      case "odd-one-out":
+        // Các từ tiếng Anh của lựa chọn (nhóm nghĩa không phát âm).
+        for (const option of question.options) {
+          texts.push(option.textEn);
+        }
+        break;
       default: {
         const _exhaustive: never = question;
         void _exhaustive;
         break;
       }
     }
+
+    // Câu bài mới (English-first): đề bài và giải thích tiếng Anh.
+    // Đúng các văn bản mà nút Nghe / Nghe lại / tự phát đọc lúc runtime.
+    for (const t of [
+      cardListenText(question),
+      replayText(question),
+      autoSpeakText(question),
+    ]) {
+      // Chỉ gửi văn bản thuần tiếng Anh cho TTS (autoSpeakText có thể chứa tiếng Việt).
+      if (t && isEnglishOnly(t)) texts.push(t);
+    }
+
+    if (question.promptEn) texts.push(question.promptEn);
+    if (question.explanationEn) texts.push(question.explanationEn);
   }
 
   return texts;
 }
 
 /**
+ * Từ vựng của các bài học mới (thẻ từ có nút Nghe). `titleEn` KHÔNG đưa vào vì
+ * không có AudioButton nào đọc tên bài (WordCard chỉ đọc `word.en`).
+ */
+export function extractLessonTexts(lessons: Lesson[]): string[] {
+  const texts: string[] = [];
+  for (const lesson of lessons) {
+    for (const word of lesson.words) texts.push(word.en);
+  }
+  return texts;
+}
+
+/**
+ * Hai lời khen tiếng Anh của bài thi thử (src/lib/mockExam.ts, mockEncouragement).
+ * Lặp lại chuỗi ở đây vì script không import alias "@/"; test T-3 bắt lệch.
+ * Không gồm "Time's up!" (không nơi nào đọc).
+ */
+export const MOCK_EXAM_ENCOURAGEMENTS: readonly string[] = [
+  "Good job! Keep going!",
+  "Nice try! Let's practice more.",
+];
+
+/**
  * Toàn bộ Pronounceable_Text thô: văn bản câu hỏi + mọi Encouragement_Message
  * tiếng Anh (R8.5). Generator dùng hàm này làm nguồn đầu vào duy nhất, nhờ đó
  * mọi câu động viên hiển thị lúc runtime chắc chắn nằm trong tập tạo sẵn.
  */
-export function extractPronounceableTexts(questions: Question[]): string[] {
-  return [...extractQuestionTexts(questions), ...ENCOURAGEMENTS];
+export function extractPronounceableTexts(
+  questions: Question[],
+  lessons: Lesson[] = [],
+  extraTexts: readonly string[] = [],
+): string[] {
+  return [
+    ...extractQuestionTexts(questions),
+    ...extractLessonTexts(lessons),
+    ...ENCOURAGEMENTS,
+    ...extraTexts,
+  ];
 }

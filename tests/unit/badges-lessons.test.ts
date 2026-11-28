@@ -1,0 +1,55 @@
+import { describe, it, expect } from "vitest";
+import { computeBadges } from "@/lib/badges";
+import { createInitialProgress } from "@/lib/storage";
+import type { BestRecord, Progress } from "@/types";
+
+const best = (score: number): BestRecord => ({ score, timeMs: 1000, achievedAtMs: 0 });
+
+function withBests(bests: Record<string, BestRecord>): Progress {
+  const p = createInitialProgress();
+  p.bestByRound = bests;
+  return p;
+}
+
+const earned = (p: Progress, id: string) => computeBadges(p).find((b) => b.id === id)?.earned;
+
+describe("huy hiệu bài học lesson-N-done", () => {
+  it("có đủ 4 huy hiệu, chưa đạt khi tiến bộ rỗng", () => {
+    const badges = computeBadges(createInitialProgress());
+    for (const n of [1, 2, 3, 4]) {
+      const b = badges.find((x) => x.id === `lesson-${n}-done`);
+      expect(b).toBeDefined();
+      expect(b?.earned).toBe(false);
+    }
+  });
+
+  it("đạt khi ≥150 (150 và 200)", () => {
+    expect(earned(withBests({ "lesson-01": best(150) }), "lesson-1-done")).toBe(true);
+    expect(earned(withBests({ "lesson-04": best(200) }), "lesson-4-done")).toBe(true);
+  });
+
+  it("không đạt khi <150 (140, 0)", () => {
+    expect(earned(withBests({ "lesson-01": best(140) }), "lesson-1-done")).toBe(false);
+    expect(earned(withBests({ "lesson-02": best(0) }), "lesson-2-done")).toBe(false);
+  });
+
+  it("mỗi huy hiệu chỉ theo bài của nó", () => {
+    const p = withBests({ "lesson-02": best(170) });
+    expect(earned(p, "lesson-2-done")).toBe(true);
+    expect(earned(p, "lesson-1-done")).toBe(false);
+    expect(earned(p, "lesson-3-done")).toBe(false);
+    expect(earned(p, "lesson-4-done")).toBe(false);
+  });
+
+  it("vòng bài không làm đạt huy hiệu vòng thi (first-pass, perfect)", () => {
+    const p = withBests({ "lesson-01": best(200) });
+    expect(earned(p, "first-pass")).toBe(false);
+    expect(earned(p, "perfect")).toBe(false);
+  });
+
+  it("vòng thi ≥150 không làm đạt huy hiệu bài", () => {
+    const p = withBests({ "round-1": best(200) });
+    expect(earned(p, "first-pass")).toBe(true);
+    expect(earned(p, "lesson-1-done")).toBe(false);
+  });
+});

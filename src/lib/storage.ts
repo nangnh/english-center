@@ -1,7 +1,7 @@
 // Lưu trữ tiến bộ versioned trong localStorage, có memory fallback (R4).
 // Logic thuần, truy cập browser API được bảo vệ an toàn.
 import type { Attempt, BestRecord, Progress } from "@/types";
-import { totalScore } from "./engine";
+import { isLessonRoundId, totalScore } from "./engine";
 
 export const STORAGE_KEY = "english-garden:progress:v1";
 export const SCHEMA_VERSION = 1 as const;
@@ -207,7 +207,10 @@ export function finalizeRoundAttempt(
   }
 
   const unlocked = new Set(next.unlockedRoundIds);
-  if (score >= 150 && nextRoundId) unlocked.add(nextRoundId);
+  // Chỉ vòng thi mới mở vòng kế; vòng bài (lesson-0N) luôn mở nên không vào danh sách.
+  if (score >= 150 && nextRoundId && !isLessonRoundId(attempt.roundId)) {
+    unlocked.add(nextRoundId);
+  }
 
   return {
     ...next,
@@ -217,6 +220,7 @@ export function finalizeRoundAttempt(
 }
 
 export function isRoundUnlocked(progress: Progress, roundId: string): boolean {
+  if (isLessonRoundId(roundId)) return true;
   return progress.unlockedRoundIds.includes(roundId);
 }
 

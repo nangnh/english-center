@@ -14,7 +14,7 @@ export default function TopicsPage() {
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">
-        {TOPICS.map((topic) => {
+        {TOPICS.filter((t) => t !== "lessons").map((topic) => {
           const count = getQuestionsByTopic(topic).length;
           return (
             <li key={topic}>

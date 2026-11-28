@@ -66,6 +66,24 @@ trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn t�
 - **Tiến bộ**: điểm tốt nhất mỗi vòng, huy hiệu và bảng thành tích — tất cả
   "Trên thiết bị này". Có nút xóa dữ liệu xác nhận hai bước cho phụ huynh.
 
+### Bài học Unit 1–4 (`/lessons`)
+- Mỗi bài có **thẻ từ** kèm hình SVG và nút **Nghe**. Lời hướng dẫn và giải
+  thích của bài học dùng tiếng Anh đơn giản, hình ảnh đi trước.
+- Có 4 vòng `lesson-01`…`lesson-04`, **luôn mở**, không nằm trong chuỗi mở khóa
+  và **không ảnh hưởng việc mở khóa 8 vòng thi**.
+- Đạt ≥150 điểm ở một bài sẽ nhận huy hiệu `lesson-N-done` (N = 1…4).
+- Mỗi bài có **Luyện nhanh 5 câu** riêng (không giới hạn giờ).
+- Thêm dạng câu **tìm từ khác loại** (odd-one-out): chọn từ không cùng nhóm với
+  các từ còn lại. Dạng này là phần thêm, không nằm trong bộ 7 dạng bắt buộc của
+  mỗi vòng.
+
+### Đề thi thử (`/mock-exam`)
+- 20 câu, **15 phút**, lấy từ câu của bài học và câu tìm từ khác loại. Hết giờ
+  thì **tự nộp bài**.
+- Chỉ lưu **5 lần làm tốt nhất, trên thiết bị này**. Không có bảng xếp hạng
+  toàn quốc.
+- Đây là đề luyện do dự án tự thiết kế, **không phải quy chế hay đề thi IOE**.
+
 Cấu trúc MVP (8 vòng, 30 phút, mốc 150 điểm…) là **quyết định thiết kế riêng**,
 không phải cấu trúc hay quy chế thi IOE chính thức. Nội dung phù hợp lứa tuổi
 nên được phụ huynh/giáo viên duyệt trước khi dùng rộng rãi.
@@ -75,6 +93,9 @@ nên được phụ huynh/giáo viên duyệt trước khi dùng rộng rãi.
   trả phí.** Không gửi dữ liệu ra ngoài thiết bị.
 - Tiến bộ lưu trong `localStorage` theo schema versioned. Dữ liệu **không đồng
   bộ** giữa máy/trình duyệt và sẽ mất nếu xóa dữ liệu trình duyệt.
+- Đề thi thử lưu ở khóa riêng `english-garden:mock-exam:v1`. Khóa tiến bộ cũ
+  `english-garden:progress:v1` và `schemaVersion` giữ nguyên, nên tiến bộ đã có
+  không bị mất.
 - Nếu `localStorage` bị chặn/hỏng/khác phiên bản, ứng dụng không crash mà chuyển
   sang chế độ bộ nhớ tạm và báo rõ.
 - Thời gian vòng tính theo mốc deadline tuyệt đối: reload hay chuyển tab không
@@ -122,6 +143,17 @@ npx tsx scripts/content/generate.ts
 Bộ sinh tự kiểm tra ≥160 câu, mỗi chủ đề ≥15, mỗi dạng ≥15, 8 vòng ×20 đủ 5 dạng
 và báo lỗi nếu thiếu.
 
+### Sinh dữ liệu bài học
+```bash
+npx tsx scripts/content/generate-lessons.ts --dry-run   # chỉ in, không ghi file
+npx tsx scripts/content/generate-lessons.ts             # ghi dữ liệu bài học
+```
+Nguồn nội dung là `scripts/content/lessons-source.ts`; mỗi mục có `sourceRef`
+(truy ngược tới `sources.md`, chỉ nằm trong script, không ghi vào JSON). Nội
+dung tham khảo từ web chỉ là đề xuất và phải qua nhiều lớp trước khi vào
+`src/data`: bộ lọc tự động `scripts/content/filter-proposals.ts`, skill
+`content-review`, reviewer độc lập, rồi người dùng duyệt.
+
 ## Cách demo nhanh
 1. `npm install && npm run dev`, mở localhost.
 2. Trang chủ → **Luyện nhanh** → chọn một chủ đề → làm 5 câu → xem kết quả.
@@ -149,11 +181,20 @@ Làm một feature mới:
 Giới hạn hiện tại: orchestrator chưa tự gọi agent (bạn hoặc Kiro thực hiện bước agent theo `next`); quyền của agent được thực thi bằng worktree riêng, allowlist file và kiểm tra diff, chưa có sandbox hệ điều hành; chưa chạy thử với một feature thật.
 
 ## Giới hạn đã biết (chưa kiểm thử)
+- Từ mới của bài học **chưa có file mp3 tạo sẵn**, nên nút Nghe dùng Web Speech
+  (phụ thuộc giọng của trình duyệt).
+- Câu spell-fill và unscramble của bài học **chưa có hình gợi ý**.
 - Chưa chạy thủ công trên Safari/Chrome thật để xác nhận giọng TTS và thao tác
   chạm vật lý; e2e dùng speechSynthesis giả lập, không dùng TTS thật.
 - Kiểm tra khả năng tiếp cận ở mức cơ bản (vai trò/aria, focus, vùng chạm, tương
   phản, điều hướng bàn phím). Chưa kiểm thử đầy đủ với trình đọc màn hình thực;
   tuân thủ WCAG đầy đủ cần kiểm thử thủ công với công nghệ hỗ trợ và chuyên gia.
+
+- Lịch sử 50 lượt gần nhất dùng chung cho vòng bài và vòng thi, nên luyện nhiều
+  vòng bài có thể đẩy lượt vòng thi cũ ra khỏi lịch sử. Điểm tốt nhất và trạng
+  thái mở khóa không bị mất (CR-4).
+- Câu điền từ theo hình của bài học chỉ chấp nhận từ của bài, ví dụ hình sand
+  không nhận “beach” dù hợp lý (CT-07).
 
 ## Nguồn tham khảo và mức độ xác minh
 Xem `.kiro/steering/product.md`. Các thông số MVP là thiết kế riêng, không phải

@@ -1,0 +1,7 @@
+{
+  "note": "Thông số thiết kế riêng của English for Tom, KHÔNG phải cấu trúc hoặc quy chế thi IOE. Người dùng duyệt ngày 27/11/2026.",
+  "questionCount": 20,
+  "durationMinutes": 15,
+  "bestKeep": 5,
+  "sources": ["lessons", "odd-one-out"]
+}

@@ -105,7 +105,13 @@ describe("ngân hàng câu hỏi (R2)", () => {
     for (const q of QUESTIONS) {
       if (q.kind === "listening-choice") {
         expect(q.speechTextEn.length).toBeGreaterThan(0);
-        expect(q.readingFallback.promptVi.length).toBeGreaterThan(0);
+        // Câu cũ (không thuộc bài mới) vẫn bắt buộc có promptVi; câu bài mới dùng promptEn.
+        const fb = q.readingFallback;
+        if (q.lessonId === undefined) {
+          expect(fb.promptVi?.length ?? 0).toBeGreaterThan(0);
+        } else {
+          expect((fb.promptVi?.length ?? 0) + (fb.promptEn?.length ?? 0)).toBeGreaterThan(0);
+        }
         expect(q.readingFallback.questionEn.length).toBeGreaterThan(0);
       }
     }
