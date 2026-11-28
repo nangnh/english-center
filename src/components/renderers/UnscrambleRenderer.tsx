@@ -36,11 +36,22 @@ export function UnscrambleRenderer({
     ? "border-garden-grass bg-garden-mint"
     : "border-garden-sun bg-garden-cream";
 
+  const hint = Boolean(question.hintAsset);
+  // Có tranh gợi ý: ô chữ gọn hơn ở màn hẹp để từ dài không xuống hàng thứ hai.
+  // Chiều rộng ô co theo số chữ (khe 3px) để 7–8 chữ nằm trọn một hàng; ≥sm giữ cỡ cũ.
+  const n = Math.max(tiles.length, 1);
+  const fit = `calc((100% - ${(n - 1) * 3 + 2}px) / ${n})`;
+  const poolW = { "--tw": `min(2.75rem, ${fit})` } as React.CSSProperties;
+  const slotW = { "--tw": `min(3rem, ${fit})` } as React.CSSProperties;
+  const tileSize = hint
+    ? "h-12 max-sm:w-[var(--tw)] text-2xl sm:h-16 sm:w-14 sm:text-3xl"
+    : "h-16 w-14 text-3xl";
+
   return (
     <div>
-      <div className={question.hintAsset ? "mb-3 flex items-center gap-3" : ""}>
+      <div className={hint ? "mb-2 flex items-center gap-3 sm:mb-3" : ""}>
         {question.hintAsset && (
-          <div className="eg-q-img flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1.5">
+          <div className="eg-q-img flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1.5 max-sm:h-14 max-sm:w-14">
             {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -52,14 +63,14 @@ export function UnscrambleRenderer({
             />
           </div>
         )}
-        <p className={question.hintAsset ? "text-lg font-bold text-garden-soil" : "mb-3 text-lg font-bold text-garden-soil"}>
+        <p className={question.hintAsset ? "text-base font-bold leading-snug text-garden-soil sm:text-lg" : "mb-3 text-lg font-bold text-garden-soil"}>
           Bấm các chữ cái theo thứ tự để ghép thành từ. Bấm vào ô đã ghép để bỏ ra.
         </p>
       </div>
 
       {/* Khu vực từ đang ghép */}
       <div
-        className={`mb-5 flex min-h-[80px] flex-wrap items-center gap-2 rounded-3xl border-[3px] border-dashed p-3 ${slotTone}`}
+        className={`${hint ? "mb-3 min-h-[64px] gap-[3px] p-1 sm:mb-5 sm:min-h-[80px] sm:gap-2 sm:p-3" : "mb-5 min-h-[80px] gap-2 p-3"} flex flex-wrap items-center rounded-3xl border-[3px] border-dashed ${slotTone}`}
         role="list"
         aria-label="Từ đang ghép"
       >
@@ -75,7 +86,8 @@ export function UnscrambleRenderer({
             disabled={locked}
             onClick={() => removeAt(pos)}
             aria-label={`Bỏ chữ ${byId.get(id)} khỏi từ`}
-            className="flex h-14 w-12 items-center justify-center rounded-2xl bg-garden-deep text-3xl font-black uppercase text-white shadow-press disabled:cursor-default"
+            style={hint ? slotW : undefined}
+            className={`flex items-center justify-center rounded-2xl bg-garden-deep font-black uppercase text-white shadow-press disabled:cursor-default ${hint ? "h-12 text-2xl max-sm:w-[var(--tw)] sm:h-14 sm:w-12 sm:text-3xl" : "h-14 w-12 text-3xl"}`}
           >
             {byId.get(id)}
           </button>
@@ -83,7 +95,7 @@ export function UnscrambleRenderer({
       </div>
 
       {/* Các ô chữ cái xáo trộn */}
-      <div className="flex flex-wrap gap-3" role="list" aria-label="Chữ cái để chọn">
+      <div className={`flex flex-wrap ${hint ? "gap-[3px] sm:gap-3" : "gap-3"}`} role="list" aria-label="Chữ cái để chọn">
         {tiles.map((t) => (
           <button
             key={t.id}
@@ -91,7 +103,8 @@ export function UnscrambleRenderer({
             disabled={locked || used.has(t.id)}
             onClick={() => addTile(t.id)}
             aria-label={`Thêm chữ ${t.letter}`}
-            className={`eg-press flex h-16 w-14 items-center justify-center rounded-2xl border-[3px] text-3xl font-black uppercase transition-colors ${
+            style={hint ? poolW : undefined}
+            className={`eg-press flex ${tileSize} items-center justify-center rounded-2xl border-[3px] font-black uppercase transition-colors ${
               used.has(t.id)
                 ? "border-garden-line bg-[#eef2f0] text-[#b8c4bd] shadow-none"
                 : "border-garden-grass bg-white text-garden-ink shadow-press-soft hover:bg-garden-mint"

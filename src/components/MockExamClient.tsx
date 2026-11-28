@@ -190,6 +190,8 @@ export function MockExamClient() {
 
   const closeDialog = useCallback(() => {
     setDialog(null);
+    // Gỡ inert của nền ngay để trả focus được (cleanup của hộp thoại chạy sau).
+    document.querySelectorAll("[data-dialog-inert]").forEach((n) => n.removeAttribute("inert"));
     const el = openerRef.current;
     if (el && el.isConnected) el.focus();
   }, []);
@@ -416,9 +418,45 @@ function ConfirmDialog({
 }) {
   const cancelRef = useRef<HTMLButtonElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     cancelRef.current?.focus();
+    // Nền ngoài hộp thoại: inert + aria-hidden; gỡ lại khi đóng.
+    const changed: Array<{ el: Element; ariaHidden: string | null; inert: boolean }> = [];
+    let node: Element | null = overlayRef.current;
+    while (node && node !== document.body) {
+      const parent: Element | null = node.parentElement;
+      if (!parent) break;
+      for (const sib of Array.from(parent.children)) {
+        if (sib === node) continue;
+        changed.push({
+          el: sib,
+          ariaHidden: sib.getAttribute("aria-hidden"),
+          inert: sib.hasAttribute("inert"),
+        });
+        sib.setAttribute("inert", "");
+        if (!changed[changed.length - 1].inert) sib.setAttribute("data-dialog-inert", "");
+        sib.setAttribute("aria-hidden", "true");
+      }
+      node = parent;
+    }
+    return () => {
+      for (const c of changed) {
+        if (!c.inert) {
+          c.el.removeAttribute("inert");
+          c.el.removeAttribute("data-dialog-inert");
+        }
+        if (c.ariaHidden === null) c.el.removeAttribute("aria-hidden");
+        else c.el.setAttribute("aria-hidden", c.ariaHidden);
+      }
+    };
   }, []);
+  const onOverlayMouseDown = (e: React.MouseEvent) => {
+    if (e.target === overlayRef.current) {
+      e.preventDefault();
+      cancelRef.current?.focus();
+    }
+  };
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
       e.stopPropagation();
@@ -441,8 +479,10 @@ function ConfirmDialog({
   };
   return (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
       onKeyDown={onKeyDown}
+      onMouseDown={onOverlayMouseDown}
     >
       <div
         ref={boxRef}

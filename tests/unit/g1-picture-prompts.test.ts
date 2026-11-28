@@ -135,6 +135,8 @@ describe.skipIf(!gitOk)("so sánh với HEAD", () => {
       "Con cá màu cam": "Con cá màu xanh",
       "Một hộp sữa": "Một cốc sữa",
       "Một cây thước kẻ vàng": "Một cây thước kẻ",
+      // Người dùng duyệt 28/11/2026: khớp <desc> của family-sister.svg.
+      "A girl with two buns and pink bows": "A girl with two pigtails and pink bows",
     };
     const withApprovedAlt = (q: Q): string =>
       JSON.stringify(q, (k, v) => (k === "alt" && typeof v === "string" ? (APPROVED_ALT[v] ?? v) : v));

@@ -3422,7 +3422,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-sister.svg",
-      "alt": "A girl with two buns and pink bows"
+      "alt": "A girl with two pigtails and pink bows"
     },
     "options": [
       {
@@ -3582,7 +3582,7 @@
     "questionEn": "Who is this?",
     "promptImage": {
       "asset": "/illustrations/family-sister.svg",
-      "alt": "A girl with two buns and pink bows"
+      "alt": "A girl with two pigtails and pink bows"
     },
     "acceptedAnswers": [
       "sister"

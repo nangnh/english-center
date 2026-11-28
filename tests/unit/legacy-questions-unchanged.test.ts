@@ -6,10 +6,18 @@ import { join } from "node:path";
 import { QUESTIONS, ROUNDS } from "@/data";
 
 const ROOT = process.cwd();
+// Commit cố định: main lúc bắt đầu run lessons-and-mock-exam.
+const BASE = "4802876";
+// Alt cũ đã được người dùng duyệt đổi (28/11/2026): khớp <desc> của family-sister.svg.
+const APPROVED_ALT: Record<string, string> = {
+  "A girl with two buns and pink bows": "A girl with two pigtails and pink bows",
+};
+const approve = (v: unknown): unknown =>
+  JSON.parse(JSON.stringify(v, (k, x) => (k === "alt" && typeof x === "string" ? (APPROVED_ALT[x] ?? x) : x)));
 
 function gitShow(path: string): string | null {
   try {
-    return execFileSync("git", ["show", `HEAD:${path}`], {
+    return execFileSync("git", ["show", `${BASE}:${path}`], {
       cwd: ROOT,
       encoding: "utf8",
       maxBuffer: 20 * 1024 * 1024,
@@ -22,6 +30,7 @@ function gitShow(path: string): string | null {
 
 /** Hash theo nội dung JSON (bỏ khác biệt khoảng trắng/xuống dòng). */
 const hash = (raw: string) => createHash("sha256").update(JSON.stringify(JSON.parse(raw))).digest("hex");
+const hashBase = (raw: string) => createHash("sha256").update(JSON.stringify(approve(JSON.parse(raw)))).digest("hex");
 
 const headQ = gitShow("src/data/questions.json");
 const headR = gitShow("src/data/rounds.json");
@@ -33,17 +42,19 @@ describe("253 câu cũ không đổi", () => {
     expect(ROUNDS).toHaveLength(8);
   });
 
-  it.skipIf(!gitOk)("hash questions.json khớp HEAD", () => {
+  it.skipIf(!gitOk)("hash questions.json khớp BASE 4802876", () => {
     const now = readFileSync(join(ROOT, "src/data/questions.json"), "utf8");
-    expect(hash(now)).toBe(hash(headQ as string));
+    expect(hash(now)).toBe(hashBase(headQ as string));
   });
 
-  it.skipIf(!gitOk)("hash rounds.json khớp HEAD", () => {
+  it.skipIf(!gitOk)("hash rounds.json khớp BASE 4802876", () => {
     const now = readFileSync(join(ROOT, "src/data/rounds.json"), "utf8");
     expect(hash(now)).toBe(hash(headR as string));
   });
 
-  it.skipIf(!gitOk)("QUESTIONS từ index khớp nội dung HEAD", () => {
-    expect(hash(JSON.stringify(QUESTIONS))).toBe(hash(headQ as string));
+  it.skipIf(!gitOk)("QUESTIONS từ index khớp nội dung BASE", () => {
+    expect(hash(JSON.stringify(QUESTIONS))).toBe(hashBase(headQ as string));
+    const baseIds = (JSON.parse(headQ as string) as { id: string }[]).map((q) => q.id);
+    expect(QUESTIONS.map((q) => q.id)).toEqual(baseIds);
   });
 });

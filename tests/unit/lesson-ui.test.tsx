@@ -105,6 +105,22 @@ describe("OddOneOutRenderer bàn phím", () => {
     }
   });
 
+  it("mỗi hàng radio có aria-label là từ tiếng Anh; ảnh trang trí không đọc lần hai", () => {
+    const { container } = render(
+      <OddOneOutRenderer question={odd} draft={undefined} locked={false} onDraftChange={() => {}} />
+    );
+    const rows = screen.getAllByRole("radio");
+    expect(rows).toHaveLength(odd.options.length);
+    for (const row of rows) {
+      const word = odd.options.find((o) => o.textEn === row.getAttribute("aria-label"));
+      expect(word).toBeDefined();
+    }
+    for (const img of Array.from(container.querySelectorAll("img"))) {
+      expect(img).toHaveAttribute("alt", "");
+      expect(img).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+
   it("khi locked, bàn phím không đổi đáp án", async () => {
     const user = userEvent.setup();
     const fn = vi.fn();

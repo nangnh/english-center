@@ -68,6 +68,7 @@ export function OddOneOutRenderer({
               }}
               role="radio"
               lang="en"
+              aria-label={o.textEn}
               aria-checked={isSel}
               aria-disabled={locked}
               tabIndex={i === tabIndexRow ? 0 : -1}
@@ -82,7 +83,8 @@ export function OddOneOutRenderer({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={o.asset}
-                      alt={o.alt ?? ""}
+                      alt=""
+                      aria-hidden="true"
                       width={56}
                       height={56}
                       className="h-14 w-14 shrink-0 rounded-2xl bg-garden-cream object-contain p-1"

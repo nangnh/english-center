@@ -182,6 +182,40 @@ describe("MockExamClient", () => {
     expect(screen.getByRole("button", { name: /Làm lại/ })).toBeInTheDocument();
   });
 
+  it("hộp thoại: nền inert + aria-hidden khi mở, gỡ khi đóng; bấm lớp phủ không làm focus thoát", async () => {
+    await start();
+    const opener = screen.getByRole("button", { name: /Nộp bài ▷/ });
+    await act(async () => {
+      opener.focus();
+      opener.click();
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    const dialog = screen.getByRole("dialog");
+    const overlay = dialog.parentElement as HTMLElement;
+    expect(opener.closest("[inert]")).not.toBeNull();
+    expect(opener.closest("[aria-hidden='true']")).not.toBeNull();
+    expect(overlay.closest("[inert]")).toBeNull();
+    const btns = dialog.querySelectorAll("button");
+    // Bấm lớp phủ: mousedown bị chặn mặc định và focus quay về nút đầu hộp thoại.
+    (btns[1] as HTMLElement).focus();
+    const notPrevented = fireEvent.mouseDown(overlay);
+    expect(notPrevented).toBe(false);
+    expect(document.activeElement).toBe(btns[0]);
+    // Tab / Shift+Tab vẫn quay vòng trong hộp thoại.
+    (btns[btns.length - 1] as HTMLElement).focus();
+    fireEvent.keyDown(btns[btns.length - 1], { key: "Tab" });
+    expect(document.activeElement).toBe(btns[0]);
+    fireEvent.keyDown(btns[0], { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(btns[btns.length - 1]);
+    await act(async () => {
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("[inert]")).toBeNull();
+    expect(opener.closest("[aria-hidden='true']")).toBeNull();
+  });
+
   it("Esc đóng hộp thoại, trả focus về nút Nộp bài và không nộp", async () => {
     await start();
     const opener = screen.getByRole("button", { name: /Nộp bài ▷/ });

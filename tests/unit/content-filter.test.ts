@@ -31,6 +31,15 @@ describe("tokenize / countSyllables", () => {
   it("tách token chữ thường, giữ dấu nháy", () => {
     expect(tokenize('The "Cat" isn\'t big')).toEqual(["the", "cat", "isn't", "big"]);
   });
+  it("bỏ chú thích: ngoặc, dấu ? và tiền tố 'cũ:'", () => {
+    expect(tokenize("road? (không cùng nhóm)")).toEqual(["road"]);
+    expect(tokenize("cũ: bread")).toEqual(["bread"]);
+    expect(tokenize("cat (con mèo, không phải dog")).toEqual(["cat"]);
+  });
+  it("chú thích tiếng Việt không tạo mảnh chữ giả trong checkWord", () => {
+    expect(checkWord("road? (không cùng nhóm)")).toBeNull();
+    expect(checkWord("cũ: bread")).toBeNull();
+  });
   it("đếm âm tiết hợp lý", () => {
     expect(countSyllables("cat")).toBe(1);
     expect(countSyllables("apple")).toBeGreaterThanOrEqual(2);
@@ -84,6 +93,25 @@ describe("checkWord", () => {
     expect(checkWord("  ")).toMatch(/trống/);
     expect(checkWord("123")).toMatch(/không có chữ/);
   });
+});
+
+describe("CR-12: nhạy cảm nằm trong chú thích vẫn bị chặn", () => {
+  const bad = ["cat (beer)", "beer: cat", "cat (gun", "(beer)"];
+  for (const w of bad) {
+    it(`checkWord("${w}") bị chặn vì nhạy cảm`, () => {
+      expect(checkWord(w)).toMatch(/nhạy cảm/);
+    });
+    it(`"${w}" là từ đích fail nhạy cảm`, () => {
+      const r = filterItem(item({ target: w }), { sourceIds });
+      expect(r.pass).toBe(false);
+      expect(r.reasons.join(" ")).toMatch(/nhạy cảm/);
+    });
+    it(`"${w}" là từ nhiễu fail nhạy cảm`, () => {
+      const r = filterItem(item({ distractors: ["dog", w] }), { sourceIds });
+      expect(r.pass).toBe(false);
+      expect(r.reasons.join(" ")).toMatch(/nhạy cảm/);
+    });
+  }
 });
 
 describe("filterItem", () => {

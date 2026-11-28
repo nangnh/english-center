@@ -112,10 +112,20 @@ const FUNCTION_SET = new Set(FUNCTION_WORDS);
 
 // ---------- Hàm thuần ----------
 
+/** Bỏ chú thích: phần trong ngoặc, dấu "?", tiền tố "cũ:" ... trước dấu ":". */
+export function stripAnnotations(text: string): string {
+  return text
+    .replace(/\([^)]*\)?/g, " ")
+    .replace(/（[^）]*）?/g, " ")
+    .replace(/^[^:]*:\s*/, "")
+    .replace(/\?/g, " ")
+    .trim();
+}
+
 /** Tách chuỗi tiếng Anh thành token chữ thường (giữ ' và -). */
 export function tokenize(text: string): string[] {
   return (
-    text
+    stripAnnotations(text)
       .toLowerCase()
       .replace(/[“”"()*_`]/g, " ")
       .match(/[a-z]+(?:['’-][a-z]+)*/g) ?? []
@@ -132,16 +142,21 @@ export function countSyllables(word: string): number {
   return Math.max(1, m ? m.length : 1);
 }
 
-/** Danh mục nhạy cảm của một từ/cụm, hoặc null nếu không có. */
+/** Danh mục nhạy cảm của một từ/cụm, hoặc null nếu không có.
+ *  Kiểm trên CẢ văn bản gốc (kể cả trong ngoặc, trước dấu ":") lẫn bản đã bỏ chú thích. */
 export function sensitiveCategory(text: string): string | null {
-  const lower = text.toLowerCase();
-  const tokens = tokenize(text);
-  for (const t of tokens) {
+  const rawTokens = (
+    text.toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:['-][a-z]+)*/g) ?? []
+  );
+  const variants = [text.toLowerCase(), stripAnnotations(text).toLowerCase()];
+  for (const t of [...rawTokens, ...tokenize(text)]) {
     const hit = SENSITIVE_INDEX.get(t);
     if (hit) return `${hit} ("${t}")`;
   }
   for (const [phrase, cat] of SENSITIVE_INDEX) {
-    if (phrase.includes(" ") && lower.includes(phrase)) return `${cat} ("${phrase}")`;
+    if (phrase.includes(" ") && variants.some((v) => v.includes(phrase))) {
+      return `${cat} ("${phrase}")`;
+    }
   }
   return null;
 }
@@ -263,7 +278,9 @@ function splitList(s: string): string[] {
   return s
     .split(/[,/;]/)
     .map((x) => x.replace(/[*_`]/g, "").trim())
-    .filter((x) => x && x !== "-" && norm(x) !== "n/a");
+    .filter((x) => x && x !== "-" && norm(x) !== "n/a")
+    // Ô chỉ có chú thích (vd "(không có từ cùng nhóm)") không phải từ nhiễu.
+    .filter((x) => stripAnnotations(x) !== "");
 }
 
 function sourcesIn(s: string): string[] {
