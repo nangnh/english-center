@@ -242,6 +242,25 @@ describe("MockExamClient", () => {
     expect(screen.getByText("Hết giờ làm bài")).toBeInTheDocument();
   });
 
+  it("CR-8: hết giờ khi hộp thoại mở, bấm Làm lại thì không còn hộp thoại", async () => {
+    await start();
+    await act(async () => {
+      screen.getByRole("button", { name: /Nộp bài ▷/ }).click();
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("Nộp bài?");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(DURATION_MS + 1000);
+    });
+    expect(screen.getByText("Hết giờ làm bài")).toBeInTheDocument();
+    await act(async () => {
+      screen.getByRole("button", { name: /Làm lại/ }).click();
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.getByText(/Câu 1 \/ 20/)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("lời khen theo điểm: 0 điểm không nói Well done", async () => {
     await start();
     await act(async () => {

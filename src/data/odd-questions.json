@@ -299,21 +299,21 @@
         "textEn": "brother",
         "group": "family",
         "asset": "/illustrations/family-brother.svg",
-        "alt": "A boy with short spiky hair"
+        "alt": "A boy with short spiky hair."
       },
       {
         "id": "o3",
         "textEn": "sister",
         "group": "family",
         "asset": "/illustrations/family-sister.svg",
-        "alt": "A girl with two buns and pink bows"
+        "alt": "A girl with two pigtails and pink bows."
       },
       {
         "id": "o4",
         "textEn": "mother",
         "group": "family",
         "asset": "/illustrations/family-mother.svg",
-        "alt": "A woman with long brown hair"
+        "alt": "A woman with long brown hair."
       }
     ],
     "correctOptionId": "o1",
@@ -332,21 +332,21 @@
         "textEn": "one",
         "group": "numbers",
         "asset": "/illustrations/number-1.svg",
-        "alt": "The number 1"
+        "alt": "The number 1."
       },
       {
         "id": "o2",
         "textEn": "two",
         "group": "numbers",
         "asset": "/illustrations/number-2.svg",
-        "alt": "The number 2"
+        "alt": "The number 2."
       },
       {
         "id": "o3",
         "textEn": "three",
         "group": "numbers",
         "asset": "/illustrations/number-3.svg",
-        "alt": "The number 3"
+        "alt": "The number 3."
       },
       {
         "id": "o4",

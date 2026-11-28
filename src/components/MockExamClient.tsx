@@ -213,9 +213,15 @@ export function MockExamClient() {
 
   const retry = useCallback(() => {
     finalizedRef.current = null;
+    setDialog(null);
     setPhase("loading");
     setRunKey((k) => k + 1);
   }, []);
+
+  // Đề tự nộp (hết giờ) khi hộp thoại đang mở: đóng hộp thoại để lượt sau không hiện lại.
+  useEffect(() => {
+    if (status !== "playing") setDialog(null);
+  }, [status]);
 
   if (phase === "loading") {
     return (

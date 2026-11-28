@@ -223,3 +223,14 @@ describe("(f) sửa theo remediation 28/11/2026", () => {
     }
   });
 });
+
+describe("CT-14: alt câu odd-one-out", () => {
+  it("alt family-sister khớp desc SVG; family-/number- có dấu chấm cuối", () => {
+    const opts = ODD_QUESTIONS.flatMap((q) => q.kind === "odd-one-out" ? q.options : []);
+    const sister = opts.find((o) => o.asset === "/illustrations/family-sister.svg");
+    expect(sister?.alt).toBe("A girl with two pigtails and pink bows.");
+    for (const o of opts.filter((x) => /family-|number-/.test(x.asset ?? ""))) {
+      expect(o.alt, o.id).toMatch(/\.$/);
+    }
+  });
+});

@@ -77,7 +77,9 @@ export function ListeningRenderer({
       )}
 
       <p className="mb-3 text-lg font-bold text-garden-soil">
-        Chọn nghĩa tiếng Việt đúng:
+        {question.lessonId || question.promptEn
+          ? "Choose the right answer:"
+          : "Chọn nghĩa tiếng Việt đúng:"}
       </p>
       <ul className="grid gap-4 sm:grid-cols-2" role="list">
         {options.map((o, i) => {

@@ -493,6 +493,16 @@ export function altOfAsset(asset: string): string {
   return m[1].trim();
 }
 
+// CT-14 (duyệt 28/11/2026): alt của odd-one-out khớp <desc> SVG, có dấu chấm cuối.
+// Chỉ áp cho câu odd; không đổi alt nội dung cũ trong questions.json.
+const ODD_ALT_OVERRIDE: Record<string, string> = {
+  "/illustrations/family-sister.svg": "A girl with two pigtails and pink bows.",
+};
+function oddAltOf(asset: string): string {
+  const alt = ODD_ALT_OVERRIDE[asset] ?? altOfAsset(asset);
+  return /[.!?]$/.test(alt) ? alt : `${alt}.`;
+}
+
 const ODD_SPECS: OddSpec[] = [
   { oo: "OO-01", id: "o-001", group: ["pasta", "pizza", "popcorn"], groupName: "food", odd: "cat", oddGroup: "animals", explanationEn: "Pasta, pizza and popcorn are food.", oddPos: 3 },
   { oo: "OO-02", id: "o-002", group: ["pasta", "pizza", "bread"], groupName: "food", odd: "kite", oddGroup: "toys", explanationEn: "Pasta, pizza and bread are food.", oddPos: 1 },
@@ -513,7 +523,7 @@ export const ODD_QUESTION_SOURCES: OddQuestionSource[] = ODD_SPECS.map(
     items.splice(s.oddPos, 0, { textEn: s.odd, group: s.oddGroup });
     const options = items.map((o, k) => {
       const asset = oddAssetOf(o.textEn);
-      return { id: `o${k + 1}`, ...o, asset, alt: altOfAsset(asset) };
+      return { id: `o${k + 1}`, ...o, asset, alt: oddAltOf(asset) };
     });
     const words = [...s.group, s.odd];
     const sources = words.map((w) => WORD_SOURCE[w]).filter(Boolean);

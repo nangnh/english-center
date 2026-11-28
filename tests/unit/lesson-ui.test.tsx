@@ -176,4 +176,17 @@ describe("ListeningRenderer questionEn", () => {
     expect(container.textContent).not.toContain("Which letter");
     cleanup();
   });
+
+  it("DA-010: câu bài học dùng legend tiếng Anh, câu cũ giữ chữ cũ", () => {
+    renderIt(base);
+    expect(screen.getByText("Choose the right answer:")).toBeTruthy();
+    expect(screen.queryByText(/nghĩa tiếng Việt/)).toBeNull();
+    cleanup();
+    const { lessonId: _l, promptEn: _p, ...legacy } = base;
+    void _l;
+    void _p;
+    renderIt(legacy as ListeningChoiceQuestion);
+    expect(screen.getByText("Chọn nghĩa tiếng Việt đúng:")).toBeTruthy();
+    cleanup();
+  });
 });
