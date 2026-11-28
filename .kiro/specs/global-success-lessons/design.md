@@ -42,3 +42,20 @@ Công thức câu mỗi bài (3 từ): choice (hình + “What is this?” hoặ
 
 ## Rủi ro/giảm thiểu
 Đổi id cũ → tách file. Hồi quy mở khóa → test engine/storage. Câu lặp → ôn xoắn ốc. TTS âm đơn → đọc qua từ ví dụ.
+
+## Nhật ký run `2026-11-27-lessons-and-mock-exam` (28/11/2026)
+Quyết định đã chốt: thiết kế B; đề thi thử 20 câu / 15 phút / câu bài học + odd-one-out / lưu 5 lần tốt nhất (khóa `english-garden:mock-exam:v1`); `QUESTIONS` = 253 câu cũ, câu mới trong `ALL_QUESTIONS`; trường tùy chọn `hintAsset/hintAlt` (spell-fill, unscramble) và `asset/alt` (odd-one-out); thu thập web có kiểm duyệt nhiều lớp (ngoại lệ 27/11/2026 trong steering). Chi tiết: `.ai/runs/2026-11-27-lessons-and-mock-exam/artifacts/content-decisions.md`, `remediation-decisions.md`.
+
+### Việc để run sau (người dùng duyệt hoãn)
+- [ ] Sentence builder (REQ-6): cần người dùng cung cấp/duyệt danh sách mẫu câu trước.
+- [ ] CR-6: bảng 5 lần thi thử tốt nhất trên `/progress` (hiện chỉ có ở màn kết quả).
+- [ ] CR-4: lịch sử 50 lượt dùng chung vòng bài và vòng thi; cân nhắc ưu tiên giữ lượt vòng thi (đổi hành vi storage, cần duyệt).
+- [ ] DA-002: `/lessons` theo sát hình thức thiết kế B (thẻ pastel, mascot chào, chip "3 từ mới", CTA cố định đáy).
+- [ ] DA-009: header kiểu thiết kế B (nút loa) cho trang bài học và đề thi thử.
+- [ ] Unscramble bài học cuộn 31px ở desktop 1440×760, trạng thái sai lần 2.
+- [ ] Báo cáo bộ lọc: cột Nhóm của bảng odd-one-out hiển thị "-" thay vì 3 từ.
+- [ ] Audio: từ và câu mới chưa có mp3 tạo sẵn (đang dùng Web Speech); `generate-audio.ts` chưa truyền `lessons` cho `extractPronounceableTexts`; 2 lời khen mới ("Good job! Keep going!", "Nice try! Let's practice more.") chưa có trong `ENCOURAGEMENTS`.
+- [ ] Giai đoạn 2: Unit 5–16 (từ khó minh họa cần quyết định riêng).
+- Giữ nguyên theo quyết định (không làm): CT-07 (chỉ chấp nhận từ của bài), CT-10 (tên bài seaside/countryside theo sách), CT-12 (cat và kitten có thể cùng đề thi thử, khác câu), OO-09 giữ với nguồn là câu cũ.
+- Chính sách: `max_remediation_rounds` tạm nâng 3 → 4 cho run này, đã trả về 3 sau run.
+- [x] Audio bài học: chuyển sang run `lesson-audio` (nền trên nhánh tính năng).
