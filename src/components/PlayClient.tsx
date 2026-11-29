@@ -347,11 +347,13 @@ export function PlayClient({ param }: PlayClientProps) {
 
   const handleRetry = useCallback(() => {
     setRetryPrompt(false);
-    // Đưa con trỏ về ô nhập (fill/spell-fill) để bé gõ lại ngay.
+    // Đưa con trỏ về ô nhập (fill/spell-fill) để bé gõ lại ngay; dạng không có
+    // ô nhập thì focus nút đầu tiên còn bấm được trong vùng trả lời (đã bỏ inert).
     requestAnimationFrame(() => {
-      const node = inputFocusRef.current?.querySelector<HTMLInputElement>(
-        "input[type='text']"
-      );
+      const area = inputFocusRef.current;
+      const node =
+        area?.querySelector<HTMLInputElement>("input[type='text']") ??
+        area?.querySelector<HTMLButtonElement>("button:not(:disabled)");
       node?.focus();
     });
   }, []);
@@ -685,6 +687,7 @@ export function PlayClient({ param }: PlayClientProps) {
                 onClick={handleSubmit}
                 disabled={!draft}
                 className="w-full"
+                data-check-button=""
               >
                 Kiểm tra
               </Button>

@@ -100,6 +100,9 @@ export function AudioButton({
 
   const playing = status === "playing";
   const unavailable = status === "unavailable";
+  // Có label hiển thị thì tên truy cập trùng label (label-in-name, WCAG 2.5.3);
+  // không có thì giữ tên mô tả mặc định, chữ hiển thị là "Nghe".
+  const ariaLabel = label ?? "Nghe phát âm tiếng Anh";
 
   return (
     <div
@@ -114,7 +117,7 @@ export function AudioButton({
           onClick={handlePlay}
           disabled={unavailable}
           aria-busy={playing}
-          aria-label="Nghe phát âm tiếng Anh"
+          aria-label={ariaLabel}
           className="eg-press min-w-11 min-h-11 flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-garden-deep text-white shadow-press hover:bg-[#075a39] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span aria-hidden="true" className="text-2xl leading-none">
@@ -129,7 +132,7 @@ export function AudioButton({
           onClick={handlePlay}
           disabled={unavailable}
           aria-busy={playing}
-          aria-label="Nghe phát âm tiếng Anh"
+          aria-label={ariaLabel}
           className={`min-w-11 min-h-11 ${variant === "small" ? "!min-h-[44px] px-4 py-1.5 text-base" : ""}`}
         >
           <span aria-hidden="true">{playing ? "🔈" : "🔊"}</span> {label ?? "Nghe"}

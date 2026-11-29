@@ -65,10 +65,21 @@ describe("AudioButton (native-pronunciation task 7.2)", () => {
     expect(btn).toHaveTextContent("🔊");
   });
 
-  it("dùng label tùy biến khi được cung cấp (R6.1)", () => {
+  it("dùng label tùy biến khi được cung cấp (R6.1); tên truy cập = label (CT-01, WCAG 2.5.3)", () => {
     render(<AudioButton text="cat" label="Nghe từ" />);
-    const btn = screen.getByRole("button", { name: "Nghe phát âm tiếng Anh" });
+    const btn = screen.getByRole("button", { name: "Nghe từ" });
     expect(btn).toHaveTextContent("Nghe từ");
+    expect(btn).toHaveAccessibleName("Nghe từ");
+    expect(
+      screen.queryByRole("button", { name: "Nghe phát âm tiếng Anh" })
+    ).toBeNull();
+  });
+
+  it("không có label: tên truy cập giữ 'Nghe phát âm tiếng Anh', chữ hiển thị 'Nghe' (CT-01)", () => {
+    render(<AudioButton text="cat" />);
+    const btn = screen.getByRole("button");
+    expect(btn).toHaveAccessibleName("Nghe phát âm tiếng Anh");
+    expect(btn).toHaveTextContent("Nghe");
   });
 
   it("touch target 44×44 qua class trên nút (R6.1)", () => {

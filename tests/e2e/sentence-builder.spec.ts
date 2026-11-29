@@ -36,8 +36,7 @@ const wordBank = (page: Page) => page.getByRole("list", { name: "Word bank" });
 const tray = (page: Page) => page.getByRole("list", { name: "Your sentence" });
 const checkBtn = (page: Page) => page.getByRole("button", { name: "Kiểm tra" });
 const scoreText = (page: Page) => page.getByText(/^Điểm: ⭐ \d+$/);
-const listenBtn = (page: Page) =>
-  page.getByRole("button", { name: "Nghe phát âm tiếng Anh" }).filter({ hasText: "Listen" });
+const listenBtn = (page: Page) => page.getByRole("button", { name: "Listen", exact: true });
 
 // Câu đúng hoàn chỉnh (dòng to, lang="en") hiện sau khi chấm.
 const fullSentence = (page: Page, text: string) =>

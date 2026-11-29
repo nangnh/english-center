@@ -1,3 +1,4 @@
+import * as React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, within, cleanup, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -57,6 +58,13 @@ vi.mock("@/lib/session", async (orig) => {
             roundId: "lesson-02",
             questionIds: ["sb-u2-01", "sb-u2-02"],
             titleVi: "Bài 2",
+          }
+        : param === "fill-test"
+        ? {
+            mode: "round" as const,
+            roundId: "lesson-01",
+            questionIds: ["g-013"],
+            titleVi: "Bài 1",
           }
         : actual.resolvePlayParam(param),
   };
@@ -228,9 +236,10 @@ describe("sentence-builder UI (sb-u2-01, dữ liệu thật)", () => {
 
     // Đúng một nút Listen; không có nút "Nghe lại" kiểu cũ.
     expect(screen.queryByText("Nghe lại")).toBeNull();
-    const listen = screen.getAllByRole("button", { name: /Nghe phát âm tiếng Anh/ });
+    const listen = screen.getAllByRole("button", { name: "Listen" });
     expect(listen).toHaveLength(1);
     expect(listen[0]).toHaveTextContent("Listen");
+    expect(screen.queryAllByRole("button", { name: /Nghe phát âm tiếng Anh/ })).toHaveLength(0);
 
     await user.click(listen[0]);
     await waitFor(() => expect(mockedPlayText).toHaveBeenCalledTimes(1));
@@ -260,7 +269,7 @@ describe("sentence-builder UI (sb-u2-01, dữ liệu thật)", () => {
     expect(screen.getByText("Cùng xem lại nhé")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Thử lại/ })).toBeNull();
     expect(screen.getAllByText(SENTENCE).length).toBeGreaterThan(0);
-    const listen = screen.getAllByRole("button", { name: /Nghe phát âm tiếng Anh/ });
+    const listen = screen.getAllByRole("button", { name: "Listen" });
     expect(listen).toHaveLength(1);
     await user.click(listen[0]);
     await waitFor(() => expect(mockedPlayText).toHaveBeenCalledTimes(1));
@@ -385,7 +394,7 @@ describe("sentence-builder: phản hồi và truy cập (sau sửa checkpoint 4)
     expect(screen.getAllByText(SENTENCE)).toHaveLength(1);
   });
 
-  it("thêm thẻ bằng bàn phím: focus sang thẻ chưa dùng kế tiếp (vòng lại), hết thẻ thì về thẻ cuối trong khay", async () => {
+  it("thêm thẻ bằng bàn phím: focus sang thẻ chưa dùng kế tiếp (vòng lại), hết thẻ thì sang nút Kiểm tra (CR-6)", async () => {
     const user = await setup();
     const c = cards();
     await pressOn(user, bankBtn(c[1]));
@@ -402,8 +411,30 @@ describe("sentence-builder: phản hồi và truy cập (sau sửa checkpoint 4)
 
     await user.keyboard("{Enter}"); // thêm c[2] -> hết thẻ trong kho
     expect(trayWords()).toEqual([c[1], c[3], c[0], c[2]]);
-    expect(document.activeElement).toBe(trayBtn(c[2]));
+    expect(document.activeElement).toBe(submitBtn());
+    expect(submitBtn()).toBeEnabled();
+    expect(submitBtn()).toHaveAttribute("data-check-button");
     expect(document.activeElement).not.toBe(document.body);
+  });
+
+  it("renderer đứng riêng (không có nút Kiểm tra): thêm thẻ cuối -> focus thẻ cuối trong khay", async () => {
+    const user = userEvent.setup();
+    const c = buildWordCards(Q);
+    function Harness() {
+      const [order, setOrder] = React.useState<string[]>(c.slice(0, 3).map((x) => x.id));
+      return (
+        <SentenceBuilderRenderer
+          question={Q}
+          draft={{ kind: "sentence-builder", order }}
+          onDraftChange={(d) => setOrder(d.kind === "sentence-builder" ? d.order : [])}
+          locked={false}
+        />
+      );
+    }
+    render(<Harness />);
+    await pressOn(user, bankBtn(c[3].text));
+    expect(trayWords()).toEqual(c.map((x) => x.text));
+    expect(document.activeElement).toBe(trayBtn(c[3].text));
   });
 
   it("gỡ thẻ khỏi khay: focus sang thẻ kế trong khay, không có thì thẻ trước, khay rỗng thì thẻ đầu kho", async () => {
@@ -503,7 +534,7 @@ describe("sentence-builder: phản hồi và truy cập (sau sửa checkpoint 4)
 
     const cases: Array<[string, string]> = [
       ["sb-u2-04", "Ends with a question mark."],
-      ["sb-u3-03", "Ends with an exclamation mark."],
+      ["sb-u3-03", "Ends with an exclamation point."],
       ["sb-u2-01", "Ends with a period."],
     ];
     for (const [id, desc] of cases) {
@@ -523,5 +554,37 @@ describe("sentence-builder: phản hồi và truy cập (sau sửa checkpoint 4)
       expect(visible).toHaveAttribute("aria-hidden", "true");
       cleanup();
     }
+  });
+
+  it("sai lần 1 rồi 'Thử lại' (không có ô nhập): focus về thẻ đầu tiên còn bấm được ở kho (CR-7/DA-07)", async () => {
+    const user = await setup();
+    await place(user, WRONG);
+    await user.click(submitBtn());
+    const retry = screen.getByRole("button", { name: /Thử lại/ });
+    retry.focus();
+    expect(document.activeElement).toBe(retry);
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("button", { name: /Thử lại/ })).toBeNull();
+    // Focus đặt trong requestAnimationFrame -> chờ.
+    const first = bankBtn(cards()[0]);
+    await waitFor(() => expect(document.activeElement).toBe(first));
+    expect(first).toBeEnabled();
+    expect(first.closest("[inert]")).toBeNull();
+    // Bàn phím dùng tiếp được ngay: Enter thêm đúng thẻ đó vào khay.
+    await user.keyboard("{Enter}");
+    expect(trayWords()).toEqual([cards()[0]]);
+  });
+
+  it("hồi quy: dạng có ô nhập (fill g-013) sau 'Thử lại' focus vẫn vào ô nhập", async () => {
+    const user = userEvent.setup();
+    render(<PlayClient param="fill-test" />);
+    const input = await screen.findByRole("textbox");
+    await user.click(input);
+    await user.type(input, "zzz");
+    await user.click(screen.getByRole("button", { name: "Kiểm tra" }));
+    expect(document.activeElement).not.toBe(input);
+    const retry = screen.getByRole("button", { name: /Thử lại/ });
+    await user.click(retry);
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("textbox")));
   });
 });

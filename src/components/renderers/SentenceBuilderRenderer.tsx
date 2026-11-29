@@ -8,7 +8,7 @@ import type { RendererProps } from "./types";
 const END_PUNCTUATION_NAME: Record<SentenceBuilderQuestion["endPunctuation"], string> = {
   ".": "Ends with a period.",
   "?": "Ends with a question mark.",
-  "!": "Ends with an exclamation mark.",
+  "!": "Ends with an exclamation point.",
 };
 
 // Ý định đưa focus sau khi thêm/bớt thẻ (áp dụng sau khi render lại).
@@ -52,10 +52,16 @@ export function SentenceBuilderRenderer({
     const firstEnabledBank = () => bank.find((b) => b && !b.disabled) ?? null;
     let target: HTMLButtonElement | null = null;
     if (intent.type === "after-add") {
-      // Thẻ chưa dùng kế tiếp trong kho (vòng lại từ đầu); hết thẻ -> thẻ cuối trong khay.
+      // Thẻ chưa dùng kế tiếp trong kho (vòng lại từ đầu); hết thẻ -> nút "Kiểm tra"
+      // (PlayClient gắn data-check-button), không có thì thẻ cuối trong khay.
       for (let k = 1; k <= bank.length && !target; k += 1) {
         const b = bank[(intent.bankIndex + k) % bank.length];
         if (b && !b.disabled) target = b;
+      }
+      if (!target) {
+        target = document.querySelector<HTMLButtonElement>(
+          "[data-check-button]:not(:disabled)"
+        );
       }
       if (!target) target = trayBtns[trayBtns.length - 1] ?? null;
     } else {

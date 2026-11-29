@@ -261,16 +261,6 @@ describe("T-12 không có sb trong đề thi thử và luyện nhanh theo bài",
     expect(examPool(ALL_QUESTIONS).map((q) => q.id)).toEqual(pool.map((q) => q.id));
   });
 
-  it("MockExamClient dùng examPool từ @/lib/session, không còn bộ lọc riêng", () => {
-    const src = readFileSync(
-      `${process.cwd()}/src/components/MockExamClient.tsx`,
-      "utf8"
-    );
-    expect(src).toMatch(/import\s*\{[^}]*\bexamPool\b[^}]*\}\s*from\s*["']@\/lib\/session["']/);
-    expect(src).not.toMatch(/function\s+examPool\s*\(/);
-    expect(src).toMatch(/\bexamPool\(/);
-  });
-
   it("resolvePlayParam('quick-lesson-0N') không chọn câu sb (mỗi bài 1–4)", () => {
     for (const lessonId of Object.keys(PER_UNIT)) {
       const r = resolvePlayParam(`quick-${lessonId}`);

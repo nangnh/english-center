@@ -223,6 +223,24 @@ describe("extract: câu dùng tranh làm đề", () => {
     // "mother" là đáp án đọc lại SAU khi nộp (replayText); questionEn Việt-hóa vẫn bị bỏ.
     expect(texts).toEqual(["mother"]);
   });
+
+  it("CR-1: fill có acceptedAnswers [\" \"] không sinh văn bản rỗng/chỉ khoảng trắng", () => {
+    const qs = [
+      { ...base, id: "f3", kind: "fill" as const, questionEn: "mẹ → ___", acceptedAnswers: [" "] },
+      { ...base, id: "f4", kind: "fill" as const, questionEn: "What is this?", promptImage: img, acceptedAnswers: [" ", "\t"] },
+    ];
+    const texts = extractQuestionTexts(qs);
+    for (const t of texts) {
+      expect(t.trim().length, JSON.stringify(t)).toBeGreaterThan(0);
+      expect(normalizeText(t).length, JSON.stringify(t)).toBeGreaterThan(0);
+    }
+    expect(extractQuestionTexts([qs[0]])).toEqual([]);
+    // Văn bản thật trong cùng câu vẫn được giữ.
+    expect(texts).toContain("What is this?");
+    for (const t of extractPronounceableTexts(qs)) {
+      expect(normalizeText(t).length, JSON.stringify(t)).toBeGreaterThan(0);
+    }
+  });
 });
 
 describe("extract Pronounceable_Text (native-pronunciation, Property 17)", () => {

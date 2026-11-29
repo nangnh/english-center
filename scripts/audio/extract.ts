@@ -11,6 +11,7 @@ import {
   isEnglishOnly,
   replayText,
 } from "../../src/lib/keyword.js";
+import { normalizeText } from "../../src/lib/audio-key.js";
 
 /**
  * Văn bản thô (chưa chuẩn hóa) phát được, trích từ dataset câu hỏi, theo từng
@@ -98,7 +99,9 @@ export function extractQuestionTexts(questions: Question[]): string[] {
     if (question.explanationEn) texts.push(question.explanationEn);
   }
 
-  return texts;
+  // Bỏ văn bản rỗng sau chuẩn hóa (vd " "): không có gì để phát. Generator vốn
+  // đã bỏ các chuỗi này nên manifest không đổi.
+  return texts.filter((t) => normalizeText(t).length > 0);
 }
 
 /**
