@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import type { ListeningChoiceQuestion } from "@/types";
 import { stableShuffle } from "@/lib/shuffle";
 import { AudioButton } from "@/components/AudioButton";
+import { enLang } from "@/lib/keyword";
 import type { RendererProps } from "./types";
 import {
   LetterBadge,
@@ -36,10 +37,13 @@ export function ListeningRenderer({
       {audioFallback ? (
         // Chế độ đọc thay thế: hiện đề đọc, KHÔNG phải bài nghe.
         <div className="mb-4 rounded-3xl border-2 border-garden-line bg-garden-mint p-4">
-          <p className="text-base font-bold">
+          <p className="text-base font-bold" lang={enLang(question.readingFallback.promptEn)}>
             {question.readingFallback.promptEn ?? question.readingFallback.promptVi}
           </p>
-          <p className="mt-1 text-3xl font-black text-garden-deep">
+          <p
+            className="mt-1 text-3xl font-black text-garden-deep"
+            lang={enLang(question.readingFallback.questionEn)}
+          >
             {question.readingFallback.questionEn}
           </p>
           <p className="mt-1 text-sm font-semibold text-garden-soil">
@@ -56,7 +60,7 @@ export function ListeningRenderer({
           />
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
             {question.questionEn && (
-              <p className="text-xl font-black text-garden-deep">
+              <p className="text-xl font-black text-garden-deep" lang={enLang(question.questionEn)}>
                 {question.questionEn}
               </p>
             )}
@@ -76,7 +80,10 @@ export function ListeningRenderer({
         </div>
       )}
 
-      <p className="mb-3 text-lg font-bold text-garden-soil">
+      <p
+        className="mb-3 text-lg font-bold text-garden-soil"
+        lang={question.lessonId || question.promptEn ? "en" : undefined}
+      >
         {question.lessonId || question.promptEn
           ? "Choose the right answer:"
           : "Chọn nghĩa tiếng Việt đúng:"}

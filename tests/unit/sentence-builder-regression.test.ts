@@ -1,8 +1,11 @@
 // T-14 — hồi quy cho run 2026-11-28-sentence-builder.
-// So với main b004527: dữ liệu cũ, khóa lưu trữ, tiến bộ cũ và dependency không đổi.
-// lesson-rounds.json đổi có chủ đích (D-1) nên KHÔNG so ở đây.
+// Dữ liệu cũ, khóa lưu trữ, tiến bộ cũ và dependency không đổi.
+// TD-14 (CR-5): so bằng snapshot nội tuyến (hash nội dung JSON) thay vì `git show` một
+// commit gắn cứng, nên chạy được cả khi CI clone nông. Khi đổi dữ liệu CÓ CHỦ ĐÍCH và đã
+// được duyệt: chạy `npx vitest run tests/unit/sentence-builder-regression.test.ts -u`,
+// rồi ghi lý do vào commit. lesson-rounds.json đổi có chủ đích (D-1) nên KHÔNG so ở đây.
 import { describe, it, expect } from "vitest";
-import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -17,70 +20,68 @@ import { getQuestion } from "@/data";
 import type { Attempt, Progress } from "@/types";
 
 const ROOT = process.cwd();
-const BASE = "b004527";
-
-function gitShow(path: string): string | null {
-  try {
-    return execFileSync("git", ["show", `${BASE}:${path}`], {
-      cwd: ROOT,
-      encoding: "utf8",
-      maxBuffer: 20 * 1024 * 1024,
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-  } catch {
-    return null;
-  }
-}
-
 const readNow = (path: string): unknown => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
+/** Hash theo nội dung JSON (bỏ khác biệt khoảng trắng/xuống dòng). */
+const contentHash = (v: unknown): string =>
+  createHash("sha256").update(JSON.stringify(v)).digest("hex");
 
 type WithId = { id: string };
-const byId = <T extends WithId>(arr: T[]): Map<string, T> => new Map(arr.map((x) => [x.id, x]));
 
-const gitOk = gitShow("src/data/questions.json") !== null;
-
-describe("T-14 dữ liệu cũ khớp BASE b004527", () => {
-  // CI checkout nông (fetch-depth 1) không có BASE: bỏ qua như legacy-questions-unchanged.test.ts.
-  // Ở local vẫn bắt buộc đọc được BASE để không bỏ qua im lặng.
-  it.skipIf(!!process.env.CI && !gitOk)("git BASE đọc được (không bỏ qua im lặng)", () => {
-    expect(gitOk).toBe(true);
+describe("T-14 dữ liệu cũ khớp snapshot", () => {
+  it("src/data/questions.json", () => {
+    expect(contentHash(readNow("src/data/questions.json"))).toMatchInlineSnapshot(`"cba1495f50423a201b1dffdead00c5c45c3a6e1152bcd12a24bc601aedf89424"`);
+  });
+  it("src/data/odd-questions.json", () => {
+    expect(contentHash(readNow("src/data/odd-questions.json"))).toMatchInlineSnapshot(`"8e7438e7149241d9fe6db94826e02491548871b95d829836a9b5899da41b8824"`);
+  });
+  it("src/data/mock-exam.json", () => {
+    expect(contentHash(readNow("src/data/mock-exam.json"))).toMatchInlineSnapshot(`"bbea6ad2f4366756603d6ea8cb22f64d90a7a2d62e73cb311830ad624158f58e"`);
+  });
+  it("src/data/lessons.json", () => {
+    expect(contentHash(readNow("src/data/lessons.json"))).toMatchInlineSnapshot(`"bebbd8e462ec9fced1d88c5619118e63947b71e03c45f6451345dd2ac1df0df5"`);
   });
 
-  for (const path of [
-    "src/data/questions.json",
-    "src/data/odd-questions.json",
-    "src/data/mock-exam.json",
-    "src/data/lessons.json",
-  ]) {
-    it.skipIf(!gitOk)(`${path} deep-equal BASE`, () => {
-      const base = JSON.parse(gitShow(path) as string) as unknown;
-      const now = readNow(path);
-      expect(now).toEqual(base);
-      if (Array.isArray(base)) {
-        const b = byId(base as WithId[]);
-        const n = byId(now as WithId[]);
-        expect([...n.keys()]).toEqual([...b.keys()]);
-        for (const [id, q] of b) expect(n.get(id), id).toEqual(q);
+  it("mọi câu g- trong lesson-questions.json giữ nguyên (theo id)", () => {
+    const g = (readNow("src/data/lesson-questions.json") as WithId[])
+      .filter((q) => q.id.startsWith("g-"))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    expect(g.length).toBeGreaterThan(0);
+    expect(g.length).toMatchInlineSnapshot(`84`);
+    expect(contentHash(g)).toMatchInlineSnapshot(`"4869fc0338dd1f697d2646c382f010d4f6ba70e0b0271504bac3f2db33ce2923"`);
+  });
+
+  it("package.json dependencies/devDependencies không đổi", () => {
+    const pkg = readNow("package.json") as Record<string, unknown>;
+    expect({ dependencies: pkg.dependencies, devDependencies: pkg.devDependencies }).toMatchInlineSnapshot(`
+      {
+        "dependencies": {
+          "next": "14.2.15",
+          "react": "18.3.1",
+          "react-dom": "18.3.1",
+        },
+        "devDependencies": {
+          "@playwright/test": "1.48.2",
+          "@testing-library/jest-dom": "6.6.3",
+          "@testing-library/react": "16.0.1",
+          "@testing-library/user-event": "14.5.2",
+          "@types/node": "20.16.13",
+          "@types/react": "18.3.11",
+          "@types/react-dom": "18.3.1",
+          "@vitejs/plugin-react": "4.3.3",
+          "autoprefixer": "10.4.20",
+          "eslint": "8.57.1",
+          "eslint-config-next": "14.2.15",
+          "fast-check": "^3.23.2",
+          "jsdom": "25.0.1",
+          "msedge-tts": "2.1.1",
+          "postcss": "8.4.47",
+          "tailwindcss": "3.4.14",
+          "tsx": "4.19.1",
+          "typescript": "5.6.3",
+          "vitest": "2.1.3",
+        },
       }
-    });
-  }
-
-  it.skipIf(!gitOk)("mọi câu g- trong lesson-questions.json giữ nguyên theo id", () => {
-    const base = (JSON.parse(gitShow("src/data/lesson-questions.json") as string) as WithId[]).filter((q) =>
-      q.id.startsWith("g-")
-    );
-    const now = byId((readNow("src/data/lesson-questions.json") as WithId[]).filter((q) => q.id.startsWith("g-")));
-    expect(base.length).toBeGreaterThan(0);
-    for (const q of base) expect(now.get(q.id), q.id).toEqual(q);
-    // Không thêm câu g- mới, không xóa câu g- nào.
-    expect([...now.keys()].sort()).toEqual(base.map((q) => q.id).sort());
-  });
-
-  it.skipIf(!gitOk)("package.json dependencies/devDependencies khớp BASE", () => {
-    const base = JSON.parse(gitShow("package.json") as string) as Record<string, unknown>;
-    const now = readNow("package.json") as Record<string, unknown>;
-    expect(now.dependencies).toEqual(base.dependencies);
-    expect(now.devDependencies).toEqual(base.devDependencies);
+    `);
   });
 });
 

@@ -96,6 +96,17 @@ export function saveMockExamStore(store: KeyValueStore | null, data: MockExamSto
   }
 }
 
+/** Xóa kết quả thi thử (nút xóa dữ liệu của phụ huynh). Trả true nếu xóa được. */
+export function clearMockExamStore(store: KeyValueStore | null): boolean {
+  if (!store) return false;
+  try {
+    store.removeItem(MOCK_EXAM_STORAGE_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Điểm tốt nhất hiện có, hoặc null. */
 export function getBestScore(data: MockExamStore): number | null {
   return data.best.length > 0 ? data.best[0].score : null;

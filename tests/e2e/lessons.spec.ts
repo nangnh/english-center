@@ -23,6 +23,16 @@ test("trang chủ → Bài học → danh sách 4 thẻ bài", async ({ page }) 
   const cards = page.locator('a[href^="/lessons/?unit="]').filter({ hasText: /Unit \d/ });
   await expect(cards).toHaveCount(4);
   await expectTouchTarget(page.getByRole("link", { name: /Học bài tiếp theo/ }));
+  // TD-11 (DA-002): thẻ chào, chip phonics và số từ mới theo thiết kế B.
+  await expect(page.getByText("Vườn bài học Lớp 2")).toBeVisible();
+  await expect(cards.first()).toContainText("/p/");
+  await expect(cards.first()).toContainText("3 từ mới");
+  // Tên bài không bị ngắt giữa chữ: mỗi từ nằm trọn trong thẻ.
+  for (let i = 0; i < 4; i += 1) {
+    const title = cards.nth(i).locator('span[lang="en"]').first();
+    const fits = await title.evaluate((el) => el.scrollWidth <= el.clientWidth);
+    expect(fits).toBe(true);
+  }
   // Không tràn ngang ở 360px.
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -111,4 +121,18 @@ test("Unit 1: Luyện nhanh 5 câu → quick-lesson-01 (chỉ bàn phím)", asyn
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/play\/\?round=quick-lesson-01$/);
   await expect(page.getByText(/Câu 1\/5/)).toBeVisible();
+});
+
+// TD-12: nút loa ở header trang bài học, dùng chung cài đặt âm thanh với màn làm bài.
+test("header Bài học có nút loa; tắt ở đây thì màn làm bài cũng tắt", async ({ page }) => {
+  await page.goto("/lessons/");
+  const off = page.getByRole("button", { name: "Tắt âm thanh" });
+  await expect(off).toBeVisible();
+  await expectTouchTarget(off);
+  await off.click();
+  await expect(page.getByRole("button", { name: "Bật âm thanh" })).toHaveAttribute("aria-pressed", "false");
+  await page.goto("/lessons/?unit=1");
+  await expect(page.getByRole("button", { name: "Bật âm thanh" })).toBeVisible();
+  await page.goto("/play/?round=lesson-01");
+  await expect(page.getByRole("button", { name: "Bật âm thanh" })).toBeVisible();
 });

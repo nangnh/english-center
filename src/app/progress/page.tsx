@@ -1,12 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { useProgress } from "@/components/useProgress";
 import { computeBadges, leaderboardRows } from "@/lib/badges";
 import { ROUNDS, LESSONS, getRound } from "@/data";
 import { MAX_ROUND_SCORE } from "@/lib/engine";
 import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
+import { MockExamBestList } from "@/components/MockExamBestList";
+import { getLocalStorageSafe } from "@/lib/storage";
+import {
+  clearMockExamStore,
+  loadMockExamStore,
+  type MockExamResult,
+} from "@/lib/mockExamStorage";
 
 function formatTime(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -18,6 +26,11 @@ function formatTime(ms: number): string {
 export default function ProgressPage() {
   const { ready, progress, mode, message, clearAll } = useProgress();
   const [confirmStep, setConfirmStep] = useState(0);
+  // TD-02: kết quả thi thử nằm ở khóa riêng; chỉ đọc sau mount (tránh hydration mismatch).
+  const [mockBest, setMockBest] = useState<MockExamResult[] | null>(null);
+  useEffect(() => {
+    setMockBest(loadMockExamStore(getLocalStorageSafe()).data.best);
+  }, []);
 
   const badges = computeBadges(progress);
   const rows = leaderboardRows(progress);
@@ -34,6 +47,9 @@ export default function ProgressPage() {
       return;
     }
     clearAll();
+    // Q2 (duyệt 29/11/2026): xóa cả kết quả đề thi thử.
+    clearMockExamStore(getLocalStorageSafe());
+    setMockBest([]);
     setConfirmStep(0);
   }
 
@@ -127,6 +143,29 @@ export default function ProgressPage() {
         )}
       </section>
 
+      <section aria-labelledby="mock-h" className="mt-6">
+        <h2 id="mock-h" className="text-2xl font-black">
+          Đề thi thử
+        </h2>
+        <Card className="mt-3">
+          <p className="text-lg font-bold">5 lần tốt nhất</p>
+          {mockBest === null ? (
+            <p className="mt-2 text-base" aria-live="polite">
+              Đang tải…
+            </p>
+          ) : mockBest.length === 0 ? (
+            <div className="mt-2">
+              <p className="text-base">Bé chưa làm đề thi thử nào.</p>
+              <Link href="/mock-exam/" className={buttonClass("secondary", "md", "mt-3")}>
+                Làm đề thi thử
+              </Link>
+            </div>
+          ) : (
+            <MockExamBestList best={mockBest} showDate />
+          )}
+        </Card>
+      </section>
+
       <section aria-labelledby="board-h" className="mt-6">
         <h2 id="board-h" className="text-2xl font-black">
           Bảng thành tích (Trên thiết bị này)
@@ -167,7 +206,7 @@ export default function ProgressPage() {
         </h2>
         <Card className="mt-3 bg-[#f7fafc]">
           <p className="text-base">
-            Thao tác này xóa toàn bộ điểm, huy hiệu và tiến bộ trên thiết bị này.
+            Thao tác này xóa toàn bộ điểm, huy hiệu, tiến bộ và kết quả đề thi thử trên thiết bị này.
             Không thể hoàn tác.
           </p>
           <div className="mt-3 flex items-center gap-3">

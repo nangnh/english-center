@@ -6,6 +6,13 @@ import { isLessonRoundId, totalScore } from "./engine";
 export const STORAGE_KEY = "english-garden:progress:v1";
 export const SCHEMA_VERSION = 1 as const;
 export const MAX_HISTORY = 50;
+/**
+ * TD-10 (duyệt 29/11/2026): suất giữ riêng trong MAX_HISTORY. Lượt vòng thi luôn còn ít
+ * nhất 30 lượt mới nhất, lượt khác (vòng bài học, luyện nhanh) ít nhất 20; chỗ còn trống
+ * cho lượt mới nhất của bất kỳ loại nào, để dữ liệu cũ không bị cắt ngay khi nâng cấp.
+ */
+export const HISTORY_RESERVED_EXAM = 30;
+export const HISTORY_RESERVED_OTHER = MAX_HISTORY - HISTORY_RESERVED_EXAM;
 
 export type StorageMode = "persistent" | "memory";
 
@@ -147,12 +154,29 @@ export function createMemoryStore(): KeyValueStore {
 
 // ---- Thao tác thuần trên Progress (reducer-style, không side effect) ----
 
-/** Giữ tối đa MAX_HISTORY lượt gần nhất (theo startedAtMs). */
+/** Lượt của vòng thi (round-1…round-8); vòng bài học và luyện nhanh không tính. */
+export function isExamAttempt(a: Attempt): boolean {
+  return a.mode === "round" && !!a.roundId && !isLessonRoundId(a.roundId);
+}
+
+/**
+ * Giữ tối đa MAX_HISTORY lượt (mới nhất trước, theo startedAtMs), trong đó lượt vòng thi
+ * và lượt khác mỗi loại được giữ riêng một suất (HISTORY_RESERVED_*).
+ */
 function boundHistory(attempts: Attempt[]): Attempt[] {
   if (attempts.length <= MAX_HISTORY) return attempts;
-  return [...attempts]
-    .sort((a, b) => b.startedAtMs - a.startedAtMs)
-    .slice(0, MAX_HISTORY);
+  const sorted = [...attempts].sort((a, b) => b.startedAtMs - a.startedAtMs);
+  const exam = sorted.filter(isExamAttempt);
+  const other = sorted.filter((a) => !isExamAttempt(a));
+  const keep = new Set<Attempt>([
+    ...exam.slice(0, HISTORY_RESERVED_EXAM),
+    ...other.slice(0, HISTORY_RESERVED_OTHER),
+  ]);
+  for (const a of sorted) {
+    if (keep.size >= MAX_HISTORY) break;
+    keep.add(a);
+  }
+  return sorted.filter((a) => keep.has(a));
 }
 
 /** Thêm/cập nhật một lượt vào tiến bộ (ghi đè theo id). */

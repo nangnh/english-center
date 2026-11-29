@@ -47,6 +47,12 @@ body {
   }
 }
 
+/* TD-06: trên màn làm bài, thanh "Kiểm tra" dính đáy (cao ~60px) không được che
+   ô đang nhập hoặc đáp án được cuộn tới bằng bàn phím/focus. */
+html:has(.eg-play) {
+  scroll-padding-bottom: 112px;
+}
+
 /* Màn làm bài trên laptop thấp (vd MacBook 13": 1440x760, 1512x850):
    gọn khoảng cách, tranh co theo chiều cao khung nhìn để không phải cuộn.
    Điện thoại và tablet giữ bố cục cũ. */
@@ -92,6 +98,13 @@ body {
     width: clamp(136px, calc(100dvh - 620px), 208px);
     height: clamp(136px, calc(100dvh - 620px), 208px);
     padding: 6px;
+    transition: width 0.2s ease, height 0.2s ease;
+  }
+  /* TD-05 (DA-3): chưa làm bài thì chưa có khung phản hồi, còn ~200px trống
+     ở 1440x760; tranh to hơn rồi co về cỡ trên khi nộp/thử lại. */
+  .eg-play .eg-q-img--idle {
+    width: clamp(136px, calc(100dvh - 552px), 208px);
+    height: clamp(136px, calc(100dvh - 552px), 208px);
   }
   .eg-play .eg-answers {
     padding-bottom: 8px;

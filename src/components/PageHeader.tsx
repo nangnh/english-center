@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
 
 interface PageHeaderProps {
@@ -7,6 +8,8 @@ interface PageHeaderProps {
   backHref?: string;
   backLabel?: string;
   subtitle?: string;
+  /** Nút phụ bên phải nút quay lại (vd nút loa, TD-12). */
+  actions?: ReactNode;
 }
 
 // Đầu trang chung cho các trang phụ: nút quay lại dạng viên + tiêu đề lớn.
@@ -16,12 +19,16 @@ export function PageHeader({
   backHref = "/",
   backLabel = "Trang chủ",
   subtitle,
+  actions,
 }: PageHeaderProps) {
   return (
     <header className="mb-6">
-      <Link href={backHref} className={buttonClass("secondary", "md", "text-base")}>
-        <span aria-hidden>←</span> {backLabel}
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href={backHref} className={buttonClass("secondary", "md", "text-base")}>
+          <span aria-hidden>←</span> {backLabel}
+        </Link>
+        {actions}
+      </div>
       <h1 className="mt-5 flex items-center gap-3 text-3xl font-black text-garden-deep sm:text-4xl">
         {icon && (
           <span aria-hidden className="text-3xl">

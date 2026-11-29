@@ -248,9 +248,13 @@ function fieldOf(key: string): Field | undefined {
 }
 
 /** Bảng "odd-one-out": cột "Từ khác loại" là đích, cột "Nhóm" là danh sách từ nhiễu. */
+function isOddOneOutHeader(cells: string[]): boolean {
+  return cells.some((c) => normHeader(c) === "tu khac loai");
+}
+
 function mapHeader(cells: string[]): (Field | undefined)[] {
   const mapped = cells.map(fieldOf);
-  if (cells.some((c) => normHeader(c) === "tu khac loai")) {
+  if (isOddOneOutHeader(cells)) {
     return mapped.map((f) => (f === "group" ? "distractors" : f));
   }
   return mapped;
@@ -313,6 +317,7 @@ export function parseProposals(markdown: string): ProposalItem[] {
   const items: ProposalItem[] = [];
   const lines = markdown.split(/\r?\n/);
   let header: (Field | undefined)[] | null = null;
+  let oddTable = false;
   lines.forEach((text, idx) => {
     const lineNo = idx + 1;
     const trimmed = text.trim();
@@ -322,6 +327,7 @@ export function parseProposals(markdown: string): ProposalItem[] {
       const mapped = mapHeader(cells);
       if (!header && mapped.includes("target")) {
         header = mapped;
+        oddTable = isOddOneOutHeader(cells);
         return;
       }
       if (!header) return;
@@ -330,6 +336,8 @@ export function parseProposals(markdown: string): ProposalItem[] {
         const k = header![i];
         if (k && f[k] === undefined) f[k] = c;
       });
+      // TD-17: bảng odd-one-out dùng cột "Nhóm" làm từ nhiễu; báo cáo vẫn hiện nhóm đó.
+      if (oddTable && f.group === undefined && f.distractors !== undefined) f.group = f.distractors;
       const item = buildItem(lineNo, trimmed, f);
       if (item) items.push(item);
       return;

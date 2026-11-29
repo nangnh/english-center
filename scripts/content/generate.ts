@@ -57,6 +57,13 @@ function pictureQuestionEn(topic: Topic): string {
   return "What is this?";
 }
 
+// Tranh làm đề từ promptAsset/promptAlt (không sinh câu picture-choice).
+function promptImageOf(item: WordItem): { asset: string; alt: string } | undefined {
+  return item.promptAsset && item.promptAlt
+    ? { asset: item.promptAsset, alt: item.promptAlt }
+    : undefined;
+}
+
 // --- choice: chọn từ tiếng Anh đúng ---
 // Từ có tranh: tranh làm đề ("What is this?"). Từ chưa có tranh: giữ dạng nghĩa Việt.
 function makeChoice(topic: Topic, item: WordItem, diff: Difficulty): Question {
@@ -77,28 +84,24 @@ function makeChoice(topic: Topic, item: WordItem, diff: Difficulty): Question {
       explanationVi: `Đây là “${item.vi}”, tiếng Anh là “${item.en}”.`,
     };
   }
-  if (item.promptAsset && item.promptAlt) {
-    // Tranh làm đề, giữ nguyên giải thích hiện có.
-    return {
-      id: nextId("c"),
-      kind: "choice",
-      topic,
-      difficulty: diff,
-      promptVi: "Nhìn tranh, chọn từ tiếng Anh đúng.",
-      questionEn: pictureQuestionEn(topic),
-      promptImage: { asset: item.promptAsset, alt: item.promptAlt },
-      options: all.map((w, i) => ({ id: ids[i], textEn: w.en })),
-      correctOptionId: ids[0],
-      explanationVi: `“${item.vi}” trong tiếng Anh là “${item.en}”.`,
-    };
-  }
+  // Tranh làm đề (promptAsset) hoặc không tranh: cùng đáp án và giải thích,
+  // chỉ khác đề bài (TD-07).
+  const prompt = promptImageOf(item);
   return {
     id: nextId("c"),
     kind: "choice",
     topic,
     difficulty: diff,
-    promptVi: `Từ tiếng Anh nào có nghĩa là “${item.vi}”?`,
-    questionEn: `Choose the word for "${item.vi}".`,
+    ...(prompt
+      ? {
+          promptVi: "Nhìn tranh, chọn từ tiếng Anh đúng.",
+          questionEn: pictureQuestionEn(topic),
+          promptImage: prompt,
+        }
+      : {
+          promptVi: `Từ tiếng Anh nào có nghĩa là “${item.vi}”?`,
+          questionEn: `Choose the word for "${item.vi}".`,
+        }),
     options: all.map((w, i) => ({ id: ids[i], textEn: w.en })),
     correctOptionId: ids[0],
     explanationVi: `“${item.vi}” trong tiếng Anh là “${item.en}”.`,
@@ -173,28 +176,25 @@ function makeFill(topic: Topic, item: WordItem, diff: Difficulty): Question {
       explanationVi: `Đây là “${item.vi}”, tiếng Anh là “${item.en}”.`,
     };
   }
-  if (item.promptAsset && item.promptAlt) {
-    // Tranh làm đề, không thêm a/an, giữ nguyên giải thích hiện có.
-    return {
-      id: nextId("f"),
-      kind: "fill",
-      topic,
-      difficulty: diff,
-      promptVi: "Điền từ tiếng Anh thích hợp với tranh.",
-      questionEn: pictureQuestionEn(topic),
-      promptImage: { asset: item.promptAsset, alt: item.promptAlt },
-      acceptedAnswers: [item.en],
-      explanationVi: `Đáp án: “${item.en}” nghĩa là “${item.vi}”.`,
-    };
-  }
+  // Tranh làm đề (promptAsset) hoặc không tranh: không thêm a/an, cùng giải
+  // thích, chỉ khác đề bài (TD-07).
+  const prompt = promptImageOf(item);
   return {
     id: nextId("f"),
     kind: "fill",
     topic,
     difficulty: diff,
-    promptVi: `Điền từ tiếng Anh nghĩa là “${item.vi}”.`,
-    questionEn: `${item.vi} → ___`,
-    acceptedAnswers: [item.en],
+    ...(prompt
+      ? {
+          promptVi: "Điền từ tiếng Anh thích hợp với tranh.",
+          questionEn: pictureQuestionEn(topic),
+          promptImage: prompt,
+        }
+      : {
+          promptVi: `Điền từ tiếng Anh nghĩa là “${item.vi}”.`,
+          questionEn: `${item.vi} → ___`,
+        }),
+    acceptedAnswers: [item.en, ...(item.extraAnswers ?? [])],
     explanationVi: `Đáp án: “${item.en}” nghĩa là “${item.vi}”.`,
   };
 }

@@ -1,28 +1,56 @@
 import Link from "next/link";
 import type { Lesson } from "@/types";
 
+// TD-11 (DA-002): thẻ pastel theo thiết kế B, xoay vòng 4 màu theo unit.
+// Màu số/chữ trên nền pastel đều đạt tương phản AA (≥4.5:1).
+const THEMES = [
+  { card: "bg-[#e6fffa] border-[#b2ebdc]", num: "text-garden-deep", icon: "🌿" },
+  { card: "bg-[#e3f0fc] border-[#bfdcf5]", num: "text-[#0b5394]", icon: "☁️" },
+  { card: "bg-[#fff6cc] border-[#f3e29a]", num: "text-[#7a4a00]", icon: "☀️" },
+  { card: "bg-[#ffe4ea] border-[#f8c3cf]", num: "text-[#9b2c2c]", icon: "🌸" },
+] as const;
+
 export function LessonCard({ lesson, done }: { lesson: Lesson; done: boolean }) {
+  const theme = THEMES[(lesson.unit - 1 + THEMES.length) % THEMES.length];
   return (
     <Link
       href={`/lessons/?unit=${lesson.unit}`}
-      className="eg-press flex min-h-[132px] flex-col justify-between gap-2 rounded-3xl border-2 border-garden-line bg-white p-4 shadow-press-soft hover:bg-garden-mint"
+      className={`eg-press relative flex h-full min-h-[168px] flex-col gap-2 overflow-hidden rounded-3xl border-2 p-3 shadow-press-soft sm:p-4 ${theme.card}`}
     >
-      <span className="flex items-center justify-between gap-2">
-        <span className="text-sm font-black uppercase text-garden-soil">
-          Unit {lesson.unit}
+      <span className="flex items-start justify-between gap-2">
+        <span className={`text-4xl font-black leading-none ${theme.num}`}>
+          <span className="sr-only">Unit </span>
+          {lesson.unit}
         </span>
-        {done && (
-          <span aria-label="Đã hoàn thành" className="text-lg">
+        {done ? (
+          <span
+            aria-label="Đã hoàn thành"
+            className="rounded-full bg-white/80 px-2 py-0.5 text-lg"
+          >
             ⭐
+          </span>
+        ) : (
+          <span aria-hidden className="rounded-full bg-white/70 px-2 py-0.5 text-lg">
+            {theme.icon}
           </span>
         )}
       </span>
-      <span className="text-xl font-black leading-tight text-garden-ink">
+      <span
+        lang="en"
+        className="text-base font-black leading-tight text-garden-ink min-[400px]:text-lg sm:text-xl"
+      >
         {lesson.titleEn}
       </span>
-      <span className="flex flex-wrap items-center gap-2 text-sm font-bold text-garden-deep">
-        <span className="rounded-full bg-garden-mint px-2 py-0.5">{lesson.phonics}</span>
-        <span className="text-garden-soil">{lesson.words.length} words</span>
+      <span className="mt-auto flex flex-wrap items-center gap-1.5 text-sm font-bold text-garden-ink">
+        {lesson.phonics && (
+          <span lang="en" className="rounded-full bg-white/80 px-2.5 py-0.5">
+            /{lesson.phonics}/
+          </span>
+        )}
+        <span className="rounded-full bg-white/80 px-2.5 py-0.5">
+          <span aria-hidden>🌱 </span>
+          {lesson.words.length} từ mới
+        </span>
       </span>
     </Link>
   );

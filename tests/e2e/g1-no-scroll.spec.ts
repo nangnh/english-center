@@ -14,27 +14,20 @@ interface Q {
   options?: { id: string; textEn?: string }[];
   correctOptionId?: string;
   acceptedAnswers?: string[];
+  topic: string;
   promptImage?: { asset: string; alt: string };
 }
 
 const QUESTIONS: Q[] = JSON.parse(
   readFileSync(join(process.cwd(), "src/data/questions.json"), "utf8")
 );
-const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
-
-const G1_RANGES: [number, number][] = [
-  [154, 165],
-  [214, 227],
-];
-const isG1 = (id: string) => {
-  const n = Number(id.slice(2));
-  return G1_RANGES.some(([a, b]) => n >= a && n <= b);
-};
+// TD-08: câu G1 = câu có tranh của chủ đề family/numbers (lấy từ dữ liệu, không viết cứng id).
+const G1_TOPICS = new Set(["family", "numbers"]);
 const WITH_IMAGE = QUESTIONS.filter(
   (q) => q.promptImage && (q.kind === "choice" || q.kind === "fill")
 );
-const G1 = WITH_IMAGE.filter((q) => isG1(q.id));
-const OLD = WITH_IMAGE.filter((q) => !isG1(q.id));
+const G1 = WITH_IMAGE.filter((q) => G1_TOPICS.has(q.topic));
+const OLD = WITH_IMAGE.filter((q) => !G1_TOPICS.has(q.topic));
 
 const STORAGE_KEY = "english-garden:progress:v1";
 const TOL = 1; // dung sai 1px
@@ -207,10 +200,12 @@ for (const vp of VIEWPORTS) {
   test.describe(`không cuộn ${tag}`, () => {
     test.use({ viewport: vp });
 
-    test(`26 câu G1: chưa làm + đã nộp (đúng) + Thử lại + giải thích @ ${tag}`, async ({
+    test(`${G1.length} câu G1: chưa làm + đã nộp (đúng) + Thử lại + giải thích @ ${tag}`, async ({
       page,
     }) => {
       test.setTimeout(240_000);
+      // Không để bộ lọc theo chủ đề làm hụt phạm vi đã phủ (26 câu ở v0.2.0).
+      expect(G1.length).toBeGreaterThanOrEqual(26);
       const all: string[] = [];
       for (const q of G1) {
         for (const st of ["chua-lam", "dung", "thu-lai", "giai-thich"] as State[]) {
@@ -225,7 +220,7 @@ for (const vp of VIEWPORTS) {
       expect(all, all.join("\n")).toEqual([]);
     });
 
-    test(`46 câu cũ có tranh: chưa làm + đã nộp + Thử lại + giải thích @ ${tag}`, async ({
+    test(`${OLD.length} câu cũ có tranh: chưa làm + đã nộp + Thử lại + giải thích @ ${tag}`, async ({
       page,
     }) => {
       test.setTimeout(240_000);
@@ -244,6 +239,28 @@ for (const vp of VIEWPORTS) {
     });
   });
 }
+
+// TD-04 (DA-2): nút Nghe ở thẻ đề vẫn còn sau khi nộp, cả ở trạng thái giải thích.
+test.describe("nút Nghe ở thẻ đề sau khi nộp", () => {
+  test.use({ viewport: { width: 1440, height: 760 } });
+
+  test("chưa làm và giải thích (sai lần 2) đều có nút Nghe ở thẻ đề", async ({ page }) => {
+    const card = page.locator('section[aria-labelledby="q-prompt"]');
+    const listen = card.getByRole("button", { name: "Nghe phát âm tiếng Anh" });
+    let checked = 0;
+    for (const q of G1.slice(0, 6)) {
+      await reachState(page, q, "chua-lam");
+      if ((await listen.count()) === 0) continue; // câu không có văn bản nghe ở thẻ đề
+      await reachState(page, q, "dung");
+      await expect(listen, `${q.id} đã nộp`).toHaveCount(1);
+      await reachState(page, q, "giai-thich");
+      await expect(listen, `${q.id} giải thích`).toHaveCount(1);
+      await expect(page.getByRole("button", { name: "Nghe lại" })).toBeVisible();
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+});
 
 test.describe("điện thoại 360x740", () => {
   test.use({ viewport: { width: 360, height: 740 } });
@@ -293,7 +310,7 @@ test.describe("dạng khác @ 1440x760 (chỉ báo cáo)", () => {
       const desc = `${kind}: ${scrolling}/${sample.length} câu cuộn; ${rows.join(", ")}`;
       test.info().annotations.push({ type: `dạng ${kind}`, description: desc });
       console.log(`[BÁO CÁO] ${desc}`);
-      expect(byId.size).toBeGreaterThan(0);
+      expect(rows).toHaveLength(sample.length);
     }
   });
 });

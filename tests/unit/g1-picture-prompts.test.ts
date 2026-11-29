@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { QUESTIONS } from "@/data";
+import { withApprovedAnswers } from "./approved-content-changes";
 
 const ROOT = process.cwd();
 // Commit ngay trước G1. So với HEAD sẽ vô nghĩa sau khi G1 được commit/merge (HEAD đã chứa dữ liệu mới).
@@ -155,8 +156,9 @@ describe.skipIf(!gitOk)("so sánh với HEAD", () => {
     const MUTABLE = new Set(["promptImage", "promptVi", "questionEn"]);
     for (const t of TARGETS) {
       const now = nowById.get(t.id)!;
-      const head = headById.get(t.id)!;
-      expect(head, `HEAD thiếu ${t.id}`).toBeDefined();
+      expect(headById.get(t.id), `HEAD thiếu ${t.id}`).toBeDefined();
+      // Đáp án đã duyệt thêm sau BASE (TD-03, 29/11/2026).
+      const head = withApprovedAnswers(headById.get(t.id)!);
       const keys = new Set([...Object.keys(now), ...Object.keys(head)]);
       for (const k of keys) {
         if (MUTABLE.has(k)) continue;

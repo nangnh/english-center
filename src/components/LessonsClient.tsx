@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { LessonCard } from "@/components/LessonCard";
+import { Mascot } from "@/components/Mascot";
+import { SoundToggle } from "@/components/SoundToggle";
 import { PageHeader } from "@/components/PageHeader";
 import { WordCard } from "@/components/WordCard";
 import { buttonClass } from "@/components/ui/Button";
@@ -30,8 +32,13 @@ export function LessonsClient({ unitParam }: { unitParam: string }) {
     LESSONS.find((l) => !isDone(progress, l.unit)) ?? LESSONS[0];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-12 pt-5 sm:px-6">
-      <PageHeader title="Bài học" icon="📖" subtitle="Học từng từ, rồi luyện tập nhé." />
+    <main className="mx-auto max-w-3xl px-4 pb-4 pt-5 sm:px-6">
+      <PageHeader
+        title="Bài học"
+        icon="📖"
+        subtitle="Học từng từ, rồi luyện tập nhé."
+        actions={<SoundToggle />}
+      />
       {unitParam && (
         <p role="status" className="mb-4 font-bold text-garden-soil">
           Không tìm thấy bài này. Chọn một bài bên dưới nhé.
@@ -43,12 +50,20 @@ export function LessonsClient({ unitParam }: { unitParam: string }) {
         </p>
       ) : (
         <>
-          <Link
-            href={`/lessons/?unit=${next.unit}`}
-            className={buttonClass("primary", "lg", "mb-5 w-full text-2xl")}
-          >
-            <span aria-hidden>▶</span> Học bài tiếp theo
-          </Link>
+          {/* TD-11 (DA-002): thẻ chào có mascot theo thiết kế B. */}
+          <section className="eg-card mb-4 flex items-center gap-4 p-4 sm:p-5">
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-garden-mint">
+              <Mascot className="h-16 w-16" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-xl font-black text-garden-ink sm:text-2xl">
+                Vườn bài học Lớp 2
+              </span>
+              <span className="mt-1 block text-base font-semibold text-garden-soil">
+                Chọn một bài học để bắt đầu nhé! <span aria-hidden>🌱</span>
+              </span>
+            </span>
+          </section>
           <ul className="grid grid-cols-2 gap-3 sm:gap-4">
             {LESSONS.map((l) => (
               <li key={l.id}>
@@ -56,6 +71,19 @@ export function LessonsClient({ unitParam }: { unitParam: string }) {
               </li>
             ))}
           </ul>
+          {/* CTA dính đáy trên điện thoại (thiết kế B); từ sm trở lên nằm cuối trang để không che thẻ.
+              Nằm cuối luồng trang nên khi cuộn hết không che thẻ nào. */}
+          <div className="z-20 -mx-4 mt-6 border-t-2 border-garden-line bg-white/95 px-4 pb-3 pt-3 backdrop-blur max-sm:sticky max-sm:bottom-0 sm:mx-0 sm:rounded-3xl sm:border-2 sm:px-6">
+            <Link
+              href={`/lessons/?unit=${next.unit}`}
+              className={buttonClass("sun", "lg", "w-full text-2xl")}
+            >
+              <span aria-hidden>🚀</span> Học bài tiếp theo <span aria-hidden>→</span>
+            </Link>
+            <p className="mt-2 text-center text-sm font-semibold text-garden-soil">
+              Tiến bộ chỉ lưu trên thiết bị này.
+            </p>
+          </div>
         </>
       )}
     </main>
@@ -91,6 +119,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         icon="📖"
         backHref="/lessons/"
         backLabel="Bài học"
+        actions={<SoundToggle />}
       />
       {lesson.phonics && (
         <p className="mb-3">

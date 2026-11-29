@@ -17,6 +17,8 @@ test.describe("Đề thi thử", () => {
     await expect(page).toHaveURL(/\/mock-exam\/?$/);
     await expect(page.getByText(/Câu 1 \/ 20/)).toBeVisible();
     await expect(page.getByRole("timer")).toBeVisible();
+    // TD-12: nút loa ở header đề thi thử.
+    await expect(page.getByRole("banner").getByRole("button", { name: /(Tắt|Bật) âm thanh/ })).toBeVisible();
 
     // Không tràn ngang ở 360px.
     const overflow = await page.evaluate(
@@ -99,5 +101,51 @@ test.describe("Đề thi thử", () => {
 
     const stored = await page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY);
     expect(JSON.parse(stored as string).best[0].submitReason).toBe("timeout");
+  });
+});
+
+// TD-16: màn kết quả phát lời khen (mp3 tạo sẵn), chỉ khi nút loa đang bật.
+test.describe("lời khen ở kết quả đề thi thử", () => {
+  const NICE_TRY_MP3 = "/audio/aea407ade3744a94.mp3"; // "Nice try! Let's practice more." trong manifest
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "speechSynthesis", { value: undefined, configurable: true });
+      Object.defineProperty(window, "SpeechSynthesisUtterance", { value: undefined, configurable: true });
+      const w = window as unknown as { __plays: string[] };
+      w.__plays = [];
+      HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+        w.__plays.push(new URL(this.currentSrc || this.src, location.href).pathname);
+        setTimeout(() => this.dispatchEvent(new Event("ended")), 20);
+        return Promise.resolve();
+      };
+      HTMLMediaElement.prototype.pause = function () {};
+    });
+  });
+
+  const plays = (page: import("@playwright/test").Page) =>
+    page.evaluate(() => (window as unknown as { __plays: string[] }).__plays);
+
+  async function submitEmpty(page: import("@playwright/test").Page) {
+    await page.getByRole("button", { name: /Nộp bài ▷/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Nộp bài", exact: true }).click();
+    await expect(page.getByText("Đã nộp bài")).toBeVisible();
+  }
+
+  test("nộp bài trống: hiện và phát đúng 'Nice try! Let's practice more.'", async ({ page }) => {
+    await page.goto("/mock-exam/");
+    await expect(page.getByText(/Câu 1 \/ 20/)).toBeVisible();
+    await submitEmpty(page);
+    await expect(page.getByRole("heading", { name: "Nice try! Let's practice more." })).toBeVisible();
+    await expect.poll(() => plays(page)).toContain(NICE_TRY_MP3);
+  });
+
+  test("tắt loa trước khi nộp: không phát", async ({ page }) => {
+    await page.goto("/mock-exam/");
+    await expect(page.getByText(/Câu 1 \/ 20/)).toBeVisible();
+    await page.getByRole("banner").getByRole("button", { name: "Tắt âm thanh" }).click();
+    await submitEmpty(page);
+    await page.waitForTimeout(500);
+    expect(await plays(page)).not.toContain(NICE_TRY_MP3);
   });
 });

@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { QUESTIONS, ROUNDS } from "@/data";
+import { withApprovedAnswers } from "./approved-content-changes";
 
 const ROOT = process.cwd();
 // Commit cố định: main lúc bắt đầu run lessons-and-mock-exam.
@@ -30,7 +31,11 @@ function gitShow(path: string): string | null {
 
 /** Hash theo nội dung JSON (bỏ khác biệt khoảng trắng/xuống dòng). */
 const hash = (raw: string) => createHash("sha256").update(JSON.stringify(JSON.parse(raw))).digest("hex");
-const hashBase = (raw: string) => createHash("sha256").update(JSON.stringify(approve(JSON.parse(raw)))).digest("hex");
+// Đáp án đã duyệt thêm (TD-03, 29/11/2026): xem approved-content-changes.ts.
+const hashBase = (raw: string) =>
+  createHash("sha256")
+    .update(JSON.stringify(approve((JSON.parse(raw) as { id: string }[]).map(withApprovedAnswers))))
+    .digest("hex");
 
 const headQ = gitShow("src/data/questions.json");
 const headR = gitShow("src/data/rounds.json");

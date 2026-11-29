@@ -33,7 +33,7 @@ import { ProgressDots } from "@/components/ProgressDots";
 import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
 import { getBrowserSpeechEnv, speak, cancelSpeech } from "@/lib/speech";
-import { autoSpeakText, cardListenText, replayText } from "@/lib/keyword";
+import { autoSpeakText, cardListenText, enLang, replayText } from "@/lib/keyword";
 import {
   sentenceText,
   isNonsenseOrder,
@@ -495,6 +495,7 @@ export function PlayClient({ param }: PlayClientProps) {
               </span>
               <h1
                 id="q-prompt"
+                lang={enLang(current.promptEn)}
                 className={`eg-q-title mt-3 leading-snug text-garden-ink ${
                   promptImage
                     ? "eg-q-title--pic text-xl font-extrabold sm:text-2xl"
@@ -512,18 +513,24 @@ export function PlayClient({ param }: PlayClientProps) {
                       ? "eg-q-en--pic text-3xl font-black text-garden-deep sm:text-4xl"
                       : "text-lg font-bold text-garden-soil"
                   }`}
+                  lang={enLang(current.questionEn)}
                 >
                   {current.questionEn}
                 </p>
               )}
             </div>
-            {cardListen && !isSubmitted && (
+            {/* TD-04: giữ nút Nghe ở thẻ đề cả sau khi nộp (cùng với "Nghe lại"). */}
+            {cardListen && (
               <AudioButton key={current.id} text={cardListen} variant="round" />
             )}
           </div>
           {promptImage && (
             <div className="eg-q-imgwrap mt-4 flex justify-center">
-              <div className="eg-q-img flex h-32 w-32 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3 sm:h-52 sm:w-52 sm:p-4">
+              <div
+                className={`eg-q-img${
+                  isSubmitted || retryPrompt ? "" : " eg-q-img--idle"
+                } flex h-32 w-32 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3 sm:h-52 sm:w-52 sm:p-4`}
+              >
                 {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -561,12 +568,14 @@ export function PlayClient({ param }: PlayClientProps) {
         </div>
       </main>
 
-      {/* Khung dưới: trước khi nộp là thanh "Kiểm tra" dính đáy màn hình;
-          sau khi nộp là khung phản hồi nằm ngay dưới đáp án (không che ô đúng). */}
+      {/* Khung dưới: trước khi nộp là thanh "Kiểm tra"; chỉ dính đáy màn hình
+          khi bé đã chọn/nhập đáp án (TD-06: chưa chọn thì không che đáp án A, B
+          trên điện thoại; lúc đó nút cũng đang khóa). Sau khi nộp là khung phản
+          hồi nằm ngay dưới đáp án (không che ô đúng). */}
       <div
         ref={feedbackRef}
         className={`eg-feedback z-20 mt-2 w-full scroll-mb-4 ${
-          isSubmitted || retryPrompt ? "pb-6" : "sticky bottom-0"
+          isSubmitted || retryPrompt ? "pb-6" : draft ? "sticky bottom-0" : ""
         }`}
       >
         <div
@@ -628,7 +637,10 @@ export function PlayClient({ param }: PlayClientProps) {
                 )}
                 {/* sentence-builder: explanationEn chính là câu đích, đã hiện ở khung câu lớn bên dưới. */}
                 {current.kind !== "sentence-builder" && (
-                  <p className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink">
+                  <p
+                    className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink"
+                    lang={enLang(current.explanationEn)}
+                  >
                     {current.explanationEn ?? current.explanationVi}
                   </p>
                 )}

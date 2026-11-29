@@ -1,6 +1,7 @@
 "use client";
 import type { FillQuestion } from "@/types";
 import type { RendererProps } from "./types";
+import { enLang } from "@/lib/keyword";
 
 export function FillRenderer({
   question,
@@ -19,7 +20,7 @@ export function FillRenderer({
     <div>
       {/* Câu có tranh: tranh + "What is this?" nằm trên thẻ đề bài (PlayClient). */}
       {!question.promptImage && (
-        <p className="mb-4 text-2xl font-black text-garden-ink">
+        <p className="mb-4 text-2xl font-black text-garden-ink" lang={enLang(question.questionEn)}>
           {question.questionEn}
         </p>
       )}

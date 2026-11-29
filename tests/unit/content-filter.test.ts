@@ -269,6 +269,9 @@ describe("parseProposals trên định dạng thật của research-proposals.md
     expect(items[0].distractors).toEqual(["pasta", "pizza", "popcorn"]);
     expect(items[0].sources).toEqual(["S-01", "S-02", "S-03"]);
     expect(items[2].sources).toEqual([]);
+    // TD-17: cột "Nhóm" của báo cáo hiện 3 từ của nhóm thay vì "-".
+    expect(items[0].group).toBe("pasta, pizza, popcorn");
+    expect(parseProposals(tableA)[0].group).toBe("food");
   });
   it("cả hai bảng: parse đủ mục và lọc đúng (OO-09 thiếu nguồn)", () => {
     const items = parseProposals(md);

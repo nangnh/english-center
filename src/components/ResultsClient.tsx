@@ -8,6 +8,7 @@ import { nextRoundIdOf } from "@/lib/session";
 import { Card } from "@/components/ui/Card";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Mascot } from "@/components/Mascot";
+import { enLang } from "@/lib/keyword";
 
 function formatDuration(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -143,8 +144,10 @@ export function ResultsClient({ attemptId }: { attemptId: string }) {
                     {!answered ? "Bỏ trống" : correct ? "Đúng ✅" : "Xem lại 🌼"}
                   </span>
                 </div>
-                <p className="mt-1 text-base">{q.promptEn ?? q.promptVi}</p>
-                <p className="mt-1 text-base text-garden-soil">
+                <p className="mt-1 text-base" lang={enLang(q.promptEn)}>
+                  {q.promptEn ?? q.promptVi}
+                </p>
+                <p className="mt-1 text-base text-garden-soil" lang={enLang(q.explanationEn)}>
                   {q.explanationEn ?? q.explanationVi}
                 </p>
               </Card>

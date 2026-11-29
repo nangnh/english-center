@@ -10,6 +10,8 @@ import {
   clearAll,
   STORAGE_KEY,
   MAX_HISTORY,
+  HISTORY_RESERVED_EXAM,
+  HISTORY_RESERVED_OTHER,
   type KeyValueStore,
 } from "@/lib/storage";
 import type { Attempt } from "@/types";
@@ -107,6 +109,61 @@ describe("storage versioned + fallback (R4)", () => {
     const ids = p.attempts.map((a) => a.startedAtMs).sort((x, y) => x - y);
     expect(ids[0]).toBe(60 - MAX_HISTORY); // 10
     expect(Math.max(...ids)).toBe(59);
+  });
+
+  // TD-10: suất giữ riêng 30 lượt vòng thi / 20 lượt khác trong tổng 50.
+  describe("suất lịch sử thi/bài học (TD-10)", () => {
+    const exam = (i: number) => makeAttempt({ id: `e${i}`, roundId: "round-2", startedAtMs: i });
+    const lesson = (i: number) => makeAttempt({ id: `l${i}`, roundId: "lesson-01", startedAtMs: i });
+    const quick = (i: number) =>
+      makeAttempt({ id: `q${i}`, mode: "quick", roundId: undefined, startedAtMs: i });
+    const count = (p: ReturnType<typeof createInitialProgress>, prefix: string) =>
+      p.attempts.filter((a) => a.id.startsWith(prefix)).length;
+
+    it("30 + 20 = 50", () => {
+      expect(HISTORY_RESERVED_EXAM).toBe(30);
+      expect(HISTORY_RESERVED_OTHER).toBe(20);
+      expect(HISTORY_RESERVED_EXAM + HISTORY_RESERVED_OTHER).toBe(MAX_HISTORY);
+    });
+
+    it("luyện bài học nhiều không đẩy lượt thi xuống dưới 30", () => {
+      let p = createInitialProgress();
+      for (let i = 0; i < 40; i += 1) p = upsertAttempt(p, exam(i));
+      for (let i = 0; i < 100; i += 1) p = upsertAttempt(p, lesson(1000 + i));
+      expect(p.attempts).toHaveLength(MAX_HISTORY);
+      expect(count(p, "e")).toBe(30);
+      expect(count(p, "l")).toBe(20);
+      // Giữ đúng 30 lượt thi mới nhất (e10…e39).
+      const examIds = p.attempts.filter((a) => a.id.startsWith("e")).map((a) => a.startedAtMs);
+      expect(Math.min(...examIds)).toBe(10);
+    });
+
+    it("thi nhiều không đẩy lượt bài học/luyện nhanh xuống dưới 20", () => {
+      let p = createInitialProgress();
+      for (let i = 0; i < 15; i += 1) p = upsertAttempt(p, lesson(i));
+      for (let i = 0; i < 15; i += 1) p = upsertAttempt(p, quick(100 + i));
+      for (let i = 0; i < 80; i += 1) p = upsertAttempt(p, exam(1000 + i));
+      expect(p.attempts).toHaveLength(MAX_HISTORY);
+      expect(count(p, "l") + count(p, "q")).toBe(20);
+      expect(count(p, "q")).toBe(15); // luyện nhanh mới hơn nên được giữ trước
+      expect(count(p, "e")).toBe(30);
+    });
+
+    it("loại kia chưa dùng hết suất thì chỗ trống cho lượt mới nhất (không cắt dữ liệu cũ)", () => {
+      let p = createInitialProgress();
+      for (let i = 0; i < 45; i += 1) p = upsertAttempt(p, exam(i));
+      for (let i = 0; i < 10; i += 1) p = upsertAttempt(p, lesson(1000 + i));
+      expect(p.attempts).toHaveLength(MAX_HISTORY);
+      expect(count(p, "l")).toBe(10);
+      expect(count(p, "e")).toBe(40);
+    });
+
+    it("lượt đang làm (mới nhất) luôn được giữ", () => {
+      let p = createInitialProgress();
+      for (let i = 0; i < 60; i += 1) p = upsertAttempt(p, lesson(i));
+      p = upsertAttempt(p, makeAttempt({ id: "now", roundId: "lesson-02", startedAtMs: 999, status: "playing" }));
+      expect(p.attempts.some((a) => a.id === "now")).toBe(true);
+    });
   });
 
   it("đạt ≥150 mở vòng kế; best lưu, active reset", () => {

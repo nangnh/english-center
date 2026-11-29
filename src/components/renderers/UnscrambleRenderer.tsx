@@ -94,26 +94,29 @@ export function UnscrambleRenderer({
         ))}
       </div>
 
-      {/* Các ô chữ cái xáo trộn */}
-      <div className={`flex flex-wrap ${hint ? "gap-[3px] sm:gap-3" : "gap-3"}`} role="list" aria-label="Chữ cái để chọn">
-        {tiles.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            disabled={locked || used.has(t.id)}
-            onClick={() => addTile(t.id)}
-            aria-label={`Thêm chữ ${t.letter}`}
-            style={hint ? poolW : undefined}
-            className={`eg-press flex ${tileSize} items-center justify-center rounded-2xl border-[3px] font-black uppercase transition-colors ${
-              used.has(t.id)
-                ? "border-garden-line bg-[#eef2f0] text-[#b8c4bd] shadow-none"
-                : "border-garden-grass bg-white text-garden-ink shadow-press-soft hover:bg-garden-mint"
-            }`}
-          >
-            {t.letter}
-          </button>
-        ))}
-      </div>
+      {/* Các ô chữ cái xáo trộn. TD-13: đã nộp và mọi chữ đã dùng thì hàng chữ chỉ còn
+          ô xám bị khóa, ẩn đi để khung giải thích không làm màn 1440x760 phải cuộn. */}
+      {!(locked && used.size === tiles.length) && (
+        <div className={`flex flex-wrap ${hint ? "gap-[3px] sm:gap-3" : "gap-3"}`} role="list" aria-label="Chữ cái để chọn">
+          {tiles.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              disabled={locked || used.has(t.id)}
+              onClick={() => addTile(t.id)}
+              aria-label={`Thêm chữ ${t.letter}`}
+              style={hint ? poolW : undefined}
+              className={`eg-press flex ${tileSize} items-center justify-center rounded-2xl border-[3px] font-black uppercase transition-colors ${
+                used.has(t.id)
+                  ? "border-garden-line bg-[#eef2f0] text-[#b8c4bd] shadow-none"
+                  : "border-garden-grass bg-white text-garden-ink shadow-press-soft hover:bg-garden-mint"
+              }`}
+            >
+              {t.letter}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

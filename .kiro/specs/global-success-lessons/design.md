@@ -48,13 +48,13 @@ Quyết định đã chốt: thiết kế B; đề thi thử 20 câu / 15 phút 
 
 ### Việc để run sau (người dùng duyệt hoãn)
 - [x] Sentence builder (REQ-6): xong trong run `2026-11-28-sentence-builder` (xem mục nhật ký bên dưới).
-- [ ] CR-6: bảng 5 lần thi thử tốt nhất trên `/progress` (hiện chỉ có ở màn kết quả).
+- [x] (Xong 29/11/2026, tech-debt TD-02) CR-6: bảng 5 lần thi thử tốt nhất trên `/progress` (hiện chỉ có ở màn kết quả).
 - [ ] CR-4: lịch sử 50 lượt dùng chung vòng bài và vòng thi; cân nhắc ưu tiên giữ lượt vòng thi (đổi hành vi storage, cần duyệt).
 - [ ] DA-002: `/lessons` theo sát hình thức thiết kế B (thẻ pastel, mascot chào, chip "3 từ mới", CTA cố định đáy).
 - [ ] DA-009: header kiểu thiết kế B (nút loa) cho trang bài học và đề thi thử.
 - [ ] Unscramble bài học cuộn 31px ở desktop 1440×760, trạng thái sai lần 2.
 - [ ] Báo cáo bộ lọc: cột Nhóm của bảng odd-one-out hiển thị "-" thay vì 3 từ.
-- [ ] Audio: từ và câu mới chưa có mp3 tạo sẵn (đang dùng Web Speech); `generate-audio.ts` chưa truyền `lessons` cho `extractPronounceableTexts`; 2 lời khen mới ("Good job! Keep going!", "Nice try! Let's practice more.") chưa có trong `ENCOURAGEMENTS`.
+- [x] (Đóng 29/11/2026, tech-debt TD-20: run `lesson-audio` đã làm; phần còn lại là TD-15, TD-16) Audio: từ và câu mới chưa có mp3 tạo sẵn (đang dùng Web Speech); `generate-audio.ts` chưa truyền `lessons` cho `extractPronounceableTexts`; 2 lời khen mới ("Good job! Keep going!", "Nice try! Let's practice more.") chưa có trong `ENCOURAGEMENTS`.
 - [ ] Giai đoạn 2: Unit 5–16 (từ khó minh họa cần quyết định riêng).
 - Giữ nguyên theo quyết định (không làm): CT-07 (chỉ chấp nhận từ của bài), CT-10 (tên bài seaside/countryside theo sách), CT-12 (cat và kitten có thể cùng đề thi thử, khác câu), OO-09 giữ với nguồn là câu cũ.
 - Chính sách: `max_remediation_rounds` tạm nâng 3 → 4 cho run này, đã trả về 3 sau run.
@@ -78,3 +78,4 @@ Dạng câu mới "Sắp xếp từ thành câu" (sentence builder) cho Unit 1�
 - D-4: `npm run audio:gen` chạy đúng một lần (sau khi người dùng duyệt trong chat), gửi 18 văn bản tiếng Anh (17 câu + "Put the words in order."). Không chạy `npm run build`, không `--prune`. Báo cáo: `artifacts/audio-gen-report.md`.
 - D-5: không hình, không trường hình trong kiểu câu.
 - Phương án bị loại: tăng vòng lên 24/25 câu (phải đổi validation 20 câu, `stageSize`, `MAX_ROUND_SCORE`, điểm cũ /200 không so được); bộ "Sentence practice" riêng mỗi Unit (không khớp REQ-6 "nằm trong vòng luyện của bài"); thiết kế B.
+- Từ 29/11/2026 các việc còn mở ở trên được theo dõi trong `.kiro/specs/tech-debt/requirements.md` (mã TD-xx).

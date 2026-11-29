@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Mascot } from "@/components/Mascot";
 import { formatClock } from "@/components/TimerRing";
+import { MockExamBestList } from "@/components/MockExamBestList";
 
 interface MockExamResultProps {
   summary: MockExamSummary;
@@ -96,23 +97,7 @@ export function MockExamResult({
 
       <Card className="mt-4">
         <h2 className="text-xl font-black text-garden-ink">5 lần tốt nhất</h2>
-        {best.length === 0 ? (
-          <p className="mt-2 font-semibold text-garden-soil">Chưa có kết quả được lưu.</p>
-        ) : (
-          <ol className="mt-3 space-y-2">
-            {best.map((r, i) => (
-              <li
-                key={r.id}
-                className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border-2 border-garden-line bg-white px-3 py-1.5 font-bold text-garden-ink"
-              >
-                <span>
-                  {i + 1}. {r.score}/{r.maxScore} điểm
-                </span>
-                <span className="text-sm text-garden-soil">{formatClock(r.timeMs / 1000)}</span>
-              </li>
-            ))}
-          </ol>
-        )}
+        <MockExamBestList best={best} />
       </Card>
 
       <div className="mt-6 flex flex-col gap-3">

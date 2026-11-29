@@ -26,13 +26,41 @@ import {
   type MockExamResult as StoredResult,
 } from "@/lib/mockExamStorage";
 import { getLocalStorageSafe } from "@/lib/storage";
-import { cardListenText } from "@/lib/keyword";
+import { cardListenText, enLang } from "@/lib/keyword";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { QuestionRenderer } from "@/components/QuestionRenderer";
 import { AudioButton } from "@/components/AudioButton";
 import { TimerRing } from "@/components/TimerRing";
 import { MockExamResult } from "@/components/MockExamResult";
+import { SoundToggle } from "@/components/SoundToggle";
+import { useSettings } from "@/components/useSettings";
+import { getAudioManifest } from "@/lib/audioManifest";
+import { playEncouragement } from "@/lib/audio";
+import { getBrowserSpeechEnv } from "@/lib/speech";
+
+/**
+ * TD-16: phát lời khen ở màn kết quả (mp3 tạo sẵn, thiếu thì Web Speech). Không chặn,
+ * không ném lỗi; trình duyệt chặn tự phát (vd hết giờ, bé không bấm gì) thì im lặng.
+ */
+function playResultEncouragement(text: string): void {
+  void (async () => {
+    try {
+      const manifest = await getAudioManifest();
+      playEncouragement(
+        {
+          manifest,
+          createAudio: (src: string) => new Audio(src),
+          speechEnv: getBrowserSpeechEnv(),
+          now: () => Date.now(),
+        },
+        text
+      );
+    } catch {
+      // im lặng: không phát được cũng không ảnh hưởng kết quả
+    }
+  })();
+}
 
 const CONFIG = resolveConfig({
   questionCount: mockConfig.questionCount,
@@ -60,6 +88,10 @@ function announcement(remainingSec: number, totalSec: number): string {
 
 export function MockExamClient() {
   const router = useRouter();
+  const { soundOn, toggleSound } = useSettings();
+  // Đọc trong effect lưu kết quả (chỉ phụ thuộc [exam]) mà không làm effect chạy lại.
+  const soundOnRef = useRef(soundOn);
+  soundOnRef.current = soundOn;
   const [phase, setPhase] = useState<"loading" | "empty" | "playing" | "result">("loading");
   const [runKey, setRunKey] = useState(0);
   const [exam, setExam] = useState<MockExamState | null>(null);
@@ -132,15 +164,18 @@ export function MockExamClient() {
     );
     const saved = saveMockExamStore(store, next);
     const ratio = summary.totalQuestions > 0 ? summary.correct / summary.totalQuestions : 0;
+    const encouragement = mockEncouragement(ratio);
     setResult({
       summary,
       previousBestScore,
       isNewBest: cmp.isNewBest,
       best: next.best,
-      encouragement: mockEncouragement(ratio),
+      encouragement,
       saved,
     });
     setPhase("result");
+    // Chỉ đọc lời khen (đã có mp3), không đọc "Time's up!" (không có mp3).
+    if (soundOnRef.current) playResultEncouragement(encouragement);
   }, [exam]);
 
   // Cảnh báo trước khi rời trang khi đang thi.
@@ -281,7 +316,8 @@ export function MockExamClient() {
             <span>Thoát</span>
           </button>
           <p className="text-lg font-black text-garden-ink">Đề thi thử</p>
-          <span className="w-12" aria-hidden />
+          {/* TD-12: nút loa như thiết kế B, dùng chung cài đặt âm thanh của màn làm bài. */}
+          <SoundToggle soundOn={soundOn} onToggle={toggleSound} />
         </div>
       </header>
 
@@ -299,11 +335,17 @@ export function MockExamClient() {
         <section className="eg-card mb-4 p-5" aria-labelledby="mock-prompt">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <h1 id="mock-prompt" className="text-2xl font-black leading-snug text-garden-ink">
+              <h1
+                id="mock-prompt"
+                lang={enLang(current.promptEn)}
+                className="text-2xl font-black leading-snug text-garden-ink"
+              >
                 {current.promptEn ?? current.promptVi}
               </h1>
               {(current.kind === "choice" || current.kind === "picture-choice" || current.kind === "fill") && (
-                <p className="mt-2 text-xl font-bold text-garden-deep">{current.questionEn}</p>
+                <p className="mt-2 text-xl font-bold text-garden-deep" lang={enLang(current.questionEn)}>
+                  {current.questionEn}
+                </p>
               )}
             </div>
             {cardListen && <AudioButton key={current.id} text={cardListen} variant="round" />}

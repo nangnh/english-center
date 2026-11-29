@@ -47,6 +47,10 @@ Lần đầu chạy e2e cần cài trình duyệt Playwright:
 npx playwright install chromium
 ```
 
+e2e tự build bằng `npx next build` (bỏ qua `prebuild`/`audio:gen` để không ra mạng) rồi phục vụ thư mục
+`out/` bằng `python3 -m http.server 3000`, nên máy chạy e2e cần có `python3`. Nếu cổng 3000 đã có server,
+Playwright dùng lại server đó (nhớ build lại trước khi chạy).
+
 ### Bằng chứng video e2e
 `npm run test:e2e` được cấu hình `video: "on"`, mỗi test sinh một file `.webm`
 trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn tắt quay video,

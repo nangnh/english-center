@@ -15,6 +15,16 @@ export function isEnglishOnly(text: string): boolean {
 }
 
 /**
+ * Giá trị thuộc tính `lang` cho văn bản trường *En (promptEn, questionEn,
+ * explanationEn): "en" khi thuần tiếng Anh để trình đọc màn hình dùng giọng
+ * Anh trong trang `lang="vi"`; undefined khi rỗng hoặc lẫn chữ Việt (vd câu
+ * cũ "chữ A → ___") để kế thừa `lang="vi"` (TD-01).
+ */
+export function enLang(text: string | null | undefined): "en" | undefined {
+  return text && isEnglishOnly(text) ? "en" : undefined;
+}
+
+/**
  * Văn bản cho nút "Nghe" trên thẻ đề bài (trước khi nộp). Chỉ trả về khi
  * chuỗi thuần tiếng Anh để giọng đọc tiếng Anh không đọc sai chữ Việt.
  */
