@@ -47,7 +47,7 @@ Công thức câu mỗi bài (3 từ): choice (hình + “What is this?” hoặ
 Quyết định đã chốt: thiết kế B; đề thi thử 20 câu / 15 phút / câu bài học + odd-one-out / lưu 5 lần tốt nhất (khóa `english-garden:mock-exam:v1`); `QUESTIONS` = 253 câu cũ, câu mới trong `ALL_QUESTIONS`; trường tùy chọn `hintAsset/hintAlt` (spell-fill, unscramble) và `asset/alt` (odd-one-out); thu thập web có kiểm duyệt nhiều lớp (ngoại lệ 27/11/2026 trong steering). Chi tiết: `.ai/runs/2026-11-27-lessons-and-mock-exam/artifacts/content-decisions.md`, `remediation-decisions.md`.
 
 ### Việc để run sau (người dùng duyệt hoãn)
-- [ ] Sentence builder (REQ-6): cần người dùng cung cấp/duyệt danh sách mẫu câu trước.
+- [x] Sentence builder (REQ-6): xong trong run `2026-11-28-sentence-builder` (xem mục nhật ký bên dưới).
 - [ ] CR-6: bảng 5 lần thi thử tốt nhất trên `/progress` (hiện chỉ có ở màn kết quả).
 - [ ] CR-4: lịch sử 50 lượt dùng chung vòng bài và vòng thi; cân nhắc ưu tiên giữ lượt vòng thi (đổi hành vi storage, cần duyệt).
 - [ ] DA-002: `/lessons` theo sát hình thức thiết kế B (thẻ pastel, mascot chào, chip "3 từ mới", CTA cố định đáy).
@@ -63,3 +63,18 @@ Quyết định đã chốt: thiết kế B; đề thi thử 20 câu / 15 phút 
 - [ ] Câu cũ `c-` "Choose the word for “chữ A..G”" vẫn đọc bằng Web Speech (không tạo mp3 vì có tiếng Việt); cần quyết định đọc gì cho các câu này.
 - [ ] 2 lời khen đề thi thử ("Good job! Keep going!", "Nice try! Let's practice more.") đã có mp3 nhưng app chưa phát; quyết định có đọc lời khen ở màn kết quả không.
 - Sự cố 28/11/2026: 7 chuỗi có tiếng Việt (câu "chữ A..G") từng bị gửi Edge TTS; đã xóa mp3/manifest và chặn bằng `isEnglishOnly` trong `scripts/audio/extract.ts`. Không có dữ liệu trẻ.
+
+## Nhật ký run `2026-11-28-sentence-builder` (28/11/2026)
+Dạng câu mới "Sắp xếp từ thành câu" (sentence builder) cho Unit 1–4. Người dùng duyệt plan và thiết kế A. Chi tiết: `.ai/runs/2026-11-28-sentence-builder/artifacts/content-decisions.md`, `plan.json`.
+
+- Nguồn: sách Tiếng Anh 2 Global Success (ngoại lệ 28/11/2026 trong `tech.md`), chỉ lấy cấu trúc mẫu câu và từ vựng. Nghiên cứu ở `.ai/research/2026-11-28-sentence-builder/`; nguồn đăng ký lại thành S-16…S-25 trong `artifacts/sources.md` của run. Nội dung qua đủ 4 lớp kiểm duyệt (bộ lọc, `content-review`, reviewer độc lập, người dùng).
+- 17 câu, Unit 1/2/3/4 là 4/5/4/4. Bỏ sb-u1-05, sb-u2-06, sb-u4-06 (câu phỏng theo); bỏ sb-u4-03 "What can you see?" (cùng bộ thẻ xếp được "What can see you?", trẻ bị chấm sai oan); bỏ sb-u3-05 "It's a sunny day." (chép nguyên dòng bài hát, không có từ đích).
+- Quy ước thẻ: dấu câu cuối cố định ngoài thẻ; thẻ đầu viết hoa; dạng rút gọn (He's, She's, Let's, There's, It's) là một thẻ; không thẻ nhiễu. Mỗi câu chỉ một thứ tự được chấm đúng.
+- Kiểu dữ liệu: `kind: "sentence-builder"`, `words: string[]` (đúng thứ tự, không dấu câu), `endPunctuation: "." | "?" | "!"`, `nonsenseOrders?` tùy chọn (các cách xếp đúng ngữ pháp nhưng vô nghĩa, reviewer lập, người dùng duyệt). Thêm vào `ALL_QUESTION_KINDS`, giữ `QUESTION_KINDS` 7 dạng. Không đổi Progress/Attempt/`schemaVersion`. `promptEn` "Put the words in order.", `explanationEn` là chính câu đích.
+- Cách xếp trong `nonsenseOrders`: hiện "Good try! That sounds funny. Try again.", thẻ trả về, không tính lượt sai, không trừ điểm.
+- D-1: giữ vòng 20 câu / 4 chặng / tối đa 200 / đạt 150; câu sentence builder thay ô ôn bài (ô R của `ROUND_PATTERN`). lesson-01 thay g-003, g-005, g-010, g-016, giữ g-021; lesson-02 thay cả 5; lesson-03 và lesson-04 thay 4, giữ g-042 và g-063. Câu bị thay vẫn ở ngân hàng; `bestByRound` và huy hiệu cũ giữ nguyên.
+- D-2: không đưa vào luyện nhanh `quick-lesson-0N` (`session.ts` lọc bỏ). Không đưa vào đề thi thử (`MockExamClient` lọc bỏ; validation chặn câu sentence builder trong vòng exam).
+- D-3: làm lại như unscramble: sai lần 1 hiện "Thử lại", thẻ về chỗ, không xáo lại (xáo ổn định theo id). Câu hoàn chỉnh và nút Listen chỉ hiện khi chấm xong (đúng, hoặc sai lần 2).
+- D-4: `npm run audio:gen` chạy đúng một lần (sau khi người dùng duyệt trong chat), gửi 18 văn bản tiếng Anh (17 câu + "Put the words in order."). Không chạy `npm run build`, không `--prune`. Báo cáo: `artifacts/audio-gen-report.md`.
+- D-5: không hình, không trường hình trong kiểu câu.
+- Phương án bị loại: tăng vòng lên 24/25 câu (phải đổi validation 20 câu, `stageSize`, `MAX_ROUND_SCORE`, điểm cũ /200 không so được); bộ "Sentence practice" riêng mỗi Unit (không khớp REQ-6 "nằm trong vòng luyện của bài"); thiết kế B.

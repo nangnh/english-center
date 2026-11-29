@@ -403,12 +403,88 @@ function buildLesson(ls: LessonSource, slotBase: number): LessonBuild {
 
 const BUILDS = LESSON_SOURCES.map((ls, i) => buildLesson(ls, i));
 
-export const LESSON_QUESTION_SOURCES: LessonQuestionSource[] = BUILDS.flatMap(
-  (b) => b.questions,
+// ---------------------------------------------------------------------------
+// SENTENCE BUILDER (run 2026-11-28-sentence-builder), người dùng duyệt 28/11/2026:
+// 17 câu = 19 câu trong artifacts/filter-input.md trừ sb-u4-03, sb-u3-05
+// (content-decisions.md #1, #2). Quy ước thẻ: dấu câu cuối ở endPunctuation,
+// dạng rút gọn (He's/She's/Let's/There's) là một thẻ, không thẻ nhiễu.
+// nonsenseOrders theo nonsense-orders-proposal.md (content-decisions.md #4).
+// Trường (D-6): promptEn "Put the words in order.", explanationEn = câu đích,
+// difficulty 1 nếu ≤4 thẻ, 2 nếu 5 thẻ.
+// ---------------------------------------------------------------------------
+interface SentenceSpec {
+  id: string;
+  lessonId: string;
+  sentence: string; // câu đích đầy đủ, có dấu câu cuối
+  sourceRef: SourceRef;
+  nonsense?: string[]; // các cách xếp vô nghĩa đã duyệt, có dấu câu cuối
+}
+
+const SENTENCE_SPECS: SentenceSpec[] = [
+  { id: "sb-u1-01", lessonId: "lesson-01", sentence: "I like pizza.", sourceRef: "S-17+S-19" },
+  { id: "sb-u1-02", lessonId: "lesson-01", sentence: "I like pasta.", sourceRef: "S-17+S-19" },
+  { id: "sb-u1-03", lessonId: "lesson-01", sentence: "The popcorn is yummy.", sourceRef: "S-19" },
+  { id: "sb-u1-04", lessonId: "lesson-01", sentence: "The pizza is yummy.", sourceRef: "S-19" },
+  { id: "sb-u2-01", lessonId: "lesson-02", sentence: "He's flying a kite.", sourceRef: "S-20", nonsense: ["He's a flying kite."] },
+  { id: "sb-u2-02", lessonId: "lesson-02", sentence: "She's riding a bike.", sourceRef: "S-20", nonsense: ["She's a riding bike."] },
+  {
+    id: "sb-u2-03", lessonId: "lesson-02", sentence: "She's playing with a kitten.", sourceRef: "S-20",
+    nonsense: ["She's with a playing kitten.", "She's with a kitten playing."],
+  },
+  { id: "sb-u2-04", lessonId: "lesson-02", sentence: "Is she flying a kite?", sourceRef: "S-21", nonsense: ["Is she a flying kite?"] },
+  { id: "sb-u2-05", lessonId: "lesson-02", sentence: "Is he riding a bike?", sourceRef: "S-21", nonsense: ["Is he a riding bike?"] },
+  { id: "sb-u3-01", lessonId: "lesson-03", sentence: "I can see the sea.", sourceRef: "S-22", nonsense: ["I see the sea can."] },
+  { id: "sb-u3-02", lessonId: "lesson-03", sentence: "I can see the sand.", sourceRef: "S-22", nonsense: ["I see the sand can."] },
+  { id: "sb-u3-03", lessonId: "lesson-03", sentence: "Let's look at the sail!", sourceRef: "S-23", nonsense: ["Let's sail at the look!"] },
+  { id: "sb-u3-04", lessonId: "lesson-03", sentence: "Let's look at the sea!", sourceRef: "S-23" },
+  { id: "sb-u4-01", lessonId: "lesson-04", sentence: "There's a rainbow.", sourceRef: "S-24" },
+  { id: "sb-u4-02", lessonId: "lesson-04", sentence: "There's a river.", sourceRef: "S-24" },
+  { id: "sb-u4-04", lessonId: "lesson-04", sentence: "I can see a rainbow.", sourceRef: "S-25", nonsense: ["I see a rainbow can."] },
+  { id: "sb-u4-05", lessonId: "lesson-04", sentence: "I can see a road.", sourceRef: "S-25", nonsense: ["I see a road can."] },
+];
+
+type EndPunctuation = "." | "?" | "!";
+function splitSentence(s: string): { words: string[]; end: EndPunctuation } {
+  const end = s.slice(-1);
+  if (end !== "." && end !== "?" && end !== "!") throw new Error(`Câu thiếu dấu cuối: ${s}`);
+  return { words: s.slice(0, -1).split(" "), end };
+}
+
+export const SENTENCE_QUESTION_SOURCES: LessonQuestionSource[] = SENTENCE_SPECS.map(
+  (s): LessonQuestionSource => {
+    const { words, end } = splitSentence(s.sentence);
+    const nonsenseOrders = (s.nonsense ?? []).map((n) => {
+      const p = splitSentence(n);
+      if (p.end !== end) throw new Error(`${s.id}: dấu cuối của "${n}" khác câu đích`);
+      if ([...p.words].sort().join(" ") !== [...words].sort().join(" "))
+        throw new Error(`${s.id}: "${n}" không dùng đúng bộ thẻ`);
+      return p.words;
+    });
+    return {
+      sourceRef: s.sourceRef,
+      proposalRef: `sentence-patterns-proposal.md: ${s.id}`,
+      question: {
+        id: s.id, kind: "sentence-builder", topic: "lessons", lessonId: s.lessonId,
+        difficulty: words.length <= 4 ? 1 : 2,
+        promptEn: "Put the words in order.",
+        words,
+        endPunctuation: end,
+        ...(nonsenseOrders.length > 0 ? { nonsenseOrders } : {}),
+        explanationEn: s.sentence,
+      },
+    };
+  },
 );
+
+export const LESSON_QUESTION_SOURCES: LessonQuestionSource[] = [
+  ...BUILDS.flatMap((b) => b.questions),
+  ...SENTENCE_QUESTION_SOURCES,
+];
 
 // Mẫu vòng: 15 câu của bài + 5 câu ôn, 4 chặng x 5 câu.
 // Mỗi từ khóa [key] lấy từ bank của bài; R* lấy từ review theo thứ tự.
+// D-1 (duyệt 28/11/2026): câu sentence builder của Unit vào R0..R(n-1) theo thứ tự id;
+// ô R còn lại giữ câu ôn/câu bổ sung cũ (bài 1: g-021; bài 3, 4: câu ôn ở R4).
 const ROUND_PATTERN: string[] = [
   "choice0", "picture1", "listen0", "fill0", "R0",
   "choice1", "picture2", "listen2", "spell1", "R1",
@@ -422,9 +498,13 @@ export const LESSON_ROUND_SOURCES: LessonRoundSource[] = LESSON_SOURCES.map(
   (ls, i): LessonRoundSource => {
     // Bài 1 không có bài trước: 5 câu "ôn" là 5 câu g- chưa dùng của chính bài 1 (CT-02),
     // nên reviewIds rỗng (đều là câu của bài).
-    const review =
-      i === 0 ? [] : REVIEW_KEYS.map((k) => BUILDS[i - 1].bank[k]);
-    const extra = i === 0 ? REVIEW_KEYS.map((k) => BUILDS[0].bank[k]) : review;
+    const base =
+      i === 0 ? REVIEW_KEYS.map((k) => BUILDS[0].bank[k]) : REVIEW_KEYS.map((k) => BUILDS[i - 1].bank[k]);
+    const sbIds = SENTENCE_SPECS.filter((s) => s.lessonId === ls.lesson.id).map((s) => s.id);
+    if (sbIds.length > base.length) throw new Error(`${ls.lesson.id}: quá nhiều câu sentence builder`);
+    const extra = base.map((id, k) => sbIds[k] ?? id);
+    // Câu ôn còn lại (chỉ bài 2–4; câu bổ sung của bài 1 là câu của chính bài).
+    const review = i === 0 ? [] : extra.filter((id) => !sbIds.includes(id));
     const questionIds = ROUND_PATTERN.map((tok) =>
       tok.startsWith("R") ? extra[Number(tok.slice(1))] : BUILDS[i].bank[tok],
     );

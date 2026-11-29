@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Answer, Question } from "@/types";
-import { ALL_QUESTIONS } from "@/data";
+import { examPool } from "@/lib/session";
 import mockConfig from "@/data/mock-exam.json";
 import {
   answerQuestion,
@@ -39,11 +39,6 @@ const CONFIG = resolveConfig({
   durationSeconds: mockConfig.durationMinutes * 60,
   bestKeep: mockConfig.bestKeep,
 });
-
-// Nguồn câu: câu của bài học (có lessonId) + câu odd-one-out.
-function examPool(): Question[] {
-  return ALL_QUESTIONS.filter((q) => Boolean(q.lessonId) || q.kind === "odd-one-out");
-}
 
 interface ResultState {
   summary: MockExamSummary;

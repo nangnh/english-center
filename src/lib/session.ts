@@ -1,6 +1,7 @@
 // Tạo lượt chơi từ dữ liệu (thuần, dùng chung client/test).
-import type { Attempt, PlayMode, Topic } from "@/types";
+import type { Attempt, PlayMode, Question, Topic } from "@/types";
 import {
+  ALL_QUESTIONS,
   ROUNDS,
   QUESTIONS,
   getRound,
@@ -30,8 +31,12 @@ export function resolvePlayParam(param: string): ResolvedPlay | null {
     if (!isLessonRoundId(lessonRoundId)) return null;
     const round = getRound(lessonRoundId);
     const lessonId = round?.lessonId ?? lessonRoundId;
-    let pool = getQuestionsByLesson(lessonId);
-    if (pool.length === 0) pool = getQuestionsForRound(lessonRoundId);
+    // Luyện nhanh theo bài không dùng dạng sentence-builder.
+    const notSentence = (q: { kind: string }) => q.kind !== "sentence-builder";
+    let pool = getQuestionsByLesson(lessonId).filter(notSentence);
+    if (pool.length === 0) {
+      pool = getQuestionsForRound(lessonRoundId).filter(notSentence);
+    }
     if (pool.length === 0) return null;
     return {
       mode: "quick",
@@ -104,4 +109,16 @@ export function buildAttempt(resolved: ResolvedPlay, nowMs: number): Attempt {
     questionIds: resolved.questionIds,
     nowMs,
   });
+}
+
+/**
+ * Nguồn câu cho đề thi thử: câu của bài học (có lessonId) + câu odd-one-out.
+ * Đề thi thử không dùng dạng sentence-builder.
+ */
+export function examPool(questions: readonly Question[] = ALL_QUESTIONS): Question[] {
+  return questions.filter(
+    (q) =>
+      q.kind !== "sentence-builder" &&
+      (Boolean(q.lessonId) || q.kind === "odd-one-out")
+  );
 }

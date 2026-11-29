@@ -8,6 +8,7 @@ import { MatchingRenderer } from "./renderers/MatchingRenderer";
 import { SpellFillRenderer } from "./renderers/SpellFillRenderer";
 import { OddOneOutRenderer } from "./renderers/OddOneOutRenderer";
 import { UnscrambleRenderer } from "./renderers/UnscrambleRenderer";
+import { SentenceBuilderRenderer } from "./renderers/SentenceBuilderRenderer";
 
 interface QuestionRendererProps {
   question: Question;
@@ -17,6 +18,8 @@ interface QuestionRendererProps {
   correct?: boolean;
   audioFallback: boolean;
   onUseFallback: () => void;
+  /** Chỉ sentence-builder: gọi khi đã thêm thẻ cuối (xem SentenceBuilderRenderer). */
+  onSentenceComplete?: () => boolean;
 }
 
 export function QuestionRenderer({
@@ -27,6 +30,7 @@ export function QuestionRenderer({
   correct,
   audioFallback,
   onUseFallback,
+  onSentenceComplete,
 }: QuestionRendererProps) {
   switch (question.kind) {
     case "choice":
@@ -109,6 +113,17 @@ export function QuestionRenderer({
           onDraftChange={onDraftChange}
           locked={locked}
           correct={correct}
+        />
+      );
+    case "sentence-builder":
+      return (
+        <SentenceBuilderRenderer
+          question={question}
+          draft={draft}
+          onDraftChange={onDraftChange}
+          locked={locked}
+          correct={correct}
+          onComplete={onSentenceComplete}
         />
       );
     default: {

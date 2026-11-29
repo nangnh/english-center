@@ -11,6 +11,7 @@ import {
   isEnglishOnly,
   replayText,
 } from "../../src/lib/keyword.js";
+import { normalizeText } from "../../src/lib/audio-key.js";
 
 /**
  * Văn bản thô (chưa chuẩn hóa) phát được, trích từ dataset câu hỏi, theo từng
@@ -24,6 +25,7 @@ import {
  *   Việt nên bỏ.
  * - `spell-fill`       → `answerEn` (từ đầy đủ — R1.6 phát trọn vẹn một lần).
  * - `unscramble`       → `answerEn`.
+ * - `sentence-builder` → trọn câu (`words.join(" ") + endPunctuation`).
  * - `fill`             → (không có văn bản tiếng Anh độc lập để phát).
  * - `picture-choice`   → (không phát âm; dùng tranh).
  */
@@ -70,6 +72,11 @@ export function extractQuestionTexts(questions: Question[]): string[] {
           texts.push(option.textEn);
         }
         break;
+      case "sentence-builder":
+        // Trọn câu đúng (đọc ở "Nghe lại" sau khi nộp). Tính tại chỗ, tương
+        // đương sentenceText() trong src/lib/sentence.ts.
+        texts.push(question.words.join(" ") + question.endPunctuation);
+        break;
       default: {
         const _exhaustive: never = question;
         void _exhaustive;
@@ -92,7 +99,9 @@ export function extractQuestionTexts(questions: Question[]): string[] {
     if (question.explanationEn) texts.push(question.explanationEn);
   }
 
-  return texts;
+  // Bỏ văn bản rỗng sau chuẩn hóa (vd " "): không có gì để phát. Generator vốn
+  // đã bỏ các chuỗi này nên manifest không đổi.
+  return texts.filter((t) => normalizeText(t).length > 0);
 }
 
 /**
