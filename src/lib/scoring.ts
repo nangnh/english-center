@@ -1,6 +1,7 @@
 // Chấm điểm thuần cho 5 dạng câu (R3). Không phụ thuộc React.
 import type { Answer, Evaluation, Question } from "@/types";
 import { assembleUnscramble, buildScrambledTiles, normalizeLetter } from "./letters";
+import { isSentenceCorrect } from "./sentence";
 
 export const CORRECT_SCORE = 10;
 
@@ -80,6 +81,12 @@ export function evaluate(question: Question, answer: Answer | undefined): Evalua
     case "odd-one-out": {
       if (answer.kind === "odd-one-out") {
         correct = answer.optionId === question.correctOptionId;
+      }
+      break;
+    }
+    case "sentence-builder": {
+      if (answer.kind === "sentence-builder") {
+        correct = isSentenceCorrect(question, answer.order);
       }
       break;
     }

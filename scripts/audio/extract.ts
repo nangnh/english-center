@@ -24,6 +24,7 @@ import {
  *   Việt nên bỏ.
  * - `spell-fill`       → `answerEn` (từ đầy đủ — R1.6 phát trọn vẹn một lần).
  * - `unscramble`       → `answerEn`.
+ * - `sentence-builder` → trọn câu (`words.join(" ") + endPunctuation`).
  * - `fill`             → (không có văn bản tiếng Anh độc lập để phát).
  * - `picture-choice`   → (không phát âm; dùng tranh).
  */
@@ -69,6 +70,11 @@ export function extractQuestionTexts(questions: Question[]): string[] {
         for (const option of question.options) {
           texts.push(option.textEn);
         }
+        break;
+      case "sentence-builder":
+        // Trọn câu đúng (đọc ở "Nghe lại" sau khi nộp). Tính tại chỗ, tương
+        // đương sentenceText() trong src/lib/sentence.ts.
+        texts.push(question.words.join(" ") + question.endPunctuation);
         break;
       default: {
         const _exhaustive: never = question;

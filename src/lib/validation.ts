@@ -234,6 +234,69 @@ export function validateQuestion(q: Question): string[] {
       }
       break;
     }
+    case "sentence-builder": {
+      if (!nonEmptyString(q.promptEn))
+        errors.push(`${where}: sắp xếp từ thành câu cần promptEn.`);
+      if (!nonEmptyString(q.explanationEn))
+        errors.push(`${where}: sắp xếp từ thành câu cần explanationEn.`);
+      if (q.promptVi !== undefined)
+        errors.push(`${where}: sắp xếp từ thành câu không dùng promptVi.`);
+      if (q.explanationVi !== undefined)
+        errors.push(`${where}: sắp xếp từ thành câu không dùng explanationVi.`);
+      if (!nonEmptyString(q.lessonId))
+        errors.push(`${where}: sắp xếp từ thành câu cần lessonId.`);
+      if (
+        q.endPunctuation !== "." &&
+        q.endPunctuation !== "?" &&
+        q.endPunctuation !== "!"
+      )
+        errors.push(`${where}: endPunctuation phải là ".", "?" hoặc "!".`);
+      const words: unknown[] = Array.isArray(q.words) ? q.words : [];
+      if (words.length < 2)
+        errors.push(`${where}: cần ít nhất 2 thẻ từ.`);
+      words.forEach((w, i) => {
+        if (!nonEmptyString(w)) {
+          errors.push(`${where}: thẻ từ ${i} rỗng.`);
+          return;
+        }
+        if (/\s/.test(w))
+          errors.push(`${where}: thẻ từ "${w}" chứa khoảng trắng.`);
+        if (/[.?!]/.test(w))
+          errors.push(`${where}: thẻ từ "${w}" chứa dấu câu cuối (. ? !).`);
+        if (VIET_CHARS.test(w))
+          errors.push(`${where}: thẻ từ "${w}" chứa chữ tiếng Việt.`);
+      });
+      if (q.nonsenseOrders !== undefined) {
+        if (!Array.isArray(q.nonsenseOrders)) {
+          errors.push(`${where}: nonsenseOrders phải là mảng.`);
+        } else {
+          const sortedWords = JSON.stringify([...words].map(String).sort());
+          const seen = new Set<string>();
+          q.nonsenseOrders.forEach((entry: unknown, i) => {
+            if (
+              !Array.isArray(entry) ||
+              !entry.every((w) => typeof w === "string")
+            ) {
+              errors.push(`${where}: nonsenseOrders[${i}] phải là mảng chuỗi.`);
+              return;
+            }
+            const key = JSON.stringify(entry);
+            if (JSON.stringify([...entry].sort()) !== sortedWords)
+              errors.push(
+                `${where}: nonsenseOrders[${i}] phải dùng đúng bộ thẻ từ của câu.`
+              );
+            if (key === JSON.stringify(words))
+              errors.push(
+                `${where}: nonsenseOrders[${i}] trùng đáp án đúng.`
+              );
+            if (seen.has(key))
+              errors.push(`${where}: nonsenseOrders[${i}] bị lặp.`);
+            seen.add(key);
+          });
+        }
+      }
+      break;
+    }
     default: {
       // Bảo đảm xử lý đủ mọi kind.
       const _exhaustive: never = q;
@@ -274,6 +337,7 @@ function collectAssets(q: Question): string[] {
  * - ID câu hỏi duy nhất; mỗi câu hợp lệ
  * - vòng (exam và lesson): 20 câu, 4 chặng x 5, đủ 7 dạng, không lặp
  * - vòng lesson: lessonId hợp lệ, >= 70% câu thuộc bài
+ * - câu sentence-builder chỉ được nằm trong vòng lesson, không vào vòng exam
  * - bài: id/unit duy nhất, asset tồn tại (khi có assetExists)
  */
 export function validateBank(
@@ -365,6 +429,10 @@ export function validateBank(
       } else {
         kindsInRound.add(q.kind);
         if (r.lessonId && q.lessonId === r.lessonId) inLesson++;
+        if (q.kind === "sentence-builder" && r.kind !== "lesson")
+          errors.push(
+            `${rw}: câu sắp xếp từ thành câu "${qid}" không được nằm trong vòng thi.`
+          );
       }
     }
     // Mỗi vòng (exam và lesson) phải đủ 7 dạng bắt buộc

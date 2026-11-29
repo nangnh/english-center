@@ -1,5 +1,6 @@
 // Từ khóa/từ đích tiếng Anh để tự động phát cho mỗi câu (trừ listening).
 import type { Question } from "@/types";
+import { sentenceText } from "./sentence";
 
 /**
  * Trả về chuỗi tiếng Anh nên đọc khi câu hiển thị, hoặc null nếu không nên
@@ -43,6 +44,10 @@ export function replayText(question: Question): string | null {
     case "picture-choice":
       text = autoSpeakText(question);
       break;
+    case "sentence-builder":
+      // Sau khi nộp: đọc trọn câu đúng.
+      text = sentenceText(question);
+      break;
     default:
       text = null;
   }
@@ -72,6 +77,8 @@ export function autoSpeakText(question: Question): string | null {
       return null; // KHÔNG tự phát (R5)
     case "odd-one-out":
       return null; // đọc từ sẽ không có nghĩa; không có từ khóa gõ
+    case "sentence-builder":
+      return null; // đọc câu trước khi nộp sẽ lộ đáp án
     default: {
       const _exhaustive: never = question;
       void _exhaustive;

@@ -40,7 +40,8 @@ export type QuestionKind =
   | "listening-choice"
   | "spell-fill"
   | "unscramble"
-  | "odd-one-out";
+  | "odd-one-out"
+  | "sentence-builder";
 
 // Bộ 7 dạng bắt buộc cho MỖI vòng (thi và bài). Không gồm odd-one-out.
 export const QUESTION_KINDS: QuestionKind[] = [
@@ -57,6 +58,7 @@ export const QUESTION_KINDS: QuestionKind[] = [
 export const ALL_QUESTION_KINDS: QuestionKind[] = [
   ...QUESTION_KINDS,
   "odd-one-out",
+  "sentence-builder",
 ];
 
 export const QUESTION_KIND_LABELS_VI: Record<QuestionKind, string> = {
@@ -68,6 +70,7 @@ export const QUESTION_KIND_LABELS_VI: Record<QuestionKind, string> = {
   "spell-fill": "Điền chữ còn thiếu",
   unscramble: "Sắp xếp chữ cái",
   "odd-one-out": "Tìm từ khác loại",
+  "sentence-builder": "Sắp xếp từ thành câu",
 };
 
 export type Difficulty = 1 | 2 | 3;
@@ -181,6 +184,17 @@ export interface OddOneOutQuestion extends QuestionBase {
   correctOptionId: string; // đúng một từ khác nhóm
 }
 
+// Sắp xếp thẻ từ thành câu. Chỉ có chữ, không có trường hình (D-5).
+// Chỉ dùng trong bài học (bắt buộc lessonId, promptEn, explanationEn); không vào vòng thi.
+export interface SentenceBuilderQuestion extends QuestionBase {
+  kind: "sentence-builder";
+  words: string[]; // thẻ từ theo đúng thứ tự, không gồm dấu câu cuối
+  endPunctuation: "." | "?" | "!"; // dấu câu cuối, nằm ngoài thẻ
+  // Các cách xếp "đúng ngữ pháp nhưng vô nghĩa" đã duyệt (mỗi mục = chữ trên thẻ theo thứ tự,
+  // không gồm dấu câu cuối). Xếp đúng một mục -> cảnh báo nhẹ, không tính lượt sai.
+  nonsenseOrders?: string[][];
+}
+
 export type Question =
   | ChoiceQuestion
   | PictureChoiceQuestion
@@ -189,7 +203,8 @@ export type Question =
   | ListeningChoiceQuestion
   | SpellFillQuestion
   | UnscrambleQuestion
-  | OddOneOutQuestion;
+  | OddOneOutQuestion
+  | SentenceBuilderQuestion;
 
 export type RoundKind = "exam" | "lesson";
 
@@ -233,7 +248,8 @@ export type Answer =
   | { kind: "listening-choice"; optionId: string }
   | { kind: "spell-fill"; letters: Record<number, string> } // vị trí khuyết -> chữ đã điền
   | { kind: "unscramble"; order: string[] } // danh sách id ô chữ đã chọn theo thứ tự
-  | { kind: "odd-one-out"; optionId: string };
+  | { kind: "odd-one-out"; optionId: string }
+  | { kind: "sentence-builder"; order: string[] }; // danh sách id thẻ từ đã chọn theo thứ tự
 
 export interface Evaluation {
   correct: boolean;

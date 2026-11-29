@@ -1923,5 +1923,377 @@
     "hintAsset": "/illustrations/road.svg",
     "hintAlt": "A gray road with white dashes going into the distance between green grass.",
     "explanationEn": "The word is \"road\"."
+  },
+  {
+    "id": "sb-u1-01",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "I",
+      "like",
+      "pizza"
+    ],
+    "endPunctuation": ".",
+    "explanationEn": "I like pizza."
+  },
+  {
+    "id": "sb-u1-02",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "I",
+      "like",
+      "pasta"
+    ],
+    "endPunctuation": ".",
+    "explanationEn": "I like pasta."
+  },
+  {
+    "id": "sb-u1-03",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "The",
+      "popcorn",
+      "is",
+      "yummy"
+    ],
+    "endPunctuation": ".",
+    "explanationEn": "The popcorn is yummy."
+  },
+  {
+    "id": "sb-u1-04",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "The",
+      "pizza",
+      "is",
+      "yummy"
+    ],
+    "endPunctuation": ".",
+    "explanationEn": "The pizza is yummy."
+  },
+  {
+    "id": "sb-u2-01",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "He's",
+      "flying",
+      "a",
+      "kite"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "He's",
+        "a",
+        "flying",
+        "kite"
+      ]
+    ],
+    "explanationEn": "He's flying a kite."
+  },
+  {
+    "id": "sb-u2-02",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "She's",
+      "riding",
+      "a",
+      "bike"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "She's",
+        "a",
+        "riding",
+        "bike"
+      ]
+    ],
+    "explanationEn": "She's riding a bike."
+  },
+  {
+    "id": "sb-u2-03",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "She's",
+      "playing",
+      "with",
+      "a",
+      "kitten"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "She's",
+        "with",
+        "a",
+        "playing",
+        "kitten"
+      ],
+      [
+        "She's",
+        "with",
+        "a",
+        "kitten",
+        "playing"
+      ]
+    ],
+    "explanationEn": "She's playing with a kitten."
+  },
+  {
+    "id": "sb-u2-04",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "Is",
+      "she",
+      "flying",
+      "a",
+      "kite"
+    ],
+    "endPunctuation": "?",
+    "nonsenseOrders": [
+      [
+        "Is",
+        "she",
+        "a",
+        "flying",
+        "kite"
+      ]
+    ],
+    "explanationEn": "Is she flying a kite?"
+  },
+  {
+    "id": "sb-u2-05",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "Is",
+      "he",
+      "riding",
+      "a",
+      "bike"
+    ],
+    "endPunctuation": "?",
+    "nonsenseOrders": [
+      [
+        "Is",
+        "he",
+        "a",
+        "riding",
+        "bike"
+      ]
+    ],
+    "explanationEn": "Is he riding a bike?"
+  },
+  {
+    "id": "sb-u3-01",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "I",
+      "can",
+      "see",
+      "the",
+      "sea"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "I",
+        "see",
+        "the",
+        "sea",
+        "can"
+      ]
+    ],
+    "explanationEn": "I can see the sea."
+  },
+  {
+    "id": "sb-u3-02",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "I",
+      "can",
+      "see",
+      "the",
+      "sand"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "I",
+        "see",
+        "the",
+        "sand",
+        "can"
+      ]
+    ],
+    "explanationEn": "I can see the sand."
+  },
+  {
+    "id": "sb-u3-03",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "Let's",
+      "look",
+      "at",
+      "the",
+      "sail"
+    ],
+    "endPunctuation": "!",
+    "nonsenseOrders": [
+      [
+        "Let's",
+        "sail",
+        "at",
+        "the",
+        "look"
+      ]
+    ],
+    "explanationEn": "Let's look at the sail!"
+  },
+  {
+    "id": "sb-u3-04",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "Let's",
+      "look",
+      "at",
+      "the",
+      "sea"
+    ],
+    "endPunctuation": "!",
+    "explanationEn": "Let's look at the sea!"
+  },
+  {
+    "id": "sb-u4-01",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "There's",
+      "a",
+      "rainbow"
+    ],
+    "endPunctuation": ".",
+    "explanationEn": "There's a rainbow."
+  },
+  {
+    "id": "sb-u4-02",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 1,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "There's",
+      "a",
+      "river"
+    ],
+    "endPunctuation": ".",
+    "explanationEn": "There's a river."
+  },
+  {
+    "id": "sb-u4-04",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "I",
+      "can",
+      "see",
+      "a",
+      "rainbow"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "I",
+        "see",
+        "a",
+        "rainbow",
+        "can"
+      ]
+    ],
+    "explanationEn": "I can see a rainbow."
+  },
+  {
+    "id": "sb-u4-05",
+    "kind": "sentence-builder",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Put the words in order.",
+    "words": [
+      "I",
+      "can",
+      "see",
+      "a",
+      "road"
+    ],
+    "endPunctuation": ".",
+    "nonsenseOrders": [
+      [
+        "I",
+        "see",
+        "a",
+        "road",
+        "can"
+      ]
+    ],
+    "explanationEn": "I can see a road."
   }
 ]

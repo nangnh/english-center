@@ -42,7 +42,12 @@ const CONFIG = resolveConfig({
 
 // Nguồn câu: câu của bài học (có lessonId) + câu odd-one-out.
 function examPool(): Question[] {
-  return ALL_QUESTIONS.filter((q) => Boolean(q.lessonId) || q.kind === "odd-one-out");
+  // Đề thi thử không dùng dạng sentence-builder.
+  return ALL_QUESTIONS.filter(
+    (q) =>
+      q.kind !== "sentence-builder" &&
+      (Boolean(q.lessonId) || q.kind === "odd-one-out")
+  );
 }
 
 interface ResultState {

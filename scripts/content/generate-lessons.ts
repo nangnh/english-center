@@ -20,6 +20,7 @@ import {
   LESSON_QUESTION_SOURCES,
   ODD_QUESTION_SOURCES,
   LESSON_ROUND_SOURCES,
+  SENTENCE_QUESTION_SOURCES,
   WORD_SOURCE,
 } from "./lessons-source.js";
 
@@ -166,6 +167,21 @@ export function buildTraceability(): string {
   L.push("|---|---|---|---|---|");
   for (const { sourceRef, proposalRef, question } of LESSON_QUESTION_SOURCES) {
     L.push(`| ${question.id} | ${question.kind} | ${question.lessonId} | ${sourceRef} | ${proposalRef} |`);
+  }
+  L.push("");
+  L.push("## Sentence builder (lesson-questions.json, run 2026-11-28-sentence-builder)");
+  L.push("Nguồn S-16…S-25 xem `sources.md` của run 2026-11-28-sentence-builder; câu đề xuất xem `.ai/research/2026-11-28-sentence-builder/sentence-patterns-proposal.md`.");
+  L.push("Quyết định: `content-decisions.md` #1–#4 (bỏ sb-u4-03, sb-u3-05; cách xếp vô nghĩa theo `nonsense-orders-proposal.md`), plan D-1, D-6.");
+  L.push("");
+  L.push("| Id | Bài | Câu | Thẻ | Cách xếp vô nghĩa | Nguồn | Mục đề xuất |");
+  L.push("|---|---|---|---|---|---|---|");
+  for (const { sourceRef, proposalRef, question } of SENTENCE_QUESTION_SOURCES) {
+    if (question.kind !== "sentence-builder") continue;
+    const text = question.words.join(" ") + question.endPunctuation;
+    const nonsense = (question.nonsenseOrders ?? [])
+      .map((o) => o.join(" ") + question.endPunctuation)
+      .join("; ");
+    L.push(`| ${question.id} | ${question.lessonId} | ${text} | ${question.words.length} | ${nonsense || "none"} | ${sourceRef} | ${proposalRef} |`);
   }
   L.push("");
   L.push("## Câu odd-one-out (odd-questions.json)");

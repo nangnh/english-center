@@ -1,4 +1,58 @@
 import type { Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Câu sentence-builder trong dữ liệu bài học (đọc từ file nguồn, không đoán).
+export interface SentenceBuilderData {
+  id: string;
+  kind: "sentence-builder";
+  words: string[];
+  endPunctuation: string;
+  nonsenseOrders?: string[][];
+}
+
+let sbCache: SentenceBuilderData[] | null = null;
+export function sentenceBuilderQuestions(): SentenceBuilderData[] {
+  if (!sbCache) {
+    const all: { kind: string }[] = JSON.parse(
+      readFileSync(join(process.cwd(), "src/data/lesson-questions.json"), "utf8")
+    );
+    sbCache = all.filter((q) => q.kind === "sentence-builder") as SentenceBuilderData[];
+  }
+  return sbCache;
+}
+
+const sortedKey = (words: string[]) => [...words].sort().join("\u0001");
+
+// Chữ trên các thẻ trong kho từ (theo aria-label "Add word <chữ>").
+export async function wordBankTexts(page: Page): Promise<string[]> {
+  const labels = await page
+    .getByRole("list", { name: "Word bank" })
+    .getByRole("button")
+    .evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""));
+  return labels.map((l) => l.replace(/^Add word /, ""));
+}
+
+// Tìm câu sb đang hiện bằng cách so bộ chữ trên thẻ với dữ liệu.
+export async function currentSentenceQuestion(page: Page): Promise<SentenceBuilderData> {
+  const key = sortedKey(await wordBankTexts(page));
+  const matches = sentenceBuilderQuestions().filter((q) => sortedKey(q.words) === key);
+  if (matches.length !== 1) {
+    throw new Error(`Không xác định được câu sentence-builder (khớp ${matches.length})`);
+  }
+  return matches[0];
+}
+
+// Xóa khay rồi bấm thẻ theo thứ tự chữ cho trước (mỗi chữ: thẻ khả dụng đầu tiên).
+export async function buildSentenceByTap(page: Page, words: string[]) {
+  const tray = page.getByRole("list", { name: "Your sentence" });
+  const removes = tray.getByRole("button", { name: /^Remove word / });
+  while ((await removes.count()) > 0) await removes.first().click();
+  const bank = page.getByRole("list", { name: "Word bank" });
+  for (const w of words) {
+    await bank.locator(`button[aria-label="Add word ${w}"]:not([disabled])`).first().click();
+  }
+}
 
 // Mock speechSynthesis để e2e không phụ thuộc TTS thật.
 // Mặc định: có giọng tiếng Anh (phát "thành công" nhưng không kêu).
@@ -53,6 +107,14 @@ export async function answerCurrent(page: Page) {
 
 // Điền/chọn đáp án cho câu hiện tại (chưa bấm Kiểm tra).
 async function fillCurrent(page: Page) {
+  // sentence-builder? có kho "Word bank": xếp đúng thứ tự theo dữ liệu bằng cách bấm thẻ.
+  const wordBank = page.getByRole("list", { name: "Word bank" });
+  if (await wordBank.isVisible().catch(() => false)) {
+    const q = await currentSentenceQuestion(page);
+    await buildSentenceByTap(page, q.words);
+    return;
+  }
+
   // fill?
   const fillInput = page.getByLabel(/Ô nhập từ tiếng Anh/);
   if (await fillInput.isVisible().catch(() => false)) {

@@ -167,7 +167,25 @@
     "Which word starts with \"r\"?": "/audio/0b6164f93df855d2.mp3",
     "Find the rainbow.": "/audio/2d2d6f70aadfee5d.mp3",
     "Find the river.": "/audio/762a0583e3826ad5.mp3",
-    "Find the road.": "/audio/a0798ec5914ef459.mp3"
+    "Find the road.": "/audio/a0798ec5914ef459.mp3",
+    "I like pizza.": "/audio/5f10e547d039f085.mp3",
+    "Put the words in order.": "/audio/c6d31f539c8a267d.mp3",
+    "I like pasta.": "/audio/ef3442f4058b3679.mp3",
+    "The popcorn is yummy.": "/audio/040154a3fc5dbcf4.mp3",
+    "The pizza is yummy.": "/audio/1ed4db7c1d4d8478.mp3",
+    "He's flying a kite.": "/audio/45870f5ffdfda4c4.mp3",
+    "She's riding a bike.": "/audio/3e38b7a43c2f6e99.mp3",
+    "She's playing with a kitten.": "/audio/4b2ac3665b52c081.mp3",
+    "Is she flying a kite?": "/audio/c362fb267c5e2e2c.mp3",
+    "Is he riding a bike?": "/audio/03f9cd4146756bbe.mp3",
+    "I can see the sea.": "/audio/fc92fbc81f95af00.mp3",
+    "I can see the sand.": "/audio/26a4673f82b02868.mp3",
+    "Let's look at the sail!": "/audio/89fcac95353f8cfb.mp3",
+    "Let's look at the sea!": "/audio/b299ad98a4493948.mp3",
+    "There's a rainbow.": "/audio/6430a371c12bc5bd.mp3",
+    "There's a river.": "/audio/115e4b8582446c66.mp3",
+    "I can see a rainbow.": "/audio/837471f79e9356a2.mp3",
+    "I can see a road.": "/audio/8170f54a624c7fb9.mp3"
   },
   "byHash": {
     "0b12ba39ab4d0851": {
@@ -1002,6 +1020,96 @@
     },
     "a0798ec5914ef459": {
       "text": "Find the road.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5f10e547d039f085": {
+      "text": "I like pizza.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c6d31f539c8a267d": {
+      "text": "Put the words in order.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ef3442f4058b3679": {
+      "text": "I like pasta.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "040154a3fc5dbcf4": {
+      "text": "The popcorn is yummy.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1ed4db7c1d4d8478": {
+      "text": "The pizza is yummy.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "45870f5ffdfda4c4": {
+      "text": "He's flying a kite.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3e38b7a43c2f6e99": {
+      "text": "She's riding a bike.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4b2ac3665b52c081": {
+      "text": "She's playing with a kitten.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c362fb267c5e2e2c": {
+      "text": "Is she flying a kite?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "03f9cd4146756bbe": {
+      "text": "Is he riding a bike?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fc92fbc81f95af00": {
+      "text": "I can see the sea.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "26a4673f82b02868": {
+      "text": "I can see the sand.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "89fcac95353f8cfb": {
+      "text": "Let's look at the sail!",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b299ad98a4493948": {
+      "text": "Let's look at the sea!",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6430a371c12bc5bd": {
+      "text": "There's a rainbow.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "115e4b8582446c66": {
+      "text": "There's a river.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "837471f79e9356a2": {
+      "text": "I can see a rainbow.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8170f54a624c7fb9": {
+      "text": "I can see a road.",
       "voice": "en-US-AriaNeural",
       "rate": 85
     }

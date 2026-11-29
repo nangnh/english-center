@@ -34,6 +34,11 @@ import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
 import { getBrowserSpeechEnv, speak, cancelSpeech } from "@/lib/speech";
 import { autoSpeakText, cardListenText, replayText } from "@/lib/keyword";
+import {
+  sentenceText,
+  isNonsenseOrder,
+  SENTENCE_NONSENSE_WARNING,
+} from "@/lib/sentence";
 import { QUESTION_KIND_LABELS_VI } from "@/types";
 import { playCorrectSound, playWrongSound, pickEncouragement } from "@/lib/sound";
 import {
@@ -72,6 +77,9 @@ export function PlayClient({ param }: PlayClientProps) {
   const [encouragement, setEncouragement] = useState<string | null>(null);
   // Đang hiện lời mời "Thử lại" sau khi sai lần 1 (chưa chấm điểm câu).
   const [retryPrompt, setRetryPrompt] = useState(false);
+  // Đang hiện cảnh báo nhẹ "xếp đúng ngữ pháp nhưng vô nghĩa" (sentence-builder).
+  // Chỉ là trạng thái UI: không chấm, không ghi vào Attempt, không lưu.
+  const [nonsenseWarning, setNonsenseWarning] = useState(false);
   const inputFocusRef = useRef<HTMLDivElement | null>(null);
 
   // AudioEnv cho câu động viên được dựng LAZILY (chỉ khi trả lời sai), giống
@@ -208,6 +216,7 @@ export function PlayClient({ param }: PlayClientProps) {
   // auto-focus ô nhập nếu có. Reset hiệu ứng/lời động viên.
   useEffect(() => {
     setRetryPrompt(false);
+    setNonsenseWarning(false);
     if (!current || isSubmitted) return;
     setConfetti(false);
     setEncouragement(null);
@@ -264,6 +273,19 @@ export function PlayClient({ param }: PlayClientProps) {
 
   const handleSubmit = useCallback(() => {
     if (!attempt || !current || !draft) return;
+    // Cách xếp "đúng ngữ pháp nhưng vô nghĩa" đã duyệt: cảnh báo nhẹ, trả thẻ về.
+    // KHÔNG gọi engine (không answersById/retryIds/evaluation), KHÔNG lưu,
+    // không âm thanh sai, không đọc to -> không tính lượt sai, không trừ điểm.
+    if (
+      current.kind === "sentence-builder" &&
+      draft.kind === "sentence-builder" &&
+      isNonsenseOrder(current, draft.order)
+    ) {
+      setDraft(undefined);
+      setNonsenseWarning(true);
+      return;
+    }
+    setNonsenseWarning(false);
     const next = engineReducer(attempt, {
       type: "SUBMIT_ANSWER",
       questionId: current.id,
@@ -583,7 +605,7 @@ export function PlayClient({ param }: PlayClientProps) {
                 <p className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink">
                   {current.explanationEn ?? current.explanationVi}
                 </p>
-                {replay && (
+                {replay && current.kind !== "sentence-builder" && (
                   <div className="mt-2">
                     <AudioButton
                       key={`replay-${current.id}`}
@@ -596,19 +618,57 @@ export function PlayClient({ param }: PlayClientProps) {
               </div>
             </div>
           )}
+          {isSubmitted && current.kind === "sentence-builder" && (
+            // Chỉ hiện sau khi câu đã được chấm (đúng, hoặc sai lần 2) để không lộ đáp án.
+            <div className="eg-fb-sentence mb-4 flex flex-col items-center gap-3 rounded-3xl border-2 border-garden-line bg-white px-4 py-4 text-center">
+              <p
+                className="text-3xl font-black leading-snug text-garden-ink sm:text-4xl"
+                lang="en"
+              >
+                {sentenceText(current)}
+              </p>
+              {replay && (
+                <div className="[&_button]:h-16 [&_button]:w-16">
+                  <AudioButton
+                    key={`sentence-${current.id}`}
+                    text={replay}
+                    label="Listen"
+                    variant="round"
+                  />
+                </div>
+              )}
+            </div>
+          )}
           {retryPrompt ? (
             <Button size="lg" variant="sun" onClick={handleRetry} className="w-full">
               ↺ Thử lại
             </Button>
           ) : !isSubmitted ? (
-            <Button
-              size="lg"
-              onClick={handleSubmit}
-              disabled={!draft}
-              className="w-full"
-            >
-              Kiểm tra
-            </Button>
+            <>
+              {nonsenseWarning && current.kind === "sentence-builder" && (
+                // Cảnh báo nhẹ (thông tin, không phải lỗi); không tự đọc to.
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="eg-fb-nonsense mb-3 flex items-center gap-3 rounded-3xl border-2 border-garden-sun/60 bg-garden-cream px-4 py-3"
+                >
+                  <span aria-hidden className="text-3xl">
+                    🙂
+                  </span>
+                  <p className="text-xl font-extrabold text-garden-ink" lang="en">
+                    {SENTENCE_NONSENSE_WARNING}
+                  </p>
+                </div>
+              )}
+              <Button
+                size="lg"
+                onClick={handleSubmit}
+                disabled={!draft}
+                className="w-full"
+              >
+                Kiểm tra
+              </Button>
+            </>
           ) : (
             <Button size="lg" onClick={handleNext} className="w-full">
               {isLast ? "Xem kết quả" : "Tiếp theo →"}

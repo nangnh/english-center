@@ -8,6 +8,7 @@ import { MatchingRenderer } from "./renderers/MatchingRenderer";
 import { SpellFillRenderer } from "./renderers/SpellFillRenderer";
 import { OddOneOutRenderer } from "./renderers/OddOneOutRenderer";
 import { UnscrambleRenderer } from "./renderers/UnscrambleRenderer";
+import { SentenceBuilderRenderer } from "./renderers/SentenceBuilderRenderer";
 
 interface QuestionRendererProps {
   question: Question;
@@ -104,6 +105,16 @@ export function QuestionRenderer({
     case "odd-one-out":
       return (
         <OddOneOutRenderer
+          question={question}
+          draft={draft}
+          onDraftChange={onDraftChange}
+          locked={locked}
+          correct={correct}
+        />
+      );
+    case "sentence-builder":
+      return (
+        <SentenceBuilderRenderer
           question={question}
           draft={draft}
           onDraftChange={onDraftChange}

@@ -30,8 +30,12 @@ export function resolvePlayParam(param: string): ResolvedPlay | null {
     if (!isLessonRoundId(lessonRoundId)) return null;
     const round = getRound(lessonRoundId);
     const lessonId = round?.lessonId ?? lessonRoundId;
-    let pool = getQuestionsByLesson(lessonId);
-    if (pool.length === 0) pool = getQuestionsForRound(lessonRoundId);
+    // Luyện nhanh theo bài không dùng dạng sentence-builder.
+    const notSentence = (q: { kind: string }) => q.kind !== "sentence-builder";
+    let pool = getQuestionsByLesson(lessonId).filter(notSentence);
+    if (pool.length === 0) {
+      pool = getQuestionsForRound(lessonRoundId).filter(notSentence);
+    }
     if (pool.length === 0) return null;
     return {
       mode: "quick",

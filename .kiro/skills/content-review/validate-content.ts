@@ -52,7 +52,26 @@ const isNewContent = (q: any) =>
   String(q?.id ?? "").startsWith("g-") ||
   q?.topic === "lessons" ||
   q?.kind === "odd-one-out" ||
+  q?.kind === "sentence-builder" ||
   typeof q?.lessonId === "string";
+
+// sentence-builder: chỉ các trường này được phép (không có thẻ nhiễu như distractors/extraWords).
+// promptVi/explanationVi bị chặn riêng ở kiểm English-first.
+const SENTENCE_BUILDER_FIELDS = new Set([
+  "id",
+  "topic",
+  "difficulty",
+  "kind",
+  "lessonId",
+  "promptEn",
+  "explanationEn",
+  "promptVi",
+  "explanationVi",
+  "words",
+  "endPunctuation",
+  "nonsenseOrders",
+]);
+const END_PUNCTUATION = new Set([".", "?", "!"]);
 
 const lessonIds = new Set<string>(lessons.map((l) => l?.id));
 
@@ -75,6 +94,7 @@ const KNOWN_KINDS = new Set([
   "spell-fill",
   "unscramble",
   "odd-one-out",
+  "sentence-builder",
 ]);
 
 // ---- Kiểm bài học (lessons.json) ----
@@ -243,6 +263,62 @@ for (const q of questions) {
       }
       break;
     }
+    case "sentence-builder": {
+      // Chỉ dùng trong bài học: bắt buộc lessonId.
+      if (typeof q.lessonId !== "string" || q.lessonId.trim() === "")
+        fail(id, "sentence-builder phải có lessonId (chỉ dùng trong bài học).");
+      // Không có thẻ nhiễu / trường lạ.
+      for (const key of Object.keys(q))
+        if (!SENTENCE_BUILDER_FIELDS.has(key))
+          fail(id, `sentence-builder có trường không hợp lệ '${key}' (không dùng thẻ nhiễu hay trường thêm).`);
+      if (!END_PUNCTUATION.has(q.endPunctuation))
+        fail(id, `endPunctuation phải là '.', '?' hoặc '!', nhận: ${JSON.stringify(q.endPunctuation)}`);
+      const words: unknown[] = Array.isArray(q.words) ? q.words : [];
+      if (!Array.isArray(q.words)) fail(id, "words phải là mảng thẻ từ.");
+      else if (words.length < 2) fail(id, `sentence-builder cần ít nhất 2 thẻ từ, hiện có ${words.length}.`);
+      words.forEach((w, i) => {
+        const label = `words[${i}]`;
+        if (typeof w !== "string" || w.trim() === "") {
+          fail(id, `${label} trống hoặc không phải chuỗi.`);
+          return;
+        }
+        if (w !== w.trim()) warn(id, `${label} có khoảng trắng thừa ở đầu/cuối.`);
+        const card = w.trim();
+        if (/[.?!]/.test(card))
+          fail(id, `${label} "${card}" chứa dấu câu . ? ! (dấu câu cuối nằm ở endPunctuation).`);
+        // Dạng rút gọn (He's, Let's, I'm, don't...) phải là MỘT thẻ: không thẻ bắt đầu/kết thúc bằng dấu nháy.
+        if (/^['’]/.test(card) || /['’]$/.test(card) || /^n['’]t$/i.test(card))
+          fail(id, `${label} "${card}" là mảnh của dạng rút gọn — gộp vào thẻ trước (vd "He's").`);
+        if (hasVietnamese(card)) fail(id, `${label} "${card}" chứa tiếng Việt.`);
+        if (i === 0) {
+          if (!/^[A-Z]/.test(card)) fail(id, `Thẻ đầu "${card}" phải viết hoa chữ cái đầu.`);
+        } else if (/[A-Z]/.test(card) && !/^I(['’][a-z]+)?$/.test(card)) {
+          fail(id, `${label} "${card}" phải viết thường (chỉ cho phép "I").`);
+        }
+      });
+      // Cách xếp "đúng ngữ pháp nhưng vô nghĩa" (tùy chọn): hoán vị của words, khác đáp án, không lặp.
+      if (q.nonsenseOrders !== undefined) {
+        if (!Array.isArray(q.nonsenseOrders)) fail(id, "nonsenseOrders phải là mảng.");
+        else {
+          const sortedWords = JSON.stringify([...words].map(String).sort());
+          const seenOrders = new Set<string>();
+          q.nonsenseOrders.forEach((entry: unknown, i: number) => {
+            const label = `nonsenseOrders[${i}]`;
+            if (!Array.isArray(entry) || !entry.every((w) => typeof w === "string")) {
+              fail(id, `${label} phải là mảng chuỗi.`);
+              return;
+            }
+            const key = JSON.stringify(entry);
+            if (JSON.stringify([...entry].sort()) !== sortedWords)
+              fail(id, `${label} phải là hoán vị của words (cùng bộ thẻ).`);
+            if (key === JSON.stringify(words)) fail(id, `${label} trùng đáp án đúng.`);
+            if (seenOrders.has(key)) fail(id, `${label} bị lặp.`);
+            seenOrders.add(key);
+          });
+        }
+      }
+      break;
+    }
     case "fill": {
       checkText("questionEn", q.questionEn);
       if (newContent && hasVietnamese(q.questionEn)) fail(id, "questionEn chứa tiếng Việt.");
@@ -330,6 +406,7 @@ function collectEnglishStrings(q: any): string[] {
   for (const o of q.options ?? []) push(o.alt);
   for (const p of q.pairs ?? []) push(p.leftEn);
   for (const a of q.acceptedAnswers ?? []) push(a);
+  if (q.kind === "sentence-builder" && Array.isArray(q.words)) for (const w of q.words) push(w);
   return out;
 }
 for (const q of questions) {
