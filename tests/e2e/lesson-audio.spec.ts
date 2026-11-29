@@ -47,7 +47,10 @@ test("thẻ từ Unit 1: Listen phát đúng mp3 cho pasta, popcorn, pizza", asy
   for (const word of ["pasta", "popcorn", "pizza"]) {
     await expect(card.locator("p").first()).toHaveText(word);
     const before = (await plays(page)).length;
-    await card.getByRole("button", { name: "Listen", exact: true }).click();
+    const listen = card.getByRole("button", { name: "Listen", exact: true });
+    // Nhãn tiếng Anh mang lang="en" (DA-08).
+    await expect(listen).toHaveAttribute("lang", "en");
+    await listen.click();
     await expect
       .poll(async () => (await plays(page)).slice(before))
       .toContain(mp3Of(word));

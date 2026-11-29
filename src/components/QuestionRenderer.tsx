@@ -18,6 +18,8 @@ interface QuestionRendererProps {
   correct?: boolean;
   audioFallback: boolean;
   onUseFallback: () => void;
+  /** Chỉ sentence-builder: gọi khi đã thêm thẻ cuối (xem SentenceBuilderRenderer). */
+  onSentenceComplete?: () => boolean;
 }
 
 export function QuestionRenderer({
@@ -28,6 +30,7 @@ export function QuestionRenderer({
   correct,
   audioFallback,
   onUseFallback,
+  onSentenceComplete,
 }: QuestionRendererProps) {
   switch (question.kind) {
     case "choice":
@@ -120,6 +123,7 @@ export function QuestionRenderer({
           onDraftChange={onDraftChange}
           locked={locked}
           correct={correct}
+          onComplete={onSentenceComplete}
         />
       );
     default: {

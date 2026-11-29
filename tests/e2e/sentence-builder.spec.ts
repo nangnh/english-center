@@ -188,6 +188,8 @@ test.describe("hành trình chính", () => {
     // Câu hoàn chỉnh + Listen.
     await expect(fullSentence(page, sentenceOf(q))).toBeVisible();
     await expect(listenBtn(page)).toBeVisible();
+    // Nhãn tiếng Anh mang lang="en" (DA-08).
+    await expect(listenBtn(page)).toHaveAttribute("lang", "en");
     await expectTouchTarget(listenBtn(page));
     await expect(page.getByRole("button", { name: /Thử lại/ })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /Tiếp theo|Xem kết quả/ })).toBeVisible();

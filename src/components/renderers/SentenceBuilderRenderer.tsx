@@ -16,6 +16,13 @@ type FocusIntent =
   | { type: "after-add"; bankIndex: number }
   | { type: "after-remove"; pos: number };
 
+export interface SentenceBuilderRendererProps
+  extends RendererProps<SentenceBuilderQuestion> {
+  /** Gọi khi đã thêm thẻ cuối: màn chơi đưa focus tới nút "Kiểm tra" của nó và
+   *  trả true nếu focus được; không có/không được thì focus thẻ cuối trong khay. */
+  onComplete?: () => boolean;
+}
+
 // Sắp xếp thẻ từ thành câu (phương án thiết kế A).
 // Khay câu: thẻ đã chọn theo thứ tự trái → phải, ô trống nét đứt cho phần còn lại,
 // dấu câu cuối cố định ở cuối khay. Kho từ: thẻ đã dùng giữ chỗ, mờ và bị khóa.
@@ -26,7 +33,8 @@ export function SentenceBuilderRenderer({
   onDraftChange,
   locked,
   correct,
-}: RendererProps<SentenceBuilderQuestion>) {
+  onComplete,
+}: SentenceBuilderRendererProps) {
   const cards = useMemo(() => buildWordCards(question), [question]);
   const byId = useMemo(() => new Map(cards.map((c) => [c.id, c.text])), [cards]);
   const order = (draft?.kind === "sentence-builder" ? draft.order : []).filter((id) =>
@@ -52,17 +60,13 @@ export function SentenceBuilderRenderer({
     const firstEnabledBank = () => bank.find((b) => b && !b.disabled) ?? null;
     let target: HTMLButtonElement | null = null;
     if (intent.type === "after-add") {
-      // Thẻ chưa dùng kế tiếp trong kho (vòng lại từ đầu); hết thẻ -> nút "Kiểm tra"
-      // (PlayClient gắn data-check-button), không có thì thẻ cuối trong khay.
+      // Thẻ chưa dùng kế tiếp trong kho (vòng lại từ đầu); hết thẻ -> onComplete
+      // (màn chơi focus nút "Kiểm tra"), không có thì thẻ cuối trong khay.
       for (let k = 1; k <= bank.length && !target; k += 1) {
         const b = bank[(intent.bankIndex + k) % bank.length];
         if (b && !b.disabled) target = b;
       }
-      if (!target) {
-        target = document.querySelector<HTMLButtonElement>(
-          "[data-check-button]:not(:disabled)"
-        );
-      }
+      if (!target && onComplete?.()) return;
       if (!target) target = trayBtns[trayBtns.length - 1] ?? null;
     } else {
       // Thẻ kế trong khay, không có thì thẻ trước, không có nữa thì thẻ đầu còn dùng được ở kho.

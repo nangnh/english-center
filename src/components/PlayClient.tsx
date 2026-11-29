@@ -254,6 +254,14 @@ export function PlayClient({ param }: PlayClientProps) {
   // Sau khi nộp: đưa khung phản hồi vào tầm nhìn (khung nằm ngay dưới các ô
   // đáp án nên bé vẫn thấy đáp án đúng được đánh dấu).
   const feedbackRef = useRef<HTMLDivElement | null>(null);
+  // Nút "Kiểm tra" của màn này; sentence-builder gọi focusCheck khi ghép xong (CR-10).
+  const checkButtonRef = useRef<HTMLButtonElement | null>(null);
+  const focusCheck = useCallback(() => {
+    const btn = checkButtonRef.current;
+    if (!btn || btn.disabled) return false;
+    btn.focus();
+    return true;
+  }, []);
   useEffect(() => {
     if (!isSubmitted && !retryPrompt) return;
     const el = feedbackRef.current;
@@ -548,6 +556,7 @@ export function PlayClient({ param }: PlayClientProps) {
             correct={evaluation?.correct}
             audioFallback={audioFallback}
             onUseFallback={handleUseFallback}
+            onSentenceComplete={focusCheck}
           />
         </div>
       </main>
@@ -651,6 +660,7 @@ export function PlayClient({ param }: PlayClientProps) {
                     key={`sentence-${current.id}`}
                     text={replay}
                     label="Listen"
+                    labelLang="en"
                     variant="round"
                   />
                 </div>
@@ -687,7 +697,7 @@ export function PlayClient({ param }: PlayClientProps) {
                 onClick={handleSubmit}
                 disabled={!draft}
                 className="w-full"
-                data-check-button=""
+                ref={checkButtonRef}
               >
                 Kiểm tra
               </Button>

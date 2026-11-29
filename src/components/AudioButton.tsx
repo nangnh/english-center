@@ -15,6 +15,9 @@ interface AudioButtonProps {
   // Gọi khi phát hiện không phát được -> trang cho phép chuyển sang câu đọc.
   onUnavailable?: () => void;
   label?: string;
+  /** Ngôn ngữ của label (vd "en"); khi có, nút và chữ hiển thị mang lang để
+   *  trình đọc màn hình đọc tên nút đúng giọng (DA-08). */
+  labelLang?: string;
   /** pill: nút viên mặc định; round: nút tròn lớn; small: viên nhỏ trong khung phản hồi. */
   variant?: "pill" | "round" | "small";
 }
@@ -35,6 +38,7 @@ export function AudioButton({
   text,
   onUnavailable,
   label,
+  labelLang,
   variant = "pill",
 }: AudioButtonProps) {
   // AudioEnv được dựng LAZILY khi người dùng tương tác — KHÔNG tạo
@@ -103,6 +107,8 @@ export function AudioButton({
   // Có label hiển thị thì tên truy cập trùng label (label-in-name, WCAG 2.5.3);
   // không có thì giữ tên mô tả mặc định, chữ hiển thị là "Nghe".
   const ariaLabel = label ?? "Nghe phát âm tiếng Anh";
+  // lang chỉ áp dụng khi có label tùy chỉnh; label mặc định là tiếng Việt.
+  const nameLang = label !== undefined ? labelLang : undefined;
 
   return (
     <div
@@ -118,12 +124,15 @@ export function AudioButton({
           disabled={unavailable}
           aria-busy={playing}
           aria-label={ariaLabel}
+          lang={nameLang}
           className="eg-press min-w-11 min-h-11 flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-garden-deep text-white shadow-press hover:bg-[#075a39] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span aria-hidden="true" className="text-2xl leading-none">
             {playing ? "🔈" : "🔊"}
           </span>
-          <span className="text-sm font-black">{label ?? "Nghe"}</span>
+          <span className="text-sm font-black" lang={nameLang}>
+            {label ?? "Nghe"}
+          </span>
         </button>
       ) : (
         <Button
@@ -133,9 +142,11 @@ export function AudioButton({
           disabled={unavailable}
           aria-busy={playing}
           aria-label={ariaLabel}
+          lang={nameLang}
           className={`min-w-11 min-h-11 ${variant === "small" ? "!min-h-[44px] px-4 py-1.5 text-base" : ""}`}
         >
-          <span aria-hidden="true">{playing ? "🔈" : "🔊"}</span> {label ?? "Nghe"}
+          <span aria-hidden="true">{playing ? "🔈" : "🔊"}</span>{" "}
+          {nameLang ? <span lang={nameLang}>{label}</span> : (label ?? "Nghe")}
         </Button>
       )}
       {/* Vùng role="status" luôn hiện diện cho trình đọc màn hình (R6.6, R6.7). */}

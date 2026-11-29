@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AudioButton } from "@/components/AudioButton";
+import { WordCard } from "@/components/WordCard";
 import { playText, type PlayOutcome } from "@/lib/audio";
 import { getAudioManifest } from "@/lib/audioManifest";
 
@@ -190,5 +191,46 @@ describe("AudioButton (native-pronunciation task 7.2)", () => {
     // Kích hoạt lần hai -> playText được gọi lần nữa.
     await user.click(btn);
     await waitFor(() => expect(mockedPlayText).toHaveBeenCalledTimes(2));
+  });
+});
+
+// DA-08: nhãn tiếng Anh của AudioButton mang lang="en".
+describe("AudioButton labelLang (DA-08)", () => {
+  it.each(["pill", "round", "small"] as const)(
+    "variant %s: label + labelLang='en' -> nút và nhãn có lang='en', tên 'Listen'",
+    (variant) => {
+      render(<AudioButton text="cat" label="Listen" labelLang="en" variant={variant} />);
+      const btn = screen.getByRole("button", { name: "Listen" });
+      expect(btn).toHaveAccessibleName("Listen");
+      expect(btn).toHaveAttribute("lang", "en");
+      expect(within(btn).getByText("Listen")).toHaveAttribute("lang", "en");
+    }
+  );
+
+  it.each(["pill", "round"] as const)(
+    "variant %s: không có labelLang -> không có thuộc tính lang",
+    (variant) => {
+      const { container } = render(
+        <AudioButton text="cat" label="Listen" variant={variant} />
+      );
+      const btn = screen.getByRole("button", { name: "Listen" });
+      expect(btn).not.toHaveAttribute("lang");
+      expect(container.querySelector("[lang]")).toBeNull();
+    }
+  );
+
+  it("không có label (nhãn mặc định tiếng Việt) -> bỏ qua labelLang, không có lang", () => {
+    const { container } = render(<AudioButton text="cat" labelLang="en" />);
+    expect(screen.getByRole("button")).toHaveAccessibleName("Nghe phát âm tiếng Anh");
+    expect(container.querySelector("[lang]")).toBeNull();
+  });
+
+  it("WordCard: nút Listen có lang='en' trên nút và nhãn", () => {
+    render(
+      <WordCard word={{ en: "cat", asset: "/illustrations/cat.svg", alt: "a cat" }} />
+    );
+    const btn = screen.getByRole("button", { name: "Listen" });
+    expect(btn).toHaveAttribute("lang", "en");
+    expect(within(btn).getByText("Listen")).toHaveAttribute("lang", "en");
   });
 });

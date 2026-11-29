@@ -413,8 +413,67 @@ describe("sentence-builder: phản hồi và truy cập (sau sửa checkpoint 4)
     expect(trayWords()).toEqual([c[1], c[3], c[0], c[2]]);
     expect(document.activeElement).toBe(submitBtn());
     expect(submitBtn()).toBeEnabled();
-    expect(submitBtn()).toHaveAttribute("data-check-button");
     expect(document.activeElement).not.toBe(document.body);
+  });
+
+  function StandaloneHarness({ onComplete }: { onComplete?: () => boolean }) {
+    const c = buildWordCards(Q);
+    const [order, setOrder] = React.useState<string[]>(c.slice(0, 3).map((x) => x.id));
+    return (
+      <SentenceBuilderRenderer
+        question={Q}
+        draft={{ kind: "sentence-builder", order }}
+        onDraftChange={(d) => setOrder(d.kind === "sentence-builder" ? d.order : [])}
+        locked={false}
+        onComplete={onComplete}
+      />
+    );
+  }
+
+  it("onComplete được gọi đúng lúc thêm thẻ cuối; trả true -> renderer không tự chuyển focus (CR-10)", async () => {
+    const user = userEvent.setup();
+    const c = buildWordCards(Q);
+    const onComplete = vi.fn(() => {
+      document.getElementById("outside-check")?.focus();
+      return true;
+    });
+    render(
+      <>
+        <StandaloneHarness onComplete={onComplete} />
+        <button id="outside-check" type="button">
+          Outside
+        </button>
+      </>
+    );
+    // Gỡ rồi thêm lại một thẻ khi còn thẻ khác ở kho: chưa gọi onComplete.
+    await pressOn(user, trayBtn(c[0].text));
+    expect(onComplete).not.toHaveBeenCalled();
+    await pressOn(user, bankBtn(c[0].text));
+    expect(onComplete).not.toHaveBeenCalled();
+    // Thêm thẻ cuối -> gọi onComplete một lần, focus giữ ở nơi onComplete đặt.
+    await pressOn(user, bankBtn(c[3].text));
+    expect(trayWords()).toHaveLength(c.length);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Outside" }));
+  });
+
+  it("onComplete trả false -> focus thẻ cuối trong khay (CR-10)", async () => {
+    const user = userEvent.setup();
+    const c = buildWordCards(Q);
+    const onComplete = vi.fn(() => false);
+    render(<StandaloneHarness onComplete={onComplete} />);
+    await pressOn(user, bankBtn(c[3].text));
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(trayBtn(c[3].text));
+  });
+
+  it("nút Listen đọc câu sau khi chấm mang lang=\"en\" trên nút và nhãn (DA-08)", async () => {
+    const user = await setup();
+    await place(user, CORRECT);
+    await user.click(submitBtn());
+    const listen = screen.getByRole("button", { name: "Listen" });
+    expect(listen).toHaveAttribute("lang", "en");
+    expect(within(listen).getByText("Listen")).toHaveAttribute("lang", "en");
   });
 
   it("renderer đứng riêng (không có nút Kiểm tra): thêm thẻ cuối -> focus thẻ cuối trong khay", async () => {
