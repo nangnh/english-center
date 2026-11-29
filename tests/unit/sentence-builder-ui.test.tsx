@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, within, cleanup, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PlayClient } from "@/components/PlayClient";
+import { SentenceBuilderRenderer } from "@/components/renderers/SentenceBuilderRenderer";
 import { LESSON_QUESTIONS } from "@/data";
 import { STORAGE_KEY } from "@/lib/storage";
 import { buildWordCards, SENTENCE_NONSENSE_WARNING } from "@/lib/sentence";
@@ -82,6 +83,9 @@ function tray() {
 function bankBtn(word: string) {
   return within(bank()).getByRole("button", { name: `Add word ${word}` });
 }
+function usedBtn(word: string) {
+  return within(bank()).getByRole("button", { name: `${word}, used` });
+}
 function trayWords(): string[] {
   return within(tray())
     .queryAllByRole("button")
@@ -140,17 +144,19 @@ describe("sentence-builder UI (sb-u2-01, dữ liệu thật)", () => {
 
     await user.click(bankBtn("kite"));
     expect(trayWords()).toEqual(["kite"]);
-    expect(bankBtn("kite")).toBeDisabled();
+    // Thẻ đã dùng đổi tên thành "<chữ>, used" và bị khóa.
+    expect(usedBtn("kite")).toBeDisabled();
+    expect(within(bank()).queryByRole("button", { name: "Add word kite" })).toBeNull();
     expect(submitBtn()).toBeEnabled();
 
     await user.click(bankBtn("He's"));
     expect(trayWords()).toEqual(["kite", "He's"]);
-    expect(bankBtn("He's")).toBeDisabled();
+    expect(usedBtn("He's")).toBeDisabled();
     expect(bankBtn("a")).toBeEnabled();
     expect(within(tray()).getAllByRole("listitem", { name: "Empty slot" })).toHaveLength(2);
 
     // Bấm lại thẻ đã khóa không thêm lần nữa.
-    await user.click(bankBtn("kite"));
+    await user.click(usedBtn("kite"));
     expect(trayWords()).toEqual(["kite", "He's"]);
 
     // Trả thẻ đầu trong khay về kho; thẻ sau dồn lên.
@@ -336,5 +342,186 @@ describe("sentence-builder UI (sb-u2-01, dữ liệu thật)", () => {
       .map((el) => el.textContent ?? "");
     expect(explanation.length).toBeGreaterThan(0);
     for (const t of explanation) expect(VI.test(t)).toBe(false);
+  });
+});
+
+// Sửa CR-2/DA-01/CT-03, CR-3/DA-03/DA-04 (checkpoint 4 của run 2026-11-28-sentence-builder).
+describe("sentence-builder: phản hồi và truy cập (sau sửa checkpoint 4)", () => {
+  const cards = () => buildWordCards(Q).map((c) => c.text);
+  const trayBtn = (word: string) =>
+    within(tray()).getByRole("button", { name: `Remove word ${word}` });
+  async function pressOn(user: ReturnType<typeof userEvent.setup>, el: HTMLElement) {
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    await user.keyboard("{Enter}");
+  }
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    mockedPlayText.mockClear();
+  });
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("chấm đúng: câu đúng chỉ hiện một lần (không lặp dòng giải thích)", async () => {
+    const user = await setup();
+    await place(user, CORRECT);
+    await user.click(submitBtn());
+    expect(screen.getByText(/Tuyệt vời/)).toBeInTheDocument();
+    const els = screen.getAllByText(SENTENCE);
+    expect(els).toHaveLength(1);
+    expect(els[0].getAttribute("lang")).toBe("en");
+  });
+
+  it("chấm sai lần cuối: câu đúng chỉ hiện một lần", async () => {
+    const user = await setup();
+    await place(user, WRONG);
+    await user.click(submitBtn());
+    await user.click(screen.getByRole("button", { name: /Thử lại/ }));
+    await place(user, WRONG);
+    await user.click(submitBtn());
+    expect(screen.getByText("Cùng xem lại nhé")).toBeInTheDocument();
+    expect(screen.getAllByText(SENTENCE)).toHaveLength(1);
+  });
+
+  it("thêm thẻ bằng bàn phím: focus sang thẻ chưa dùng kế tiếp (vòng lại), hết thẻ thì về thẻ cuối trong khay", async () => {
+    const user = await setup();
+    const c = cards();
+    await pressOn(user, bankBtn(c[1]));
+    expect(trayWords()).toEqual([c[1]]);
+    expect(document.activeElement).toBe(bankBtn(c[2]));
+
+    await pressOn(user, bankBtn(c[3]));
+    // Không còn thẻ sau c[3] -> vòng về đầu kho.
+    expect(document.activeElement).toBe(bankBtn(c[0]));
+
+    await user.keyboard("{Enter}"); // thêm c[0] (đang focus)
+    expect(trayWords()).toEqual([c[1], c[3], c[0]]);
+    expect(document.activeElement).toBe(bankBtn(c[2]));
+
+    await user.keyboard("{Enter}"); // thêm c[2] -> hết thẻ trong kho
+    expect(trayWords()).toEqual([c[1], c[3], c[0], c[2]]);
+    expect(document.activeElement).toBe(trayBtn(c[2]));
+    expect(document.activeElement).not.toBe(document.body);
+  });
+
+  it("gỡ thẻ khỏi khay: focus sang thẻ kế trong khay, không có thì thẻ trước, khay rỗng thì thẻ đầu kho", async () => {
+    const user = await setup();
+    const c = cards();
+    await place(user, c); // khay: c0 c1 c2 c3
+
+    await pressOn(user, trayBtn(c[1])); // gỡ vị trí 1
+    expect(trayWords()).toEqual([c[0], c[2], c[3]]);
+    expect(document.activeElement).toBe(trayBtn(c[2]));
+
+    await pressOn(user, trayBtn(c[3])); // gỡ thẻ cuối -> thẻ trước
+    expect(trayWords()).toEqual([c[0], c[2]]);
+    expect(document.activeElement).toBe(trayBtn(c[2]));
+
+    await user.keyboard("{Enter}"); // gỡ c2 (đang focus, cuối) -> c0
+    expect(document.activeElement).toBe(trayBtn(c[0]));
+
+    await user.keyboard("{Enter}"); // gỡ thẻ cuối cùng -> thẻ đầu kho
+    expect(trayWords()).toEqual([]);
+    expect(document.activeElement).toBe(bankBtn(c[0]));
+  });
+
+  it("cảnh báo vô nghĩa: focus về thẻ đầu kho thay vì rơi về body", async () => {
+    const user = await setup();
+    await place(user, NONSENSE);
+    await pressOn(user, submitBtn());
+    expect(screen.getByText(SENTENCE_NONSENSE_WARNING)).toBeInTheDocument();
+    expect(submitBtn()).toBeDisabled();
+    expect(document.activeElement).toBe(bankBtn(cards()[0]));
+  });
+
+  it("cảnh báo vô nghĩa lặp lại: vùng status giữ nguyên, nội dung được render lại (đọc lại)", async () => {
+    const user = await setup();
+    const statusesBefore = screen.queryAllByRole("status");
+
+    await place(user, NONSENSE);
+    await user.click(submitBtn());
+    const warn1 = screen.getByText(SENTENCE_NONSENSE_WARNING);
+    const region1 = warn1.closest('[role="status"]');
+    expect(region1).not.toBeNull();
+    expect(region1).toHaveAttribute("aria-live", "polite");
+    // Vùng live đã có sẵn trước khi cảnh báo hiện.
+    expect(statusesBefore).toContain(region1);
+
+    await place(user, NONSENSE);
+    await user.click(submitBtn());
+    const warn2 = screen.getByText(SENTENCE_NONSENSE_WARNING);
+    expect(screen.getAllByText(SENTENCE_NONSENSE_WARNING)).toHaveLength(1);
+    expect(warn2.closest('[role="status"]')).toBe(region1);
+    // Nút nội dung mới (không phải nút cũ giữ nguyên chữ).
+    expect(warn2).not.toBe(warn1);
+    expect(warn1.isConnected).toBe(false);
+  });
+
+  it("sau khi chấm: thẻ khóa đọc bằng chữ trơn, không còn 'Remove word'/'Add word'", async () => {
+    const user = await setup();
+    await place(user, CORRECT);
+    await user.click(submitBtn());
+
+    const trayButtons = within(tray()).getAllByRole("button");
+    expect(trayButtons.map((b) => b.getAttribute("aria-label"))).toEqual(CORRECT);
+    for (const b of trayButtons) expect(b).toBeDisabled();
+    const bankButtons = within(bank()).getAllByRole("button");
+    for (const b of bankButtons) expect(b).toBeDisabled();
+    expect(bankButtons.map((b) => b.getAttribute("aria-label")).sort()).toEqual(
+      CORRECT.map((w) => `${w}, used`).sort()
+    );
+    expect(screen.queryAllByRole("button", { name: /Remove word|Add word/ })).toHaveLength(0);
+  });
+
+  it("khóa khi còn thẻ chưa dùng: thẻ chưa dùng tên là chữ trơn, thẻ đã dùng '<chữ>, used'", () => {
+    const c = buildWordCards(Q);
+    render(
+      <SentenceBuilderRenderer
+        question={Q}
+        draft={{ kind: "sentence-builder", order: [c[0].id] }}
+        onDraftChange={vi.fn()}
+        locked
+        correct={false}
+      />
+    );
+    expect(within(tray()).getByRole("button", { name: c[0].text })).toBeDisabled();
+    expect(usedBtn(c[0].text)).toBeDisabled();
+    for (const card of c.slice(1)) {
+      const b = within(bank()).getByRole("button", { name: card.text });
+      expect(b.getAttribute("aria-label")).toBe(card.text);
+      expect(b).toBeDisabled();
+    }
+    expect(screen.queryAllByRole("button", { name: /Remove word|Add word/ })).toHaveLength(0);
+  });
+
+  it("khay mô tả dấu câu cuối cho trình đọc màn hình (. ? !)", async () => {
+    await setup();
+    expect(tray()).toHaveAccessibleDescription("Ends with a period.");
+    cleanup();
+
+    const cases: Array<[string, string]> = [
+      ["sb-u2-04", "Ends with a question mark."],
+      ["sb-u3-03", "Ends with an exclamation mark."],
+      ["sb-u2-01", "Ends with a period."],
+    ];
+    for (const [id, desc] of cases) {
+      const q = LESSON_QUESTIONS.find((x) => x.id === id) as SentenceBuilderQuestion;
+      expect(q, id).toBeDefined();
+      render(
+        <SentenceBuilderRenderer
+          question={q}
+          draft={undefined}
+          onDraftChange={vi.fn()}
+          locked={false}
+        />
+      );
+      expect(tray(), id).toHaveAccessibleDescription(desc);
+      // Dấu câu hiển thị vẫn ẩn với trình đọc màn hình (không đọc hai lần).
+      const visible = within(tray()).getByText(q.endPunctuation);
+      expect(visible).toHaveAttribute("aria-hidden", "true");
+      cleanup();
+    }
   });
 });

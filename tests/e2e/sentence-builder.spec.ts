@@ -162,7 +162,10 @@ test.describe("hành trình chính", () => {
     await expect(
       tray(page).getByRole("button", { name: `Remove word ${q.words[n - 1]}` })
     ).toBeVisible();
-    await expect(bank.getByRole("button", { name: `Add word ${q.words[n - 1]}` }).first()).toBeDisabled();
+    // Thẻ đã dùng đổi tên thành "<chữ>, used" và bị khóa.
+    await expect(
+      bank.getByRole("button", { name: `${q.words[n - 1]}, used`, exact: true }).first()
+    ).toBeDisabled();
     await tray(page).getByRole("button", { name: `Remove word ${q.words[n - 1]}` }).click();
     await expect(tray(page).getByRole("listitem", { name: "Empty slot" })).toHaveCount(n);
 

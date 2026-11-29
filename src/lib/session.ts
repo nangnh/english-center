@@ -1,6 +1,7 @@
 // Tạo lượt chơi từ dữ liệu (thuần, dùng chung client/test).
-import type { Attempt, PlayMode, Topic } from "@/types";
+import type { Attempt, PlayMode, Question, Topic } from "@/types";
 import {
+  ALL_QUESTIONS,
   ROUNDS,
   QUESTIONS,
   getRound,
@@ -108,4 +109,16 @@ export function buildAttempt(resolved: ResolvedPlay, nowMs: number): Attempt {
     questionIds: resolved.questionIds,
     nowMs,
   });
+}
+
+/**
+ * Nguồn câu cho đề thi thử: câu của bài học (có lessonId) + câu odd-one-out.
+ * Đề thi thử không dùng dạng sentence-builder.
+ */
+export function examPool(questions: readonly Question[] = ALL_QUESTIONS): Question[] {
+  return questions.filter(
+    (q) =>
+      q.kind !== "sentence-builder" &&
+      (Boolean(q.lessonId) || q.kind === "odd-one-out")
+  );
 }

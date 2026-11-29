@@ -18,7 +18,7 @@ import {
   isSentenceCorrect,
   sentenceText,
 } from "@/lib/sentence";
-import { resolvePlayParam } from "@/lib/session";
+import { examPool, resolvePlayParam } from "@/lib/session";
 import { SENTENCE_QUESTION_SOURCES } from "../../scripts/content/lessons-source";
 
 // ---- Danh sách đã duyệt (chuỗi chính xác, kèm dấu cuối) ----
@@ -245,16 +245,30 @@ describe("T-12 vòng bài học", () => {
 });
 
 describe("T-12 không có sb trong đề thi thử và luyện nhanh theo bài", () => {
-  it("pool đề thi thử (sao chép bộ lọc examPool của MockExamClient, hàm không export) không có sb", () => {
-    // Bản sao của examPool() trong src/components/MockExamClient.tsx.
-    const pool = ALL_QUESTIONS.filter(
-      (q) =>
-        q.kind !== "sentence-builder" &&
-        (Boolean(q.lessonId) || q.kind === "odd-one-out")
-    );
-    expect(pool.some(isSb)).toBe(false);
-    // Bộ lọc thật sự loại câu sb (câu sb có lessonId nên không lọc kind thì sẽ lọt vào).
+  it("pool đề thi thử (examPool thật trong src/lib/session.ts) không có sb", () => {
+    // Câu sb có lessonId nên nếu bỏ điều kiện kind thì chúng sẽ lọt vào pool.
     expect(ALL_QUESTIONS.filter((q) => Boolean(q.lessonId)).some(isSb)).toBe(true);
+
+    const pool = examPool();
+    expect(pool.length).toBeGreaterThan(0);
+    expect(pool.some(isSb)).toBe(false);
+    // Giữ đúng nguồn: mọi câu bài học không phải sb + mọi câu odd-one-out.
+    const expectedIds = ALL_QUESTIONS.filter(
+      (q) => !isSb(q) && (Boolean(q.lessonId) || q.kind === "odd-one-out")
+    ).map((q) => q.id);
+    expect(pool.map((q) => q.id).sort()).toEqual([...expectedIds].sort());
+    // Mặc định dùng ALL_QUESTIONS.
+    expect(examPool(ALL_QUESTIONS).map((q) => q.id)).toEqual(pool.map((q) => q.id));
+  });
+
+  it("MockExamClient dùng examPool từ @/lib/session, không còn bộ lọc riêng", () => {
+    const src = readFileSync(
+      `${process.cwd()}/src/components/MockExamClient.tsx`,
+      "utf8"
+    );
+    expect(src).toMatch(/import\s*\{[^}]*\bexamPool\b[^}]*\}\s*from\s*["']@\/lib\/session["']/);
+    expect(src).not.toMatch(/function\s+examPool\s*\(/);
+    expect(src).toMatch(/\bexamPool\(/);
   });
 
   it("resolvePlayParam('quick-lesson-0N') không chọn câu sb (mỗi bài 1–4)", () => {

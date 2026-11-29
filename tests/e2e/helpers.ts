@@ -24,13 +24,13 @@ export function sentenceBuilderQuestions(): SentenceBuilderData[] {
 
 const sortedKey = (words: string[]) => [...words].sort().join("\u0001");
 
-// Chữ trên các thẻ trong kho từ (theo aria-label "Add word <chữ>").
+// Chữ trên các thẻ trong kho từ (aria-label "Add word <chữ>", "<chữ>, used" hoặc "<chữ>" khi khóa).
 export async function wordBankTexts(page: Page): Promise<string[]> {
   const labels = await page
     .getByRole("list", { name: "Word bank" })
     .getByRole("button")
     .evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""));
-  return labels.map((l) => l.replace(/^Add word /, ""));
+  return labels.map((l) => l.replace(/^Add word /, "").replace(/, used$/, ""));
 }
 
 // Tìm câu sb đang hiện bằng cách so bộ chữ trên thẻ với dữ liệu.

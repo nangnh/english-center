@@ -80,6 +80,8 @@ export function PlayClient({ param }: PlayClientProps) {
   // Đang hiện cảnh báo nhẹ "xếp đúng ngữ pháp nhưng vô nghĩa" (sentence-builder).
   // Chỉ là trạng thái UI: không chấm, không ghi vào Attempt, không lưu.
   const [nonsenseWarning, setNonsenseWarning] = useState(false);
+  // Đếm số lần hiện cảnh báo: đổi key để vùng role=status đọc lại khi lặp lại.
+  const [nonsenseCount, setNonsenseCount] = useState(0);
   const inputFocusRef = useRef<HTMLDivElement | null>(null);
 
   // AudioEnv cho câu động viên được dựng LAZILY (chỉ khi trả lời sai), giống
@@ -283,6 +285,7 @@ export function PlayClient({ param }: PlayClientProps) {
     ) {
       setDraft(undefined);
       setNonsenseWarning(true);
+      setNonsenseCount((n) => n + 1);
       return;
     }
     setNonsenseWarning(false);
@@ -323,6 +326,16 @@ export function PlayClient({ param }: PlayClientProps) {
       if (soundOn) playWrongSound();
     }
   }, [attempt, current, draft, persistPlaying, soundOn, speakEncouragement]);
+
+  // Sau cảnh báo vô nghĩa: nút "Kiểm tra" bị khóa (draft rỗng) nên đưa focus
+  // về thẻ đầu tiên của kho từ để người dùng bàn phím không mất vị trí.
+  useEffect(() => {
+    if (nonsenseCount === 0) return;
+    const first = inputFocusRef.current?.querySelector<HTMLButtonElement>(
+      "[data-sb-bank] button:not(:disabled)"
+    );
+    first?.focus();
+  }, [nonsenseCount]);
 
   // Tạm khóa vùng trả lời (kể cả bàn phím) khi đang mời "Thử lại".
   useEffect(() => {
@@ -602,9 +615,12 @@ export function PlayClient({ param }: PlayClientProps) {
                     {encouragement}
                   </p>
                 )}
-                <p className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink">
-                  {current.explanationEn ?? current.explanationVi}
-                </p>
+                {/* sentence-builder: explanationEn chính là câu đích, đã hiện ở khung câu lớn bên dưới. */}
+                {current.kind !== "sentence-builder" && (
+                  <p className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink">
+                    {current.explanationEn ?? current.explanationVi}
+                  </p>
+                )}
                 {replay && current.kind !== "sentence-builder" && (
                   <div className="mt-2">
                     <AudioButton
@@ -645,19 +661,23 @@ export function PlayClient({ param }: PlayClientProps) {
             </Button>
           ) : !isSubmitted ? (
             <>
-              {nonsenseWarning && current.kind === "sentence-builder" && (
-                // Cảnh báo nhẹ (thông tin, không phải lỗi); không tự đọc to.
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="eg-fb-nonsense mb-3 flex items-center gap-3 rounded-3xl border-2 border-garden-sun/60 bg-garden-cream px-4 py-3"
-                >
-                  <span aria-hidden className="text-3xl">
-                    🙂
-                  </span>
-                  <p className="text-xl font-extrabold text-garden-ink" lang="en">
-                    {SENTENCE_NONSENSE_WARNING}
-                  </p>
+              {current.kind === "sentence-builder" && (
+                // Vùng status luôn có sẵn; nội dung gắn key theo lần hiện để
+                // trình đọc màn hình đọc lại khi cảnh báo lặp. Không tự đọc to.
+                <div role="status" aria-live="polite">
+                  {nonsenseWarning && (
+                    <div
+                      key={nonsenseCount}
+                      className="eg-fb-nonsense mb-3 flex items-center gap-3 rounded-3xl border-2 border-garden-sun/60 bg-garden-cream px-4 py-3"
+                    >
+                      <span aria-hidden className="text-3xl">
+                        🙂
+                      </span>
+                      <p className="text-xl font-extrabold text-garden-ink" lang="en">
+                        {SENTENCE_NONSENSE_WARNING}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
               <Button

@@ -1,8 +1,20 @@
 "use client";
-import { useMemo } from "react";
+import { useEffect, useId, useMemo, useRef } from "react";
 import type { SentenceBuilderQuestion } from "@/types";
 import { buildWordCards } from "@/lib/sentence";
 import type { RendererProps } from "./types";
+
+// Tên dấu câu cuối cho trình đọc màn hình (dấu câu hiển thị là aria-hidden).
+const END_PUNCTUATION_NAME: Record<SentenceBuilderQuestion["endPunctuation"], string> = {
+  ".": "Ends with a period.",
+  "?": "Ends with a question mark.",
+  "!": "Ends with an exclamation mark.",
+};
+
+// Ý định đưa focus sau khi thêm/bớt thẻ (áp dụng sau khi render lại).
+type FocusIntent =
+  | { type: "after-add"; bankIndex: number }
+  | { type: "after-remove"; pos: number };
 
 // Sắp xếp thẻ từ thành câu (phương án thiết kế A).
 // Khay câu: thẻ đã chọn theo thứ tự trái → phải, ô trống nét đứt cho phần còn lại,
@@ -22,15 +34,50 @@ export function SentenceBuilderRenderer({
   );
   const used = new Set(order);
   const remaining = Math.max(cards.length - order.length, 0);
+  const endId = useId();
 
-  function addCard(id: string) {
+  const bankRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const trayRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const focusIntent = useRef<FocusIntent | null>(null);
+  const orderKey = order.join("|");
+
+  // Thẻ vừa bấm bị khóa (kho) hoặc biến mất (khay): chuyển focus tới chỗ hợp lý
+  // để người dùng bàn phím/công tắc không mất vị trí.
+  useEffect(() => {
+    const intent = focusIntent.current;
+    focusIntent.current = null;
+    if (!intent) return;
+    const bank = bankRefs.current;
+    const trayBtns = trayRefs.current.slice(0, order.length);
+    const firstEnabledBank = () => bank.find((b) => b && !b.disabled) ?? null;
+    let target: HTMLButtonElement | null = null;
+    if (intent.type === "after-add") {
+      // Thẻ chưa dùng kế tiếp trong kho (vòng lại từ đầu); hết thẻ -> thẻ cuối trong khay.
+      for (let k = 1; k <= bank.length && !target; k += 1) {
+        const b = bank[(intent.bankIndex + k) % bank.length];
+        if (b && !b.disabled) target = b;
+      }
+      if (!target) target = trayBtns[trayBtns.length - 1] ?? null;
+    } else {
+      // Thẻ kế trong khay, không có thì thẻ trước, không có nữa thì thẻ đầu còn dùng được ở kho.
+      target =
+        trayBtns[intent.pos] ?? (intent.pos > 0 ? trayBtns[intent.pos - 1] : null) ?? null;
+      if (!target) target = firstEnabledBank();
+    }
+    target?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orderKey]);
+
+  function addCard(id: string, bankIndex: number) {
     if (locked || used.has(id)) return;
+    focusIntent.current = { type: "after-add", bankIndex };
     onDraftChange({ kind: "sentence-builder", order: [...order, id] });
   }
 
   function removeAt(pos: number) {
     if (locked) return;
     const next = order.slice(0, pos).concat(order.slice(pos + 1));
+    focusIntent.current = { type: "after-remove", pos };
     onDraftChange({ kind: "sentence-builder", order: next });
   }
 
@@ -47,16 +94,20 @@ export function SentenceBuilderRenderer({
         className={`mb-5 flex min-h-[80px] flex-wrap items-center gap-2 rounded-3xl border-[3px] border-dashed p-3 ${trayTone}`}
         role="list"
         aria-label="Your sentence"
+        aria-describedby={endId}
       >
         {order.map((id, pos) => {
           const text = byId.get(id) ?? "";
           return (
             <span role="listitem" key={`${id}-${pos}`} className="max-w-full">
               <button
+                ref={(el) => {
+                  trayRefs.current[pos] = el;
+                }}
                 type="button"
                 disabled={locked}
                 onClick={() => removeAt(pos)}
-                aria-label={`Remove word ${text}`}
+                aria-label={locked ? text : `Remove word ${text}`}
                 className="eg-press flex min-h-[48px] min-w-[44px] max-w-full items-center gap-1.5 break-words rounded-2xl bg-garden-deep px-3 py-1 text-xl font-extrabold text-white shadow-press disabled:cursor-default"
               >
                 <span className="min-w-0 break-words">{text}</span>
@@ -84,18 +135,27 @@ export function SentenceBuilderRenderer({
           {question.endPunctuation}
         </span>
       </div>
+      {/* Mô tả dấu câu cuối cho trình đọc màn hình (khay tham chiếu qua aria-describedby). */}
+      <span id={endId} className="sr-only" lang="en">
+        {END_PUNCTUATION_NAME[question.endPunctuation]}
+      </span>
 
       {/* Kho từ */}
-      <div className="flex flex-wrap gap-3" role="list" aria-label="Word bank">
-        {cards.map((c) => {
+      <div className="flex flex-wrap gap-3" role="list" aria-label="Word bank" data-sb-bank="">
+        {cards.map((c, i) => {
           const isUsed = used.has(c.id);
           return (
             <span role="listitem" key={c.id} className="max-w-full">
               <button
+                ref={(el) => {
+                  bankRefs.current[i] = el;
+                }}
                 type="button"
                 disabled={locked || isUsed}
-                onClick={() => addCard(c.id)}
-                aria-label={`Add word ${c.text}`}
+                onClick={() => addCard(c.id, i)}
+                aria-label={
+                  isUsed ? `${c.text}, used` : locked ? c.text : `Add word ${c.text}`
+                }
                 className={`eg-press flex min-h-[56px] min-w-[56px] max-w-full items-center justify-center break-words rounded-2xl border-[3px] px-4 py-2 text-2xl font-extrabold transition-colors disabled:cursor-default ${
                   isUsed
                     ? "border-garden-line bg-[#eef2f0] text-[#b8c4bd] shadow-none"
