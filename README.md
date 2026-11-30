@@ -70,20 +70,28 @@ trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn t�
 - **Tiến bộ**: điểm tốt nhất mỗi vòng, huy hiệu và bảng thành tích — tất cả
   "Trên thiết bị này". Có nút xóa dữ liệu xác nhận hai bước cho phụ huynh.
 
-### Bài học Unit 1–4 (`/lessons`)
-- Mỗi bài có **thẻ từ** kèm hình SVG và nút **Nghe**. Lời hướng dẫn và giải
-  thích của bài học dùng tiếng Anh đơn giản, hình ảnh đi trước.
-- Có 4 vòng `lesson-01`…`lesson-04`, **luôn mở**, không nằm trong chuỗi mở khóa
-  và **không ảnh hưởng việc mở khóa 8 vòng thi**.
-- Đạt ≥150 điểm ở một bài sẽ nhận huy hiệu `lesson-N-done` (N = 1…4).
+### Bài học Unit 1–16 (`/lessons`)
+- 16 bài theo danh sách bài của sách Tiếng Anh 2 Global Success (tệp tham khảo
+  `.kiro/reference/`), mỗi bài 3 từ (Unit 13 có 4 số: eleven, thirteen,
+  fourteen, fifteen). Đây là tham khảo, không phải sản phẩm liên kết với sách.
+- Mỗi bài có **thẻ từ** kèm hình và nút **Nghe**. Lời hướng dẫn và giải thích
+  của bài học dùng tiếng Anh đơn giản, hình ảnh đi trước.
+- Có 16 vòng `lesson-01`…`lesson-16`, **luôn mở**, không nằm trong chuỗi mở
+  khóa và **không ảnh hưởng việc mở khóa 8 vòng thi**.
+- Đạt ≥150 điểm ở một bài sẽ nhận huy hiệu `lesson-N-done` (N = 1…16).
 - Mỗi bài có **Luyện nhanh 5 câu** riêng (không giới hạn giờ).
 - Thêm dạng câu **tìm từ khác loại** (odd-one-out): chọn từ không cùng nhóm với
   các từ còn lại. Dạng này là phần thêm, không nằm trong bộ 7 dạng bắt buộc của
   mỗi vòng.
+- Mọi văn bản bài học được đọc to có **mp3 tạo sẵn** (Unit 5–16 thêm 220 mp3,
+  giọng en-US-AriaNeural); Web Speech chỉ dùng khi thiếu hoặc lỗi mp3.
+- Tranh lấy từ **Noto Emoji** (Apache 2.0) và tạo bằng **Google Stitch**; nguồn
+  từng file ở `public/illustrations/ATTRIBUTION.md`. Tranh còn yếu đã biết:
+  `yams.svg` (rổ che bớt củ), `zebu.svg` (đầu hơi rối ở cỡ nhỏ).
 
 ### Đề thi thử (`/mock-exam`)
-- 20 câu, **15 phút**, lấy từ câu của bài học và câu tìm từ khác loại. Hết giờ
-  thì **tự nộp bài**.
+- 20 câu, **15 phút**, lấy từ câu của bài học **Unit 1–4** và câu tìm từ khác
+  loại (Unit 5–16 chưa vào đề thi thử). Hết giờ thì **tự nộp bài**.
 - Chỉ lưu **5 lần làm tốt nhất, trên thiết bị này**. Không có bảng xếp hạng
   toàn quốc.
 - Đây là đề luyện do dự án tự thiết kế, **không phải quy chế hay đề thi IOE**.
@@ -185,8 +193,8 @@ Làm một feature mới:
 Giới hạn hiện tại: orchestrator chưa tự gọi agent (bạn hoặc Kiro thực hiện bước agent theo `next`); quyền của agent được thực thi bằng worktree riêng, allowlist file và kiểm tra diff, chưa có sandbox hệ điều hành; chưa chạy thử với một feature thật.
 
 ## Giới hạn đã biết (chưa kiểm thử)
-- Từ mới của bài học **chưa có file mp3 tạo sẵn**, nên nút Nghe dùng Web Speech
-  (phụ thuộc giọng của trình duyệt).
+- Tranh `yams.svg` và `zebu.svg` (Unit 9, 10) chưa thật rõ ở cỡ nhỏ; người dùng
+  chấp nhận tạm, ghi là điểm yếu đã biết.
 - Câu spell-fill và unscramble của bài học **chưa có hình gợi ý**.
 - Chưa chạy thủ công trên Safari/Chrome thật để xác nhận giọng TTS và thao tác
   chạm vật lý; e2e dùng speechSynthesis giả lập, không dùng TTS thật.

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">quiz</title>
+  <desc id="d">A boy holding a quiz paper with check boxes.</desc>
+  <defs>
+    <filter id="quiz-quiz-paper-shadow" x="50" y="18" width="68" height="96" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#1A202C" flood-opacity="0.14" />
+    </filter>
+  </defs>
+  <ellipse cx="64" cy="120" rx="36" ry="4" fill="#E2E8F0" />
+  <path d="M18 124 C18 104 28 98 46 98 C56 98 64 100 68 124 Z" fill="#3182CE" stroke="#1A202C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M38 98 L44 107 L49 98" fill="#FFFFFF" stroke="#1A202C" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M22 112 C24 100 36 96 52 96" stroke="#1A202C" stroke-width="12" stroke-linecap="round" />
+  <path d="M22 112 C24 100 36 96 52 96" stroke="#3182CE" stroke-width="7" stroke-linecap="round" />
+  <rect x="41" y="85" width="10" height="15" rx="4" fill="#F9A875" />
+  <circle cx="27" cy="74" r="6" fill="#FDCB9E" stroke="#1A202C" stroke-width="4" />
+  <circle cx="45" cy="72" r="21" fill="#FDCB9E" stroke="#1A202C" stroke-width="4.5" />
+  <ellipse cx="34" cy="78" rx="4" ry="2.5" fill="#FF85A1" opacity="0.85" />
+  <ellipse cx="56" cy="78" rx="4" ry="2.5" fill="#FF85A1" opacity="0.85" />
+  <path d="M26 68 C25 50 35 44 47 44 C59 44 67 51 66 66 C62 57 55 53 45 54 C35 55 30 60 26 68 Z"
+        fill="#52311C" stroke="#1A202C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M26 65 C28 69 29 73 31 74" stroke="#1A202C" stroke-width="3.5" stroke-linecap="round" fill="none" />
+  <ellipse cx="38" cy="72" rx="3.2" ry="4.2" fill="#1A202C" />
+  <circle cx="39" cy="70.5" r="1.2" fill="#FFFFFF" />
+  <ellipse cx="52" cy="72" rx="3.2" ry="4.2" fill="#1A202C" />
+  <circle cx="53" cy="70.5" r="1.2" fill="#FFFFFF" />
+  <path d="M41 79 Q46 86 52 79" stroke="#1A202C" stroke-width="3.5" stroke-linecap="round" fill="#C53030" />
+  <g filter="url(#quiz-quiz-paper-shadow)">
+    <path d="M58 26
+             L98 26
+             L110 38
+             L110 102
+             C110 106 106 109 102 109
+             L58 109
+             C54 109 50 106 50 102
+             L50 34
+             C50 30 54 26 58 26 Z"
+          fill="#FFFFFF" stroke="#1A202C" stroke-width="5" stroke-linejoin="round" />
+    <path d="M98 26 L98 38 L110 38 Z" fill="#E2E8F0" stroke="#1A202C" stroke-width="4" stroke-linejoin="round" />
+  </g>
+  <rect x="58" y="34" width="34" height="6" rx="3" fill="#CBD5E0" />
+  <rect x="58" y="47" width="16" height="16" rx="4" fill="#E6FFFA" stroke="#1A202C" stroke-width="4" />
+  <rect x="79" y="52" width="23" height="6" rx="3" fill="#A0AEC0" />
+  <path d="M60 55 L65 60 L73 48" stroke="#38A169" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <rect x="58" y="69" width="16" height="16" rx="4" fill="#F7FAFC" stroke="#1A202C" stroke-width="4" />
+  <rect x="79" y="74" width="23" height="6" rx="3" fill="#CBD5E0" />
+  <rect x="58" y="90" width="16" height="16" rx="4" fill="#F7FAFC" stroke="#1A202C" stroke-width="4" />
+  <rect x="79" y="95" width="21" height="6" rx="3" fill="#CBD5E0" />
+  <ellipse cx="50" cy="80" rx="6.5" ry="8" fill="#FDCB9E" stroke="#1A202C" stroke-width="4" />
+  <path d="M47 75 C51 75 53 79 53 84" stroke="#F9A875" stroke-width="2.5" stroke-linecap="round" />
+  <ellipse cx="106" cy="98" rx="6.5" ry="7.5" fill="#FDCB9E" stroke="#1A202C" stroke-width="4" />
+</svg>

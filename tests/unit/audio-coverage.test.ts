@@ -93,6 +93,72 @@ describe("Audio coverage (real data, no network)", () => {
     }
   });
 
+  it("covers the Unit 5–16 lesson words explicitly", () => {
+    const byHash = (
+      manifest as unknown as { byHash: Record<string, { text: string; voice?: string }> }
+    ).byHash;
+    const newLessons = lessons.filter((l) => l.unit >= 5);
+    expect(newLessons.length).toBe(12);
+    const lessonIds = new Set(newLessons.map((l) => l.id));
+    const unitQuestions = questions.filter(
+      (q) => (q as { lessonId?: string }).lessonId !== undefined &&
+        lessonIds.has((q as { lessonId?: string }).lessonId as string),
+    );
+    expect(unitQuestions.length).toBeGreaterThan(0);
+    // Mỗi bài Unit 5–16 đều có câu hỏi.
+    for (const id of lessonIds) {
+      expect(
+        unitQuestions.some((q) => (q as { lessonId?: string }).lessonId === id),
+        id,
+      ).toBe(true);
+    }
+
+    const texts: string[] = [];
+    for (const l of newLessons) {
+      expect(l.words.length, l.id).toBeGreaterThan(0);
+      for (const w of l.words) texts.push(w.en);
+    }
+    for (const q of unitQuestions) {
+      const f = q as {
+        promptEn?: string;
+        explanationEn?: string;
+        speechTextEn?: string;
+      };
+      // questionEn chỉ được đọc qua autoSpeakText (choice/picture-choice); với
+      // listening-choice nó chỉ hiển thị, không phát.
+      for (const t of [f.promptEn, f.explanationEn, f.speechTextEn]) {
+        if (t) texts.push(t);
+      }
+      for (const fn of [cardListenText, replayText, autoSpeakText]) {
+        const t = fn(q);
+        if (t !== null) texts.push(t);
+      }
+    }
+
+    const bad: string[] = [];
+    for (const text of new Set(texts)) {
+      const key = normalizeText(text);
+      if (!key) continue;
+      if (!isEnglishOnly(text)) {
+        bad.push(`not English-only: ${text}`);
+        continue;
+      }
+      if (!hasEntry(key)) {
+        bad.push(`no key: ${key}`);
+        continue;
+      }
+      const path = manifest.byText[key];
+      if (!mp3Exists(path)) bad.push(`no mp3: ${key} -> ${path}`);
+      const hash = path.replace(/^\/audio\//, "").replace(/\.mp3$/, "");
+      const entry = byHash[hash];
+      if (!entry) bad.push(`no byHash: ${key}`);
+      else if (entry.voice !== "en-US-AriaNeural") {
+        bad.push(`voice ${entry.voice}: ${key}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("covers speechTextEn of every g- listening-choice question", () => {
     const listening = questions.filter(
       (q) => q.id.startsWith("g-") && q.kind === "listening-choice",

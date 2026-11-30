@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">blanket</title>
+  <desc id="d">A folded blanket.</desc>
+  <defs>
+    <pattern id="blanket-gingham" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#FFF5F5" />
+      <rect width="8" height="16" fill="#FEB2B2" />
+      <rect width="16" height="8" fill="#FEB2B2" />
+      <rect width="8" height="8" fill="#E53E3E" />
+    </pattern>
+    <pattern id="blanket-gingham-dark" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#FED7D7" />
+      <rect width="8" height="16" fill="#F56565" />
+      <rect width="16" height="8" fill="#F56565" />
+      <rect width="8" height="8" fill="#C53030" />
+    </pattern>
+  </defs>
+  <ellipse cx="60" cy="98" rx="42" ry="8" fill="#E2E8F0" />
+  <path d="M22 84 C20 84 18 87 20 90 C22 93 28 94 34 94 L86 94 C92 94 98 93 100 90 C102 87 100 84 98 84 Z" fill="url(#blanket-gingham-dark)" stroke="#1D2D24" stroke-width="3.5" stroke-linejoin="round" />
+  <line x1="36" y1="94" x2="36" y2="99" stroke="#E53E3E" stroke-width="2" stroke-linecap="round" />
+  <line x1="44" y1="94" x2="44" y2="99" stroke="#FFF5F5" stroke-width="2" stroke-linecap="round" />
+  <line x1="52" y1="94" x2="52" y2="99" stroke="#E53E3E" stroke-width="2" stroke-linecap="round" />
+  <line x1="60" y1="94" x2="60" y2="99" stroke="#FFF5F5" stroke-width="2" stroke-linecap="round" />
+  <line x1="68" y1="94" x2="68" y2="99" stroke="#E53E3E" stroke-width="2" stroke-linecap="round" />
+  <line x1="76" y1="94" x2="76" y2="99" stroke="#FFF5F5" stroke-width="2" stroke-linecap="round" />
+  <line x1="84" y1="94" x2="84" y2="99" stroke="#E53E3E" stroke-width="2" stroke-linecap="round" />
+  <path d="M20 70 C16 70 16 78 22 80 L96 80 C102 78 102 70 98 70 Z" fill="url(#blanket-gingham-dark)" stroke="#1D2D24" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M20 70 C14 74 14 84 22 86" fill="none" stroke="#1D2D24" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M20 54 L20 66 C20 71 25 73 30 73 L88 73 C93 73 98 71 98 66 L98 54 Z" fill="url(#blanket-gingham-dark)" stroke="#1D2D24" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M22 54 C16 57 16 67 22 70" fill="none" stroke="#1D2D24" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M96 54 C102 57 102 67 96 70" fill="none" stroke="#1D2D24" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M30 40 C22 40 18 45 22 54 L96 54 C100 45 96 40 88 40 Z" fill="url(#blanket-gingham)" stroke="#1D2D24" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M36 45 C44 48 56 48 64 45" fill="none" stroke="#E53E3E" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+  <path d="M68 45 C74 48 82 48 88 45" fill="none" stroke="#E53E3E" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+  <path d="M30 43 L88 43" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+</svg>

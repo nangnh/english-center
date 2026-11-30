@@ -1,9 +1,16 @@
 // T-14 — hồi quy cho run 2026-11-28-sentence-builder.
 // Dữ liệu cũ, khóa lưu trữ, tiến bộ cũ và dependency không đổi.
 // TD-14 (CR-5): so bằng snapshot nội tuyến (hash nội dung JSON) thay vì `git show` một
-// commit gắn cứng, nên chạy được cả khi CI clone nông. Khi đổi dữ liệu CÓ CHỦ ĐÍCH và đã
-// được duyệt: chạy `npx vitest run tests/unit/sentence-builder-regression.test.ts -u`,
-// rồi ghi lý do vào commit. lesson-rounds.json đổi có chủ đích (D-1) nên KHÔNG so ở đây.
+// commit gắn cứng, nên chạy được cả khi CI clone nông.
+//
+// 29/11/2026 — run 2026-11-29-lessons-unit-5-16, T-3: khóa hồi quy Unit 1–4 TRƯỚC khi thêm
+// dữ liệu Unit 5–16. lessons.json, câu g- và lesson-rounds.json chỉ so phần Unit 1–4
+// (lesson-01…lesson-04), nên thêm Unit 5–16 không làm đổi hash. Các snapshot cũ (lessons,
+// số câu g- = 84, hash g-) giữ nguyên chuỗi cũ: trên dữ liệu lúc đó tập con = toàn bộ.
+// Snapshot mới (câu sb-*, round lesson-01…lesson-04) được ghi MỘT LẦN bằng `-u` ngày
+// 29/11/2026 trên dữ liệu hiện có.
+// TỪ NAY KHÔNG AI ĐƯỢC CHẠY `vitest -u` TRÊN FILE NÀY. Hash lệch = dừng lại và báo cáo
+// cho người dùng; không cập nhật snapshot để test xanh.
 import { describe, it, expect } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -26,6 +33,7 @@ const contentHash = (v: unknown): string =>
   createHash("sha256").update(JSON.stringify(v)).digest("hex");
 
 type WithId = { id: string };
+const UNIT_1_4 = ["lesson-01", "lesson-02", "lesson-03", "lesson-04"];
 
 describe("T-14 dữ liệu cũ khớp snapshot", () => {
   it("src/data/questions.json", () => {
@@ -37,17 +45,34 @@ describe("T-14 dữ liệu cũ khớp snapshot", () => {
   it("src/data/mock-exam.json", () => {
     expect(contentHash(readNow("src/data/mock-exam.json"))).toMatchInlineSnapshot(`"bbea6ad2f4366756603d6ea8cb22f64d90a7a2d62e73cb311830ad624158f58e"`);
   });
-  it("src/data/lessons.json", () => {
-    expect(contentHash(readNow("src/data/lessons.json"))).toMatchInlineSnapshot(`"bebbd8e462ec9fced1d88c5619118e63947b71e03c45f6451345dd2ac1df0df5"`);
+  it("src/data/lessons.json: các bài Unit 1–4 giữ nguyên (giữ thứ tự)", () => {
+    const lessons = (readNow("src/data/lessons.json") as { unit: number }[]).filter((l) => l.unit <= 4);
+    expect(lessons.length).toBe(4);
+    expect(contentHash(lessons)).toMatchInlineSnapshot(`"bebbd8e462ec9fced1d88c5619118e63947b71e03c45f6451345dd2ac1df0df5"`);
   });
 
-  it("mọi câu g- trong lesson-questions.json giữ nguyên (theo id)", () => {
-    const g = (readNow("src/data/lesson-questions.json") as WithId[])
-      .filter((q) => q.id.startsWith("g-"))
+  it("câu g- của Unit 1–4 (lesson-01…lesson-04) trong lesson-questions.json giữ nguyên (theo id)", () => {
+    const g = (readNow("src/data/lesson-questions.json") as (WithId & { lessonId?: string })[])
+      .filter((q) => q.id.startsWith("g-") && UNIT_1_4.includes(q.lessonId ?? ""))
       .sort((a, b) => a.id.localeCompare(b.id));
     expect(g.length).toBeGreaterThan(0);
     expect(g.length).toMatchInlineSnapshot(`84`);
     expect(contentHash(g)).toMatchInlineSnapshot(`"4869fc0338dd1f697d2646c382f010d4f6ba70e0b0271504bac3f2db33ce2923"`);
+  });
+
+  it("mọi câu sb-* trong lesson-questions.json giữ nguyên (theo id)", () => {
+    const sb = (readNow("src/data/lesson-questions.json") as WithId[])
+      .filter((q) => q.id.startsWith("sb-"))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    expect(sb.length).toBeGreaterThan(0);
+    expect(sb.length).toMatchInlineSnapshot(`17`);
+    expect(contentHash(sb)).toMatchInlineSnapshot(`"fedd275948b40452779ceb7eba865a6c2a621f0ef3ede2e794c3c16eadbc7ad2"`);
+  });
+
+  it("lesson-rounds.json: round lesson-01…lesson-04 giữ nguyên (giữ thứ tự)", () => {
+    const rounds = (readNow("src/data/lesson-rounds.json") as WithId[]).filter((r) => UNIT_1_4.includes(r.id));
+    expect(rounds.map((r) => r.id)).toEqual(UNIT_1_4);
+    expect(contentHash(rounds)).toMatchInlineSnapshot(`"92d72e7187ae53d566fe3edbcd9f82e45bf9f4f3a67ce700a82ee25bda0c17ec"`);
   });
 
   it("package.json dependencies/devDependencies không đổi", () => {

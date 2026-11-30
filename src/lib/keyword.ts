@@ -64,17 +64,35 @@ export function replayText(question: Question): string | null {
   return text && isEnglishOnly(text) ? text : null;
 }
 
+/**
+ * Văn bản gửi cho giọng đọc từ một câu hiển thị: chỗ trống "___" (2+ dấu gạch
+ * dưới) được thay bằng "..." để Edge TTS/Web Speech ngắt một quãng ngắn thay vì
+ * đọc "underscore"/"blank". Dùng "..." ASCII (không "…") cho khớp kiểm tra văn
+ * bản TTS chỉ gồm ASCII; dấu phẩy ", ," dễ bị bỏ qua hoặc đọc vấp. Nếu chỗ trống
+ * đứng cuối câu thì bỏ dấu chấm ngay sau ("a ___." → "a ...") để không thành
+ * "....". Chuỗi không có "__" giữ NGUYÊN (khóa mp3 cũ không đổi). Chỉ dùng
+ * cho văn bản phát; hiển thị vẫn dùng questionEn gốc.
+ */
+export function speechText(text: string): string {
+  if (!text.includes("__")) return text;
+  return text
+    .replace(/\s*_{2,}\s*/g, " ... ")
+    .replace(/\.\.\.\s*\./g, "...")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function autoSpeakText(question: Question): string | null {
   switch (question.kind) {
     case "choice":
       // Đọc câu hỏi tiếng Anh (vd "Choose the word for ...").
-      return question.questionEn;
+      return speechText(question.questionEn);
     case "picture-choice":
-      return question.questionEn;
+      return speechText(question.questionEn);
     case "fill":
       // Câu có tranh: đọc "What is this?" (không lộ đáp án).
       // Câu không tranh: không đọc (tránh lộ đáp án).
-      return question.promptImage ? question.questionEn : null;
+      return question.promptImage ? speechText(question.questionEn) : null;
     case "spell-fill":
       // Không đọc toàn bộ từ (sẽ lộ chữ cái cần điền).
       return null;

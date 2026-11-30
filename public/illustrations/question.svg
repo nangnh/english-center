@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">question</title>
+  <desc id="d">A girl with a big question mark in a thought bubble.</desc>
+  <defs>
+    <filter id="question-shadow-q" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <ellipse cx="64" cy="120" rx="42" ry="5" fill="#cbd5e1" opacity="0.6"/>
+  <path d="M78 88 L100 66 C103 62 108 63 111 67 C114 71 113 77 108 81 L90 102 Z" fill="#FF5E8A" stroke="#212121" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="106" cy="60" r="10" fill="#FFDC99" stroke="#212121" stroke-width="4.5"/>
+  <path d="M100 58 C98 56 99 51 103 52 C107 53 108 57 106 60" fill="#FFDC99" stroke="#212121" stroke-width="4"/>
+  <path d="M30 68 C27 48 38 28 64 28 C90 28 101 48 98 68 C96 82 88 88 88 88 L40 88 C40 88 32 82 30 68 Z" fill="#6A4527" stroke="#212121" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M38 120 C38 98 46 92 64 92 C82 92 90 98 90 120 Z" fill="#FF5E8A" stroke="#212121" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M54 92 C54 99 74 99 74 92" stroke="#212121" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <rect x="58" y="78" width="12" height="16" fill="#FFC97A" stroke="#212121" stroke-width="4.5" rx="3"/>
+  <ellipse cx="64" cy="62" rx="25" ry="24" fill="#FFDC99" stroke="#212121" stroke-width="5"/>
+  <path d="M35 56 C34 40 46 30 64 30 C82 30 94 40 93 56 C93 63 91 70 89 74 C87 72 87 63 87 58 C87 46 80 44 64 44 C48 44 41 46 41 58 C41 63 41 72 39 74 C37 70 35 63 35 56 Z" fill="#7D4E2D" stroke="#212121" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="49" cy="67" r="5.5" fill="#FF8CA3"/>
+  <circle cx="79" cy="67" r="5.5" fill="#FF8CA3"/>
+  <ellipse cx="53" cy="60" rx="3.5" ry="4.5" fill="#212121"/>
+  <circle cx="54.5" cy="58.5" r="1.5" fill="#FFFFFF"/>
+  <ellipse cx="75" cy="60" rx="3.5" ry="4.5" fill="#212121"/>
+  <circle cx="76.5" cy="58.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M57 68 Q64 76 71 68" stroke="#212121" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="85" cy="33" r="3.5" fill="#FFFFFF" stroke="#212121" stroke-width="3"/>
+  <circle cx="91" cy="25" r="5" fill="#FFFFFF" stroke="#212121" stroke-width="3"/>
+  <path d="M96 22
+           C91 22 88 18 89 13
+           C90 7 96 4 102 5
+           C106 1 113 1 117 5
+           C122 5 126 9 125 15
+           C127 19 125 24 120 26
+           C118 29 112 30 108 28
+           C103 30 97 27 96 22 Z"
+        fill="#FFFFFF" stroke="#212121" stroke-width="4" stroke-linejoin="round" filter="url(#question-shadow-q)"/>
+  <path d="M103.5 10 C103.5 7.2 105.8 5.2 108.8 5.2 C111.8 5.2 113.8 7.2 113.8 9.8 C113.8 12.2 112.2 13.8 110.2 15.2 C108.5 16.4 107.8 17.5 107.8 19.5"
+        stroke="#E53935" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="107.8" cy="24" r="2.2" fill="#E53935"/>
+</svg>

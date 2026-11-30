@@ -9,13 +9,12 @@ import { WordCard } from "@/components/WordCard";
 import { buttonClass } from "@/components/ui/Button";
 import { useProgress } from "@/components/useProgress";
 import { LESSONS } from "@/data";
+import { lessonRoundId } from "@/lib/badges";
 import { PASS_SCORE } from "@/lib/engine";
 import type { Lesson, Progress } from "@/types";
 
-const roundId = (unit: number) => `lesson-${String(unit).padStart(2, "0")}`;
-
-function isDone(progress: Progress, unit: number): boolean {
-  const best = progress.bestByRound[roundId(unit)];
+function isDone(progress: Progress, lesson: Lesson): boolean {
+  const best = progress.bestByRound[lessonRoundId(lesson)];
   return !!best && best.score >= PASS_SCORE;
 }
 
@@ -29,7 +28,7 @@ export function LessonsClient({ unitParam }: { unitParam: string }) {
   if (lesson) return <LessonView lesson={lesson} />;
 
   const next =
-    LESSONS.find((l) => !isDone(progress, l.unit)) ?? LESSONS[0];
+    LESSONS.find((l) => !isDone(progress, l)) ?? LESSONS[0];
 
   return (
     <main className="mx-auto max-w-3xl px-4 pb-4 pt-5 sm:px-6">
@@ -67,13 +66,13 @@ export function LessonsClient({ unitParam }: { unitParam: string }) {
           <ul className="grid grid-cols-2 gap-3 sm:gap-4">
             {LESSONS.map((l) => (
               <li key={l.id}>
-                <LessonCard lesson={l} done={isDone(progress, l.unit)} />
+                <LessonCard lesson={l} done={isDone(progress, l)} />
               </li>
             ))}
           </ul>
           {/* CTA dính đáy trên điện thoại (thiết kế B); từ sm trở lên nằm cuối trang để không che thẻ.
               Nằm cuối luồng trang nên khi cuộn hết không che thẻ nào. */}
-          <div className="z-20 -mx-4 mt-6 border-t-2 border-garden-line bg-white/95 px-4 pb-3 pt-3 backdrop-blur max-sm:sticky max-sm:bottom-0 sm:mx-0 sm:rounded-3xl sm:border-2 sm:px-6">
+          <div className="eg-lessons-cta z-20 -mx-4 mt-6 border-t-2 border-garden-line bg-white/95 px-4 pb-3 pt-3 backdrop-blur max-sm:sticky max-sm:bottom-0 sm:mx-0 sm:rounded-3xl sm:border-2 sm:px-6">
             <Link
               href={`/lessons/?unit=${next.unit}`}
               className={buttonClass("sun", "lg", "w-full text-2xl")}
@@ -94,7 +93,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const [index, setIndex] = useState(0);
   const total = lesson.words.length;
   const word = lesson.words[index];
-  const rid = roundId(lesson.unit);
+  const rid = lessonRoundId(lesson);
 
   const go = useCallback(
     (d: number) => setIndex((i) => Math.min(total - 1, Math.max(0, i + d))),

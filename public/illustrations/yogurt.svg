@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+  <title id="t">yogurt</title>
+  <desc id="d">A cup of yogurt with a strawberry and a spoon.</desc>
+  <defs>
+  <linearGradient id="yogurt-yg-pink-stripe" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0%" stop-color="#FF6B93"></stop>
+  <stop offset="100%" stop-color="#E22860"></stop>
+  </linearGradient>
+  <linearGradient id="yogurt-yg-strawberry" x1="0" x2="1" y1="0" y2="1">
+  <stop offset="0%" stop-color="#FF385C"></stop>
+  <stop offset="100%" stop-color="#C7002B"></stop>
+  </linearGradient>
+  <linearGradient id="yogurt-yg-spoon" x1="0" x2="1" y1="0" y2="1">
+  <stop offset="0%" stop-color="#BAE6FD"></stop>
+  <stop offset="100%" stop-color="#38BDF8"></stop>
+  </linearGradient>
+  <linearGradient id="yogurt-yg-foil" x1="0" x2="1" y1="0" y2="1">
+  <stop offset="0%" stop-color="#FED7E2"></stop>
+  <stop offset="50%" stop-color="#FFFFFF"></stop>
+  <stop offset="100%" stop-color="#CBD5E1"></stop>
+  </linearGradient>
+  <clipPath id="yogurt-cup-clip">
+  <path d="M26 62 L35 112 Q36 117 42 117 L86 117 Q92 117 93 112 L102 62 Z"></path>
+  </clipPath>
+  </defs>
+  <ellipse cx="64" cy="120" fill="#E2E8F0" rx="34" ry="5"></ellipse>
+  <path d="M72 44 L98 12 Q103 7 109 11 Q113 16 109 23 L85 52 Z" fill="url(#yogurt-yg-spoon)" stroke="#1E293B" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+  <path d="M78 38 L104 15" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2"></path>
+  <path d="M26 62 L35 112 Q36 117 42 117 L86 117 Q92 117 93 112 L102 62 Z" fill="#FFFFFF" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5"></path>
+  <g clip-path="url(#yogurt-cup-clip)">
+  <rect fill="url(#yogurt-yg-pink-stripe)" height="60" width="16" x="25" y="62"></rect>
+  <rect fill="url(#yogurt-yg-pink-stripe)" height="60" width="16" x="56" y="62"></rect>
+  <rect fill="url(#yogurt-yg-pink-stripe)" height="60" width="16" x="87" y="62"></rect>
+  </g>
+  <path d="M35 112 Q36 117 42 117 L86 117 Q92 117 93 112" fill="none" stroke="#1E293B" stroke-linecap="round" stroke-width="3.5"></path>
+  <path d="M26 63 C26 50, 42 46, 56 48 C64 42, 80 43, 88 50 C96 52, 102 56, 102 63 Z" fill="#F8FAFC" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5"></path>
+  <path d="M32 58 Q46 51 60 55 Q78 49 94 56" fill="none" stroke="#E2E8F0" stroke-linecap="round" stroke-width="3"></path>
+  <g>
+  <path d="M52 48 C44 48, 42 34, 52 24 C57 19, 64 20, 68 25 C75 33, 70 48, 52 48 Z" fill="url(#yogurt-yg-strawberry)" stroke="#1E293B" stroke-linejoin="round" stroke-width="3"></path>
+  <circle cx="50" cy="32" fill="#FEF08A" r="1"></circle>
+  <circle cx="56" cy="28" fill="#FEF08A" r="1"></circle>
+  <circle cx="60" cy="35" fill="#FEF08A" r="1"></circle>
+  <circle cx="52" cy="40" fill="#FEF08A" r="1"></circle>
+  <circle cx="63" cy="42" fill="#FEF08A" r="1"></circle>
+  <path d="M53 23 Q51 16 46 17 Q48 21 52 24 Z" fill="#22C55E" stroke="#1E293B" stroke-linejoin="round" stroke-width="2.5"></path>
+  <path d="M54 22 Q58 14 62 16 Q59 20 56 24 Z" fill="#16A34A" stroke="#1E293B" stroke-linejoin="round" stroke-width="2.5"></path>
+  <path d="M51 24 Q45 22 43 25 Q47 27 52 25 Z" fill="#4ADE80" stroke="#1E293B" stroke-linejoin="round" stroke-width="2.5"></path>
+  </g>
+  <ellipse cx="64" cy="62" fill="#F1F5F9" rx="38" ry="7" stroke="#1E293B" stroke-width="3.5"></ellipse>
+  <path d="M96 60 Q106 50 114 43 Q118 41 114 38 Q103 44 90 56 Z" fill="url(#yogurt-yg-foil)" stroke="#1E293B" stroke-linejoin="round" stroke-width="3"></path>
+  <path d="M95 59 Q106 48 111 42" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2"></path>
+</svg>

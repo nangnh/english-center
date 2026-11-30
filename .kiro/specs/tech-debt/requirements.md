@@ -27,6 +27,9 @@ Mã `TD-xx` là mã chung của sổ này; cột "Mã gốc" là mã trong revie
 | TD-19 | G4 | QA | P2 | Chưa thử Safari/iPad thật và giọng đọc thật | **Đóng 29/11**: người dùng bỏ qua | Người dùng | — |
 | TD-20 | — | Sổ sách | P3 | `global-success-lessons/tasks.md` và `ui-v2-stitch/tasks.md` (G1, G2) chưa đánh dấu dù đã làm qua các run; mục audio cũ trong backlog chưa đóng | **Xong 29/11** | Tự làm (chỉ tài liệu) | 1 |
 | TD-21 | — | Tính năng | — | Giai đoạn 2: bài học Unit 5–16 | Đang làm: request `.ai/requests/lessons-unit-5-16.md` (29/11) | **Gate nội dung + phạm vi** | Spec riêng |
+| TD-22 | DA-03 (run lessons-unit-5-16, design-auditor) | UI | P2 | Spell-fill: từ dài bị tách 2–3 hàng trên điện thoại (ô 44px, ~5 chữ/hàng; "grandmother" 5+5+1) và 2 hàng ở 1440x760 (`SpellFillRenderer.tsx`); pool unscramble ≥sm cũng vậy. Đề xuất: co ô theo số chữ, sàn 44px | Còn mở | Tự làm (UI) | Sau |
+| TD-23 | DA-04 (run lessons-unit-5-16, design-auditor) | UI | P2 | Tranh gợi ý spell-fill/unscramble chỉ ~40px trên điện thoại (khung 56px), nhỏ hơn mức 64px đã duyệt; yams, zebu, zoo, village khó nhận ra. Đề xuất: chụp màn hình cỡ thật cho người dùng xem, hoặc tăng khung lên 72px | Còn mở | Người dùng xem ảnh chụp | Sau |
+| TD-24 | DA-05 (run lessons-unit-5-16, design-auditor) | Truy cập | P2 | Tên bài tiếng Anh ở h1 (`PageHeader` qua `LessonsClient.tsx`) và từ trên thẻ từ (`WordCard.tsx`) thiếu `lang="en"`, trình đọc màn hình đọc giọng Việt. Đề xuất: `lang="en"` cho `<p>` của WordCard, thêm titleLang cho PageHeader | Còn mở | Tự làm | Sau |
 
 Đã đóng, không làm (ghi để khỏi mở lại):
 - CR-NEW-1 (alt tranh sister "buns"/"pigtails"): đã sửa, `c-156`/`f-162` và SVG đều là "two pigtails".

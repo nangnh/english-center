@@ -37,12 +37,14 @@ export function UnscrambleRenderer({
     : "border-garden-sun bg-garden-cream";
 
   const hint = Boolean(question.hintAsset);
-  // Có tranh gợi ý: ô chữ gọn hơn ở màn hẹp để từ dài không xuống hàng thứ hai.
-  // Chiều rộng ô co theo số chữ (khe 3px) để 7–8 chữ nằm trọn một hàng; ≥sm giữ cỡ cũ.
+  // Có tranh gợi ý: ô chữ gọn hơn ở màn hẹp. Chiều rộng ô co theo số chữ (khe 3px)
+  // nhưng KHÔNG nhỏ hơn 44px (vùng chạm tối thiểu cho trẻ, DA-01): từ dài thì xuống
+  // thêm hàng (flex-wrap) thay vì co ô. Từ ngắn giữ cỡ cũ; ≥sm giữ cỡ cũ.
   const n = Math.max(tiles.length, 1);
   const fit = `calc((100% - ${(n - 1) * 3 + 2}px) / ${n})`;
-  const poolW = { "--tw": `min(2.75rem, ${fit})` } as React.CSSProperties;
-  const slotW = { "--tw": `min(3rem, ${fit})` } as React.CSSProperties;
+  const MIN_TAP = "44px";
+  const poolW = { "--tw": `max(${MIN_TAP}, min(2.75rem, ${fit}))` } as React.CSSProperties;
+  const slotW = { "--tw": `max(${MIN_TAP}, min(3rem, ${fit}))` } as React.CSSProperties;
   const tileSize = hint
     ? "h-12 max-sm:w-[var(--tw)] text-2xl sm:h-16 sm:w-14 sm:text-3xl"
     : "h-16 w-14 text-3xl";

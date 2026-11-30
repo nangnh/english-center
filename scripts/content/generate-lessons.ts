@@ -22,6 +22,7 @@ import {
   LESSON_ROUND_SOURCES,
   SENTENCE_QUESTION_SOURCES,
   WORD_SOURCE,
+  NEW_LESSON_IDS,
 } from "./lessons-source.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -144,13 +145,15 @@ export function buildTraceability(): string {
   L.push("|---|---|---|---|---|");
   for (const { sourceRef, lesson } of LESSON_SOURCES) {
     const refs = lesson.words.map((w) => `${w.en}=${WORD_SOURCE[w.en]}`).join(", ");
-    L.push(`| ${lesson.id} | ${lesson.unit} | ${lesson.words.map((w) => w.en).join(", ")} | ${sourceRef} (${refs}) | §A |`);
+    const prop = NEW_LESSON_IDS.has(lesson.id) ? "lesson-proposals.md §1" : "§A";
+    L.push(`| ${lesson.id} | ${lesson.unit} | ${lesson.words.map((w) => w.en).join(", ")} | ${sourceRef} (${refs}) | ${prop} |`);
   }
   L.push("");
   L.push("## Hình minh họa (public/illustrations)");
   L.push("| Hình | Từ đích | Nguồn nghĩa | Mục đề xuất | Ghi chú |");
   L.push("|---|---|---|---|---|");
   for (const { lesson } of LESSON_SOURCES) {
+    if (NEW_LESSON_IDS.has(lesson.id)) continue;
     for (const w of lesson.words) {
       const note =
         w.en === "pizza" || w.en === "pasta"
@@ -161,6 +164,36 @@ export function buildTraceability(): string {
       L.push(`| ${w.asset.replace("/illustrations/", "")} | ${w.en} | S-00, ${WORD_SOURCE[w.en]} | §A | ${note} |`);
     }
   }
+  L.push("");
+  L.push("## Unit 5–16 (run 2026-11-29-lessons-unit-5-16)");
+  L.push("Từ, câu đề, giải thích, nhiễu, chữ khuyết, độ khó: `lesson-proposals.md` §1–§6 của run này. Quyết định: `content-decisions.md` (CỔNG A: D-1…D-13, D-GR, D-BOOK, 12.1, 12.2; mục \"Đợt duyệt B\" B#1…B#8 thắng chỗ khác nhau). Nguồn S-00, S-05…S-16, S-20, S-21: `sources.md` của run này.");
+  L.push("");
+  L.push("Thay đổi theo Đợt duyệt B đã áp:");
+  L.push("- B#1 (CT-01): choice jam dùng nhiễu chữ juice, milk; câu nghe jam giữ juice, jelly.");
+  L.push("- B#2 (IR-01/IR-02, Q1): square: choice/fill \"What is this?\", picture-choice \"Find the square.\", giải thích \"This is a square.\", fill nhận square, a square; alt = <desc>.");
+  L.push("- B#3 (CT-08/09, IR-05): vòng lesson-05 ô fill2 → fill1 (square); lesson-11 thêm câu fill \"She's ___ a bike.\" (tranh riding, nhận riding) ở ô fill2.");
+  L.push("- B#4 (IR-04, Q2): matching chứa đủ tranh của bài; cặp cấm chỉ áp cho picture-choice và nhiễu.");
+  L.push("- B#5: alt tranh mới = <desc>, trừ yogurt \"Two small cups of yogurt.\" (IR-08), zebu \"…on its shoulders.\" (IR-10), cake \"A cake with pink cream and a strawberry on top.\" (IR-09); yams \"Five…\" (IR-03, đã khớp <desc>). Unit 14: alt không lộ đáp án theo CR-1 (`scripts/content/source.ts`).");
+  L.push("- C-0 (A) / C-2 (b), 30/11/2026: 12 tranh question, quiz, square, table, zoo, zebu, jam, jelly, yams, yogurt, sliding, driving vẽ lại bằng Stitch (phong cách emoji, sheet c1/c2); shoes ghép hai chiếc Noto 1f45f; alt 13 từ = <desc> mới (thay các ngoại lệ yogurt/zebu/yams ở B#5).");
+  L.push("- B#6: phonics Unit 16 \"ends with t\" (IR-12); câu nghe box nhiễu t, p (CT-04).");
+  L.push("- B#7: ox difficulty 2; unscramble từ ≥ 8 chữ (question, thirteen, fourteen, volleyball, grandmother) difficulty 3; fill yo-yos difficulty 3; Unit 13 matching 3 cặp (eleven, thirteen, fourteen); giữ \"In the clothes shop\" (Q8).");
+  L.push("- B#8: câu nghe \"has the letter\" (Unit 11, 12) hỏi \"Which letter is in the word?\" (IR-13); ô unscramble yo-yos (picture-choice \"Find the yo-yos.\") dùng nhiễu tranh kite, bike (IR-16); S-21 trong sources.md cập nhật.");
+  L.push("- Không có sentence-builder hay odd-one-out cho Unit 5–16; mock-exam.json giữ nguyên (D-9).");
+  L.push("");
+  L.push("| Hình | Từ đích | Bài | Nguồn | Ghi chú |");
+  L.push("|---|---|---|---|---|");
+  for (const { lesson } of LESSON_SOURCES) {
+    if (!NEW_LESSON_IDS.has(lesson.id)) continue;
+    for (const w of lesson.words) {
+      const reuse = w.asset.includes("/family-");
+      const src = reuse ? `S-00, ${WORD_SOURCE[w.en]}` : `S-00, ${WORD_SOURCE[w.en]}, S-21`;
+      const note = reuse
+        ? "Tái dùng, không sửa file (D-8); alt CR-1 không lộ đáp án (B#5)"
+        : "Mới, tạo bằng Google Stitch (D-13), không sửa hình";
+      L.push(`| ${w.asset.replace("/illustrations/", "")} | ${w.en} | ${lesson.id} | ${src} | ${note} |`);
+    }
+  }
+  L.push("| book.svg, ruler.svg, banana.svg, apple.svg | (nhiễu tranh) | lesson-05, lesson-07 | có sẵn | Chỉ làm nhiễu tranh (lesson-proposals.md §3); alt = <desc> |");
   L.push("");
   L.push("## Câu của bài (lesson-questions.json)");
   L.push("| Id | Dạng | Bài | Nguồn | Mục đề xuất |");

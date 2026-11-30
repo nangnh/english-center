@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { useProgress } from "@/components/useProgress";
-import { computeBadges, leaderboardRows } from "@/lib/badges";
+import { computeBadges, leaderboardRows, lessonRoundId } from "@/lib/badges";
 import { ROUNDS, LESSONS, getRound } from "@/data";
 import { MAX_ROUND_SCORE } from "@/lib/engine";
 import { Card } from "@/components/ui/Card";
@@ -35,7 +35,7 @@ export default function ProgressPage() {
   const badges = computeBadges(progress);
   const rows = leaderboardRows(progress);
   const lessonRows = LESSONS.map((l) => {
-    const best = progress.bestByRound[`lesson-${String(l.unit).padStart(2, "0")}`];
+    const best = progress.bestByRound[lessonRoundId(l)];
     const badge = badges.find((b) => b.id === `lesson-${l.unit}-done`);
     return { id: l.id, titleEn: l.titleEn, best, badge };
   });

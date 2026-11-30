@@ -90,5 +90,286 @@
         "alt": "A gray road with white dashes going into the distance between green grass."
       }
     ]
+  },
+  {
+    "id": "lesson-05",
+    "unit": 5,
+    "titleEn": "In the classroom",
+    "phonics": "q",
+    "words": [
+      {
+        "en": "question",
+        "asset": "/illustrations/question.svg",
+        "alt": "A girl with a big question mark in a thought bubble."
+      },
+      {
+        "en": "square",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square."
+      },
+      {
+        "en": "quiz",
+        "asset": "/illustrations/quiz.svg",
+        "alt": "A boy holding a quiz paper with check boxes."
+      }
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "unit": 6,
+    "titleEn": "On the farm",
+    "phonics": "x",
+    "words": [
+      {
+        "en": "box",
+        "asset": "/illustrations/box.svg",
+        "alt": "A brown box."
+      },
+      {
+        "en": "fox",
+        "asset": "/illustrations/fox.svg",
+        "alt": "An orange fox face."
+      },
+      {
+        "en": "ox",
+        "asset": "/illustrations/ox.svg",
+        "alt": "A brown ox with horns."
+      }
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "unit": 7,
+    "titleEn": "In the kitchen",
+    "phonics": "j",
+    "words": [
+      {
+        "en": "juice",
+        "asset": "/illustrations/juice.svg",
+        "alt": "A box of juice with a straw."
+      },
+      {
+        "en": "jelly",
+        "asset": "/illustrations/jelly.svg",
+        "alt": "A red jelly on a blue plate."
+      },
+      {
+        "en": "jam",
+        "asset": "/illustrations/jam.svg",
+        "alt": "A jar of red jam with a green lid."
+      }
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "unit": 8,
+    "titleEn": "In the village",
+    "phonics": "v",
+    "words": [
+      {
+        "en": "village",
+        "asset": "/illustrations/village.svg",
+        "alt": "Some small houses."
+      },
+      {
+        "en": "van",
+        "asset": "/illustrations/van.svg",
+        "alt": "A small white van."
+      },
+      {
+        "en": "volleyball",
+        "asset": "/illustrations/volleyball.svg",
+        "alt": "A white volleyball."
+      }
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "unit": 9,
+    "titleEn": "In the grocery store",
+    "phonics": "y",
+    "words": [
+      {
+        "en": "yogurt",
+        "asset": "/illustrations/yogurt.svg",
+        "alt": "A cup of yogurt with a strawberry and a spoon."
+      },
+      {
+        "en": "yams",
+        "asset": "/illustrations/yams.svg",
+        "alt": "Two brown yams in a basket."
+      },
+      {
+        "en": "yo-yos",
+        "asset": "/illustrations/yo-yos.svg",
+        "alt": "Two red yo-yos."
+      }
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "unit": 10,
+    "titleEn": "At the zoo",
+    "phonics": "z",
+    "words": [
+      {
+        "en": "zoo",
+        "asset": "/illustrations/zoo.svg",
+        "alt": "A zoo gate with a giraffe behind the fence."
+      },
+      {
+        "en": "zebu",
+        "asset": "/illustrations/zebu.svg",
+        "alt": "A brown zebu with a big hump."
+      },
+      {
+        "en": "zebra",
+        "asset": "/illustrations/zebra.svg",
+        "alt": "A zebra with black and white stripes."
+      }
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "unit": 11,
+    "titleEn": "In the playground",
+    "phonics": "i",
+    "words": [
+      {
+        "en": "sliding",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      },
+      {
+        "en": "riding",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A girl riding a bike."
+      },
+      {
+        "en": "driving",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      }
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "unit": 12,
+    "titleEn": "At the café",
+    "phonics": "a",
+    "words": [
+      {
+        "en": "grapes",
+        "asset": "/illustrations/grapes.svg",
+        "alt": "A bunch of purple grapes."
+      },
+      {
+        "en": "cake",
+        "asset": "/illustrations/cake.svg",
+        "alt": "A cake with candles on top."
+      },
+      {
+        "en": "table",
+        "asset": "/illustrations/table.svg",
+        "alt": "An empty wooden table."
+      }
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "unit": 13,
+    "titleEn": "In the maths class",
+    "phonics": "n",
+    "words": [
+      {
+        "en": "eleven",
+        "asset": "/illustrations/number-11.svg",
+        "alt": "The number 11."
+      },
+      {
+        "en": "thirteen",
+        "asset": "/illustrations/number-13.svg",
+        "alt": "The number 13."
+      },
+      {
+        "en": "fourteen",
+        "asset": "/illustrations/number-14.svg",
+        "alt": "The number 14."
+      },
+      {
+        "en": "fifteen",
+        "asset": "/illustrations/number-15.svg",
+        "alt": "The number 15."
+      }
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "unit": 14,
+    "titleEn": "At home",
+    "phonics": "er",
+    "words": [
+      {
+        "en": "brother",
+        "asset": "/illustrations/family-brother.svg",
+        "alt": "A boy with short spiky hair."
+      },
+      {
+        "en": "sister",
+        "asset": "/illustrations/family-sister.svg",
+        "alt": "A girl with two pigtails and pink bows."
+      },
+      {
+        "en": "grandmother",
+        "asset": "/illustrations/family-grandmother.svg",
+        "alt": "An older woman with gray hair and glasses."
+      }
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "unit": 15,
+    "titleEn": "In the clothes shop",
+    "phonics": "sh",
+    "words": [
+      {
+        "en": "shirts",
+        "asset": "/illustrations/shirts.svg",
+        "alt": "Two light blue shirts."
+      },
+      {
+        "en": "shoes",
+        "asset": "/illustrations/shoes.svg",
+        "alt": "A pair of blue sneakers."
+      },
+      {
+        "en": "shorts",
+        "asset": "/illustrations/shorts.svg",
+        "alt": "A pair of blue shorts."
+      }
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "unit": 16,
+    "titleEn": "At the campsite",
+    "phonics": "t",
+    "words": [
+      {
+        "en": "tent",
+        "asset": "/illustrations/tent.svg",
+        "alt": "An orange tent."
+      },
+      {
+        "en": "teapot",
+        "asset": "/illustrations/teapot.svg",
+        "alt": "A red teapot."
+      },
+      {
+        "en": "blanket",
+        "asset": "/illustrations/blanket.svg",
+        "alt": "A folded blanket."
+      }
+    ]
   }
 ]

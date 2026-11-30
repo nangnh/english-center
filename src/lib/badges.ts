@@ -1,10 +1,27 @@
 // Huy hiệu tính thuần từ Progress (R6). Chỉ trên thiết bị, không có bảng toàn quốc.
-import type { Progress } from "@/types";
-import { ROUNDS } from "@/data";
+import type { Lesson, Progress } from "@/types";
+import { LESSONS, LESSON_ROUNDS, ROUNDS } from "@/data";
 import { MAX_ROUND_SCORE, PASS_SCORE, isLessonRoundId } from "./engine";
 
-/** Số bài học có huy hiệu (lesson-01…lesson-04). */
-export const LESSON_BADGE_COUNT = 4;
+/** Số bài học có huy hiệu: mỗi bài trong LESSONS một huy hiệu. */
+export const LESSON_BADGE_COUNT = LESSONS.length;
+
+/**
+ * Id vòng bài của một bài học: tra LESSON_ROUNDS theo lessonId, mặc định id vòng
+ * = id bài. Nguồn duy nhất cho huy hiệu, dấu "đã xong" ở /lessons và bảng /progress
+ * (CR-3), để ba nơi không lệch nhau nếu id vòng khác id bài.
+ */
+export function lessonRoundId(lesson: Pick<Lesson, "id">): string {
+  return LESSON_ROUNDS.find((r) => r.lessonId === lesson.id)?.id ?? lesson.id;
+}
+
+/** Bài theo thứ tự Unit; mỗi bài gắn với vòng bài của nó. */
+const LESSON_BADGE_SOURCES = [...LESSONS]
+  .sort((a, b) => a.unit - b.unit)
+  .map((lesson) => ({
+    unit: lesson.unit,
+    roundId: lessonRoundId(lesson),
+  }));
 
 export interface Badge {
   id: string;
@@ -23,19 +40,15 @@ export function computeBadges(progress: Progress): Badge[] {
   const unlockedCount = progress.unlockedRoundIds.length;
   const attemptCount = progress.attempts.length;
 
-  const lessonBadges: Badge[] = Array.from(
-    { length: LESSON_BADGE_COUNT },
-    (_, i) => {
-      const n = i + 1;
-      const best = progress.bestByRound[`lesson-${String(n).padStart(2, "0")}`];
-      return {
-        id: `lesson-${n}-done`,
-        titleVi: `Hoàn thành Bài ${n}`,
-        descriptionVi: `Đạt từ ${PASS_SCORE} điểm ở vòng Bài ${n}.`,
-        earned: !!best && best.score >= PASS_SCORE,
-      };
-    }
-  );
+  const lessonBadges: Badge[] = LESSON_BADGE_SOURCES.map(({ unit, roundId }) => {
+    const best = progress.bestByRound[roundId];
+    return {
+      id: `lesson-${unit}-done`,
+      titleVi: `Hoàn thành Bài ${unit}`,
+      descriptionVi: `Đạt từ ${PASS_SCORE} điểm ở vòng Bài ${unit}.`,
+      earned: !!best && best.score >= PASS_SCORE,
+    };
+  });
 
   return [
     {

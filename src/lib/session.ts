@@ -112,13 +112,25 @@ export function buildAttempt(resolved: ResolvedPlay, nowMs: number): Attempt {
 }
 
 /**
- * Nguồn câu cho đề thi thử: câu của bài học (có lessonId) + câu odd-one-out.
+ * Bài học có câu được dùng trong đề thi thử (D-9: giữ nguyên ngân hàng đề,
+ * bài mới không tự vào đề thi thử).
+ */
+export const MOCK_EXAM_LESSON_IDS: readonly string[] = [
+  "lesson-01",
+  "lesson-02",
+  "lesson-03",
+  "lesson-04",
+];
+
+/**
+ * Nguồn câu cho đề thi thử: câu của bài trong MOCK_EXAM_LESSON_IDS + câu odd-one-out.
  * Đề thi thử không dùng dạng sentence-builder.
  */
 export function examPool(questions: readonly Question[] = ALL_QUESTIONS): Question[] {
   return questions.filter(
     (q) =>
       q.kind !== "sentence-builder" &&
-      (Boolean(q.lessonId) || q.kind === "odd-one-out")
+      ((q.lessonId !== undefined && MOCK_EXAM_LESSON_IDS.includes(q.lessonId)) ||
+        q.kind === "odd-one-out")
   );
 }

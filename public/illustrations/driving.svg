@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">driving</title>
+  <desc id="d">A child is driving a toy car.</desc>
+  <ellipse cx="64" cy="116" rx="46" ry="6" fill="#CBD5E1" opacity="0.6"/>
+  <rect x="22" y="94" width="20" height="20" rx="6" fill="#1F2937"/>
+  <rect x="86" y="94" width="20" height="20" rx="6" fill="#1F2937"/>
+  <circle cx="32" cy="104" r="5" fill="#9CA3AF"/>
+  <circle cx="96" cy="104" r="5" fill="#9CA3AF"/>
+  <circle cx="64" cy="36" r="16" fill="#FCD34D"/>
+  <path d="M48 34 C48 20 80 20 80 34 Z" fill="#2563EB"/>
+  <path d="M66 30 C76 30 88 32 90 35 L76 36 Z" fill="#1D4ED8"/>
+  <circle cx="60" cy="37" r="2.5" fill="#1F2937"/>
+  <circle cx="72" cy="37" r="2.5" fill="#1F2937"/>
+  <path d="M61 43 Q66 49 71 43" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="54" cy="42" r="2.5" fill="#F87171" opacity="0.8"/>
+  <circle cx="76" cy="42" r="2.5" fill="#F87171" opacity="0.8"/>
+  <path d="M48 54 Q64 50 80 54 L84 76 L44 76 Z" fill="#16A34A"/>
+  <circle cx="74" cy="62" r="16" stroke="#111827" stroke-width="6" fill="none"/>
+  <circle cx="74" cy="62" r="4.5" fill="#374151"/>
+  <line x1="74" y1="62" x2="60" y2="58" stroke="#111827" stroke-width="4"/>
+  <line x1="74" y1="62" x2="88" y2="60" stroke="#111827" stroke-width="4"/>
+  <line x1="74" y1="62" x2="74" y2="78" stroke="#111827" stroke-width="4"/>
+  <circle cx="59" cy="58" r="5" fill="#FCD34D"/>
+  <circle cx="89" cy="60" r="5" fill="#FCD34D"/>
+  <path d="M78 68 L88 68 L92 80 L76 80 Z" fill="#93C5FD" opacity="0.7"/>
+  <path d="M16 80 C16 72 26 70 42 70 L96 70 C108 70 114 74 116 82 L118 96 C118 104 112 108 102 108 L26 108 C18 108 14 102 14 94 Z" fill="#EF4444"/>
+  <path d="M22 75 C34 73 88 73 108 75" stroke="#FCA5A5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 92 L116 92" stroke="#DC2626" stroke-width="4"/>
+  <circle cx="112" cy="85" r="5.5" fill="#FBBF24"/>
+  <circle cx="112" cy="85" r="3" fill="#FEF08A"/>
+  <rect x="112" y="94" width="6" height="10" rx="2" fill="#E5E7EB"/>
+  <rect x="10" y="94" width="6" height="10" rx="2" fill="#E5E7EB"/>
+</svg>

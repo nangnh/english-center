@@ -32,7 +32,11 @@ describe("(a) bài học mới không có tiếng Việt", () => {
   it("LESSONS: titleEn, phonics, word, alt không có ký tự tiếng Việt", () => {
     expect(LESSONS.length).toBeGreaterThan(0);
     for (const l of LESSONS) {
-      for (const [p, s] of strings(l, l.id)) expect(VI.test(s), `${p}: ${s}`).toBe(false);
+      for (const [p, s] of strings(l, l.id)) {
+        // Ngoại lệ hẹp D-7a (Unit 12 "At the café", theo sách): chỉ bỏ đúng chuỗi "café" trong titleEn.
+        const text = p === `${l.id}.titleEn` ? s.split("café").join("") : s;
+        expect(VI.test(text), `${p}: ${s}`).toBe(false);
+      }
       for (const w of l.words) {
         expect(w.en.length).toBeGreaterThan(0);
         expect(w.alt.trim().length).toBeGreaterThan(0);
@@ -63,9 +67,10 @@ describe("(a) bài học mới không có tiếng Việt", () => {
 });
 
 describe("(b) vòng bài", () => {
-  it("có đúng 4 vòng bài, mỗi vòng gắn một bài có thật", () => {
+  it("mỗi bài có đúng một vòng bài, mỗi vòng gắn một bài có thật", () => {
+    // Trước run lessons-unit-5-16 là 4 vòng; nay 16 bài (Unit 1–16) nên số vòng = LESSONS.length.
     expect(LESSON_ROUNDS).toHaveLength(LESSONS.length);
-    expect(LESSON_ROUNDS).toHaveLength(4);
+    expect(LESSON_ROUNDS).toHaveLength(16);
     for (const r of LESSON_ROUNDS) {
       expect(r.kind).toBe("lesson");
       expect(LESSONS.some((l) => l.id === r.lessonId)).toBe(true);
@@ -112,7 +117,9 @@ describe("(c2) sửa P1 content review (CT-01..CT-04)", () => {
   it("mọi spell-fill/unscramble của bài có hintAsset tồn tại, hintAlt tiếng Anh, khớp từ đích", () => {
     const words = new Map(LESSONS.flatMap((l) => l.words).map((w) => [w.en, w]));
     const qs = LESSON_QUESTIONS.filter((q) => q.kind === "spell-fill" || q.kind === "unscramble");
-    expect(qs).toHaveLength(24);
+    // CR-4 (30/11/2026): số chính xác đếm từ dữ liệu sinh ra lúc này. Unit 1–4: 24; Unit 5–16 thêm 73
+    // (yo-yos không có unscramble theo D-4). Đổi số này chỉ khi nội dung đã qua cổng duyệt.
+    expect(qs).toHaveLength(97);
     for (const q of qs) {
       if (q.kind !== "spell-fill" && q.kind !== "unscramble") continue;
       expect(q.hintAsset, q.id).toBeTruthy();

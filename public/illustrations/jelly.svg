@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+  <title id="t">jelly</title>
+  <desc id="d">A red jelly on a blue plate.</desc>
+  <defs>
+  <linearGradient id="jelly-plate-grad" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0%" stop-color="#7DD3FC"></stop>
+  <stop offset="100%" stop-color="#0284C7"></stop>
+  </linearGradient>
+  <linearGradient id="jelly-jelly-grad" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0%" stop-color="#FF2E63"></stop>
+  <stop offset="60%" stop-color="#E11D48"></stop>
+  <stop offset="100%" stop-color="#9F1239"></stop>
+  </linearGradient>
+  <linearGradient id="jelly-jelly-shine" x1="0" x2="1" y1="0" y2="0">
+  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"></stop>
+  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+  </linearGradient>
+  </defs>
+  <ellipse cx="64" cy="118" fill="#E2E8F0" rx="46" ry="6"></ellipse>
+  <ellipse cx="64" cy="105" fill="url(#jelly-plate-grad)" rx="52" ry="12" stroke="#1E293B" stroke-width="3.5"></ellipse>
+  <ellipse cx="64" cy="103" fill="#38BDF8" rx="44" ry="9" stroke="#1E293B" stroke-width="2.5"></ellipse>
+  <ellipse cx="64" cy="101" fill="#BAE6FD" rx="38" ry="7"></ellipse>
+  <path d="M22 104 Q64 114 106 104" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.5"></path>
+  <path d="M16 54 Q12 60 16 66" fill="none" stroke="#F59E0B" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M112 54 Q116 60 112 66" fill="none" stroke="#F59E0B" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M20 72 Q16 78 20 84" fill="none" stroke="#FBBF24" stroke-linecap="round" stroke-width="2.5"></path>
+  <path d="M108 72 Q112 78 108 84" fill="none" stroke="#FBBF24" stroke-linecap="round" stroke-width="2.5"></path>
+  <path d="M38 42
+                       C44 38, 56 38, 64 39
+                       C72 38, 84 38, 90 42
+                       C95 45, 102 88, 100 96
+                       C98 100, 30 100, 28 96
+                       C26 88, 33 45, 38 42 Z" fill="url(#jelly-jelly-grad)" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5"></path>
+  <path d="M38 42 C46 47, 82 47, 90 42 C82 37, 46 37, 38 42 Z" fill="#BE123C" stroke="#1E293B" stroke-linejoin="round" stroke-width="3"></path>
+  <path d="M46 44 C44 60, 38 85, 36 97" stroke="#881337" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M55 45 C54 62, 51 86, 50 99" stroke="#881337" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M64 45 C64 63, 64 87, 64 100" stroke="#881337" stroke-linecap="round" stroke-width="3.5"></path>
+  <path d="M73 45 C74 62, 77 86, 78 99" stroke="#881337" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M82 44 C84 60, 90 85, 92 97" stroke="#881337" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M41 46 C42 58, 41 78, 42 90" opacity="0.85" stroke="#FFFFFF" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M59 47 C60 56, 59 72, 60 84" opacity="0.6" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.5"></path>
+  <polygon fill="#FFFFFF" points="46,32 47.5,35.5 51,37 47.5,38.5 46,42 44.5,38.5 41,37 44.5,35.5"></polygon>
+  <polygon fill="#FFFFFF" points="84,52 85,54.5 87.5,55.5 85,56.5 84,59 83,56.5 80.5,55.5 83,54.5"></polygon>
+</svg>

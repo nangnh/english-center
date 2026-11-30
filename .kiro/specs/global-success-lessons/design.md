@@ -55,7 +55,7 @@ Quyết định đã chốt: thiết kế B; đề thi thử 20 câu / 15 phút 
 - [ ] Unscramble bài học cuộn 31px ở desktop 1440×760, trạng thái sai lần 2.
 - [ ] Báo cáo bộ lọc: cột Nhóm của bảng odd-one-out hiển thị "-" thay vì 3 từ.
 - [x] (Đóng 29/11/2026, tech-debt TD-20: run `lesson-audio` đã làm; phần còn lại là TD-15, TD-16) Audio: từ và câu mới chưa có mp3 tạo sẵn (đang dùng Web Speech); `generate-audio.ts` chưa truyền `lessons` cho `extractPronounceableTexts`; 2 lời khen mới ("Good job! Keep going!", "Nice try! Let's practice more.") chưa có trong `ENCOURAGEMENTS`.
-- [ ] Giai đoạn 2: Unit 5–16 (từ khó minh họa cần quyết định riêng).
+- [ ] Giai đoạn 2: Unit 5–16 (từ khó minh họa cần quyết định riêng). Đang làm trong run `2026-11-29-lessons-unit-5-16`, chờ review và phát hành (xem mục "Giai đoạn 2" bên dưới).
 - Giữ nguyên theo quyết định (không làm): CT-07 (chỉ chấp nhận từ của bài), CT-10 (tên bài seaside/countryside theo sách), CT-12 (cat và kitten có thể cùng đề thi thử, khác câu), OO-09 giữ với nguồn là câu cũ.
 - Chính sách: `max_remediation_rounds` tạm nâng 3 → 4 cho run này, đã trả về 3 sau run.
 - [x] Audio bài học: chuyển sang run `lesson-audio` (nền trên nhánh tính năng).
@@ -79,3 +79,48 @@ Dạng câu mới "Sắp xếp từ thành câu" (sentence builder) cho Unit 1�
 - D-5: không hình, không trường hình trong kiểu câu.
 - Phương án bị loại: tăng vòng lên 24/25 câu (phải đổi validation 20 câu, `stageSize`, `MAX_ROUND_SCORE`, điểm cũ /200 không so được); bộ "Sentence practice" riêng mỗi Unit (không khớp REQ-6 "nằm trong vòng luyện của bài"); thiết kế B.
 - Từ 29/11/2026 các việc còn mở ở trên được theo dõi trong `.kiro/specs/tech-debt/requirements.md` (mã TD-xx).
+
+## Giai đoạn 2: Unit 5–16 (29–30/11/2026)
+Run `2026-11-29-lessons-unit-5-16`, thiết kế A. Nguyên văn quyết định: `.ai/runs/2026-11-29-lessons-unit-5-16/artifacts/content-decisions.md`; nguồn: `sources.md` (S-00 là tệp `.kiro/reference/`, đối chiếu mẫu câu theo sách, ngoại lệ 29/11/2026 trong `tech.md`). Nguyên tắc chung từ 29/11/2026: mặc định theo sách, chỉ lệch khi sách dùng Anh-Anh hoặc tranh sách làm lộ đáp án.
+
+### Quyết định Cổng A
+- D-1 (U5 question, quiz, square): giữ cả 3. Tranh question/quiz là bạn nhỏ đang làm hành động; giải thích "She's answering a question." / "He's doing a quiz.". Phần square được thay ở Cổng B.
+- D-2 (U13): giữ "In the maths class" như sách (ngoại lệ Anh-Anh chỉ cho tên bài); không câu nào dùng "maths".
+- D-3 (U11 sliding, riding, driving): đề "What is she/he doing?", giải thích theo sách ("She's riding a bike.", "He's driving a car.", "They're sliding."); cả 3 thay câu điền chữ bằng chọn tranh. Cấm bike↔riding, van↔driving.
+- D-4 (U9, U15 số nhiều): giữ số nhiều như sách; "What are these?" / "These are …"; yogurt "This is yogurt."; giữ yams (độ khó 3); yo-yos không dùng unscramble.
+- D-5 (U10): giữ zebu (độ khó 3); ox và zebu không cùng câu; zoo không có chữ.
+- D-6 (U8): village = cụm 3 nhà giữa cây cỏ; không dùng road/river làm nhiễu.
+- 12.1 (U7): jelly theo nghĩa sách (thạch); juice/jam/jelly không đếm được ("This is jam.", không "a").
+- D-7: titleEn "At the café" (ngoại lệ hẹp đúng chuỗi "café" trong `validate-content.ts`); U13 giữ đúng 4 số, không thêm twelve; fill chỉ nhận chữ, không nhận "11".
+- D-8 (U14): dùng lại `family-brother/sister/grandmother.svg`, không sửa file.
+- D-9: đề thi thử giữ Unit 1–4 + odd-one-out (`MOCK_EXAM_LESSON_IDS` trong `session.ts`).
+- D-10 (phonics): câu "ends with"/"has the letter" cho U6, 11, 12, 13, 14; "starts with "sh"" cho U15; mẫu cũ cho bài còn lại. Câu Unit 1–4 không đổi.
+- D-11 (vòng): 15 câu của bài + 5 câu ôn bài liền trước; CTA "Học bài tiếp theo" dẫn tới bài đầu tiên chưa đạt, đạt cả 16 thì về Unit 1.
+- 12.2: mỗi mẫu chữ khuyết chỉ khớp một phương án (ví dụ `b _ x`, `f _ x`, `_ x`).
+- D-12: `audio:gen` chạy một lần sau Cổng C; ghi quyết định vào spec này.
+- D-13: tranh do conductor tạo bằng Google Stitch, không agent tự vẽ; không bắt buộc SVG.
+
+### Quyết định Cổng B (29/11/2026)
+CT-01 (nhiễu jam: juice, milk); IR-01/02 square = hình vuông đỏ trên giấy, "What is this?" / "This is a square." / "Find the square."; Q3/Q4 (lesson-05 fill1, lesson-11 thêm "She's ___ a bike."); Q2 matching được chứa cặp tranh dễ lẫn, cặp cấm chỉ áp cho chọn tranh và nhiễu; Q6/CT-02 quy ước alt như Unit 1–4, Unit 14 alt không lộ đáp án; Q5/IR-12 phonics U16 "Which word ends with "t"?"; độ khó ox 2, unscramble ≥8 chữ và fill yo-yos 3; U13 matching 3 cặp; Q8 giữ "In the clothes shop".
+
+### Quyết định Cổng C (30/11/2026)
+- C-0 (A): từ có emoji đúng nghĩa dùng Noto Emoji (17 từ, ví dụ fox, ox, zebra, box, van, tent); từ không có emoji khớp vẽ lại bằng Stitch theo phong cách emoji (12 từ, ví dụ zebu, quiz, jam, sliding, driving). Số 11–15 giữ kiểu number-10.
+- C-1: validator chặn câu fill có tranh nhiều hơn một "___".
+- C-2 (b): vẽ lại square bằng Stitch; quiz vẫn là nhiễu.
+- C-3: `<desc>` của yogurt/zebu/cake khớp alt.
+- C-4: bỏ ca examPool trong `sentence-builder-content.test.ts`; D-9 do `exam-pool-lessons.test.ts` canh giữ.
+- C-0b/C-0c: vẽ lại yogurt, yams, jelly, zebu, zoo. zoo ghép cổng Stitch + hươu Noto (1f992); yams bản c4; zebu giữ c3. Điểm yếu đã biết: yams, zebu.
+
+### Phương án bị loại
+"In the math class" và "cafe" (D-2, D-7); thêm twelve; "Who is …?" cho U11 và bản tranh/câu D-1 đầu tiên (thay theo sách); vẽ mới tranh U14; đưa Unit 5–16 vào đề thi thử; agent tự vẽ SVG (thay bằng Stitch, rồi Noto khi có emoji); square bản 1–2; U13 matching 4 cặp (phải đổi type khác).
+
+### Giữ bất biến Unit 1–4
+- id `g-001`…`g-084` và nội dung câu Unit 1–4, sb-*, odd-one-out, vòng `lesson-01…04` không đổi; id mới bắt đầu từ `g-085` (hiện tới `g-343`).
+- `tests/unit/sentence-builder-regression.test.ts` băm tập con (bài unit ≤ 4, câu g- của lesson-01…04 theo id) và giữ chuỗi snapshot cũ (`bebbd8e4…`, 84 câu); thêm snapshot cho sb-* và vòng lesson-01…04, ghi trước khi có dữ liệu mới.
+- Huy hiệu bài theo `LESSONS` (`LESSON_BADGE_COUNT = LESSONS.length`); không đổi `storage.ts`, khóa localStorage hay `schemaVersion`.
+
+### Tranh
+Quy trình: Stitch (SVG nội tuyến lấy từ HTML) → thay bằng Noto Emoji khi có emoji đúng nghĩa → kiểm SVG an toàn, `content-review`, reviewer độc lập → người dùng duyệt ảnh chụp ở cỡ hiển thị thật. Không sửa tay nội dung hình; hình sai ý thì tạo lại bằng Stitch. Nguồn từng file: `public/illustrations/ATTRIBUTION.md`; bản Stitch cũ và ảnh chụp ở `stitch-illustrations/` của run.
+
+### Âm thanh (MG-01)
+Mọi văn bản phát cho trẻ đi qua `playText` (mp3 trong `public/audio/manifest.json` trước, Web Speech chỉ khi thiếu/lỗi); không gọi thẳng `speak()` từ UI. T-16 chạy `npm run audio:gen` một lần: 220 mp3 mới, 185 cũ không đổi (kiểm `shasum`), không `--prune`. Báo cáo: `artifacts/audio-gen-report.md`.

@@ -185,7 +185,230 @@
     "There's a rainbow.": "/audio/6430a371c12bc5bd.mp3",
     "There's a river.": "/audio/115e4b8582446c66.mp3",
     "I can see a rainbow.": "/audio/837471f79e9356a2.mp3",
-    "I can see a road.": "/audio/8170f54a624c7fb9.mp3"
+    "I can see a road.": "/audio/8170f54a624c7fb9.mp3",
+    "She's answering a ___.": "/audio/b1f11982a052e4eb.mp3",
+    "square": "/audio/4ba3e8e3765f2970.mp3",
+    "question": "/audio/1f5087db919ced5c.mp3",
+    "quiz": "/audio/9d98ce221dd52ecc.mp3",
+    "She's answering a question.": "/audio/cccfdf7d0623cfe9.mp3",
+    "This is a square.": "/audio/13dfd6e4e67ca226.mp3",
+    "He's doing a ___.": "/audio/63aaa614b90642a4.mp3",
+    "He's doing a quiz.": "/audio/4673216d22028809.mp3",
+    "Which word starts with \"q\"?": "/audio/b9f893f6b447853a.mp3",
+    "\"quiz\" starts with \"q\".": "/audio/a1fcfd30ebda1089.mp3",
+    "Find the square.": "/audio/3ee8f677b6e01e39.mp3",
+    "You heard \"question\".": "/audio/8753baf288541f32.mp3",
+    "You heard \"square\".": "/audio/b243891ac35595f9.mp3",
+    "You heard \"quiz\".": "/audio/0f7665c3230fa2d2.mp3",
+    "\"question\" starts with \"q\".": "/audio/989e554e3252902f.mp3",
+    "The word is \"question\".": "/audio/fc6a88481b24a14c.mp3",
+    "The word is \"square\".": "/audio/b640b282468f434f.mp3",
+    "The word is \"quiz\".": "/audio/fa27d167998b6e08.mp3",
+    "fox": "/audio/776cb326ab0cd5f0.mp3",
+    "ox": "/audio/1dd14ffc3c304574.mp3",
+    "box": "/audio/26f8567f25691822.mp3",
+    "This is a box.": "/audio/20c0a41922d799ed.mp3",
+    "This is a fox.": "/audio/97068ffd71b31b66.mp3",
+    "This is an ox.": "/audio/3bd9fe7d17bc8bb8.mp3",
+    "Which word ends with \"x\"?": "/audio/c2024c4f303b4637.mp3",
+    "\"fox\" ends with \"x\".": "/audio/655c104221e9c6ee.mp3",
+    "Find the box.": "/audio/ba6f5c28a8c3e57d.mp3",
+    "Find the fox.": "/audio/08aa5592df3a6520.mp3",
+    "Find the ox.": "/audio/0ed4fa17267a70eb.mp3",
+    "You heard \"box\".": "/audio/6876403f6fcf8a57.mp3",
+    "You heard \"fox\".": "/audio/bc9b6f48e7425d3d.mp3",
+    "You heard \"ox\".": "/audio/be98ea0ac83ee32d.mp3",
+    "\"box\" ends with \"x\".": "/audio/d8ac5ec0eae51ad1.mp3",
+    "The word is \"box\".": "/audio/91eb7a84d7d99fe4.mp3",
+    "The word is \"fox\".": "/audio/697947a1600ce188.mp3",
+    "The word is \"ox\".": "/audio/e0f74248af0ca449.mp3",
+    "juice": "/audio/a5ad895656074bb1.mp3",
+    "jelly": "/audio/22d8ec27fc129158.mp3",
+    "jam": "/audio/7152e6ec048e24fa.mp3",
+    "This is juice.": "/audio/bcffbcef59906389.mp3",
+    "This is jelly.": "/audio/ce2ba25a42e7eab1.mp3",
+    "This is jam.": "/audio/a2e58477c0ea6608.mp3",
+    "Which word starts with \"j\"?": "/audio/d856911620745fe1.mp3",
+    "\"jam\" starts with \"j\".": "/audio/63e72b11e5af9e3b.mp3",
+    "Find the juice.": "/audio/96b11fa64646d556.mp3",
+    "Find the jelly.": "/audio/66f4a3cdc13c0833.mp3",
+    "Find the jam.": "/audio/e2b0be8dd122f411.mp3",
+    "You heard \"juice\".": "/audio/ec0049c781a0a304.mp3",
+    "You heard \"jelly\".": "/audio/2716bee7f8371734.mp3",
+    "You heard \"jam\".": "/audio/785dc6a8a8227ca9.mp3",
+    "\"juice\" starts with \"j\".": "/audio/ef32c0a3ebd667dc.mp3",
+    "The word is \"juice\".": "/audio/68f95ca977294260.mp3",
+    "The word is \"jelly\".": "/audio/2cc92febbcb145d2.mp3",
+    "The word is \"jam\".": "/audio/2ed91bb2350f9e62.mp3",
+    "van": "/audio/970b1897af0abab6.mp3",
+    "village": "/audio/05cfbe283381aab8.mp3",
+    "volleyball": "/audio/3580c9267518807d.mp3",
+    "This is a village.": "/audio/5f786cd0795d543b.mp3",
+    "This is a van.": "/audio/d233dc445f90a719.mp3",
+    "This is a volleyball.": "/audio/cc001367501d6d64.mp3",
+    "Which word starts with \"v\"?": "/audio/b8e93c22bff5f895.mp3",
+    "\"van\" starts with \"v\".": "/audio/1dcf34b13a1883f1.mp3",
+    "Find the village.": "/audio/80ab4e166f010e8a.mp3",
+    "Find the van.": "/audio/c48640c2f35c151b.mp3",
+    "Find the volleyball.": "/audio/11e152d0a456c53c.mp3",
+    "You heard \"village\".": "/audio/80200fa43bc09b86.mp3",
+    "You heard \"van\".": "/audio/82d1619cf1e33a2b.mp3",
+    "You heard \"volleyball\".": "/audio/cdb98fc43a11cd2b.mp3",
+    "\"volleyball\" starts with \"v\".": "/audio/0dc56ad99d556fda.mp3",
+    "Which one is a village?": "/audio/9135879d85480ef3.mp3",
+    "The word is \"village\".": "/audio/81aa23d575a633fb.mp3",
+    "The word is \"van\".": "/audio/aa75c14b09a5cade.mp3",
+    "The word is \"volleyball\".": "/audio/87d165f8d7dd2708.mp3",
+    "yams": "/audio/25fa69ab0a3efad9.mp3",
+    "yo-yos": "/audio/012b60273ca4c921.mp3",
+    "yogurt": "/audio/b0df7aca2b149480.mp3",
+    "This is yogurt.": "/audio/1e652c4616a481c8.mp3",
+    "What are these?": "/audio/58f87476358f1f07.mp3",
+    "These are yams.": "/audio/f641eb6fd5cef736.mp3",
+    "These are yo-yos.": "/audio/32317d6aaf414058.mp3",
+    "Which word starts with \"y\"?": "/audio/35d436f01dd21620.mp3",
+    "\"yogurt\" starts with \"y\".": "/audio/87cc68c601e79c3a.mp3",
+    "Find the yogurt.": "/audio/1f013f90672aa953.mp3",
+    "Find the yams.": "/audio/f52550bf8a93841e.mp3",
+    "Find the yo-yos.": "/audio/a6d30ea174e077ad.mp3",
+    "You heard \"yogurt\".": "/audio/0abff1c01701a388.mp3",
+    "You heard \"yams\".": "/audio/7e323557e1b1bbc5.mp3",
+    "You heard \"yo-yos\".": "/audio/f8468ff949845eee.mp3",
+    "\"yo-yos\" starts with \"y\".": "/audio/8624e0c8bae1a72b.mp3",
+    "The word is \"yogurt\".": "/audio/20e32eb8c06a67e7.mp3",
+    "The word is \"yams\".": "/audio/c693305a4532deed.mp3",
+    "The word is \"yo-yos\".": "/audio/75eacf56ef0c2dc8.mp3",
+    "Where are we?": "/audio/2aafede1e7fe7470.mp3",
+    "zoo": "/audio/24fe93c9e17cb804.mp3",
+    "zebu": "/audio/178ad192ba6f468d.mp3",
+    "zebra": "/audio/676cb75018edccf1.mp3",
+    "We're at the zoo.": "/audio/43ed14c3ee2c328c.mp3",
+    "What is that?": "/audio/0805df22c9539100.mp3",
+    "That's a zebu.": "/audio/4e9dbe89f0e62e42.mp3",
+    "That's a zebra.": "/audio/37edc58b8f32b04c.mp3",
+    "Which word starts with \"z\"?": "/audio/7557f2bbffb94a7b.mp3",
+    "\"zebra\" starts with \"z\".": "/audio/b85c15a800fae223.mp3",
+    "Find the zoo.": "/audio/267074acf60d3306.mp3",
+    "Find the zebu.": "/audio/d7bc7944bba01c1b.mp3",
+    "Find the zebra.": "/audio/e8c9d7c0d6722f06.mp3",
+    "You heard \"zoo\".": "/audio/2b296502685bd137.mp3",
+    "You heard \"zebu\".": "/audio/6797acbee16c3325.mp3",
+    "You heard \"zebra\".": "/audio/a898ba55e6dd6f81.mp3",
+    "\"zoo\" starts with \"z\".": "/audio/42e11060786eb178.mp3",
+    "The word is \"zoo\".": "/audio/bf2605b693a5fe2c.mp3",
+    "The word is \"zebu\".": "/audio/0fa80c7c99021bcf.mp3",
+    "The word is \"zebra\".": "/audio/56b4f3afbedd82c7.mp3",
+    "What are they doing?": "/audio/15dfdadd2727e748.mp3",
+    "riding": "/audio/c1e6de2c54a06869.mp3",
+    "sliding": "/audio/58d805bc784099da.mp3",
+    "driving": "/audio/d9c1acf117657bb0.mp3",
+    "They're sliding.": "/audio/9d0b8f13466129b9.mp3",
+    "What is she doing?": "/audio/80e2111b8e2f3121.mp3",
+    "What is he doing?": "/audio/2cf8964d45b3d3d9.mp3",
+    "He's driving a car.": "/audio/d6a9207837957bad.mp3",
+    "Which word has the letter \"i\"?": "/audio/773e33bb4386b096.mp3",
+    "\"riding\" has the letter \"i\".": "/audio/6fc670dfcc639937.mp3",
+    "You heard \"sliding\".": "/audio/f1d64c31bd25c07f.mp3",
+    "You heard \"riding\".": "/audio/b4123e22a3f3ff98.mp3",
+    "You heard \"driving\".": "/audio/6f43b3e22d71f3cb.mp3",
+    "\"sliding\" has the letter \"i\".": "/audio/27cf319032389188.mp3",
+    "She's ___ a bike.": "/audio/02ce5d84efb3f7e0.mp3",
+    "The word is \"sliding\".": "/audio/56721df13fee77bd.mp3",
+    "The word is \"riding\".": "/audio/e86047318c6ec0ac.mp3",
+    "The word is \"driving\".": "/audio/def4c36dfd8d3fd4.mp3",
+    "cake": "/audio/32cdb61919620005.mp3",
+    "table": "/audio/0d4fc4a78d3706ed.mp3",
+    "grapes": "/audio/8286ee4ea8f54f02.mp3",
+    "These are grapes.": "/audio/d7fd9d1a0b5829b0.mp3",
+    "This is a cake.": "/audio/d589efa9b020e399.mp3",
+    "This is a table.": "/audio/b588692c17bbcf57.mp3",
+    "Which word has the letter \"a\"?": "/audio/55ed78f0827be3eb.mp3",
+    "\"cake\" has the letter \"a\".": "/audio/75b9b90edc090701.mp3",
+    "Find the grapes.": "/audio/088a8bb25b09cb3c.mp3",
+    "Find the cake.": "/audio/ea0af7a056d9238f.mp3",
+    "Find the table.": "/audio/784c9232743082a4.mp3",
+    "You heard \"grapes\".": "/audio/8aeb5be8f5f353f0.mp3",
+    "You heard \"cake\".": "/audio/3ea35e6886ee1ff2.mp3",
+    "You heard \"table\".": "/audio/90d41129baf90c06.mp3",
+    "\"table\" has the letter \"a\".": "/audio/cb20a717eba75a1b.mp3",
+    "The word is \"grapes\".": "/audio/7ff1f8209c39fae8.mp3",
+    "The word is \"cake\".": "/audio/aafc1e42c91c5ad9.mp3",
+    "The word is \"table\".": "/audio/fb04e76778bd5bdd.mp3",
+    "What number is it?": "/audio/0008450a8a08420f.mp3",
+    "eleven": "/audio/e979074ebd5633a7.mp3",
+    "thirteen": "/audio/9ecc81f0a4b6dfb0.mp3",
+    "fourteen": "/audio/fef8f41cdcd20386.mp3",
+    "It's eleven.": "/audio/6ec49c78ff422b93.mp3",
+    "fifteen": "/audio/c463967e5708cab7.mp3",
+    "It's thirteen.": "/audio/8344c8070cbab6ee.mp3",
+    "It's fourteen.": "/audio/ada944a781931c2e.mp3",
+    "It's fifteen.": "/audio/098c88440659df94.mp3",
+    "Which word ends with \"n\"?": "/audio/d9a66435831da50a.mp3",
+    "\"fifteen\" ends with \"n\".": "/audio/81511f6b74617e28.mp3",
+    "Find eleven.": "/audio/218711280a9d6232.mp3",
+    "Find thirteen.": "/audio/7aba63b725b54fd5.mp3",
+    "Find fourteen.": "/audio/0c2e2c350cac330b.mp3",
+    "Find fifteen.": "/audio/cd1a7fc5493a91b6.mp3",
+    "You heard \"eleven\".": "/audio/be47fd4c8fadc5d2.mp3",
+    "You heard \"thirteen\".": "/audio/84fe7c7c05bd2445.mp3",
+    "You heard \"fourteen\".": "/audio/6ea17e1446734d1e.mp3",
+    "You heard \"fifteen\".": "/audio/f305edbaf67c3750.mp3",
+    "\"eleven\" ends with \"n\".": "/audio/b1418b36da49af18.mp3",
+    "The word is \"eleven\".": "/audio/0c5daa430b71fa6b.mp3",
+    "The word is \"thirteen\".": "/audio/1d3d58443626e940.mp3",
+    "The word is \"fourteen\".": "/audio/bcb29d942ca6f77a.mp3",
+    "The word is \"fifteen\".": "/audio/d5e40fa7b4ec0a38.mp3",
+    "He's my brother.": "/audio/6117afe971cab7c0.mp3",
+    "She's my sister.": "/audio/7cad28c0c5dca363.mp3",
+    "She's my grandmother.": "/audio/8cd4a37c023c2e12.mp3",
+    "Which word ends with \"er\"?": "/audio/2f02d6644daf257f.mp3",
+    "\"sister\" ends with \"er\".": "/audio/22a27b6b0ecc16f4.mp3",
+    "You heard \"brother\".": "/audio/f3cb794a2a338fe8.mp3",
+    "You heard \"sister\".": "/audio/43f72d786470f98c.mp3",
+    "You heard \"grandmother\".": "/audio/10b9258182d27a81.mp3",
+    "\"brother\" ends with \"er\".": "/audio/03021cab0c74312f.mp3",
+    "The word is \"brother\".": "/audio/fec25895060e8581.mp3",
+    "The word is \"sister\".": "/audio/11407993170339bb.mp3",
+    "The word is \"grandmother\".": "/audio/84a5b79b08294afe.mp3",
+    "shoes": "/audio/01ea5ddd3be5477a.mp3",
+    "shorts": "/audio/474a744f02d8b7ff.mp3",
+    "shirts": "/audio/33a0d09c376fe8b0.mp3",
+    "These are shirts.": "/audio/98f8781b707b7492.mp3",
+    "These are shoes.": "/audio/d327e9a158f1d458.mp3",
+    "These are shorts.": "/audio/21d080261c7a3795.mp3",
+    "Which word starts with \"sh\"?": "/audio/9dccef99b0cd4100.mp3",
+    "\"shoes\" starts with \"sh\".": "/audio/e6da9ace7994d0e4.mp3",
+    "Find the shirts.": "/audio/5227cfddded53beb.mp3",
+    "Find the shoes.": "/audio/3a2e02324d052045.mp3",
+    "Find the shorts.": "/audio/2f71b058eac33f84.mp3",
+    "You heard \"shirts\".": "/audio/cc637642203d45cf.mp3",
+    "You heard \"shoes\".": "/audio/c5770a087c0439ca.mp3",
+    "You heard \"shorts\".": "/audio/12a1b32540e8b7e3.mp3",
+    "\"shirts\" starts with \"sh\".": "/audio/17c0ea151b251e64.mp3",
+    "The word is \"shirts\".": "/audio/2e90a412b29212ac.mp3",
+    "The word is \"shoes\".": "/audio/432c167c531b2542.mp3",
+    "The word is \"shorts\".": "/audio/9c7fb26ba519fb42.mp3",
+    "tent": "/audio/2a9810cb71316c9a.mp3",
+    "teapot": "/audio/33f38545e00a507f.mp3",
+    "blanket": "/audio/7cd0fc6ee61e2a57.mp3",
+    "This is a tent.": "/audio/0014b87b2ab4efa8.mp3",
+    "This is a teapot.": "/audio/2d38e5b6112996bb.mp3",
+    "This is a blanket.": "/audio/72e7cebc409769c7.mp3",
+    "Which word ends with \"t\"?": "/audio/149eb615788989f2.mp3",
+    "\"tent\" ends with \"t\".": "/audio/359a39e000fe31c5.mp3",
+    "Find the tent.": "/audio/b5c2805544b23420.mp3",
+    "Find the teapot.": "/audio/6b330fb5cda64afb.mp3",
+    "Find the blanket.": "/audio/58147c4c58b551d7.mp3",
+    "You heard \"tent\".": "/audio/7217144e8305de7f.mp3",
+    "You heard \"teapot\".": "/audio/ad126e6f9a54bc4e.mp3",
+    "You heard \"blanket\".": "/audio/07cfae40a60cd97a.mp3",
+    "\"teapot\" ends with \"t\".": "/audio/12eeebe1d35a56fc.mp3",
+    "The word is \"tent\".": "/audio/14a3b22f800e306e.mp3",
+    "The word is \"teapot\".": "/audio/0d12c8fd9760fe12.mp3",
+    "The word is \"blanket\".": "/audio/10ebdfb7b9848cce.mp3",
+    "She's answering a ...": "/audio/48130cd90f643d58.mp3",
+    "He's doing a ...": "/audio/3ee2cac18a5aad62.mp3",
+    "She's ... a bike.": "/audio/0ba73ac6e7129e67.mp3"
   },
   "byHash": {
     "0b12ba39ab4d0851": {
@@ -1110,6 +1333,1121 @@
     },
     "8170f54a624c7fb9": {
       "text": "I can see a road.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b1f11982a052e4eb": {
+      "text": "She's answering a ___.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4ba3e8e3765f2970": {
+      "text": "square",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1f5087db919ced5c": {
+      "text": "question",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9d98ce221dd52ecc": {
+      "text": "quiz",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cccfdf7d0623cfe9": {
+      "text": "She's answering a question.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "13dfd6e4e67ca226": {
+      "text": "This is a square.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "63aaa614b90642a4": {
+      "text": "He's doing a ___.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4673216d22028809": {
+      "text": "He's doing a quiz.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b9f893f6b447853a": {
+      "text": "Which word starts with \"q\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a1fcfd30ebda1089": {
+      "text": "\"quiz\" starts with \"q\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3ee8f677b6e01e39": {
+      "text": "Find the square.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8753baf288541f32": {
+      "text": "You heard \"question\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b243891ac35595f9": {
+      "text": "You heard \"square\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0f7665c3230fa2d2": {
+      "text": "You heard \"quiz\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "989e554e3252902f": {
+      "text": "\"question\" starts with \"q\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fc6a88481b24a14c": {
+      "text": "The word is \"question\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b640b282468f434f": {
+      "text": "The word is \"square\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fa27d167998b6e08": {
+      "text": "The word is \"quiz\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "776cb326ab0cd5f0": {
+      "text": "fox",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1dd14ffc3c304574": {
+      "text": "ox",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "26f8567f25691822": {
+      "text": "box",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "20c0a41922d799ed": {
+      "text": "This is a box.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "97068ffd71b31b66": {
+      "text": "This is a fox.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3bd9fe7d17bc8bb8": {
+      "text": "This is an ox.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c2024c4f303b4637": {
+      "text": "Which word ends with \"x\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "655c104221e9c6ee": {
+      "text": "\"fox\" ends with \"x\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ba6f5c28a8c3e57d": {
+      "text": "Find the box.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "08aa5592df3a6520": {
+      "text": "Find the fox.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0ed4fa17267a70eb": {
+      "text": "Find the ox.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6876403f6fcf8a57": {
+      "text": "You heard \"box\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "bc9b6f48e7425d3d": {
+      "text": "You heard \"fox\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "be98ea0ac83ee32d": {
+      "text": "You heard \"ox\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d8ac5ec0eae51ad1": {
+      "text": "\"box\" ends with \"x\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "91eb7a84d7d99fe4": {
+      "text": "The word is \"box\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "697947a1600ce188": {
+      "text": "The word is \"fox\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e0f74248af0ca449": {
+      "text": "The word is \"ox\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a5ad895656074bb1": {
+      "text": "juice",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "22d8ec27fc129158": {
+      "text": "jelly",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7152e6ec048e24fa": {
+      "text": "jam",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "bcffbcef59906389": {
+      "text": "This is juice.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ce2ba25a42e7eab1": {
+      "text": "This is jelly.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a2e58477c0ea6608": {
+      "text": "This is jam.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d856911620745fe1": {
+      "text": "Which word starts with \"j\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "63e72b11e5af9e3b": {
+      "text": "\"jam\" starts with \"j\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "96b11fa64646d556": {
+      "text": "Find the juice.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "66f4a3cdc13c0833": {
+      "text": "Find the jelly.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e2b0be8dd122f411": {
+      "text": "Find the jam.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ec0049c781a0a304": {
+      "text": "You heard \"juice\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2716bee7f8371734": {
+      "text": "You heard \"jelly\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "785dc6a8a8227ca9": {
+      "text": "You heard \"jam\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ef32c0a3ebd667dc": {
+      "text": "\"juice\" starts with \"j\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "68f95ca977294260": {
+      "text": "The word is \"juice\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2cc92febbcb145d2": {
+      "text": "The word is \"jelly\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2ed91bb2350f9e62": {
+      "text": "The word is \"jam\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "970b1897af0abab6": {
+      "text": "van",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "05cfbe283381aab8": {
+      "text": "village",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3580c9267518807d": {
+      "text": "volleyball",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5f786cd0795d543b": {
+      "text": "This is a village.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d233dc445f90a719": {
+      "text": "This is a van.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cc001367501d6d64": {
+      "text": "This is a volleyball.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b8e93c22bff5f895": {
+      "text": "Which word starts with \"v\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1dcf34b13a1883f1": {
+      "text": "\"van\" starts with \"v\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "80ab4e166f010e8a": {
+      "text": "Find the village.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c48640c2f35c151b": {
+      "text": "Find the van.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "11e152d0a456c53c": {
+      "text": "Find the volleyball.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "80200fa43bc09b86": {
+      "text": "You heard \"village\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "82d1619cf1e33a2b": {
+      "text": "You heard \"van\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cdb98fc43a11cd2b": {
+      "text": "You heard \"volleyball\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0dc56ad99d556fda": {
+      "text": "\"volleyball\" starts with \"v\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9135879d85480ef3": {
+      "text": "Which one is a village?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "81aa23d575a633fb": {
+      "text": "The word is \"village\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "aa75c14b09a5cade": {
+      "text": "The word is \"van\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "87d165f8d7dd2708": {
+      "text": "The word is \"volleyball\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "25fa69ab0a3efad9": {
+      "text": "yams",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "012b60273ca4c921": {
+      "text": "yo-yos",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b0df7aca2b149480": {
+      "text": "yogurt",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1e652c4616a481c8": {
+      "text": "This is yogurt.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "58f87476358f1f07": {
+      "text": "What are these?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f641eb6fd5cef736": {
+      "text": "These are yams.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "32317d6aaf414058": {
+      "text": "These are yo-yos.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "35d436f01dd21620": {
+      "text": "Which word starts with \"y\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "87cc68c601e79c3a": {
+      "text": "\"yogurt\" starts with \"y\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1f013f90672aa953": {
+      "text": "Find the yogurt.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f52550bf8a93841e": {
+      "text": "Find the yams.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a6d30ea174e077ad": {
+      "text": "Find the yo-yos.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0abff1c01701a388": {
+      "text": "You heard \"yogurt\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7e323557e1b1bbc5": {
+      "text": "You heard \"yams\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f8468ff949845eee": {
+      "text": "You heard \"yo-yos\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8624e0c8bae1a72b": {
+      "text": "\"yo-yos\" starts with \"y\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "20e32eb8c06a67e7": {
+      "text": "The word is \"yogurt\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c693305a4532deed": {
+      "text": "The word is \"yams\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "75eacf56ef0c2dc8": {
+      "text": "The word is \"yo-yos\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2aafede1e7fe7470": {
+      "text": "Where are we?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "24fe93c9e17cb804": {
+      "text": "zoo",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "178ad192ba6f468d": {
+      "text": "zebu",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "676cb75018edccf1": {
+      "text": "zebra",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "43ed14c3ee2c328c": {
+      "text": "We're at the zoo.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0805df22c9539100": {
+      "text": "What is that?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "4e9dbe89f0e62e42": {
+      "text": "That's a zebu.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "37edc58b8f32b04c": {
+      "text": "That's a zebra.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7557f2bbffb94a7b": {
+      "text": "Which word starts with \"z\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b85c15a800fae223": {
+      "text": "\"zebra\" starts with \"z\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "267074acf60d3306": {
+      "text": "Find the zoo.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d7bc7944bba01c1b": {
+      "text": "Find the zebu.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e8c9d7c0d6722f06": {
+      "text": "Find the zebra.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2b296502685bd137": {
+      "text": "You heard \"zoo\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6797acbee16c3325": {
+      "text": "You heard \"zebu\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "a898ba55e6dd6f81": {
+      "text": "You heard \"zebra\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "42e11060786eb178": {
+      "text": "\"zoo\" starts with \"z\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "bf2605b693a5fe2c": {
+      "text": "The word is \"zoo\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0fa80c7c99021bcf": {
+      "text": "The word is \"zebu\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "56b4f3afbedd82c7": {
+      "text": "The word is \"zebra\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "15dfdadd2727e748": {
+      "text": "What are they doing?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c1e6de2c54a06869": {
+      "text": "riding",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "58d805bc784099da": {
+      "text": "sliding",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d9c1acf117657bb0": {
+      "text": "driving",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9d0b8f13466129b9": {
+      "text": "They're sliding.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "80e2111b8e2f3121": {
+      "text": "What is she doing?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2cf8964d45b3d3d9": {
+      "text": "What is he doing?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d6a9207837957bad": {
+      "text": "He's driving a car.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "773e33bb4386b096": {
+      "text": "Which word has the letter \"i\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6fc670dfcc639937": {
+      "text": "\"riding\" has the letter \"i\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f1d64c31bd25c07f": {
+      "text": "You heard \"sliding\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b4123e22a3f3ff98": {
+      "text": "You heard \"riding\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6f43b3e22d71f3cb": {
+      "text": "You heard \"driving\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "27cf319032389188": {
+      "text": "\"sliding\" has the letter \"i\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "02ce5d84efb3f7e0": {
+      "text": "She's ___ a bike.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "56721df13fee77bd": {
+      "text": "The word is \"sliding\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e86047318c6ec0ac": {
+      "text": "The word is \"riding\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "def4c36dfd8d3fd4": {
+      "text": "The word is \"driving\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "32cdb61919620005": {
+      "text": "cake",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0d4fc4a78d3706ed": {
+      "text": "table",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8286ee4ea8f54f02": {
+      "text": "grapes",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d7fd9d1a0b5829b0": {
+      "text": "These are grapes.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d589efa9b020e399": {
+      "text": "This is a cake.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b588692c17bbcf57": {
+      "text": "This is a table.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "55ed78f0827be3eb": {
+      "text": "Which word has the letter \"a\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "75b9b90edc090701": {
+      "text": "\"cake\" has the letter \"a\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "088a8bb25b09cb3c": {
+      "text": "Find the grapes.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ea0af7a056d9238f": {
+      "text": "Find the cake.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "784c9232743082a4": {
+      "text": "Find the table.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8aeb5be8f5f353f0": {
+      "text": "You heard \"grapes\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3ea35e6886ee1ff2": {
+      "text": "You heard \"cake\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "90d41129baf90c06": {
+      "text": "You heard \"table\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cb20a717eba75a1b": {
+      "text": "\"table\" has the letter \"a\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7ff1f8209c39fae8": {
+      "text": "The word is \"grapes\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "aafc1e42c91c5ad9": {
+      "text": "The word is \"cake\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fb04e76778bd5bdd": {
+      "text": "The word is \"table\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0008450a8a08420f": {
+      "text": "What number is it?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e979074ebd5633a7": {
+      "text": "eleven",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9ecc81f0a4b6dfb0": {
+      "text": "thirteen",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fef8f41cdcd20386": {
+      "text": "fourteen",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6ec49c78ff422b93": {
+      "text": "It's eleven.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c463967e5708cab7": {
+      "text": "fifteen",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8344c8070cbab6ee": {
+      "text": "It's thirteen.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ada944a781931c2e": {
+      "text": "It's fourteen.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "098c88440659df94": {
+      "text": "It's fifteen.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d9a66435831da50a": {
+      "text": "Which word ends with \"n\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "81511f6b74617e28": {
+      "text": "\"fifteen\" ends with \"n\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "218711280a9d6232": {
+      "text": "Find eleven.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7aba63b725b54fd5": {
+      "text": "Find thirteen.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0c2e2c350cac330b": {
+      "text": "Find fourteen.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cd1a7fc5493a91b6": {
+      "text": "Find fifteen.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "be47fd4c8fadc5d2": {
+      "text": "You heard \"eleven\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "84fe7c7c05bd2445": {
+      "text": "You heard \"thirteen\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6ea17e1446734d1e": {
+      "text": "You heard \"fourteen\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f305edbaf67c3750": {
+      "text": "You heard \"fifteen\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b1418b36da49af18": {
+      "text": "\"eleven\" ends with \"n\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0c5daa430b71fa6b": {
+      "text": "The word is \"eleven\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "1d3d58443626e940": {
+      "text": "The word is \"thirteen\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "bcb29d942ca6f77a": {
+      "text": "The word is \"fourteen\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d5e40fa7b4ec0a38": {
+      "text": "The word is \"fifteen\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6117afe971cab7c0": {
+      "text": "He's my brother.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7cad28c0c5dca363": {
+      "text": "She's my sister.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "8cd4a37c023c2e12": {
+      "text": "She's my grandmother.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2f02d6644daf257f": {
+      "text": "Which word ends with \"er\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "22a27b6b0ecc16f4": {
+      "text": "\"sister\" ends with \"er\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "f3cb794a2a338fe8": {
+      "text": "You heard \"brother\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "43f72d786470f98c": {
+      "text": "You heard \"sister\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "10b9258182d27a81": {
+      "text": "You heard \"grandmother\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "03021cab0c74312f": {
+      "text": "\"brother\" ends with \"er\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "fec25895060e8581": {
+      "text": "The word is \"brother\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "11407993170339bb": {
+      "text": "The word is \"sister\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "84a5b79b08294afe": {
+      "text": "The word is \"grandmother\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "01ea5ddd3be5477a": {
+      "text": "shoes",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "474a744f02d8b7ff": {
+      "text": "shorts",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "33a0d09c376fe8b0": {
+      "text": "shirts",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "98f8781b707b7492": {
+      "text": "These are shirts.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "d327e9a158f1d458": {
+      "text": "These are shoes.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "21d080261c7a3795": {
+      "text": "These are shorts.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9dccef99b0cd4100": {
+      "text": "Which word starts with \"sh\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "e6da9ace7994d0e4": {
+      "text": "\"shoes\" starts with \"sh\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "5227cfddded53beb": {
+      "text": "Find the shirts.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3a2e02324d052045": {
+      "text": "Find the shoes.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2f71b058eac33f84": {
+      "text": "Find the shorts.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "cc637642203d45cf": {
+      "text": "You heard \"shirts\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "c5770a087c0439ca": {
+      "text": "You heard \"shoes\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "12a1b32540e8b7e3": {
+      "text": "You heard \"shorts\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "17c0ea151b251e64": {
+      "text": "\"shirts\" starts with \"sh\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2e90a412b29212ac": {
+      "text": "The word is \"shirts\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "432c167c531b2542": {
+      "text": "The word is \"shoes\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "9c7fb26ba519fb42": {
+      "text": "The word is \"shorts\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2a9810cb71316c9a": {
+      "text": "tent",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "33f38545e00a507f": {
+      "text": "teapot",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7cd0fc6ee61e2a57": {
+      "text": "blanket",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0014b87b2ab4efa8": {
+      "text": "This is a tent.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "2d38e5b6112996bb": {
+      "text": "This is a teapot.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "72e7cebc409769c7": {
+      "text": "This is a blanket.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "149eb615788989f2": {
+      "text": "Which word ends with \"t\"?",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "359a39e000fe31c5": {
+      "text": "\"tent\" ends with \"t\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "b5c2805544b23420": {
+      "text": "Find the tent.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "6b330fb5cda64afb": {
+      "text": "Find the teapot.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "58147c4c58b551d7": {
+      "text": "Find the blanket.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7217144e8305de7f": {
+      "text": "You heard \"tent\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "ad126e6f9a54bc4e": {
+      "text": "You heard \"teapot\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "07cfae40a60cd97a": {
+      "text": "You heard \"blanket\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "12eeebe1d35a56fc": {
+      "text": "\"teapot\" ends with \"t\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "14a3b22f800e306e": {
+      "text": "The word is \"tent\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0d12c8fd9760fe12": {
+      "text": "The word is \"teapot\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "10ebdfb7b9848cce": {
+      "text": "The word is \"blanket\".",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "48130cd90f643d58": {
+      "text": "She's answering a ...",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "3ee2cac18a5aad62": {
+      "text": "He's doing a ...",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "0ba73ac6e7129e67": {
+      "text": "She's ... a bike.",
       "voice": "en-US-AriaNeural",
       "rate": 85
     }

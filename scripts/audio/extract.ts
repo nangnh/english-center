@@ -10,6 +10,7 @@ import {
   cardListenText,
   isEnglishOnly,
   replayText,
+  speechText,
 } from "../../src/lib/keyword.js";
 import { normalizeText } from "../../src/lib/audio-key.js";
 
@@ -42,7 +43,7 @@ export function extractQuestionTexts(questions: Question[]): string[] {
         // Các từ tiếng Anh của lựa chọn. questionEn chỉ lấy khi câu dùng tranh
         // làm đề (khi đó là câu tiếng Anh thật, vd "What is this?"); câu không
         // tranh có questionEn tiếng Việt-hóa nên bỏ qua.
-        if (question.promptImage) texts.push(question.questionEn);
+        if (question.promptImage) texts.push(speechText(question.questionEn));
         for (const option of question.options) {
           texts.push(option.textEn);
         }
@@ -61,7 +62,7 @@ export function extractQuestionTexts(questions: Question[]): string[] {
         break;
       case "fill":
         // Câu có tranh: đọc câu hỏi tiếng Anh ("What is this?"), không lộ đáp án.
-        if (question.promptImage) texts.push(question.questionEn);
+        if (question.promptImage) texts.push(speechText(question.questionEn));
         break;
       case "picture-choice":
         // Không phát âm; dùng tranh.
