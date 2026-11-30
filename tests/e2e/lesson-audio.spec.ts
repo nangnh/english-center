@@ -111,3 +111,44 @@ test("lesson-01: câu nghe bấm Nghe phát mp3 đúng speechTextEn", async ({ p
   await expect(page.getByText(UNAVAILABLE)).toHaveCount(0);
   await expect(page.getByText(/không phải bài nghe/)).toHaveCount(0);
 });
+
+// Lỗi 29/11/2026 (giọng nam lạ): phần tự đọc khi đổi câu phải phát mp3 tạo sẵn,
+// không gọi thẳng Web Speech. Không có speechSynthesis mà vẫn nghe được mp3.
+test("tự đọc khi mở câu phát mp3 (không dùng Web Speech)", async ({ page }) => {
+  await removeSpeechAndRecordPlays(page);
+  const id = "g-001"; // choice có tranh, tự đọc "What is this?"
+  await page.goto("/lessons/?unit=1");
+  await page.evaluate(
+    ([key, qid]) => {
+      const now = Date.now();
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          schemaVersion: 1,
+          unlockedRoundIds: ["round-1"],
+          bestByRound: {},
+          attempts: [
+            {
+              id: "e2e-auto",
+              mode: "round",
+              roundId: "lesson-01",
+              questionIds: [qid],
+              answersById: {},
+              evaluationsById: {},
+              currentIndex: 0,
+              startedAtMs: now,
+              deadlineMs: now + 30 * 60 * 1000,
+              status: "playing",
+              audioFallbackIds: [],
+            },
+          ],
+          activeAttemptId: "e2e-auto",
+        })
+      );
+    },
+    [STORAGE_KEY, id]
+  );
+  await page.goto("/play/?round=lesson-01");
+  await expect(page.getByRole("button", { name: "Kiểm tra" })).toBeVisible();
+  await expect.poll(() => plays(page)).toContain(mp3Of("What is this?"));
+});

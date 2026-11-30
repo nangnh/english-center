@@ -85,6 +85,45 @@ describe("speech lib (R5)", () => {
     expect(pickEnglishVoice(env3)?.lang).toBe("en-AU");
   });
 
+  // Lỗi 29/11/2026: Chrome macOS liệt kê giọng theo bảng chữ cái, "Albert" (giọng vui,
+  // nam, méo) là en-US đầu tiên nên app đọc bằng giọng lạ khi rơi về Web Speech.
+  it("bỏ giọng vui/giọng máy của macOS (Albert, Zarvox, Fred…)", () => {
+    const { env } = envWith([
+      { lang: "en-US", name: "Albert" },
+      { lang: "en-US", name: "Bad News" },
+      { lang: "en-US", name: "Fred" },
+      { lang: "en-US", name: "Zarvox" },
+      { lang: "en-US", name: "Samantha" },
+    ]);
+    expect(pickEnglishVoice(env)?.name).toBe("Samantha");
+  });
+
+  it("ưu tiên giọng tự nhiên đã biết trước giọng en-US bất kỳ", () => {
+    const { env } = envWith([
+      { lang: "en-US", name: "Aaron" },
+      { lang: "en-US", name: "Google US English" },
+      { lang: "en-US", name: "Samantha" },
+    ]);
+    expect(pickEnglishVoice(env)?.name).toBe("Google US English");
+    const { env: edge } = envWith([
+      { lang: "en-US", name: "Microsoft David - English (United States)" },
+      { lang: "en-US", name: "Microsoft Aria Online (Natural) - English (United States)" },
+    ]);
+    expect(pickEnglishVoice(edge)?.name).toMatch(/Aria Online \(Natural\)/);
+  });
+
+  it("chỉ có giọng vui -> không đặt voice, để trình duyệt tự chọn theo lang", () => {
+    const { env, speakFn } = envWith([
+      { lang: "en-US", name: "Albert" },
+      { lang: "en-US", name: "Zarvox" },
+    ]);
+    expect(pickEnglishVoice(env)).toBeUndefined();
+    expect(speak(env, "cat")).toBe("spoken");
+    const u = speakFn.mock.calls[0][0] as SpeechSynthesisUtterance;
+    expect(u.voice).toBeUndefined();
+    expect(u.lang).toBe("en-US");
+  });
+
   it("cancelSpeech gọi synth.cancel, không ném khi null", () => {
     const { env, cancel } = envWith([{ lang: "en-US", name: "US" }]);
     cancelSpeech(env);
