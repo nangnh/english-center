@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">sliding</title>
+  <desc id="d">Two children are sliding down a slide.</desc>
+  <defs>
+    <filter id="sliding-slide-shadow" x="12" y="30" width="108" height="92" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#1A202C" flood-opacity="0.12" />
+    </filter>
+  </defs>
+  <ellipse cx="64" cy="120" rx="46" ry="4.5" fill="#E2E8F0" />
+  <line x1="20" y1="52" x2="20" y2="118" stroke="#1A202C" stroke-width="6.5" stroke-linecap="round" />
+  <line x1="20" y1="52" x2="20" y2="118" stroke="#319795" stroke-width="4" stroke-linecap="round" />
+  <line x1="28" y1="44" x2="28" y2="118" stroke="#1A202C" stroke-width="6.5" stroke-linecap="round" />
+  <line x1="28" y1="44" x2="28" y2="118" stroke="#319795" stroke-width="4" stroke-linecap="round" />
+  <line x1="20" y1="72" x2="28" y2="72" stroke="#1A202C" stroke-width="4" stroke-linecap="round" />
+  <line x1="20" y1="90" x2="28" y2="90" stroke="#1A202C" stroke-width="4" stroke-linecap="round" />
+  <line x1="20" y1="108" x2="28" y2="108" stroke="#1A202C" stroke-width="4" stroke-linecap="round" />
+  <path d="M26 44
+           C 38 44, 46 64, 64 84
+           C 82 104, 102 110, 116 110
+           L 116 116
+           C 100 116, 78 110, 58 88
+           C 42 70, 34 52, 26 52 Z"
+        fill="#D69E2E" stroke="#1A202C" stroke-width="5" stroke-linejoin="round" />
+  <path d="M24 44
+           C 38 44, 48 64, 66 84
+           C 84 104, 102 108, 116 108
+           L 115 101
+           C 100 101, 82 96, 66 76
+           C 50 56, 40 38, 24 38 Z"
+        fill="#ECC94B" stroke="#1A202C" stroke-width="5" stroke-linejoin="round" />
+  <path d="M22 38
+           C 38 38, 48 58, 66 78
+           C 84 98, 102 103, 117 103"
+        stroke="#1A202C" stroke-width="5.5" stroke-linecap="round" fill="none" />
+  <path d="M22 38
+           C 38 38, 48 58, 66 78
+           C 84 98, 102 103, 117 103"
+        stroke="#F6E05E" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <path d="M38 52 C39 45 44 43 51 45 C56 46 59 52 57 59 Z" fill="#48BB78" stroke="#1A202C" stroke-width="4" stroke-linejoin="round" />
+  <path d="M40 46 L33 32" stroke="#1A202C" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M40 46 L33 32" stroke="#FDCB9E" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M49 44 L45 28" stroke="#1A202C" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M49 44 L45 28" stroke="#FDCB9E" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="44" cy="38" r="10.5" fill="#FDCB9E" stroke="#1A202C" stroke-width="3.8" />
+  <path d="M34 37 C34 27 41 24 49 26 C53 27 55 31 55 36 C52 32 48 30 43 31 C38 32 35 34 34 37 Z"
+        fill="#52311C" stroke="#1A202C" stroke-width="3.5" stroke-linejoin="round" />
+  <ellipse cx="44" cy="38" rx="1.6" ry="2.2" fill="#1A202C" />
+  <ellipse cx="50" cy="39" rx="1.6" ry="2.2" fill="#1A202C" />
+  <path d="M45 43 Q48 47 51 43" stroke="#1A202C" stroke-width="2.5" stroke-linecap="round" fill="#C53030" />
+  <circle cx="52" cy="41" r="1.8" fill="#FF85A1" opacity="0.8" />
+  <path d="M57 71 C58 64 64 61 72 64 C77 66 80 73 78 81 Z" fill="#FF6B8B" stroke="#1A202C" stroke-width="4" stroke-linejoin="round" />
+  <path d="M72 80 L88 88" stroke="#1A202C" stroke-width="8" stroke-linecap="round" />
+  <path d="M72 80 L88 88" stroke="#3182CE" stroke-width="5" stroke-linecap="round" />
+  <ellipse cx="91" cy="90" rx="3.5" ry="3" fill="#E53E3E" stroke="#1A202C" stroke-width="2.8" />
+  <path d="M60 67 L55 52" stroke="#1A202C" stroke-width="7" stroke-linecap="round" />
+  <path d="M60 67 L55 52" stroke="#FDCB9E" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="54" cy="50" r="3" fill="#FDCB9E" stroke="#1A202C" stroke-width="3" />
+  <path d="M73 66 L78 50" stroke="#1A202C" stroke-width="7" stroke-linecap="round" />
+  <path d="M73 66 L78 50" stroke="#FDCB9E" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="79" cy="48" r="3" fill="#FDCB9E" stroke="#1A202C" stroke-width="3" />
+  <circle cx="56" cy="56" r="6" fill="#3D2314" stroke="#1A202C" stroke-width="3.5" />
+  <circle cx="76" cy="57" r="6" fill="#3D2314" stroke="#1A202C" stroke-width="3.5" />
+  <circle cx="59" cy="59" r="2.5" fill="#FF4D6D" />
+  <circle cx="73" cy="60" r="2.5" fill="#FF4D6D" />
+  <circle cx="66" cy="57" r="11.5" fill="#FDCB9E" stroke="#1A202C" stroke-width="4" />
+  <path d="M56 55 C60 49 71 49 75 55 C72 52 68 50 65 50 C61 50 58 52 56 55 Z" fill="#3D2314" stroke="#1A202C" stroke-width="3.2" stroke-linejoin="round" />
+  <path d="M60 56 Q63 53 66 56" stroke="#1A202C" stroke-width="2.6" stroke-linecap="round" fill="none" />
+  <path d="M67 56 Q70 53 73 56" stroke="#1A202C" stroke-width="2.6" stroke-linecap="round" fill="none" />
+  <path d="M62 61 Q67 67 71 61 Z" fill="#C53030" stroke="#1A202C" stroke-width="2.6" stroke-linejoin="round" />
+  <ellipse cx="58.5" cy="60.5" rx="2.5" ry="1.8" fill="#FF85A1" opacity="0.9" />
+  <ellipse cx="73.5" cy="60.5" rx="2.5" ry="1.8" fill="#FF85A1" opacity="0.9" />
+  <path d="M96 76 Q104 74 109 76" stroke="#4299E1" stroke-width="3" stroke-linecap="round" opacity="0.85" fill="none" />
+  <path d="M92 84 Q101 82 108 85" stroke="#4299E1" stroke-width="2.5" stroke-linecap="round" opacity="0.7" fill="none" />
+</svg>

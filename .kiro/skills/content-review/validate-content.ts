@@ -46,6 +46,10 @@ const rounds = [...readJson<any[]>(ROUNDS_PATH), ...lessonRounds];
 const VIET_RE =
   /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const hasVietnamese = (v: unknown) => typeof v === "string" && VIET_RE.test(v);
+// Ngoại lệ hẹp (D-7a, run lessons-unit-5-16): chỉ đúng từ "café" trong titleEn của bài
+// (tên bài "At the café") được bỏ qua; mọi ký tự có dấu khác vẫn bị bắt.
+const titleHasVietnamese = (v: unknown) =>
+  typeof v === "string" && VIET_RE.test(v.replace(/(?<![\p{L}])café(?![\p{L}])/gu, ""));
 
 // Câu thuộc nội dung bài mới (English-first).
 const isNewContent = (q: any) =>
@@ -106,7 +110,7 @@ const KNOWN_KINDS = new Set([
     if (seenLessons.has(id)) fail(id, "id bài bị trùng.");
     seenLessons.add(id);
     if (typeof l.titleEn !== "string" || l.titleEn.trim() === "") fail(id, "titleEn trống.");
-    else if (hasVietnamese(l.titleEn)) fail(id, "titleEn chứa ký tự tiếng Việt.");
+    else if (titleHasVietnamese(l.titleEn)) fail(id, "titleEn chứa ký tự tiếng Việt.");
     if (!Array.isArray(l.words) || l.words.length === 0) fail(id, "Bài không có từ vựng.");
     for (const w of l.words ?? []) {
       if (!w.en || String(w.en).trim() === "") fail(id, "Từ thiếu en.");
@@ -324,8 +328,9 @@ for (const q of questions) {
       if (newContent && hasVietnamese(q.questionEn)) fail(id, "questionEn chứa tiếng Việt.");
       const blanks = (String(q.questionEn).match(/___/g) ?? []).length;
       if (q.promptImage) {
-        // Đề tranh ("What is this?" + tranh): ô nhập là chỗ trống, đề không chứa "___".
-        if (blanks !== 0) fail(id, `fill có tranh không nên chứa "___", hiện có ${blanks}.`);
+        // Đề tranh: thường "What is this?" (0 chỗ trống); cho phép 1 chỗ trống khi đề là câu
+        // theo sách, vd "She's ___ a bike." (g-226, người dùng duyệt ở cổng C 30/11/2026).
+        if (blanks > 1) fail(id, `fill có tranh chỉ được tối đa 1 chỗ trống "___", hiện có ${blanks}.`);
         if (!q.promptImage.asset || !q.promptImage.alt)
           fail(id, "promptImage thiếu asset hoặc alt.");
         else if (!existsSync(resolve(ROOT, "public", String(q.promptImage.asset).replace(/^\//, ""))))

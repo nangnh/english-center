@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { cardListenText, isEnglishOnly, replayText } from "@/lib/keyword";
+import { cardListenText, isEnglishOnly, replayText, speechText } from "@/lib/keyword";
 import type { Question } from "@/types";
 
 const base = { topic: "animals", difficulty: 1, promptVi: "x", explanationVi: "x" } as const;
@@ -89,5 +89,19 @@ describe("replayText (sau khi nộp)", () => {
     expect(
       replayText({ ...base, id: "m1", kind: "matching", pairs: [] } as Question)
     ).toBeNull();
+  });
+});
+
+// CR-2 (30/11/2026): chỗ trống "___" đọc thành quãng ngắt "...", không đọc "underscore".
+describe("speechText", () => {
+  it("thay ___ bằng ... và bỏ dấu chấm thừa ở cuối", () => {
+    expect(speechText("She's answering a ___.")).toBe("She's answering a ...");
+    expect(speechText("She's ___ a bike.")).toBe("She's ... a bike.");
+    expect(speechText("___ is red.")).toBe("... is red.");
+  });
+  it("chuỗi không có ___ giữ nguyên tuyệt đối", () => {
+    for (const s of ["What is this?", 'Which picture shows "cat"?', "  a  b ", "under_score"]) {
+      expect(speechText(s)).toBe(s);
+    }
   });
 });

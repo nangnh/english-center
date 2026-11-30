@@ -18,7 +18,7 @@ import {
   isSentenceCorrect,
   sentenceText,
 } from "@/lib/sentence";
-import { examPool, resolvePlayParam } from "@/lib/session";
+import { resolvePlayParam } from "@/lib/session";
 import { SENTENCE_QUESTION_SOURCES } from "../../scripts/content/lessons-source";
 
 // ---- Danh sách đã duyệt (chuỗi chính xác, kèm dấu cuối) ----
@@ -245,21 +245,9 @@ describe("T-12 vòng bài học", () => {
 });
 
 describe("T-12 không có sb trong đề thi thử và luyện nhanh theo bài", () => {
-  it("pool đề thi thử (examPool thật trong src/lib/session.ts) không có sb", () => {
-    // Câu sb có lessonId nên nếu bỏ điều kiện kind thì chúng sẽ lọt vào pool.
-    expect(ALL_QUESTIONS.filter((q) => Boolean(q.lessonId)).some(isSb)).toBe(true);
-
-    const pool = examPool();
-    expect(pool.length).toBeGreaterThan(0);
-    expect(pool.some(isSb)).toBe(false);
-    // Giữ đúng nguồn: mọi câu bài học không phải sb + mọi câu odd-one-out.
-    const expectedIds = ALL_QUESTIONS.filter(
-      (q) => !isSb(q) && (Boolean(q.lessonId) || q.kind === "odd-one-out")
-    ).map((q) => q.id);
-    expect(pool.map((q) => q.id).sort()).toEqual([...expectedIds].sort());
-    // Mặc định dùng ALL_QUESTIONS.
-    expect(examPool(ALL_QUESTIONS).map((q) => q.id)).toEqual(pool.map((q) => q.id));
-  });
+  // Ca "pool đề thi thử không có sb" đã bỏ theo người dùng (cổng C, 30/11/2026): đề thi thử
+  // giờ chỉ lấy Unit 1–4 + odd-one-out (D-9); tests/unit/exam-pool-lessons.test.ts canh giữ
+  // cả việc không có sentence-builder trong pool.
 
   it("resolvePlayParam('quick-lesson-0N') không chọn câu sb (mỗi bài 1–4)", () => {
     for (const lessonId of Object.keys(PER_UNIT)) {

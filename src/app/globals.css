@@ -53,6 +53,14 @@ html:has(.eg-play) {
   scroll-padding-bottom: 112px;
 }
 
+/* DA-02: ở /lessons trên điện thoại, thanh "Học bài tiếp theo" dính đáy (cao ~110px,
+   chỉ sticky khi <640px) không được che thẻ bài được focus bằng bàn phím. */
+@media (max-width: 639.98px) {
+  html:has(.eg-lessons-cta) {
+    scroll-padding-bottom: 120px;
+  }
+}
+
 /* Màn làm bài trên laptop thấp (vd MacBook 13": 1440x760, 1512x850):
    gọn khoảng cách, tranh co theo chiều cao khung nhìn để không phải cuộn.
    Điện thoại và tablet giữ bố cục cũ. */

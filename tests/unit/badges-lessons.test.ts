@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { computeBadges } from "@/lib/badges";
+import { LESSON_BADGE_COUNT, computeBadges } from "@/lib/badges";
+import { LESSONS } from "@/data";
 import { createInitialProgress } from "@/lib/storage";
 import type { BestRecord, Progress } from "@/types";
 
@@ -14,13 +15,20 @@ function withBests(bests: Record<string, BestRecord>): Progress {
 const earned = (p: Progress, id: string) => computeBadges(p).find((b) => b.id === id)?.earned;
 
 describe("huy hiệu bài học lesson-N-done", () => {
-  it("có đủ 4 huy hiệu, chưa đạt khi tiến bộ rỗng", () => {
+  it("số huy hiệu bài = LESSONS.length, mỗi bài đúng một huy hiệu lesson-N-done, chưa đạt khi tiến bộ rỗng", () => {
     const badges = computeBadges(createInitialProgress());
-    for (const n of [1, 2, 3, 4]) {
-      const b = badges.find((x) => x.id === `lesson-${n}-done`);
-      expect(b).toBeDefined();
-      expect(b?.earned).toBe(false);
+    const lessonBadges = badges.filter((b) => /^lesson-\d+-done$/.test(b.id));
+    expect(LESSONS.length).toBeGreaterThan(0);
+    expect(lessonBadges).toHaveLength(LESSONS.length);
+    expect(LESSON_BADGE_COUNT).toBe(LESSONS.length);
+    for (const lesson of LESSONS) {
+      const matches = badges.filter((x) => x.id === `lesson-${lesson.unit}-done`);
+      expect(matches).toHaveLength(1);
+      expect(matches[0].earned).toBe(false);
     }
+    // Không có huy hiệu bài thừa (Unit không thuộc LESSONS).
+    const units = new Set(LESSONS.map((l) => `lesson-${l.unit}-done`));
+    for (const b of lessonBadges) expect(units.has(b.id)).toBe(true);
   });
 
   it("đạt khi ≥150 (150 và 200)", () => {

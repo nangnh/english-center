@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+  <title id="t">yams</title>
+  <desc id="d">Two brown yams in a basket.</desc>
+  <ellipse cx="64" cy="116" rx="46" ry="7" fill="#2d3748" opacity="0.14" />
+  <g id="yams-yam-back">
+    <path d="M22 66 Q16 63 18 57" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M28 58 Q24 50 20 52" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 24 64 C 20 57, 26 48, 38 46 C 54 44, 76 46, 88 53 C 94 57, 94 65, 87 70 C 76 77, 42 75, 29 70 C 25 68, 23 66, 24 64 Z"
+          fill="#783E19" stroke="#2B1408" stroke-width="4" stroke-linejoin="round" />
+    <path d="M34 50 C36 56, 35 63, 31 68" stroke="#4E230B" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M50 47 C52 54, 51 64, 46 72" stroke="#4E230B" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M68 49 C70 56, 68 64, 63 71" stroke="#4E230B" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M82 54 C85 59, 83 64, 80 68" stroke="#4E230B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M35 48 C48 47, 68 49, 78 53" stroke="#9C5527" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M56 46 Q58 41 63 42" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+  <ellipse cx="64" cy="74" rx="46" ry="15" fill="#6A3B14" stroke="#2B1408" stroke-width="4" />
+  <g id="yams-yam-middle">
+    <path d="M106 63 Q114 62 112 55" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M103 70 Q110 74 113 72" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 46 68 C 42 63, 46 54, 58 52 C 72 50, 94 54, 102 61 C 107 65, 107 72, 100 77 C 88 83, 62 82, 51 77 C 47 74, 45 71, 46 68 Z"
+          fill="#82431B" stroke="#2B1408" stroke-width="4" stroke-linejoin="round" />
+    <path d="M57 55 C59 62, 57 71, 53 76" stroke="#52250C" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M72 53 C74 61, 73 71, 68 79" stroke="#52250C" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M87 56 C89 63, 88 71, 84 76" stroke="#52250C" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M57 53 C70 52, 86 55, 94 59" stroke="#A65C2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M79 53 Q82 48 87 49" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+  <g id="yams-yam-front">
+    <path d="M26 84 Q18 84 17 78" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M29 90 Q22 96 19 93" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M98 87 Q105 88 107 83" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M 28 83 C 24 76, 29 67, 44 65 C 60 63, 86 67, 96 74 C 102 79, 101 87, 94 92 C 82 99, 44 98, 33 92 C 29 90, 27 87, 28 83 Z"
+          fill="#733A16" stroke="#2B1408" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M38 69 C41 77, 40 86, 36 92" stroke="#461F09" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M55 66 C58 75, 57 87, 51 95" stroke="#461F09" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M72 67 C75 75, 74 86, 68 94" stroke="#461F09" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M88 72 C91 79, 89 87, 85 91" stroke="#461F09" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M42 66 C56 65, 76 68, 86 72" stroke="#965125" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M49 65 Q51 59 55 60" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M66 96 Q65 101 61 102" stroke="#4A2511" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+  <g id="yams-woven-basket">
+    <path d="M 18 74 C 20 95, 34 114, 64 114 C 94 114, 108 95, 110 74 Z"
+          fill="#B5733C" stroke="#2B1408" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 44 112 C 48 116, 80 116, 84 112 Z" fill="#874E20" stroke="#2B1408" stroke-width="3" />
+    <path d="M 21 82 C 32 89, 96 89, 107 82" stroke="#8A4E20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <path d="M 26 92 C 37 99, 91 99, 102 92" stroke="#8A4E20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <path d="M 34 102 C 44 107, 84 107, 94 102" stroke="#8A4E20" stroke-width="3" stroke-linecap="round" fill="none" />
+    <path d="M 33 77 L 31 85" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 47 79 L 45 87" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 64 80 L 64 88" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 81 79 L 83 87" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 95 77 L 97 85" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 39 87 L 38 95" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 55 88 L 54 96" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 73 88 L 74 96" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 89 87 L 90 95" stroke="#683713" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 47 97 L 46 104" stroke="#683713" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 64 98 L 64 105" stroke="#683713" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 81 97 L 82 104" stroke="#683713" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 18 73 C 24 81, 104 81, 110 73 C 111 71, 104 68, 64 68 C 24 68, 17 71, 18 73 Z"
+          fill="#D48E4D" stroke="#2B1408" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 28 72 L 34 76" stroke="#874E20" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 42 73 L 48 77" stroke="#874E20" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 58 73 L 64 77" stroke="#874E20" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 74 73 L 80 77" stroke="#874E20" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 90 72 L 96 76" stroke="#874E20" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 26 70 C 44 68, 84 68, 102 70" stroke="#F6BA7C" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

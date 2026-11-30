@@ -1,4 +1,7 @@
-// Nguồn dữ liệu bài học Global Success (thí điểm Unit 1–4).
+// Nguồn dữ liệu bài học Global Success: Unit 1–4 (thí điểm) và Unit 5–16
+// (run 2026-11-29-lessons-unit-5-16, CỔNG A + Đợt duyệt B). Lưu ý: mã S-xx của Unit 1–4
+// trỏ tới sources.md của run lessons-and-mock-exam; của Unit 5–16 trỏ tới sources.md của
+// run lessons-unit-5-16 (cùng số, khác tệp).
 // Chỉ chứa phần ĐÃ CHỐT từ `.kiro/reference/lession english grade 2.md`:
 // id, unit, titleEn, phonics, 12 từ (asset SVG có sẵn, alt tiếng Anh lấy từ
 // <desc> của SVG). `sourceRef` chỉ nằm trong script này, KHÔNG ghi vào JSON.
@@ -81,6 +84,179 @@ export const LESSON_SOURCES: LessonSource[] = [
       ],
     },
   },
+  // ---- Unit 5–16 (run 2026-11-29-lessons-unit-5-16, CỔNG A + Đợt duyệt B, 29/11/2026) ----
+  // Tranh mới tạo bằng Google Stitch (D-13, S-21); alt = <desc> của SVG, trừ chỗ Đợt duyệt B
+  // sửa (yogurt IR-08, zebu IR-10). 17 từ dùng Noto Emoji theo C-0 (A), alt = <desc> mới. Unit 14 dùng lại tranh family với alt không lộ
+  // đáp án theo CR-1 (chuỗi trong scripts/content/source.ts, thêm dấu chấm cuối).
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-05",
+      unit: 5,
+      titleEn: "In the classroom",
+      phonics: "q",
+      words: [
+        { en: "question", asset: "/illustrations/question.svg", alt: "A girl with a big question mark in a thought bubble." },
+        { en: "square", asset: "/illustrations/square.svg", alt: "A big red square." },
+        { en: "quiz", asset: "/illustrations/quiz.svg", alt: "A boy holding a quiz paper with check boxes." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-06",
+      unit: 6,
+      titleEn: "On the farm",
+      phonics: "x",
+      words: [
+        { en: "box", asset: "/illustrations/box.svg", alt: "A brown box." },
+        { en: "fox", asset: "/illustrations/fox.svg", alt: "An orange fox face." },
+        { en: "ox", asset: "/illustrations/ox.svg", alt: "A brown ox with horns." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-07",
+      unit: 7,
+      titleEn: "In the kitchen",
+      phonics: "j",
+      words: [
+        { en: "juice", asset: "/illustrations/juice.svg", alt: "A box of juice with a straw." },
+        { en: "jelly", asset: "/illustrations/jelly.svg", alt: "A red jelly on a blue plate." },
+        { en: "jam", asset: "/illustrations/jam.svg", alt: "A jar of red jam with a green lid." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-08",
+      unit: 8,
+      titleEn: "In the village",
+      phonics: "v",
+      words: [
+        { en: "village", asset: "/illustrations/village.svg", alt: "Some small houses." },
+        { en: "van", asset: "/illustrations/van.svg", alt: "A small white van." },
+        { en: "volleyball", asset: "/illustrations/volleyball.svg", alt: "A white volleyball." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-09",
+      unit: 9,
+      titleEn: "In the grocery store",
+      phonics: "y",
+      words: [
+        { en: "yogurt", asset: "/illustrations/yogurt.svg", alt: "A cup of yogurt with a strawberry and a spoon." },
+        { en: "yams", asset: "/illustrations/yams.svg", alt: "Two brown yams in a basket." },
+        { en: "yo-yos", asset: "/illustrations/yo-yos.svg", alt: "Two red yo-yos." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-10",
+      unit: 10,
+      titleEn: "At the zoo",
+      phonics: "z",
+      words: [
+        { en: "zoo", asset: "/illustrations/zoo.svg", alt: "A zoo gate with a giraffe behind the fence." },
+        { en: "zebu", asset: "/illustrations/zebu.svg", alt: "A brown zebu with a big hump." },
+        { en: "zebra", asset: "/illustrations/zebra.svg", alt: "A zebra with black and white stripes." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-11",
+      unit: 11,
+      titleEn: "In the playground",
+      phonics: "i",
+      words: [
+        { en: "sliding", asset: "/illustrations/sliding.svg", alt: "Two children are sliding down a slide." },
+        { en: "riding", asset: "/illustrations/riding.svg", alt: "A woman riding a bike." },
+        { en: "driving", asset: "/illustrations/driving.svg", alt: "A child is driving a toy car." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-12",
+      unit: 12,
+      titleEn: "At the café",
+      phonics: "a",
+      words: [
+        { en: "grapes", asset: "/illustrations/grapes.svg", alt: "A bunch of purple grapes." },
+        { en: "cake", asset: "/illustrations/cake.svg", alt: "A cake with candles on top." },
+        { en: "table", asset: "/illustrations/table.svg", alt: "An empty wooden table." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-13",
+      unit: 13,
+      titleEn: "In the maths class",
+      phonics: "n",
+      words: [
+        { en: "eleven", asset: "/illustrations/number-11.svg", alt: "The number 11." },
+        { en: "thirteen", asset: "/illustrations/number-13.svg", alt: "The number 13." },
+        { en: "fourteen", asset: "/illustrations/number-14.svg", alt: "The number 14." },
+        { en: "fifteen", asset: "/illustrations/number-15.svg", alt: "The number 15." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-14",
+      unit: 14,
+      titleEn: "At home",
+      phonics: "er",
+      words: [
+        { en: "brother", asset: "/illustrations/family-brother.svg", alt: "A boy with short spiky hair." },
+        { en: "sister", asset: "/illustrations/family-sister.svg", alt: "A girl with two pigtails and pink bows." },
+        { en: "grandmother", asset: "/illustrations/family-grandmother.svg", alt: "An older woman with gray hair and glasses." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-15",
+      unit: 15,
+      titleEn: "In the clothes shop",
+      phonics: "sh",
+      words: [
+        { en: "shirts", asset: "/illustrations/shirts.svg", alt: "Two light blue shirts." },
+        { en: "shoes", asset: "/illustrations/shoes.svg", alt: "A pair of blue sneakers." },
+        { en: "shorts", asset: "/illustrations/shorts.svg", alt: "A pair of blue shorts." },
+      ],
+    },
+  },
+  {
+    sourceRef: "S-00",
+    lesson: {
+      id: "lesson-16",
+      unit: 16,
+      titleEn: "At the campsite",
+      phonics: "t",
+      words: [
+        { en: "tent", asset: "/illustrations/tent.svg", alt: "An orange tent." },
+        { en: "teapot", asset: "/illustrations/teapot.svg", alt: "A red teapot." },
+        { en: "blanket", asset: "/illustrations/blanket.svg", alt: "A folded blanket." },
+      ],
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -117,8 +293,8 @@ export interface LessonRoundSource {
   reviewIds: string[];
 }
 
-/** Nguồn của từng từ (sources.md) và mục tương ứng trong research-proposals.md §A. */
-export const WORD_SOURCE: Record<string, SourceRef> = {
+/** Nguồn của từng từ Unit 1–4 (sources.md run lessons-and-mock-exam), research-proposals.md §A. */
+const WORD_SOURCE_U1_4: Record<string, SourceRef> = {
   pasta: "S-01",
   popcorn: "S-02",
   pizza: "S-03",
@@ -133,6 +309,26 @@ export const WORD_SOURCE: Record<string, SourceRef> = {
   road: "S-13",
 };
 
+/**
+ * Nguồn của từng từ: Unit 1–4 như trên; Unit 5–16 theo sources.md của run
+ * 2026-11-29-lessons-unit-5-16 (S-05…S-16 = trang sách Unit 5–16, S-20 = tranh family tái dùng).
+ */
+export const WORD_SOURCE: Record<string, SourceRef> = {
+  ...WORD_SOURCE_U1_4,
+  question: "S-05", square: "S-05", quiz: "S-05",
+  box: "S-06", fox: "S-06", ox: "S-06",
+  juice: "S-07", jelly: "S-07", jam: "S-07",
+  village: "S-08", van: "S-08", volleyball: "S-08",
+  yogurt: "S-09", yams: "S-09", "yo-yos": "S-09",
+  zoo: "S-10", zebu: "S-10", zebra: "S-10",
+  sliding: "S-11", riding: "S-11", driving: "S-11",
+  grapes: "S-12", cake: "S-12", table: "S-12",
+  eleven: "S-13", thirteen: "S-13", fourteen: "S-13", fifteen: "S-13",
+  brother: "S-14+S-20", sister: "S-14+S-20", grandmother: "S-14+S-20",
+  shirts: "S-15", shoes: "S-15", shorts: "S-15",
+  tent: "S-16", teapot: "S-16", blanket: "S-16",
+};
+
 /** Id câu cũ đầu tiên chứa từ (questions.json), dùng cho truy ngược odd-one-out. */
 export const LEGACY_WORD_REF: Record<string, string> = {
   cat: "c-001", dog: "c-001", bird: "c-001", duck: "c-005", frog: "c-006",
@@ -143,17 +339,110 @@ export const LEGACY_WORD_REF: Record<string, string> = {
   one: "c-214", two: "c-214", three: "c-214",
 };
 
+// Đường dẫn gốc và alt từ asset (dùng cho odd-one-out và nhiễu tranh có sẵn).
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = join(HERE, "..", "..");
+const VI_RE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+let legacyAlts: Map<string, string> | undefined;
+function legacyAltOf(asset: string): string | undefined {
+  if (!legacyAlts) {
+    legacyAlts = new Map();
+    const qs = JSON.parse(readFileSync(join(ROOT_DIR, "src", "data", "questions.json"), "utf8")) as any[];
+    for (const q of qs) {
+      for (const o of q.options ?? []) if (o.asset && o.alt && !legacyAlts.has(o.asset)) legacyAlts.set(o.asset, o.alt);
+      if (q.promptImage?.asset && q.promptImage.alt && !legacyAlts.has(q.promptImage.asset))
+        legacyAlts.set(q.promptImage.asset, q.promptImage.alt);
+    }
+  }
+  return legacyAlts.get(asset);
+}
+
+/** Alt tiếng Anh: alt có sẵn trong questions.json, nếu không thì <desc>/<title> của SVG. */
+export function altOfAsset(asset: string): string {
+  const known = legacyAltOf(asset);
+  // alt cũ tiếng Việt (nội dung cũ) thì bỏ qua, lấy <desc> của SVG.
+  if (known && !VI_RE.test(known)) return known;
+  const file = join(ROOT_DIR, "public", asset.replace(/^\//, ""));
+  if (!existsSync(file)) throw new Error(`Thiếu SVG ${asset}`);
+  const svg = readFileSync(file, "utf8");
+  const m = /<desc[^>]*>([^<]+)<\/desc>/.exec(svg) ?? /<title[^>]*>([^<]+)<\/title>/.exec(svg);
+  if (!m) throw new Error(`SVG ${asset} thiếu desc/title`);
+  return m[1].trim();
+}
+
 // Mức khó theo proposals-review.md: sail, rainbow = 2; còn lại = 1.
-const DIFF: Record<string, Difficulty> = { sail: 2, rainbow: 2 };
+// Unit 5–16: lesson-proposals.md §2 (cột Difficulty), Đợt duyệt B #7: ox 1 → 2.
+const DIFF: Record<string, Difficulty> = {
+  sail: 2, rainbow: 2,
+  question: 2, square: 2, quiz: 2, ox: 2, jelly: 2, village: 2, volleyball: 2,
+  yogurt: 2, yams: 3, "yo-yos": 2, zebu: 3, sliding: 2, riding: 2, driving: 2,
+  eleven: 2, thirteen: 2, fourteen: 2, fifteen: 2, grandmother: 2,
+  shirts: 2, shorts: 2, teapot: 2, blanket: 2,
+};
 // CT-08 (duyệt 28/11/2026): g-020 popcorn, g-042 kitten (xếp chữ), g-032 nghe kitten.
 const DIFF_BY_ID: Record<string, Difficulty> = { "g-020": 2, "g-032": 2, "g-042": 2 };
+// Đợt duyệt B #7 (Unit 5–16): unscramble từ ≥ 8 chữ → 3 (CT-10); fill yo-yos → 3 (CT-13).
+const DIFF_BY_KIND_WORD: Record<string, Difficulty> = {
+  "unscramble:question": 3, "unscramble:thirteen": 3, "unscramble:fourteen": 3,
+  "unscramble:volleyball": 3, "unscramble:grandmother": 3,
+  "fill:yo-yos": 3,
+};
 const diffOf = (en: string): Difficulty => DIFF[en] ?? 1;
+const diffFor = (kind: string, en: string): Difficulty => DIFF_BY_KIND_WORD[`${kind}:${en}`] ?? diffOf(en);
 
 // Cụm danh từ dùng trong giải thích (mạo từ đúng).
 const ART: Record<string, string> = {
   pasta: "pasta", popcorn: "popcorn", pizza: "a pizza", kite: "a kite",
   bike: "a bike", kitten: "a kitten", sail: "a sail", sand: "sand",
   sea: "the sea", rainbow: "a rainbow", river: "a river", road: "a road",
+  village: "a village",
+};
+
+// Unit 5–16: câu giải thích theo sách (lesson-proposals.md §2 cột Explanation; Đợt duyệt B #2 square).
+// Unit 1–4 không có ở đây, dùng mặc định `This is ${ART}.`.
+const EXPLAIN: Record<string, string> = {
+  question: "She's answering a question.", square: "This is a square.", quiz: "He's doing a quiz.",
+  box: "This is a box.", fox: "This is a fox.", ox: "This is an ox.",
+  juice: "This is juice.", jelly: "This is jelly.", jam: "This is jam.",
+  village: "This is a village.", van: "This is a van.", volleyball: "This is a volleyball.",
+  yogurt: "This is yogurt.", yams: "These are yams.", "yo-yos": "These are yo-yos.",
+  zoo: "We're at the zoo.", zebu: "That's a zebu.", zebra: "That's a zebra.",
+  sliding: "They're sliding.", riding: "She's riding a bike.", driving: "He's driving a car.",
+  grapes: "These are grapes.", cake: "This is a cake.", table: "This is a table.",
+  eleven: "It's eleven.", thirteen: "It's thirteen.", fourteen: "It's fourteen.", fifteen: "It's fifteen.",
+  brother: "He's my brother.", sister: "She's my sister.", grandmother: "She's my grandmother.",
+  shirts: "These are shirts.", shoes: "These are shoes.", shorts: "These are shorts.",
+  tent: "This is a tent.", teapot: "This is a teapot.", blanket: "This is a blanket.",
+};
+const explainOf = (en: string): string => EXPLAIN[en] ?? `This is ${ART[en]}.`;
+
+// Câu đề choice (tranh làm đề) / fill. Mặc định "What is this?" (Unit 1–4 và phần lớn Unit 5–16).
+const PLURAL = ["yams", "yo-yos", "grapes", "shirts", "shoes", "shorts"];
+const CHOICE_Q: Record<string, string> = {
+  question: "She's answering a ___.", quiz: "He's doing a ___.",
+  ...Object.fromEntries(PLURAL.map((w) => [w, "What are these?"])),
+  zoo: "Where are we?", zebu: "What is that?", zebra: "What is that?",
+  sliding: "What are they doing?", riding: "What is she doing?", driving: "What is he doing?",
+  eleven: "What number is it?", thirteen: "What number is it?", fourteen: "What number is it?", fifteen: "What number is it?",
+  brother: "Who is this?", sister: "Who is this?", grandmother: "Who is this?",
+};
+const FILL_Q: Record<string, string> = {
+  ...Object.fromEntries(PLURAL.map((w) => [w, "What are these?"])),
+  zoo: "Where are we?", zebu: "What is that?", zebra: "What is that?",
+  eleven: "What number is it?", thirteen: "What number is it?", fourteen: "What number is it?", fifteen: "What number is it?",
+  brother: "Who is this?", sister: "Who is this?", grandmother: "Who is this?",
+};
+// Câu đề picture-choice (mặc định "Find the <word>.", lesson-proposals.md §4).
+const PICTURE_Q: Record<string, string> = {
+  question: EXPLAIN.question, quiz: EXPLAIN.quiz,
+  eleven: "Find eleven.", thirteen: "Find thirteen.", fourteen: "Find fourteen.", fifteen: "Find fifteen.",
+  sliding: EXPLAIN.sliding, riding: EXPLAIN.riding, driving: EXPLAIN.driving,
+  brother: EXPLAIN.brother, sister: EXPLAIN.sister, grandmother: EXPLAIN.grandmother,
+};
+// Câu đề của câu fill đổi sang picture-choice (mặc định `Which one is ${ART}?`).
+const PIC_FILL_Q: Record<string, string> = {
+  question: EXPLAIN.question, quiz: EXPLAIN.quiz,
+  sliding: EXPLAIN.sliding, riding: EXPLAIN.riding, driving: EXPLAIN.driving,
 };
 
 // Đáp án chấp nhận cho câu điền từ.
@@ -162,48 +451,174 @@ const ACCEPT: Record<string, string[]> = {
   kite: ["kite", "a kite"], bike: ["bike", "a bike"], kitten: ["kitten", "a kitten"],
   sail: ["sail", "a sail"], sand: ["sand"], sea: ["sea", "the sea"],
   rainbow: ["rainbow", "a rainbow"], river: ["river", "a river"], road: ["road", "a road"],
+  square: ["square", "a square"],
+  box: ["box", "a box"], fox: ["fox", "a fox"], ox: ["ox", "an ox"],
+  juice: ["juice"], jelly: ["jelly"], jam: ["jam"],
+  van: ["van", "a van"], volleyball: ["volleyball", "a volleyball"],
+  yogurt: ["yogurt"], yams: ["yams"], "yo-yos": ["yo-yos"],
+  zoo: ["zoo", "the zoo", "at the zoo"], zebu: ["zebu", "a zebu"], zebra: ["zebra", "a zebra"],
+  grapes: ["grapes"], cake: ["cake", "a cake"], table: ["table", "a table"],
+  eleven: ["eleven"], thirteen: ["thirteen"], fourteen: ["fourteen"], fifteen: ["fifteen"],
+  brother: ["brother", "my brother"], sister: ["sister", "my sister"], grandmother: ["grandmother", "my grandmother"],
+  shirts: ["shirts"], shoes: ["shoes"], shorts: ["shorts"],
+  tent: ["tent", "a tent"], teapot: ["teapot", "a teapot"], blanket: ["blanket", "a blanket"],
 };
 
-// Vị trí chữ khuyết (spell-fill), mỗi từ 1 chữ.
+// Vị trí chữ khuyết (spell-fill), mỗi từ 1 chữ. Unit 5–16: 12.2 (mỗi mẫu khớp đúng một phương án nghe).
 const BLANK: Record<string, number[]> = {
   pasta: [2], popcorn: [3], pizza: [2], kite: [1], bike: [1], kitten: [1],
   sail: [1], sand: [1], sea: [1], rainbow: [3], river: [1], road: [2],
+  question: [2], square: [2], quiz: [2], box: [1], fox: [1], ox: [0],
+  juice: [2], jelly: [1], jam: [1], village: [1], van: [1], volleyball: [1],
+  yogurt: [2], yams: [1], "yo-yos": [1], zoo: [1], zebu: [2], zebra: [3],
+  sliding: [2], riding: [1], driving: [2], grapes: [2], cake: [1], table: [1],
+  eleven: [3], thirteen: [2], fourteen: [2], fifteen: [2],
+  brother: [2], sister: [1], grandmother: [2],
+  shirts: [4], shoes: [3], shorts: [4], tent: [1], teapot: [2], blanket: [2],
 };
 
 // Nhiễu chữ/chọn từ: ưu tiên cùng bài (content-decisions #1). "sail" không có "sea".
+// Unit 5–16: lesson-proposals.md §2 cột Distractors (dùng cho listening-choice và choice).
 const DISTRACT: Record<string, [string, string]> = {
   pasta: ["pizza", "popcorn"], popcorn: ["pasta", "pizza"], pizza: ["pasta", "popcorn"],
   kite: ["bike", "kitten"], bike: ["kite", "kitten"], kitten: ["kite", "bike"],
   sail: ["sand", "road"], sand: ["sea", "road"], sea: ["sand", "road"],
   rainbow: ["river", "road"], river: ["road", "rainbow"], road: ["river", "rainbow"],
+  question: ["square", "quiz"], square: ["question", "quiz"], quiz: ["question", "square"],
+  box: ["fox", "ox"], fox: ["box", "ox"], ox: ["box", "fox"],
+  juice: ["jelly", "jam"], jelly: ["juice", "jam"], jam: ["juice", "jelly"],
+  village: ["van", "volleyball"], van: ["village", "volleyball"], volleyball: ["village", "van"],
+  yogurt: ["yams", "yo-yos"], yams: ["yogurt", "yo-yos"], "yo-yos": ["yogurt", "yams"],
+  zoo: ["zebu", "zebra"], zebu: ["zoo", "zebra"], zebra: ["zoo", "zebu"],
+  sliding: ["riding", "driving"], riding: ["sliding", "driving"], driving: ["sliding", "riding"],
+  grapes: ["cake", "table"], cake: ["grapes", "table"], table: ["grapes", "cake"],
+  eleven: ["thirteen", "fourteen"], thirteen: ["eleven", "fifteen"],
+  fourteen: ["fifteen", "eleven"], fifteen: ["fourteen", "thirteen"],
+  brother: ["sister", "grandmother"], sister: ["brother", "grandmother"], grandmother: ["brother", "sister"],
+  shirts: ["shoes", "shorts"], shoes: ["shirts", "shorts"], shorts: ["shirts", "shoes"],
+  tent: ["teapot", "blanket"], teapot: ["tent", "blanket"], blanket: ["tent", "teapot"],
 };
-// Nhiễu bằng tranh: giữ cùng bộ nhiễu; "sail" và "sea" không bao giờ là nhiễu của nhau
+// Nhiễu riêng cho câu choice (tranh làm đề). Đợt duyệt B #1 (CT-01): jam "juice, jelly" →
+// "juice, milk" (Anh-Mỹ: jelly cũng là mứt). Câu nghe jam giữ juice, jelly.
+const CHOICE_DISTRACT: Record<string, [string, string]> = {
+  ...DISTRACT,
+  jam: ["juice", "milk"],
+};
+// Nhiễu bằng tranh: Unit 1–4 giữ cùng bộ nhiễu; "sail" và "sea" không bao giờ là nhiễu của nhau
 // (tranh sail có nước biển, sẽ có thể có hai đáp án đúng).
-const PIC_DISTRACT: Record<string, [string, string]> = DISTRACT;
+// Unit 5–16: lesson-proposals.md §3 cột Distractors (picture); cặp cấm question↔quiz, jam↔jelly,
+// bike↔riding, van↔driving, ox↔zebu, family-brother↔shirts, road/river↔village không là
+// đích↔nhiễu (Đợt duyệt B #4: matching được chứa đủ tranh của bài).
+const PIC_DISTRACT: Record<string, [string, string]> = {
+  ...DISTRACT,
+  question: ["square", "book"], square: ["question", "quiz"], quiz: ["square", "ruler"],
+  jelly: ["juice", "banana"], jam: ["juice", "apple"],
+};
 
 // Câu phonics: từ bắt đầu bằng chữ của bài (đúng 1 từ), 2 nhiễu không bắt đầu bằng chữ đó.
+// Unit 5–16: lesson-proposals.md §5 (D-10).
 const PHONICS_CHOICE: Record<string, { target: string; others: [string, string] }> = {
   "lesson-01": { target: "pizza", others: ["bike", "sand"] },
   "lesson-02": { target: "kite", others: ["sail", "road"] },
   "lesson-03": { target: "sand", others: ["kite", "pizza"] },
   "lesson-04": { target: "rainbow", others: ["pasta", "bike"] },
+  "lesson-05": { target: "quiz", others: ["kite", "road"] },
+  "lesson-06": { target: "fox", others: ["cat", "dog"] },
+  "lesson-07": { target: "jam", others: ["pasta", "kite"] },
+  "lesson-08": { target: "van", others: ["bike", "road"] },
+  "lesson-09": { target: "yogurt", others: ["milk", "bread"] },
+  "lesson-10": { target: "zebra", others: ["cat", "dog"] },
+  "lesson-11": { target: "riding", others: ["sea", "road"] },
+  "lesson-12": { target: "cake", others: ["kite", "river"] },
+  "lesson-13": { target: "fifteen", others: ["three", "two"] },
+  "lesson-14": { target: "sister", others: ["baby", "kite"] },
+  "lesson-15": { target: "shoes", others: ["pizza", "kite"] },
+  "lesson-16": { target: "tent", others: ["bike", "sea"] },
 };
 // Nghe từ ví dụ rồi chọn chữ cái đầu. Không dùng chữ "c" (tránh trùng âm k/s, sea/C).
+// Đợt duyệt B #6 (CT-04): box k, s → t, p.
 const PHONICS_LISTEN: Record<string, { word: string; letters: [string, string] }> = {
   "lesson-01": { word: "popcorn", letters: ["k", "s"] },
   "lesson-02": { word: "kitten", letters: ["p", "r"] },
   "lesson-03": { word: "sail", letters: ["p", "k"] },
   "lesson-04": { word: "road", letters: ["s", "k"] },
+  "lesson-05": { word: "question", letters: ["p", "r"] },
+  "lesson-06": { word: "box", letters: ["t", "p"] },
+  "lesson-07": { word: "juice", letters: ["p", "s"] },
+  "lesson-08": { word: "volleyball", letters: ["k", "r"] },
+  "lesson-09": { word: "yo-yos", letters: ["p", "k"] },
+  "lesson-10": { word: "zoo", letters: ["p", "k"] },
+  "lesson-11": { word: "sliding", letters: ["a", "o"] },
+  "lesson-12": { word: "table", letters: ["i", "o"] },
+  "lesson-13": { word: "eleven", letters: ["t", "r"] },
+  "lesson-14": { word: "brother", letters: ["sh", "p"] },
+  "lesson-15": { word: "shirts", letters: ["t", "p"] },
+  "lesson-16": { word: "teapot", letters: ["k", "r"] },
 };
+// Kiểu câu phonics theo bài (D-10; Đợt duyệt B #6: Unit 16 "ends with"). Mặc định "starts"
+// giữ đúng chuỗi cũ của Unit 1–4.
+type PhonicsMode = "starts" | "ends" | "has";
+const PHONICS_MODE: Record<string, PhonicsMode> = {
+  "lesson-06": "ends", "lesson-11": "has", "lesson-12": "has",
+  "lesson-13": "ends", "lesson-14": "ends", "lesson-16": "ends",
+};
+function phonicsText(lid: string, letter: string) {
+  const mode = PHONICS_MODE[lid] ?? "starts";
+  const letters = letter.length > 1 ? "letters" : "letter";
+  const verb = mode === "starts" ? "starts with" : mode === "ends" ? "ends with" : "has the letter";
+  return {
+    choiceQ: `Which word ${verb} "${letter}"?`,
+    // IR-13 (Đợt duyệt B #8): "Which letter is in the word?" thay "…can you hear in the word?".
+    listenQ:
+      mode === "starts" ? `Which ${letters} does it start with?`
+        : mode === "ends" ? `Which ${letters} does it end with?`
+          : "Which letter is in the word?",
+    explain: (w: string) => `"${w}" ${verb} "${letter}".`,
+  };
+}
 
-// Từ mà câu "fill" bị đổi sang picture-choice (CT-03 sail, CT-04 kitten).
-const PICTURE_INSTEAD_OF_FILL = new Set(["sail", "kitten"]);
+// Từ mà câu "fill" bị đổi sang picture-choice (CT-03 sail, CT-04 kitten; Unit 5–16: D-1, D-3, D-6).
+const PICTURE_INSTEAD_OF_FILL = new Set([
+  "sail", "kitten", "question", "quiz", "village", "sliding", "riding", "driving",
+]);
+// D-4: yo-yos không dùng unscramble; ô unscramble đổi sang picture-choice "Find the yo-yos."
+// với nhiễu tranh kite, bike (IR-16, Đợt duyệt B #8) để không trùng picture-choice của bài.
+const UNSCRAMBLE_TO_PICTURE: Record<string, [string, string]> = { "yo-yos": ["kite", "bike"] };
+// Đợt duyệt B #3 (CT-09, IR-05): lesson-11 thêm một câu fill thật theo khung sách.
+const EXTRA_FILL: Record<string, { word: string; questionEn: string; accept: string[] }> = {
+  "lesson-11": { word: "riding", questionEn: "She's ___ a bike.", accept: ["riding"] },
+};
+// Đợt duyệt B #7: Unit 13 matching 3 cặp (fifteen vẫn có ở câu khác).
+const MATCH_WORDS: Record<string, string[]> = { "lesson-13": ["eleven", "thirteen", "fourteen"] };
+
+// Quyết định áp cho từng bài Unit 5–16 (content-decisions.md), ghi vào proposalRef.
+const LESSON_DECISIONS: Record<string, string> = {
+  "lesson-05": "D-1, B#2, B#3",
+  "lesson-06": "D-BOOK, D-GR, 12.2, B#6, B#7",
+  "lesson-07": "12.1, D-GR, B#1, B#4",
+  "lesson-08": "D-6, B#7",
+  "lesson-09": "D-4, B#5, B#7, B#8",
+  "lesson-10": "D-5, B#5",
+  "lesson-11": "D-3, B#3, B#8",
+  "lesson-12": "D-7a, D-GR, B#5, B#8",
+  "lesson-13": "D-2, D-7b, B#7",
+  "lesson-14": "D-8, B#5, B#7",
+  "lesson-15": "D-4, 12.2, Q8",
+  "lesson-16": "D-BOOK, B#6",
+};
+export const NEW_LESSON_IDS = new Set(Object.keys(LESSON_DECISIONS));
 
 const ALL_WORDS: LessonWord[] = LESSON_SOURCES.flatMap((s) => s.lesson.words);
+// Từ có sẵn trong ứng dụng chỉ dùng làm nhiễu tranh (lesson-proposals.md, "Phạm vi từ").
+const EXTRA_PICTURES = ["book", "ruler", "banana", "apple"];
 const wordOf = (en: string): LessonWord => {
   const w = ALL_WORDS.find((x) => x.en === en);
-  if (!w) throw new Error(`Từ không thuộc 12 từ bài: ${en}`);
-  return w;
+  if (w) return w;
+  if (EXTRA_PICTURES.includes(en)) {
+    const asset = `/illustrations/${en}.svg`;
+    return { en, asset, alt: altOfAsset(asset) };
+  }
+  throw new Error(`Từ không thuộc bài: ${en}`);
 };
 
 let counter = 0;
@@ -233,6 +648,8 @@ function buildLesson(ls: LessonSource, slotBase: number): LessonBuild {
   const lesson = ls.lesson;
   const lid = lesson.id;
   const letter = lesson.phonics;
+  const isNew = NEW_LESSON_IDS.has(lid);
+  const ph = phonicsText(lid, letter);
   const questions: LessonQuestionSource[] = [];
   const bank: Bank = {};
   let slot = slotBase;
@@ -241,31 +658,44 @@ function buildLesson(ls: LessonSource, slotBase: number): LessonBuild {
     key: string,
     words: string[],
     make: (id: string) => Question,
+    section = "§2",
   ): void => {
     const id = nextId();
     bank[key] = id;
-    const refs = ["S-00", ...words.map((w) => WORD_SOURCE[w]).filter(Boolean)];
+    const refs = ["S-00", ...words.flatMap((w) => (WORD_SOURCE[w] ?? "").split("+")).filter(Boolean)];
     questions.push({
       sourceRef: Array.from(new Set(refs)).join("+"),
-      proposalRef: `research-proposals.md §A: ${words.join(", ")}`,
+      proposalRef: isNew
+        ? `lesson-proposals.md ${section} (${LESSON_DECISIONS[lid]}): ${words.join(", ")}`
+        : `research-proposals.md §A: ${words.join(", ")}`,
       question: applyDiffOverride(make(id)),
     });
   };
 
   const names = lesson.words.map((w) => w.en);
+  const pictureOptions = (target: string, others: string[]) => {
+    const { list, index } = arrange(target, [...others], slot++);
+    return {
+      options: list.map((t, k) => {
+        const o = wordOf(t);
+        return { id: `o${k + 1}`, asset: o.asset, alt: o.alt };
+      }),
+      correctOptionId: `o${index + 1}`,
+    };
+  };
 
-  // 1) choice: tranh làm đề, chọn từ (3 câu)
+  // 1) choice: tranh làm đề, chọn từ (1 câu mỗi từ)
   names.forEach((en, i) => {
     add(`choice${i}`, [en], (id) => {
       const w = wordOf(en);
-      const { list, index } = arrange(en, [...DISTRACT[en]], slot++);
+      const { list, index } = arrange(en, [...CHOICE_DISTRACT[en]], slot++);
       return {
-        id, kind: "choice", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
-        promptEn: "Look and choose.", questionEn: "What is this?",
+        id, kind: "choice", topic: "lessons", lessonId: lid, difficulty: diffFor("choice", en),
+        promptEn: "Look and choose.", questionEn: CHOICE_Q[en] ?? "What is this?",
         promptImage: { asset: w.asset, alt: w.alt },
         options: list.map((t, k) => ({ id: `o${k + 1}`, textEn: t })),
         correctOptionId: `o${index + 1}`,
-        explanationEn: `This is ${ART[en]}.`,
+        explanationEn: explainOf(en),
       };
     });
   });
@@ -276,49 +706,43 @@ function buildLesson(ls: LessonSource, slotBase: number): LessonBuild {
       const { list, index } = arrange(pc.target, [...pc.others], slot++);
       return {
         id, kind: "choice", topic: "lessons", lessonId: lid, difficulty: 1,
-        promptEn: "Look and choose.", questionEn: `Which word starts with "${letter}"?`,
+        promptEn: "Look and choose.", questionEn: ph.choiceQ,
         options: list.map((t, k) => ({ id: `o${k + 1}`, textEn: t })),
         correctOptionId: `o${index + 1}`,
-        explanationEn: `"${pc.target}" starts with "${letter}".`,
+        explanationEn: ph.explain(pc.target),
       };
-    });
+    }, "§5 (D-10)");
   }
 
-  // 2) picture-choice (3)
+  // 2) picture-choice (1 câu mỗi từ)
   names.forEach((en, i) => {
-    add(`picture${i}`, [en], (id) => {
-      const { list, index } = arrange(en, [...PIC_DISTRACT[en]], slot++);
-      return {
-        id, kind: "picture-choice", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
-        promptEn: "Look and choose.", questionEn: `Find the ${en}.`,
-        options: list.map((t, k) => {
-          const w = wordOf(t);
-          return { id: `o${k + 1}`, asset: w.asset, alt: w.alt };
-        }),
-        correctOptionId: `o${index + 1}`,
-        explanationEn: `This is ${ART[en]}.`,
-      };
-    });
+    add(`picture${i}`, [en], (id) => ({
+      id, kind: "picture-choice", topic: "lessons", lessonId: lid, difficulty: diffFor("picture-choice", en),
+      promptEn: "Look and choose.", questionEn: PICTURE_Q[en] ?? `Find the ${en}.`,
+      ...pictureOptions(en, PIC_DISTRACT[en]),
+      explanationEn: explainOf(en),
+    }), "§3, §4");
   });
 
   // 3) matching: nối từ với hình (1)
-  add("matching", names, (id) => ({
+  const matchNames = MATCH_WORDS[lid] ?? names;
+  add("matching", matchNames, (id) => ({
     id, kind: "matching", topic: "lessons", lessonId: lid,
-    difficulty: Math.max(...names.map(diffOf)) as Difficulty,
+    difficulty: Math.max(...matchNames.map(diffOf)) as Difficulty,
     promptEn: "Match the word to the picture.",
-    pairs: names.map((en, k) => {
+    pairs: matchNames.map((en, k) => {
       const w = wordOf(en);
       return { id: `pair${k + 1}`, leftEn: en, rightAsset: w.asset, rightAlt: w.alt };
     }),
     explanationEn: "Each word goes with its picture.",
-  }));
+  }), "§4, §6 (D-11)");
 
-  // 4) listening-choice (3 từ + 1 phonics)
+  // 4) listening-choice (1 câu mỗi từ + 1 phonics)
   names.forEach((en, i) => {
     add(`listen${i}`, [en], (id) => {
       const { list, index } = arrange(en, [...DISTRACT[en]], slot++);
       return {
-        id, kind: "listening-choice", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
+        id, kind: "listening-choice", topic: "lessons", lessonId: lid, difficulty: diffFor("listening-choice", en),
         promptEn: "Listen and choose.", speechTextEn: en,
         options: list.map((t, k) => ({ id: `o${k + 1}`, textEn: t })),
         correctOptionId: `o${index + 1}`,
@@ -340,58 +764,78 @@ function buildLesson(ls: LessonSource, slotBase: number): LessonBuild {
       const { list, index } = arrange(letter, [...pl.letters], slot++);
       return {
         id, kind: "listening-choice", topic: "lessons", lessonId: lid, difficulty: 1,
-        promptEn: "Listen and choose.", questionEn: "Which letter does it start with?", speechTextEn: pl.word,
+        promptEn: "Listen and choose.", questionEn: ph.listenQ, speechTextEn: pl.word,
         options: list.map((t, k) => ({ id: `o${k + 1}`, textEn: t })),
         correctOptionId: `o${index + 1}`,
         readingFallback: { promptEn: "Read and choose.", questionEn: pl.word },
-        explanationEn: `"${pl.word}" starts with "${letter}".`,
+        explanationEn: ph.explain(pl.word),
       };
-    });
+    }, "§5 (D-10)");
   }
 
-  // 5) fill: tranh + "What is this?" (3)
+  // 5) fill: tranh + câu đề (1 câu mỗi từ)
   names.forEach((en, i) => {
     add(`fill${i}`, [en], (id) => {
       const w = wordOf(en);
       // CT-03/CT-04 (duyệt 28/11/2026): hình sail giống cả thuyền, hình kitten giống mèo,
       // nên hỏi viết từ có đáp án hợp lý khác (boat, cat). Giữ id, đổi sang chọn tranh.
       if (PICTURE_INSTEAD_OF_FILL.has(en)) {
-        const { list, index } = arrange(en, [...PIC_DISTRACT[en]], slot++);
         return {
-          id, kind: "picture-choice", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
-          promptEn: "Look and choose.", questionEn: `Which one is ${ART[en]}?`,
-          options: list.map((t, k) => {
-            const o = wordOf(t);
-            return { id: `o${k + 1}`, asset: o.asset, alt: o.alt };
-          }),
-          correctOptionId: `o${index + 1}`,
-          explanationEn: `This is ${ART[en]}.`,
+          id, kind: "picture-choice", topic: "lessons", lessonId: lid, difficulty: diffFor("picture-choice", en),
+          promptEn: "Look and choose.", questionEn: PIC_FILL_Q[en] ?? `Which one is ${ART[en]}?`,
+          ...pictureOptions(en, PIC_DISTRACT[en]),
+          explanationEn: explainOf(en),
         } as Question;
       }
       return {
-        id, kind: "fill", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
-        promptEn: "Look and write.", questionEn: "What is this?",
+        id, kind: "fill", topic: "lessons", lessonId: lid, difficulty: diffFor("fill", en),
+        promptEn: "Look and write.", questionEn: FILL_Q[en] ?? "What is this?",
         promptImage: { asset: w.asset, alt: w.alt },
         acceptedAnswers: ACCEPT[en],
-        explanationEn: `This is ${ART[en]}.`,
+        explanationEn: explainOf(en),
       };
     });
   });
+  {
+    const ef = EXTRA_FILL[lid];
+    if (ef) {
+      add("fillExtra", [ef.word], (id) => {
+        const w = wordOf(ef.word);
+        return {
+          id, kind: "fill", topic: "lessons", lessonId: lid, difficulty: diffFor("fill", ef.word),
+          promptEn: "Look and write.", questionEn: ef.questionEn,
+          promptImage: { asset: w.asset, alt: w.alt },
+          acceptedAnswers: ef.accept,
+          explanationEn: explainOf(ef.word),
+        };
+      }, "§7.1 (Đợt duyệt B #3, CT-09/IR-05)");
+    }
+  }
 
-  // 6) spell-fill (3)
+  // 6) spell-fill (1 câu mỗi từ)
   names.forEach((en, i) => {
     add(`spell${i}`, [en], (id) => ({
-      id, kind: "spell-fill", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
+      id, kind: "spell-fill", topic: "lessons", lessonId: lid, difficulty: diffFor("spell-fill", en),
       promptEn: "Fill in the missing letter.", answerEn: en, blankIndexes: BLANK[en],
       hintAsset: wordOf(en).asset, hintAlt: wordOf(en).alt,
       explanationEn: `The word is "${en}".`,
-    }));
+    }), "§2 (12.2)");
   });
 
-  // 7) unscramble (3)
+  // 7) unscramble (1 câu mỗi từ; yo-yos đổi sang picture-choice, D-4)
   names.forEach((en, i) => {
+    const alt = UNSCRAMBLE_TO_PICTURE[en];
+    if (alt) {
+      add(`unscramble${i}`, [en], (id) => ({
+        id, kind: "picture-choice", topic: "lessons", lessonId: lid, difficulty: diffFor("picture-choice", en),
+        promptEn: "Look and choose.", questionEn: `Find the ${en}.`,
+        ...pictureOptions(en, alt),
+        explanationEn: explainOf(en),
+      }), "§2 (D-4), IR-16");
+      return;
+    }
     add(`unscramble${i}`, [en], (id) => ({
-      id, kind: "unscramble", topic: "lessons", lessonId: lid, difficulty: diffOf(en),
+      id, kind: "unscramble", topic: "lessons", lessonId: lid, difficulty: diffFor("unscramble", en),
       promptEn: "Put the letters in order.", answerEn: en,
       hintAsset: wordOf(en).asset, hintAlt: wordOf(en).alt,
       explanationEn: `The word is "${en}".`,
@@ -476,9 +920,11 @@ export const SENTENCE_QUESTION_SOURCES: LessonQuestionSource[] = SENTENCE_SPECS.
   },
 );
 
+// Thứ tự trong JSON: câu g- Unit 1–4, câu sb-*, rồi câu g- Unit 5–16 (g-085…), để phần cũ giữ nguyên.
 export const LESSON_QUESTION_SOURCES: LessonQuestionSource[] = [
-  ...BUILDS.flatMap((b) => b.questions),
+  ...BUILDS.slice(0, 4).flatMap((b) => b.questions),
   ...SENTENCE_QUESTION_SOURCES,
+  ...BUILDS.slice(4).flatMap((b) => b.questions),
 ];
 
 // Mẫu vòng: 15 câu của bài + 5 câu ôn, 4 chặng x 5 câu.
@@ -493,6 +939,15 @@ const ROUND_PATTERN: string[] = [
 ];
 // Ôn bài trước: choice2, picture0, listen1, spell0, unscramble2 của bài trước.
 const REVIEW_KEYS = ["choice2", "picture0", "listen1", "spell0", "unscramble2"];
+// Đổi ô trong mẫu vòng theo bài (Unit 5–16):
+// - lesson-05: fill2 → fill1 (square, fill thật), Đợt duyệt B #3 (CT-08, Q4).
+// - lesson-11: fill2 → câu fill thêm "She's ___ a bike." (Đợt duyệt B #3, CT-09, Q3).
+// - lesson-13: picture2 → picture3, unscramble1 → unscramble3 để đủ 4 số (D-11, D-7b).
+const ROUND_SLOT_OVERRIDE: Record<string, Record<string, string>> = {
+  "lesson-05": { fill2: "fill1" },
+  "lesson-11": { fill2: "fillExtra" },
+  "lesson-13": { picture2: "picture3", unscramble1: "unscramble3" },
+};
 
 export const LESSON_ROUND_SOURCES: LessonRoundSource[] = LESSON_SOURCES.map(
   (ls, i): LessonRoundSource => {
@@ -505,9 +960,11 @@ export const LESSON_ROUND_SOURCES: LessonRoundSource[] = LESSON_SOURCES.map(
     const extra = base.map((id, k) => sbIds[k] ?? id);
     // Câu ôn còn lại (chỉ bài 2–4; câu bổ sung của bài 1 là câu của chính bài).
     const review = i === 0 ? [] : extra.filter((id) => !sbIds.includes(id));
+    const swap = ROUND_SLOT_OVERRIDE[ls.lesson.id] ?? {};
     const questionIds = ROUND_PATTERN.map((tok) =>
-      tok.startsWith("R") ? extra[Number(tok.slice(1))] : BUILDS[i].bank[tok],
+      tok.startsWith("R") ? extra[Number(tok.slice(1))] : BUILDS[i].bank[swap[tok] ?? tok],
     );
+    for (const id of questionIds) if (!id) throw new Error(`${ls.lesson.id}: ô vòng trống`);
     return {
       sourceRef: "S-00",
       id: ls.lesson.id,
@@ -532,8 +989,6 @@ interface OddSpec {
 }
 
 // CT-11 (duyệt 28/11/2026): hình cho mọi lựa chọn odd-one-out.
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = join(HERE, "..", "..");
 const NUMBER_WORDS: Record<string, string> = { one: "1", two: "2", three: "3" };
 const COLOR_WORDS = new Set(["red", "blue", "yellow"]);
 const FAMILY_WORDS = new Set(["brother", "sister", "mother"]);
@@ -543,34 +998,6 @@ export function oddAssetOf(word: string): string {
   if (FAMILY_WORDS.has(word)) return `/illustrations/family-${word}.svg`;
   if (NUMBER_WORDS[word]) return `/illustrations/number-${NUMBER_WORDS[word]}.svg`;
   return `/illustrations/${word}.svg`;
-}
-
-const VI_RE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-let legacyAlts: Map<string, string> | undefined;
-function legacyAltOf(asset: string): string | undefined {
-  if (!legacyAlts) {
-    legacyAlts = new Map();
-    const qs = JSON.parse(readFileSync(join(ROOT_DIR, "src", "data", "questions.json"), "utf8")) as any[];
-    for (const q of qs) {
-      for (const o of q.options ?? []) if (o.asset && o.alt && !legacyAlts.has(o.asset)) legacyAlts.set(o.asset, o.alt);
-      if (q.promptImage?.asset && q.promptImage.alt && !legacyAlts.has(q.promptImage.asset))
-        legacyAlts.set(q.promptImage.asset, q.promptImage.alt);
-    }
-  }
-  return legacyAlts.get(asset);
-}
-
-/** Alt tiếng Anh: alt có sẵn trong questions.json, nếu không thì <desc>/<title> của SVG. */
-export function altOfAsset(asset: string): string {
-  const known = legacyAltOf(asset);
-  // alt cũ tiếng Việt (nội dung cũ) thì bỏ qua, lấy <desc> của SVG.
-  if (known && !VI_RE.test(known)) return known;
-  const file = join(ROOT_DIR, "public", asset.replace(/^\//, ""));
-  if (!existsSync(file)) throw new Error(`Thiếu SVG ${asset}`);
-  const svg = readFileSync(file, "utf8");
-  const m = /<desc[^>]*>([^<]+)<\/desc>/.exec(svg) ?? /<title[^>]*>([^<]+)<\/title>/.exec(svg);
-  if (!m) throw new Error(`SVG ${asset} thiếu desc/title`);
-  return m[1].trim();
 }
 
 // CT-14 (duyệt 28/11/2026): alt của odd-one-out khớp <desc> SVG, có dấu chấm cuối.
@@ -606,7 +1033,8 @@ export const ODD_QUESTION_SOURCES: OddQuestionSource[] = ODD_SPECS.map(
       return { id: `o${k + 1}`, ...o, asset, alt: oddAltOf(asset) };
     });
     const words = [...s.group, s.odd];
-    const sources = words.map((w) => WORD_SOURCE[w]).filter(Boolean);
+    // Chỉ nguồn từ Unit 1–4 (giữ nguyên truy vết odd-one-out cũ).
+    const sources = words.map((w) => WORD_SOURCE_U1_4[w]).filter(Boolean);
     const legacy = words
       .map((w) => LEGACY_WORD_REF[w])
       .filter((x): x is string => Boolean(x));

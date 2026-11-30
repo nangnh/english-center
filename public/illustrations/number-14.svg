@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
+  <title id="t">14</title>
+  <desc id="d">The number 14.</desc>
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#fff6dc"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#2f8f4e" stroke-width="20">
+      <path d="M20 44 L36 28 V92"/>
+      <path d="M82 28 L56 70 H96"/>
+      <path d="M82 54 V92"/>
+    </g>
+    <g stroke="#57c977" stroke-width="10">
+      <path d="M20 44 L36 28 V92"/>
+      <path d="M82 28 L56 70 H96"/>
+      <path d="M82 54 V92"/>
+    </g>
+  </g>
+</svg>

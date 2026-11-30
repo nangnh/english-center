@@ -2295,5 +2295,5940 @@
       ]
     ],
     "explanationEn": "I can see a road."
+  },
+  {
+    "id": "g-085",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's answering a ___.",
+    "promptImage": {
+      "asset": "/illustrations/question.svg",
+      "alt": "A girl with a big question mark in a thought bubble."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "square"
+      },
+      {
+        "id": "o2",
+        "textEn": "question"
+      },
+      {
+        "id": "o3",
+        "textEn": "quiz"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "She's answering a question."
+  },
+  {
+    "id": "g-086",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/square.svg",
+      "alt": "A big red square."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "question"
+      },
+      {
+        "id": "o2",
+        "textEn": "quiz"
+      },
+      {
+        "id": "o3",
+        "textEn": "square"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a square."
+  },
+  {
+    "id": "g-087",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "He's doing a ___.",
+    "promptImage": {
+      "asset": "/illustrations/quiz.svg",
+      "alt": "A boy holding a quiz paper with check boxes."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "quiz"
+      },
+      {
+        "id": "o2",
+        "textEn": "question"
+      },
+      {
+        "id": "o3",
+        "textEn": "square"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "He's doing a quiz."
+  },
+  {
+    "id": "g-088",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"q\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kite"
+      },
+      {
+        "id": "o2",
+        "textEn": "quiz"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "\"quiz\" starts with \"q\"."
+  },
+  {
+    "id": "g-089",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's answering a question.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/book.svg",
+        "alt": "An open book."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/question.svg",
+        "alt": "A girl with a big question mark in a thought bubble."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "She's answering a question."
+  },
+  {
+    "id": "g-090",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the square.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/question.svg",
+        "alt": "A girl with a big question mark in a thought bubble."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/quiz.svg",
+        "alt": "A boy holding a quiz paper with check boxes."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a square."
+  },
+  {
+    "id": "g-091",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "He's doing a quiz.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/quiz.svg",
+        "alt": "A boy holding a quiz paper with check boxes."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/ruler.svg",
+        "alt": "A ruler."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "He's doing a quiz."
+  },
+  {
+    "id": "g-092",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "question",
+        "rightAsset": "/illustrations/question.svg",
+        "rightAlt": "A girl with a big question mark in a thought bubble."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "square",
+        "rightAsset": "/illustrations/square.svg",
+        "rightAlt": "A big red square."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "quiz",
+        "rightAsset": "/illustrations/quiz.svg",
+        "rightAlt": "A boy holding a quiz paper with check boxes."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-093",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "question",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "square"
+      },
+      {
+        "id": "o2",
+        "textEn": "quiz"
+      },
+      {
+        "id": "o3",
+        "textEn": "question"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "q u _ s t i o n"
+    },
+    "explanationEn": "You heard \"question\"."
+  },
+  {
+    "id": "g-094",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "square",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "square"
+      },
+      {
+        "id": "o2",
+        "textEn": "question"
+      },
+      {
+        "id": "o3",
+        "textEn": "quiz"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s q _ a r e"
+    },
+    "explanationEn": "You heard \"square\"."
+  },
+  {
+    "id": "g-095",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "quiz",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "question"
+      },
+      {
+        "id": "o2",
+        "textEn": "quiz"
+      },
+      {
+        "id": "o3",
+        "textEn": "square"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "q u _ z"
+    },
+    "explanationEn": "You heard \"quiz\"."
+  },
+  {
+    "id": "g-096",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "question",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "p"
+      },
+      {
+        "id": "o2",
+        "textEn": "r"
+      },
+      {
+        "id": "o3",
+        "textEn": "q"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "question"
+    },
+    "explanationEn": "\"question\" starts with \"q\"."
+  },
+  {
+    "id": "g-097",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's answering a question.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/question.svg",
+        "alt": "A girl with a big question mark in a thought bubble."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/book.svg",
+        "alt": "An open book."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "She's answering a question."
+  },
+  {
+    "id": "g-098",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/square.svg",
+      "alt": "A big red square."
+    },
+    "acceptedAnswers": [
+      "square",
+      "a square"
+    ],
+    "explanationEn": "This is a square."
+  },
+  {
+    "id": "g-099",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "He's doing a quiz.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/quiz.svg",
+        "alt": "A boy holding a quiz paper with check boxes."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/ruler.svg",
+        "alt": "A ruler."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "He's doing a quiz."
+  },
+  {
+    "id": "g-100",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "question",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/question.svg",
+    "hintAlt": "A girl with a big question mark in a thought bubble.",
+    "explanationEn": "The word is \"question\"."
+  },
+  {
+    "id": "g-101",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "square",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/square.svg",
+    "hintAlt": "A big red square.",
+    "explanationEn": "The word is \"square\"."
+  },
+  {
+    "id": "g-102",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "quiz",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/quiz.svg",
+    "hintAlt": "A boy holding a quiz paper with check boxes.",
+    "explanationEn": "The word is \"quiz\"."
+  },
+  {
+    "id": "g-103",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "question",
+    "hintAsset": "/illustrations/question.svg",
+    "hintAlt": "A girl with a big question mark in a thought bubble.",
+    "explanationEn": "The word is \"question\"."
+  },
+  {
+    "id": "g-104",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "square",
+    "hintAsset": "/illustrations/square.svg",
+    "hintAlt": "A big red square.",
+    "explanationEn": "The word is \"square\"."
+  },
+  {
+    "id": "g-105",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "quiz",
+    "hintAsset": "/illustrations/quiz.svg",
+    "hintAlt": "A boy holding a quiz paper with check boxes.",
+    "explanationEn": "The word is \"quiz\"."
+  },
+  {
+    "id": "g-106",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/box.svg",
+      "alt": "A brown box."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "fox"
+      },
+      {
+        "id": "o2",
+        "textEn": "ox"
+      },
+      {
+        "id": "o3",
+        "textEn": "box"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a box."
+  },
+  {
+    "id": "g-107",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/fox.svg",
+      "alt": "An orange fox face."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "fox"
+      },
+      {
+        "id": "o2",
+        "textEn": "box"
+      },
+      {
+        "id": "o3",
+        "textEn": "ox"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a fox."
+  },
+  {
+    "id": "g-108",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/ox.svg",
+      "alt": "A brown ox with horns."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "box"
+      },
+      {
+        "id": "o2",
+        "textEn": "ox"
+      },
+      {
+        "id": "o3",
+        "textEn": "fox"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is an ox."
+  },
+  {
+    "id": "g-109",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word ends with \"x\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "cat"
+      },
+      {
+        "id": "o2",
+        "textEn": "dog"
+      },
+      {
+        "id": "o3",
+        "textEn": "fox"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "\"fox\" ends with \"x\"."
+  },
+  {
+    "id": "g-110",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the box.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/box.svg",
+        "alt": "A brown box."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/fox.svg",
+        "alt": "An orange fox face."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/ox.svg",
+        "alt": "A brown ox with horns."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a box."
+  },
+  {
+    "id": "g-111",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the fox.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/box.svg",
+        "alt": "A brown box."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/fox.svg",
+        "alt": "An orange fox face."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/ox.svg",
+        "alt": "A brown ox with horns."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a fox."
+  },
+  {
+    "id": "g-112",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the ox.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/box.svg",
+        "alt": "A brown box."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/fox.svg",
+        "alt": "An orange fox face."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/ox.svg",
+        "alt": "A brown ox with horns."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is an ox."
+  },
+  {
+    "id": "g-113",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "box",
+        "rightAsset": "/illustrations/box.svg",
+        "rightAlt": "A brown box."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "fox",
+        "rightAsset": "/illustrations/fox.svg",
+        "rightAlt": "An orange fox face."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "ox",
+        "rightAsset": "/illustrations/ox.svg",
+        "rightAlt": "A brown ox with horns."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-114",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "box",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "box"
+      },
+      {
+        "id": "o2",
+        "textEn": "fox"
+      },
+      {
+        "id": "o3",
+        "textEn": "ox"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "b _ x"
+    },
+    "explanationEn": "You heard \"box\"."
+  },
+  {
+    "id": "g-115",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "fox",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "box"
+      },
+      {
+        "id": "o2",
+        "textEn": "fox"
+      },
+      {
+        "id": "o3",
+        "textEn": "ox"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "f _ x"
+    },
+    "explanationEn": "You heard \"fox\"."
+  },
+  {
+    "id": "g-116",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "ox",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "box"
+      },
+      {
+        "id": "o2",
+        "textEn": "fox"
+      },
+      {
+        "id": "o3",
+        "textEn": "ox"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "_ x"
+    },
+    "explanationEn": "You heard \"ox\"."
+  },
+  {
+    "id": "g-117",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it end with?",
+    "speechTextEn": "box",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "x"
+      },
+      {
+        "id": "o2",
+        "textEn": "t"
+      },
+      {
+        "id": "o3",
+        "textEn": "p"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "box"
+    },
+    "explanationEn": "\"box\" ends with \"x\"."
+  },
+  {
+    "id": "g-118",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/box.svg",
+      "alt": "A brown box."
+    },
+    "acceptedAnswers": [
+      "box",
+      "a box"
+    ],
+    "explanationEn": "This is a box."
+  },
+  {
+    "id": "g-119",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/fox.svg",
+      "alt": "An orange fox face."
+    },
+    "acceptedAnswers": [
+      "fox",
+      "a fox"
+    ],
+    "explanationEn": "This is a fox."
+  },
+  {
+    "id": "g-120",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/ox.svg",
+      "alt": "A brown ox with horns."
+    },
+    "acceptedAnswers": [
+      "ox",
+      "an ox"
+    ],
+    "explanationEn": "This is an ox."
+  },
+  {
+    "id": "g-121",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "box",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/box.svg",
+    "hintAlt": "A brown box.",
+    "explanationEn": "The word is \"box\"."
+  },
+  {
+    "id": "g-122",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "fox",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/fox.svg",
+    "hintAlt": "An orange fox face.",
+    "explanationEn": "The word is \"fox\"."
+  },
+  {
+    "id": "g-123",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "ox",
+    "blankIndexes": [
+      0
+    ],
+    "hintAsset": "/illustrations/ox.svg",
+    "hintAlt": "A brown ox with horns.",
+    "explanationEn": "The word is \"ox\"."
+  },
+  {
+    "id": "g-124",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "box",
+    "hintAsset": "/illustrations/box.svg",
+    "hintAlt": "A brown box.",
+    "explanationEn": "The word is \"box\"."
+  },
+  {
+    "id": "g-125",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "fox",
+    "hintAsset": "/illustrations/fox.svg",
+    "hintAlt": "An orange fox face.",
+    "explanationEn": "The word is \"fox\"."
+  },
+  {
+    "id": "g-126",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "ox",
+    "hintAsset": "/illustrations/ox.svg",
+    "hintAlt": "A brown ox with horns.",
+    "explanationEn": "The word is \"ox\"."
+  },
+  {
+    "id": "g-127",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/juice.svg",
+      "alt": "A box of juice with a straw."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "juice"
+      },
+      {
+        "id": "o2",
+        "textEn": "jelly"
+      },
+      {
+        "id": "o3",
+        "textEn": "jam"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is juice."
+  },
+  {
+    "id": "g-128",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/jelly.svg",
+      "alt": "A red jelly on a blue plate."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "juice"
+      },
+      {
+        "id": "o2",
+        "textEn": "jelly"
+      },
+      {
+        "id": "o3",
+        "textEn": "jam"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is jelly."
+  },
+  {
+    "id": "g-129",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/jam.svg",
+      "alt": "A jar of red jam with a green lid."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "juice"
+      },
+      {
+        "id": "o2",
+        "textEn": "milk"
+      },
+      {
+        "id": "o3",
+        "textEn": "jam"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is jam."
+  },
+  {
+    "id": "g-130",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"j\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "jam"
+      },
+      {
+        "id": "o2",
+        "textEn": "pasta"
+      },
+      {
+        "id": "o3",
+        "textEn": "kite"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "\"jam\" starts with \"j\"."
+  },
+  {
+    "id": "g-131",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the juice.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/jelly.svg",
+        "alt": "A red jelly on a blue plate."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/juice.svg",
+        "alt": "A box of juice with a straw."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/jam.svg",
+        "alt": "A jar of red jam with a green lid."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is juice."
+  },
+  {
+    "id": "g-132",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the jelly.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/juice.svg",
+        "alt": "A box of juice with a straw."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/banana.svg",
+        "alt": "A yellow banana."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/jelly.svg",
+        "alt": "A red jelly on a blue plate."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is jelly."
+  },
+  {
+    "id": "g-133",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the jam.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/jam.svg",
+        "alt": "A jar of red jam with a green lid."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/juice.svg",
+        "alt": "A box of juice with a straw."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/apple.svg",
+        "alt": "A red apple with a green leaf."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is jam."
+  },
+  {
+    "id": "g-134",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "juice",
+        "rightAsset": "/illustrations/juice.svg",
+        "rightAlt": "A box of juice with a straw."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "jelly",
+        "rightAsset": "/illustrations/jelly.svg",
+        "rightAlt": "A red jelly on a blue plate."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "jam",
+        "rightAsset": "/illustrations/jam.svg",
+        "rightAlt": "A jar of red jam with a green lid."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-135",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "juice",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "jelly"
+      },
+      {
+        "id": "o2",
+        "textEn": "juice"
+      },
+      {
+        "id": "o3",
+        "textEn": "jam"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "j u _ c e"
+    },
+    "explanationEn": "You heard \"juice\"."
+  },
+  {
+    "id": "g-136",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "jelly",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "juice"
+      },
+      {
+        "id": "o2",
+        "textEn": "jam"
+      },
+      {
+        "id": "o3",
+        "textEn": "jelly"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "j _ l l y"
+    },
+    "explanationEn": "You heard \"jelly\"."
+  },
+  {
+    "id": "g-137",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "jam",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "jam"
+      },
+      {
+        "id": "o2",
+        "textEn": "juice"
+      },
+      {
+        "id": "o3",
+        "textEn": "jelly"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "j _ m"
+    },
+    "explanationEn": "You heard \"jam\"."
+  },
+  {
+    "id": "g-138",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "juice",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "p"
+      },
+      {
+        "id": "o2",
+        "textEn": "j"
+      },
+      {
+        "id": "o3",
+        "textEn": "s"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "juice"
+    },
+    "explanationEn": "\"juice\" starts with \"j\"."
+  },
+  {
+    "id": "g-139",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/juice.svg",
+      "alt": "A box of juice with a straw."
+    },
+    "acceptedAnswers": [
+      "juice"
+    ],
+    "explanationEn": "This is juice."
+  },
+  {
+    "id": "g-140",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/jelly.svg",
+      "alt": "A red jelly on a blue plate."
+    },
+    "acceptedAnswers": [
+      "jelly"
+    ],
+    "explanationEn": "This is jelly."
+  },
+  {
+    "id": "g-141",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/jam.svg",
+      "alt": "A jar of red jam with a green lid."
+    },
+    "acceptedAnswers": [
+      "jam"
+    ],
+    "explanationEn": "This is jam."
+  },
+  {
+    "id": "g-142",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "juice",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/juice.svg",
+    "hintAlt": "A box of juice with a straw.",
+    "explanationEn": "The word is \"juice\"."
+  },
+  {
+    "id": "g-143",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "jelly",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/jelly.svg",
+    "hintAlt": "A red jelly on a blue plate.",
+    "explanationEn": "The word is \"jelly\"."
+  },
+  {
+    "id": "g-144",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "jam",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/jam.svg",
+    "hintAlt": "A jar of red jam with a green lid.",
+    "explanationEn": "The word is \"jam\"."
+  },
+  {
+    "id": "g-145",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "juice",
+    "hintAsset": "/illustrations/juice.svg",
+    "hintAlt": "A box of juice with a straw.",
+    "explanationEn": "The word is \"juice\"."
+  },
+  {
+    "id": "g-146",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "jelly",
+    "hintAsset": "/illustrations/jelly.svg",
+    "hintAlt": "A red jelly on a blue plate.",
+    "explanationEn": "The word is \"jelly\"."
+  },
+  {
+    "id": "g-147",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "jam",
+    "hintAsset": "/illustrations/jam.svg",
+    "hintAlt": "A jar of red jam with a green lid.",
+    "explanationEn": "The word is \"jam\"."
+  },
+  {
+    "id": "g-148",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/village.svg",
+      "alt": "Some small houses."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "van"
+      },
+      {
+        "id": "o2",
+        "textEn": "village"
+      },
+      {
+        "id": "o3",
+        "textEn": "volleyball"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a village."
+  },
+  {
+    "id": "g-149",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/van.svg",
+      "alt": "A small white van."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "village"
+      },
+      {
+        "id": "o2",
+        "textEn": "volleyball"
+      },
+      {
+        "id": "o3",
+        "textEn": "van"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a van."
+  },
+  {
+    "id": "g-150",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/volleyball.svg",
+      "alt": "A white volleyball."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "volleyball"
+      },
+      {
+        "id": "o2",
+        "textEn": "village"
+      },
+      {
+        "id": "o3",
+        "textEn": "van"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a volleyball."
+  },
+  {
+    "id": "g-151",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"v\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "bike"
+      },
+      {
+        "id": "o2",
+        "textEn": "van"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "\"van\" starts with \"v\"."
+  },
+  {
+    "id": "g-152",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the village.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/van.svg",
+        "alt": "A small white van."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/volleyball.svg",
+        "alt": "A white volleyball."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/village.svg",
+        "alt": "Some small houses."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a village."
+  },
+  {
+    "id": "g-153",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the van.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/van.svg",
+        "alt": "A small white van."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/village.svg",
+        "alt": "Some small houses."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/volleyball.svg",
+        "alt": "A white volleyball."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a van."
+  },
+  {
+    "id": "g-154",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the volleyball.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/village.svg",
+        "alt": "Some small houses."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/volleyball.svg",
+        "alt": "A white volleyball."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/van.svg",
+        "alt": "A small white van."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a volleyball."
+  },
+  {
+    "id": "g-155",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "village",
+        "rightAsset": "/illustrations/village.svg",
+        "rightAlt": "Some small houses."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "van",
+        "rightAsset": "/illustrations/van.svg",
+        "rightAlt": "A small white van."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "volleyball",
+        "rightAsset": "/illustrations/volleyball.svg",
+        "rightAlt": "A white volleyball."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-156",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "village",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "van"
+      },
+      {
+        "id": "o2",
+        "textEn": "volleyball"
+      },
+      {
+        "id": "o3",
+        "textEn": "village"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "v _ l l a g e"
+    },
+    "explanationEn": "You heard \"village\"."
+  },
+  {
+    "id": "g-157",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "van",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "van"
+      },
+      {
+        "id": "o2",
+        "textEn": "village"
+      },
+      {
+        "id": "o3",
+        "textEn": "volleyball"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "v _ n"
+    },
+    "explanationEn": "You heard \"van\"."
+  },
+  {
+    "id": "g-158",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "volleyball",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "village"
+      },
+      {
+        "id": "o2",
+        "textEn": "volleyball"
+      },
+      {
+        "id": "o3",
+        "textEn": "van"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "v _ l l e y b a l l"
+    },
+    "explanationEn": "You heard \"volleyball\"."
+  },
+  {
+    "id": "g-159",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "volleyball",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "k"
+      },
+      {
+        "id": "o2",
+        "textEn": "r"
+      },
+      {
+        "id": "o3",
+        "textEn": "v"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "volleyball"
+    },
+    "explanationEn": "\"volleyball\" starts with \"v\"."
+  },
+  {
+    "id": "g-160",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which one is a village?",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/village.svg",
+        "alt": "Some small houses."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/van.svg",
+        "alt": "A small white van."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/volleyball.svg",
+        "alt": "A white volleyball."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a village."
+  },
+  {
+    "id": "g-161",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/van.svg",
+      "alt": "A small white van."
+    },
+    "acceptedAnswers": [
+      "van",
+      "a van"
+    ],
+    "explanationEn": "This is a van."
+  },
+  {
+    "id": "g-162",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/volleyball.svg",
+      "alt": "A white volleyball."
+    },
+    "acceptedAnswers": [
+      "volleyball",
+      "a volleyball"
+    ],
+    "explanationEn": "This is a volleyball."
+  },
+  {
+    "id": "g-163",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "village",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/village.svg",
+    "hintAlt": "Some small houses.",
+    "explanationEn": "The word is \"village\"."
+  },
+  {
+    "id": "g-164",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "van",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/van.svg",
+    "hintAlt": "A small white van.",
+    "explanationEn": "The word is \"van\"."
+  },
+  {
+    "id": "g-165",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "volleyball",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/volleyball.svg",
+    "hintAlt": "A white volleyball.",
+    "explanationEn": "The word is \"volleyball\"."
+  },
+  {
+    "id": "g-166",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "village",
+    "hintAsset": "/illustrations/village.svg",
+    "hintAlt": "Some small houses.",
+    "explanationEn": "The word is \"village\"."
+  },
+  {
+    "id": "g-167",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "van",
+    "hintAsset": "/illustrations/van.svg",
+    "hintAlt": "A small white van.",
+    "explanationEn": "The word is \"van\"."
+  },
+  {
+    "id": "g-168",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "volleyball",
+    "hintAsset": "/illustrations/volleyball.svg",
+    "hintAlt": "A white volleyball.",
+    "explanationEn": "The word is \"volleyball\"."
+  },
+  {
+    "id": "g-169",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/yogurt.svg",
+      "alt": "A cup of yogurt with a strawberry and a spoon."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "yams"
+      },
+      {
+        "id": "o2",
+        "textEn": "yo-yos"
+      },
+      {
+        "id": "o3",
+        "textEn": "yogurt"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is yogurt."
+  },
+  {
+    "id": "g-170",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/yams.svg",
+      "alt": "Two brown yams in a basket."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "yams"
+      },
+      {
+        "id": "o2",
+        "textEn": "yogurt"
+      },
+      {
+        "id": "o3",
+        "textEn": "yo-yos"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "These are yams."
+  },
+  {
+    "id": "g-171",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/yo-yos.svg",
+      "alt": "Two red yo-yos."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "yogurt"
+      },
+      {
+        "id": "o2",
+        "textEn": "yo-yos"
+      },
+      {
+        "id": "o3",
+        "textEn": "yams"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "These are yo-yos."
+  },
+  {
+    "id": "g-172",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"y\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "milk"
+      },
+      {
+        "id": "o2",
+        "textEn": "bread"
+      },
+      {
+        "id": "o3",
+        "textEn": "yogurt"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "\"yogurt\" starts with \"y\"."
+  },
+  {
+    "id": "g-173",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the yogurt.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/yogurt.svg",
+        "alt": "A cup of yogurt with a strawberry and a spoon."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/yams.svg",
+        "alt": "Two brown yams in a basket."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/yo-yos.svg",
+        "alt": "Two red yo-yos."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is yogurt."
+  },
+  {
+    "id": "g-174",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the yams.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/yogurt.svg",
+        "alt": "A cup of yogurt with a strawberry and a spoon."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/yams.svg",
+        "alt": "Two brown yams in a basket."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/yo-yos.svg",
+        "alt": "Two red yo-yos."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "These are yams."
+  },
+  {
+    "id": "g-175",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the yo-yos.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/yogurt.svg",
+        "alt": "A cup of yogurt with a strawberry and a spoon."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/yams.svg",
+        "alt": "Two brown yams in a basket."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/yo-yos.svg",
+        "alt": "Two red yo-yos."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "These are yo-yos."
+  },
+  {
+    "id": "g-176",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "yogurt",
+        "rightAsset": "/illustrations/yogurt.svg",
+        "rightAlt": "A cup of yogurt with a strawberry and a spoon."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "yams",
+        "rightAsset": "/illustrations/yams.svg",
+        "rightAlt": "Two brown yams in a basket."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "yo-yos",
+        "rightAsset": "/illustrations/yo-yos.svg",
+        "rightAlt": "Two red yo-yos."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-177",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "yogurt",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "yogurt"
+      },
+      {
+        "id": "o2",
+        "textEn": "yams"
+      },
+      {
+        "id": "o3",
+        "textEn": "yo-yos"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "y o _ u r t"
+    },
+    "explanationEn": "You heard \"yogurt\"."
+  },
+  {
+    "id": "g-178",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "yams",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "yogurt"
+      },
+      {
+        "id": "o2",
+        "textEn": "yams"
+      },
+      {
+        "id": "o3",
+        "textEn": "yo-yos"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "y _ m s"
+    },
+    "explanationEn": "You heard \"yams\"."
+  },
+  {
+    "id": "g-179",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "yo-yos",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "yogurt"
+      },
+      {
+        "id": "o2",
+        "textEn": "yams"
+      },
+      {
+        "id": "o3",
+        "textEn": "yo-yos"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "y _ - y o s"
+    },
+    "explanationEn": "You heard \"yo-yos\"."
+  },
+  {
+    "id": "g-180",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "yo-yos",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "y"
+      },
+      {
+        "id": "o2",
+        "textEn": "p"
+      },
+      {
+        "id": "o3",
+        "textEn": "k"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "yo-yos"
+    },
+    "explanationEn": "\"yo-yos\" starts with \"y\"."
+  },
+  {
+    "id": "g-181",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/yogurt.svg",
+      "alt": "A cup of yogurt with a strawberry and a spoon."
+    },
+    "acceptedAnswers": [
+      "yogurt"
+    ],
+    "explanationEn": "This is yogurt."
+  },
+  {
+    "id": "g-182",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Look and write.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/yams.svg",
+      "alt": "Two brown yams in a basket."
+    },
+    "acceptedAnswers": [
+      "yams"
+    ],
+    "explanationEn": "These are yams."
+  },
+  {
+    "id": "g-183",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Look and write.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/yo-yos.svg",
+      "alt": "Two red yo-yos."
+    },
+    "acceptedAnswers": [
+      "yo-yos"
+    ],
+    "explanationEn": "These are yo-yos."
+  },
+  {
+    "id": "g-184",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "yogurt",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/yogurt.svg",
+    "hintAlt": "A cup of yogurt with a strawberry and a spoon.",
+    "explanationEn": "The word is \"yogurt\"."
+  },
+  {
+    "id": "g-185",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "yams",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/yams.svg",
+    "hintAlt": "Two brown yams in a basket.",
+    "explanationEn": "The word is \"yams\"."
+  },
+  {
+    "id": "g-186",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "yo-yos",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/yo-yos.svg",
+    "hintAlt": "Two red yo-yos.",
+    "explanationEn": "The word is \"yo-yos\"."
+  },
+  {
+    "id": "g-187",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "yogurt",
+    "hintAsset": "/illustrations/yogurt.svg",
+    "hintAlt": "A cup of yogurt with a strawberry and a spoon.",
+    "explanationEn": "The word is \"yogurt\"."
+  },
+  {
+    "id": "g-188",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "yams",
+    "hintAsset": "/illustrations/yams.svg",
+    "hintAlt": "Two brown yams in a basket.",
+    "explanationEn": "The word is \"yams\"."
+  },
+  {
+    "id": "g-189",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the yo-yos.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/yo-yos.svg",
+        "alt": "Two red yo-yos."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "These are yo-yos."
+  },
+  {
+    "id": "g-190",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Where are we?",
+    "promptImage": {
+      "asset": "/illustrations/zoo.svg",
+      "alt": "A zoo gate with a giraffe behind the fence."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zoo"
+      },
+      {
+        "id": "o2",
+        "textEn": "zebu"
+      },
+      {
+        "id": "o3",
+        "textEn": "zebra"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "We're at the zoo."
+  },
+  {
+    "id": "g-191",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is that?",
+    "promptImage": {
+      "asset": "/illustrations/zebu.svg",
+      "alt": "A brown zebu with a big hump."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zoo"
+      },
+      {
+        "id": "o2",
+        "textEn": "zebu"
+      },
+      {
+        "id": "o3",
+        "textEn": "zebra"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "That's a zebu."
+  },
+  {
+    "id": "g-192",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is that?",
+    "promptImage": {
+      "asset": "/illustrations/zebra.svg",
+      "alt": "A zebra with black and white stripes."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zoo"
+      },
+      {
+        "id": "o2",
+        "textEn": "zebu"
+      },
+      {
+        "id": "o3",
+        "textEn": "zebra"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "That's a zebra."
+  },
+  {
+    "id": "g-193",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"z\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zebra"
+      },
+      {
+        "id": "o2",
+        "textEn": "cat"
+      },
+      {
+        "id": "o3",
+        "textEn": "dog"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "\"zebra\" starts with \"z\"."
+  },
+  {
+    "id": "g-194",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the zoo.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/zebu.svg",
+        "alt": "A brown zebu with a big hump."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/zoo.svg",
+        "alt": "A zoo gate with a giraffe behind the fence."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/zebra.svg",
+        "alt": "A zebra with black and white stripes."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "We're at the zoo."
+  },
+  {
+    "id": "g-195",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the zebu.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/zoo.svg",
+        "alt": "A zoo gate with a giraffe behind the fence."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/zebra.svg",
+        "alt": "A zebra with black and white stripes."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/zebu.svg",
+        "alt": "A brown zebu with a big hump."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "That's a zebu."
+  },
+  {
+    "id": "g-196",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the zebra.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/zebra.svg",
+        "alt": "A zebra with black and white stripes."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/zoo.svg",
+        "alt": "A zoo gate with a giraffe behind the fence."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/zebu.svg",
+        "alt": "A brown zebu with a big hump."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "That's a zebra."
+  },
+  {
+    "id": "g-197",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "zoo",
+        "rightAsset": "/illustrations/zoo.svg",
+        "rightAlt": "A zoo gate with a giraffe behind the fence."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "zebu",
+        "rightAsset": "/illustrations/zebu.svg",
+        "rightAlt": "A brown zebu with a big hump."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "zebra",
+        "rightAsset": "/illustrations/zebra.svg",
+        "rightAlt": "A zebra with black and white stripes."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-198",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "zoo",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zebu"
+      },
+      {
+        "id": "o2",
+        "textEn": "zoo"
+      },
+      {
+        "id": "o3",
+        "textEn": "zebra"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "z _ o"
+    },
+    "explanationEn": "You heard \"zoo\"."
+  },
+  {
+    "id": "g-199",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "zebu",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zoo"
+      },
+      {
+        "id": "o2",
+        "textEn": "zebra"
+      },
+      {
+        "id": "o3",
+        "textEn": "zebu"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "z e _ u"
+    },
+    "explanationEn": "You heard \"zebu\"."
+  },
+  {
+    "id": "g-200",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "zebra",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "zebra"
+      },
+      {
+        "id": "o2",
+        "textEn": "zoo"
+      },
+      {
+        "id": "o3",
+        "textEn": "zebu"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "z e b _ a"
+    },
+    "explanationEn": "You heard \"zebra\"."
+  },
+  {
+    "id": "g-201",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it start with?",
+    "speechTextEn": "zoo",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "p"
+      },
+      {
+        "id": "o2",
+        "textEn": "z"
+      },
+      {
+        "id": "o3",
+        "textEn": "k"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "zoo"
+    },
+    "explanationEn": "\"zoo\" starts with \"z\"."
+  },
+  {
+    "id": "g-202",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "Where are we?",
+    "promptImage": {
+      "asset": "/illustrations/zoo.svg",
+      "alt": "A zoo gate with a giraffe behind the fence."
+    },
+    "acceptedAnswers": [
+      "zoo",
+      "the zoo",
+      "at the zoo"
+    ],
+    "explanationEn": "We're at the zoo."
+  },
+  {
+    "id": "g-203",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Look and write.",
+    "questionEn": "What is that?",
+    "promptImage": {
+      "asset": "/illustrations/zebu.svg",
+      "alt": "A brown zebu with a big hump."
+    },
+    "acceptedAnswers": [
+      "zebu",
+      "a zebu"
+    ],
+    "explanationEn": "That's a zebu."
+  },
+  {
+    "id": "g-204",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is that?",
+    "promptImage": {
+      "asset": "/illustrations/zebra.svg",
+      "alt": "A zebra with black and white stripes."
+    },
+    "acceptedAnswers": [
+      "zebra",
+      "a zebra"
+    ],
+    "explanationEn": "That's a zebra."
+  },
+  {
+    "id": "g-205",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "zoo",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/zoo.svg",
+    "hintAlt": "A zoo gate with a giraffe behind the fence.",
+    "explanationEn": "The word is \"zoo\"."
+  },
+  {
+    "id": "g-206",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "zebu",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/zebu.svg",
+    "hintAlt": "A brown zebu with a big hump.",
+    "explanationEn": "The word is \"zebu\"."
+  },
+  {
+    "id": "g-207",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "zebra",
+    "blankIndexes": [
+      3
+    ],
+    "hintAsset": "/illustrations/zebra.svg",
+    "hintAlt": "A zebra with black and white stripes.",
+    "explanationEn": "The word is \"zebra\"."
+  },
+  {
+    "id": "g-208",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "zoo",
+    "hintAsset": "/illustrations/zoo.svg",
+    "hintAlt": "A zoo gate with a giraffe behind the fence.",
+    "explanationEn": "The word is \"zoo\"."
+  },
+  {
+    "id": "g-209",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "zebu",
+    "hintAsset": "/illustrations/zebu.svg",
+    "hintAlt": "A brown zebu with a big hump.",
+    "explanationEn": "The word is \"zebu\"."
+  },
+  {
+    "id": "g-210",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "zebra",
+    "hintAsset": "/illustrations/zebra.svg",
+    "hintAlt": "A zebra with black and white stripes.",
+    "explanationEn": "The word is \"zebra\"."
+  },
+  {
+    "id": "g-211",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are they doing?",
+    "promptImage": {
+      "asset": "/illustrations/sliding.svg",
+      "alt": "Two children are sliding down a slide."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "riding"
+      },
+      {
+        "id": "o2",
+        "textEn": "sliding"
+      },
+      {
+        "id": "o3",
+        "textEn": "driving"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "They're sliding."
+  },
+  {
+    "id": "g-212",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is she doing?",
+    "promptImage": {
+      "asset": "/illustrations/riding.svg",
+      "alt": "A woman riding a bike."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sliding"
+      },
+      {
+        "id": "o2",
+        "textEn": "driving"
+      },
+      {
+        "id": "o3",
+        "textEn": "riding"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "She's riding a bike."
+  },
+  {
+    "id": "g-213",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is he doing?",
+    "promptImage": {
+      "asset": "/illustrations/driving.svg",
+      "alt": "A child is driving a toy car."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "driving"
+      },
+      {
+        "id": "o2",
+        "textEn": "sliding"
+      },
+      {
+        "id": "o3",
+        "textEn": "riding"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "He's driving a car."
+  },
+  {
+    "id": "g-214",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word has the letter \"i\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sea"
+      },
+      {
+        "id": "o2",
+        "textEn": "riding"
+      },
+      {
+        "id": "o3",
+        "textEn": "road"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "\"riding\" has the letter \"i\"."
+  },
+  {
+    "id": "g-215",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "They're sliding.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "They're sliding."
+  },
+  {
+    "id": "g-216",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's riding a bike.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "She's riding a bike."
+  },
+  {
+    "id": "g-217",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "He's driving a car.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "He's driving a car."
+  },
+  {
+    "id": "g-218",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "sliding",
+        "rightAsset": "/illustrations/sliding.svg",
+        "rightAlt": "Two children are sliding down a slide."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "riding",
+        "rightAsset": "/illustrations/riding.svg",
+        "rightAlt": "A woman riding a bike."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "driving",
+        "rightAsset": "/illustrations/driving.svg",
+        "rightAlt": "A child is driving a toy car."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-219",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "sliding",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "riding"
+      },
+      {
+        "id": "o2",
+        "textEn": "driving"
+      },
+      {
+        "id": "o3",
+        "textEn": "sliding"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s l _ d i n g"
+    },
+    "explanationEn": "You heard \"sliding\"."
+  },
+  {
+    "id": "g-220",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "riding",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "riding"
+      },
+      {
+        "id": "o2",
+        "textEn": "sliding"
+      },
+      {
+        "id": "o3",
+        "textEn": "driving"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "r _ d i n g"
+    },
+    "explanationEn": "You heard \"riding\"."
+  },
+  {
+    "id": "g-221",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "driving",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sliding"
+      },
+      {
+        "id": "o2",
+        "textEn": "driving"
+      },
+      {
+        "id": "o3",
+        "textEn": "riding"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "d r _ v i n g"
+    },
+    "explanationEn": "You heard \"driving\"."
+  },
+  {
+    "id": "g-222",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter is in the word?",
+    "speechTextEn": "sliding",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "a"
+      },
+      {
+        "id": "o2",
+        "textEn": "o"
+      },
+      {
+        "id": "o3",
+        "textEn": "i"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "sliding"
+    },
+    "explanationEn": "\"sliding\" has the letter \"i\"."
+  },
+  {
+    "id": "g-223",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "They're sliding.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "They're sliding."
+  },
+  {
+    "id": "g-224",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's riding a bike.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "She's riding a bike."
+  },
+  {
+    "id": "g-225",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "He's driving a car.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "He's driving a car."
+  },
+  {
+    "id": "g-226",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "She's ___ a bike.",
+    "promptImage": {
+      "asset": "/illustrations/riding.svg",
+      "alt": "A woman riding a bike."
+    },
+    "acceptedAnswers": [
+      "riding"
+    ],
+    "explanationEn": "She's riding a bike."
+  },
+  {
+    "id": "g-227",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "sliding",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/sliding.svg",
+    "hintAlt": "Two children are sliding down a slide.",
+    "explanationEn": "The word is \"sliding\"."
+  },
+  {
+    "id": "g-228",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "riding",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/riding.svg",
+    "hintAlt": "A woman riding a bike.",
+    "explanationEn": "The word is \"riding\"."
+  },
+  {
+    "id": "g-229",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "driving",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/driving.svg",
+    "hintAlt": "A child is driving a toy car.",
+    "explanationEn": "The word is \"driving\"."
+  },
+  {
+    "id": "g-230",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "sliding",
+    "hintAsset": "/illustrations/sliding.svg",
+    "hintAlt": "Two children are sliding down a slide.",
+    "explanationEn": "The word is \"sliding\"."
+  },
+  {
+    "id": "g-231",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "riding",
+    "hintAsset": "/illustrations/riding.svg",
+    "hintAlt": "A woman riding a bike.",
+    "explanationEn": "The word is \"riding\"."
+  },
+  {
+    "id": "g-232",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "driving",
+    "hintAsset": "/illustrations/driving.svg",
+    "hintAlt": "A child is driving a toy car.",
+    "explanationEn": "The word is \"driving\"."
+  },
+  {
+    "id": "g-233",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/grapes.svg",
+      "alt": "A bunch of purple grapes."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "cake"
+      },
+      {
+        "id": "o2",
+        "textEn": "table"
+      },
+      {
+        "id": "o3",
+        "textEn": "grapes"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "These are grapes."
+  },
+  {
+    "id": "g-234",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/cake.svg",
+      "alt": "A cake with candles on top."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "cake"
+      },
+      {
+        "id": "o2",
+        "textEn": "grapes"
+      },
+      {
+        "id": "o3",
+        "textEn": "table"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a cake."
+  },
+  {
+    "id": "g-235",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/table.svg",
+      "alt": "An empty wooden table."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "grapes"
+      },
+      {
+        "id": "o2",
+        "textEn": "table"
+      },
+      {
+        "id": "o3",
+        "textEn": "cake"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a table."
+  },
+  {
+    "id": "g-236",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word has the letter \"a\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "kite"
+      },
+      {
+        "id": "o2",
+        "textEn": "river"
+      },
+      {
+        "id": "o3",
+        "textEn": "cake"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "\"cake\" has the letter \"a\"."
+  },
+  {
+    "id": "g-237",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the grapes.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/grapes.svg",
+        "alt": "A bunch of purple grapes."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/cake.svg",
+        "alt": "A cake with candles on top."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/table.svg",
+        "alt": "An empty wooden table."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "These are grapes."
+  },
+  {
+    "id": "g-238",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the cake.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/grapes.svg",
+        "alt": "A bunch of purple grapes."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/cake.svg",
+        "alt": "A cake with candles on top."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/table.svg",
+        "alt": "An empty wooden table."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a cake."
+  },
+  {
+    "id": "g-239",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the table.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/grapes.svg",
+        "alt": "A bunch of purple grapes."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/cake.svg",
+        "alt": "A cake with candles on top."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/table.svg",
+        "alt": "An empty wooden table."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a table."
+  },
+  {
+    "id": "g-240",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "grapes",
+        "rightAsset": "/illustrations/grapes.svg",
+        "rightAlt": "A bunch of purple grapes."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "cake",
+        "rightAsset": "/illustrations/cake.svg",
+        "rightAlt": "A cake with candles on top."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "table",
+        "rightAsset": "/illustrations/table.svg",
+        "rightAlt": "An empty wooden table."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-241",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "grapes",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "grapes"
+      },
+      {
+        "id": "o2",
+        "textEn": "cake"
+      },
+      {
+        "id": "o3",
+        "textEn": "table"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "g r _ p e s"
+    },
+    "explanationEn": "You heard \"grapes\"."
+  },
+  {
+    "id": "g-242",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "cake",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "grapes"
+      },
+      {
+        "id": "o2",
+        "textEn": "cake"
+      },
+      {
+        "id": "o3",
+        "textEn": "table"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "c _ k e"
+    },
+    "explanationEn": "You heard \"cake\"."
+  },
+  {
+    "id": "g-243",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "table",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "grapes"
+      },
+      {
+        "id": "o2",
+        "textEn": "cake"
+      },
+      {
+        "id": "o3",
+        "textEn": "table"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "t _ b l e"
+    },
+    "explanationEn": "You heard \"table\"."
+  },
+  {
+    "id": "g-244",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter is in the word?",
+    "speechTextEn": "table",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "a"
+      },
+      {
+        "id": "o2",
+        "textEn": "i"
+      },
+      {
+        "id": "o3",
+        "textEn": "o"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "table"
+    },
+    "explanationEn": "\"table\" has the letter \"a\"."
+  },
+  {
+    "id": "g-245",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/grapes.svg",
+      "alt": "A bunch of purple grapes."
+    },
+    "acceptedAnswers": [
+      "grapes"
+    ],
+    "explanationEn": "These are grapes."
+  },
+  {
+    "id": "g-246",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/cake.svg",
+      "alt": "A cake with candles on top."
+    },
+    "acceptedAnswers": [
+      "cake",
+      "a cake"
+    ],
+    "explanationEn": "This is a cake."
+  },
+  {
+    "id": "g-247",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/table.svg",
+      "alt": "An empty wooden table."
+    },
+    "acceptedAnswers": [
+      "table",
+      "a table"
+    ],
+    "explanationEn": "This is a table."
+  },
+  {
+    "id": "g-248",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "grapes",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/grapes.svg",
+    "hintAlt": "A bunch of purple grapes.",
+    "explanationEn": "The word is \"grapes\"."
+  },
+  {
+    "id": "g-249",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "cake",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/cake.svg",
+    "hintAlt": "A cake with candles on top.",
+    "explanationEn": "The word is \"cake\"."
+  },
+  {
+    "id": "g-250",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "table",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/table.svg",
+    "hintAlt": "An empty wooden table.",
+    "explanationEn": "The word is \"table\"."
+  },
+  {
+    "id": "g-251",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "grapes",
+    "hintAsset": "/illustrations/grapes.svg",
+    "hintAlt": "A bunch of purple grapes.",
+    "explanationEn": "The word is \"grapes\"."
+  },
+  {
+    "id": "g-252",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "cake",
+    "hintAsset": "/illustrations/cake.svg",
+    "hintAlt": "A cake with candles on top.",
+    "explanationEn": "The word is \"cake\"."
+  },
+  {
+    "id": "g-253",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "table",
+    "hintAsset": "/illustrations/table.svg",
+    "hintAlt": "An empty wooden table.",
+    "explanationEn": "The word is \"table\"."
+  },
+  {
+    "id": "g-254",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-11.svg",
+      "alt": "The number 11."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "eleven"
+      },
+      {
+        "id": "o2",
+        "textEn": "thirteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "fourteen"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "It's eleven."
+  },
+  {
+    "id": "g-255",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-13.svg",
+      "alt": "The number 13."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "eleven"
+      },
+      {
+        "id": "o2",
+        "textEn": "thirteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "fifteen"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "It's thirteen."
+  },
+  {
+    "id": "g-256",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-14.svg",
+      "alt": "The number 14."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "fifteen"
+      },
+      {
+        "id": "o2",
+        "textEn": "eleven"
+      },
+      {
+        "id": "o3",
+        "textEn": "fourteen"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "It's fourteen."
+  },
+  {
+    "id": "g-257",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-15.svg",
+      "alt": "The number 15."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "fifteen"
+      },
+      {
+        "id": "o2",
+        "textEn": "fourteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "thirteen"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "It's fifteen."
+  },
+  {
+    "id": "g-258",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word ends with \"n\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "three"
+      },
+      {
+        "id": "o2",
+        "textEn": "fifteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "two"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "\"fifteen\" ends with \"n\"."
+  },
+  {
+    "id": "g-259",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find eleven.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/number-13.svg",
+        "alt": "The number 13."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/number-14.svg",
+        "alt": "The number 14."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/number-11.svg",
+        "alt": "The number 11."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "It's eleven."
+  },
+  {
+    "id": "g-260",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find thirteen.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/number-13.svg",
+        "alt": "The number 13."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/number-11.svg",
+        "alt": "The number 11."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/number-15.svg",
+        "alt": "The number 15."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "It's thirteen."
+  },
+  {
+    "id": "g-261",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find fourteen.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/number-15.svg",
+        "alt": "The number 15."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/number-14.svg",
+        "alt": "The number 14."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/number-11.svg",
+        "alt": "The number 11."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "It's fourteen."
+  },
+  {
+    "id": "g-262",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find fifteen.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/number-14.svg",
+        "alt": "The number 14."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/number-13.svg",
+        "alt": "The number 13."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/number-15.svg",
+        "alt": "The number 15."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "It's fifteen."
+  },
+  {
+    "id": "g-263",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "eleven",
+        "rightAsset": "/illustrations/number-11.svg",
+        "rightAlt": "The number 11."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "thirteen",
+        "rightAsset": "/illustrations/number-13.svg",
+        "rightAlt": "The number 13."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "fourteen",
+        "rightAsset": "/illustrations/number-14.svg",
+        "rightAlt": "The number 14."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-264",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "eleven",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "eleven"
+      },
+      {
+        "id": "o2",
+        "textEn": "thirteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "fourteen"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "e l e _ e n"
+    },
+    "explanationEn": "You heard \"eleven\"."
+  },
+  {
+    "id": "g-265",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "thirteen",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "eleven"
+      },
+      {
+        "id": "o2",
+        "textEn": "thirteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "fifteen"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "t h _ r t e e n"
+    },
+    "explanationEn": "You heard \"thirteen\"."
+  },
+  {
+    "id": "g-266",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "fourteen",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "fifteen"
+      },
+      {
+        "id": "o2",
+        "textEn": "eleven"
+      },
+      {
+        "id": "o3",
+        "textEn": "fourteen"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "f o _ r t e e n"
+    },
+    "explanationEn": "You heard \"fourteen\"."
+  },
+  {
+    "id": "g-267",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "fifteen",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "fifteen"
+      },
+      {
+        "id": "o2",
+        "textEn": "fourteen"
+      },
+      {
+        "id": "o3",
+        "textEn": "thirteen"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "f i _ t e e n"
+    },
+    "explanationEn": "You heard \"fifteen\"."
+  },
+  {
+    "id": "g-268",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it end with?",
+    "speechTextEn": "eleven",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "t"
+      },
+      {
+        "id": "o2",
+        "textEn": "n"
+      },
+      {
+        "id": "o3",
+        "textEn": "r"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "eleven"
+    },
+    "explanationEn": "\"eleven\" ends with \"n\"."
+  },
+  {
+    "id": "g-269",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-11.svg",
+      "alt": "The number 11."
+    },
+    "acceptedAnswers": [
+      "eleven"
+    ],
+    "explanationEn": "It's eleven."
+  },
+  {
+    "id": "g-270",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-13.svg",
+      "alt": "The number 13."
+    },
+    "acceptedAnswers": [
+      "thirteen"
+    ],
+    "explanationEn": "It's thirteen."
+  },
+  {
+    "id": "g-271",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-14.svg",
+      "alt": "The number 14."
+    },
+    "acceptedAnswers": [
+      "fourteen"
+    ],
+    "explanationEn": "It's fourteen."
+  },
+  {
+    "id": "g-272",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What number is it?",
+    "promptImage": {
+      "asset": "/illustrations/number-15.svg",
+      "alt": "The number 15."
+    },
+    "acceptedAnswers": [
+      "fifteen"
+    ],
+    "explanationEn": "It's fifteen."
+  },
+  {
+    "id": "g-273",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "eleven",
+    "blankIndexes": [
+      3
+    ],
+    "hintAsset": "/illustrations/number-11.svg",
+    "hintAlt": "The number 11.",
+    "explanationEn": "The word is \"eleven\"."
+  },
+  {
+    "id": "g-274",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "thirteen",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/number-13.svg",
+    "hintAlt": "The number 13.",
+    "explanationEn": "The word is \"thirteen\"."
+  },
+  {
+    "id": "g-275",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "fourteen",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/number-14.svg",
+    "hintAlt": "The number 14.",
+    "explanationEn": "The word is \"fourteen\"."
+  },
+  {
+    "id": "g-276",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "fifteen",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/number-15.svg",
+    "hintAlt": "The number 15.",
+    "explanationEn": "The word is \"fifteen\"."
+  },
+  {
+    "id": "g-277",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "eleven",
+    "hintAsset": "/illustrations/number-11.svg",
+    "hintAlt": "The number 11.",
+    "explanationEn": "The word is \"eleven\"."
+  },
+  {
+    "id": "g-278",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "thirteen",
+    "hintAsset": "/illustrations/number-13.svg",
+    "hintAlt": "The number 13.",
+    "explanationEn": "The word is \"thirteen\"."
+  },
+  {
+    "id": "g-279",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "fourteen",
+    "hintAsset": "/illustrations/number-14.svg",
+    "hintAlt": "The number 14.",
+    "explanationEn": "The word is \"fourteen\"."
+  },
+  {
+    "id": "g-280",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "fifteen",
+    "hintAsset": "/illustrations/number-15.svg",
+    "hintAlt": "The number 15.",
+    "explanationEn": "The word is \"fifteen\"."
+  },
+  {
+    "id": "g-281",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-brother.svg",
+      "alt": "A boy with short spiky hair."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sister"
+      },
+      {
+        "id": "o2",
+        "textEn": "brother"
+      },
+      {
+        "id": "o3",
+        "textEn": "grandmother"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "He's my brother."
+  },
+  {
+    "id": "g-282",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-sister.svg",
+      "alt": "A girl with two pigtails and pink bows."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "brother"
+      },
+      {
+        "id": "o2",
+        "textEn": "grandmother"
+      },
+      {
+        "id": "o3",
+        "textEn": "sister"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "She's my sister."
+  },
+  {
+    "id": "g-283",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-grandmother.svg",
+      "alt": "An older woman with gray hair and glasses."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "grandmother"
+      },
+      {
+        "id": "o2",
+        "textEn": "brother"
+      },
+      {
+        "id": "o3",
+        "textEn": "sister"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "She's my grandmother."
+  },
+  {
+    "id": "g-284",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word ends with \"er\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "baby"
+      },
+      {
+        "id": "o2",
+        "textEn": "sister"
+      },
+      {
+        "id": "o3",
+        "textEn": "kite"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "\"sister\" ends with \"er\"."
+  },
+  {
+    "id": "g-285",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "He's my brother.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/family-sister.svg",
+        "alt": "A girl with two pigtails and pink bows."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/family-grandmother.svg",
+        "alt": "An older woman with gray hair and glasses."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/family-brother.svg",
+        "alt": "A boy with short spiky hair."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "He's my brother."
+  },
+  {
+    "id": "g-286",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's my sister.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/family-sister.svg",
+        "alt": "A girl with two pigtails and pink bows."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/family-brother.svg",
+        "alt": "A boy with short spiky hair."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/family-grandmother.svg",
+        "alt": "An older woman with gray hair and glasses."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "She's my sister."
+  },
+  {
+    "id": "g-287",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "She's my grandmother.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/family-brother.svg",
+        "alt": "A boy with short spiky hair."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/family-grandmother.svg",
+        "alt": "An older woman with gray hair and glasses."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/family-sister.svg",
+        "alt": "A girl with two pigtails and pink bows."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "She's my grandmother."
+  },
+  {
+    "id": "g-288",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "brother",
+        "rightAsset": "/illustrations/family-brother.svg",
+        "rightAlt": "A boy with short spiky hair."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "sister",
+        "rightAsset": "/illustrations/family-sister.svg",
+        "rightAlt": "A girl with two pigtails and pink bows."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "grandmother",
+        "rightAsset": "/illustrations/family-grandmother.svg",
+        "rightAlt": "An older woman with gray hair and glasses."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-289",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "brother",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sister"
+      },
+      {
+        "id": "o2",
+        "textEn": "grandmother"
+      },
+      {
+        "id": "o3",
+        "textEn": "brother"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "b r _ t h e r"
+    },
+    "explanationEn": "You heard \"brother\"."
+  },
+  {
+    "id": "g-290",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "sister",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sister"
+      },
+      {
+        "id": "o2",
+        "textEn": "brother"
+      },
+      {
+        "id": "o3",
+        "textEn": "grandmother"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s _ s t e r"
+    },
+    "explanationEn": "You heard \"sister\"."
+  },
+  {
+    "id": "g-291",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "grandmother",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "brother"
+      },
+      {
+        "id": "o2",
+        "textEn": "grandmother"
+      },
+      {
+        "id": "o3",
+        "textEn": "sister"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "g r _ n d m o t h e r"
+    },
+    "explanationEn": "You heard \"grandmother\"."
+  },
+  {
+    "id": "g-292",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letters does it end with?",
+    "speechTextEn": "brother",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sh"
+      },
+      {
+        "id": "o2",
+        "textEn": "p"
+      },
+      {
+        "id": "o3",
+        "textEn": "er"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "brother"
+    },
+    "explanationEn": "\"brother\" ends with \"er\"."
+  },
+  {
+    "id": "g-293",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-brother.svg",
+      "alt": "A boy with short spiky hair."
+    },
+    "acceptedAnswers": [
+      "brother",
+      "my brother"
+    ],
+    "explanationEn": "He's my brother."
+  },
+  {
+    "id": "g-294",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-sister.svg",
+      "alt": "A girl with two pigtails and pink bows."
+    },
+    "acceptedAnswers": [
+      "sister",
+      "my sister"
+    ],
+    "explanationEn": "She's my sister."
+  },
+  {
+    "id": "g-295",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "Who is this?",
+    "promptImage": {
+      "asset": "/illustrations/family-grandmother.svg",
+      "alt": "An older woman with gray hair and glasses."
+    },
+    "acceptedAnswers": [
+      "grandmother",
+      "my grandmother"
+    ],
+    "explanationEn": "She's my grandmother."
+  },
+  {
+    "id": "g-296",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "brother",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/family-brother.svg",
+    "hintAlt": "A boy with short spiky hair.",
+    "explanationEn": "The word is \"brother\"."
+  },
+  {
+    "id": "g-297",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "sister",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/family-sister.svg",
+    "hintAlt": "A girl with two pigtails and pink bows.",
+    "explanationEn": "The word is \"sister\"."
+  },
+  {
+    "id": "g-298",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "grandmother",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/family-grandmother.svg",
+    "hintAlt": "An older woman with gray hair and glasses.",
+    "explanationEn": "The word is \"grandmother\"."
+  },
+  {
+    "id": "g-299",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "brother",
+    "hintAsset": "/illustrations/family-brother.svg",
+    "hintAlt": "A boy with short spiky hair.",
+    "explanationEn": "The word is \"brother\"."
+  },
+  {
+    "id": "g-300",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "sister",
+    "hintAsset": "/illustrations/family-sister.svg",
+    "hintAlt": "A girl with two pigtails and pink bows.",
+    "explanationEn": "The word is \"sister\"."
+  },
+  {
+    "id": "g-301",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 3,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "grandmother",
+    "hintAsset": "/illustrations/family-grandmother.svg",
+    "hintAlt": "An older woman with gray hair and glasses.",
+    "explanationEn": "The word is \"grandmother\"."
+  },
+  {
+    "id": "g-302",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/shirts.svg",
+      "alt": "Two light blue shirts."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "shoes"
+      },
+      {
+        "id": "o2",
+        "textEn": "shorts"
+      },
+      {
+        "id": "o3",
+        "textEn": "shirts"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "These are shirts."
+  },
+  {
+    "id": "g-303",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/shoes.svg",
+      "alt": "A pair of blue sneakers."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "shoes"
+      },
+      {
+        "id": "o2",
+        "textEn": "shirts"
+      },
+      {
+        "id": "o3",
+        "textEn": "shorts"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "These are shoes."
+  },
+  {
+    "id": "g-304",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/shorts.svg",
+      "alt": "A pair of blue shorts."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "shirts"
+      },
+      {
+        "id": "o2",
+        "textEn": "shorts"
+      },
+      {
+        "id": "o3",
+        "textEn": "shoes"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "These are shorts."
+  },
+  {
+    "id": "g-305",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word starts with \"sh\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "pizza"
+      },
+      {
+        "id": "o2",
+        "textEn": "kite"
+      },
+      {
+        "id": "o3",
+        "textEn": "shoes"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "\"shoes\" starts with \"sh\"."
+  },
+  {
+    "id": "g-306",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the shirts.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/shirts.svg",
+        "alt": "Two light blue shirts."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/shoes.svg",
+        "alt": "A pair of blue sneakers."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/shorts.svg",
+        "alt": "A pair of blue shorts."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "These are shirts."
+  },
+  {
+    "id": "g-307",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the shoes.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/shirts.svg",
+        "alt": "Two light blue shirts."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/shoes.svg",
+        "alt": "A pair of blue sneakers."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/shorts.svg",
+        "alt": "A pair of blue shorts."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "These are shoes."
+  },
+  {
+    "id": "g-308",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the shorts.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/shirts.svg",
+        "alt": "Two light blue shirts."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/shoes.svg",
+        "alt": "A pair of blue sneakers."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/shorts.svg",
+        "alt": "A pair of blue shorts."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "These are shorts."
+  },
+  {
+    "id": "g-309",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "shirts",
+        "rightAsset": "/illustrations/shirts.svg",
+        "rightAlt": "Two light blue shirts."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "shoes",
+        "rightAsset": "/illustrations/shoes.svg",
+        "rightAlt": "A pair of blue sneakers."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "shorts",
+        "rightAsset": "/illustrations/shorts.svg",
+        "rightAlt": "A pair of blue shorts."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-310",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "shirts",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "shirts"
+      },
+      {
+        "id": "o2",
+        "textEn": "shoes"
+      },
+      {
+        "id": "o3",
+        "textEn": "shorts"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s h i r _ s"
+    },
+    "explanationEn": "You heard \"shirts\"."
+  },
+  {
+    "id": "g-311",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "shoes",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "shirts"
+      },
+      {
+        "id": "o2",
+        "textEn": "shoes"
+      },
+      {
+        "id": "o3",
+        "textEn": "shorts"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s h o _ s"
+    },
+    "explanationEn": "You heard \"shoes\"."
+  },
+  {
+    "id": "g-312",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "shorts",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "shirts"
+      },
+      {
+        "id": "o2",
+        "textEn": "shoes"
+      },
+      {
+        "id": "o3",
+        "textEn": "shorts"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "s h o r _ s"
+    },
+    "explanationEn": "You heard \"shorts\"."
+  },
+  {
+    "id": "g-313",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letters does it start with?",
+    "speechTextEn": "shirts",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "sh"
+      },
+      {
+        "id": "o2",
+        "textEn": "t"
+      },
+      {
+        "id": "o3",
+        "textEn": "p"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "shirts"
+    },
+    "explanationEn": "\"shirts\" starts with \"sh\"."
+  },
+  {
+    "id": "g-314",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/shirts.svg",
+      "alt": "Two light blue shirts."
+    },
+    "acceptedAnswers": [
+      "shirts"
+    ],
+    "explanationEn": "These are shirts."
+  },
+  {
+    "id": "g-315",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/shoes.svg",
+      "alt": "A pair of blue sneakers."
+    },
+    "acceptedAnswers": [
+      "shoes"
+    ],
+    "explanationEn": "These are shoes."
+  },
+  {
+    "id": "g-316",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What are these?",
+    "promptImage": {
+      "asset": "/illustrations/shorts.svg",
+      "alt": "A pair of blue shorts."
+    },
+    "acceptedAnswers": [
+      "shorts"
+    ],
+    "explanationEn": "These are shorts."
+  },
+  {
+    "id": "g-317",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "shirts",
+    "blankIndexes": [
+      4
+    ],
+    "hintAsset": "/illustrations/shirts.svg",
+    "hintAlt": "Two light blue shirts.",
+    "explanationEn": "The word is \"shirts\"."
+  },
+  {
+    "id": "g-318",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "shoes",
+    "blankIndexes": [
+      3
+    ],
+    "hintAsset": "/illustrations/shoes.svg",
+    "hintAlt": "A pair of blue sneakers.",
+    "explanationEn": "The word is \"shoes\"."
+  },
+  {
+    "id": "g-319",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "shorts",
+    "blankIndexes": [
+      4
+    ],
+    "hintAsset": "/illustrations/shorts.svg",
+    "hintAlt": "A pair of blue shorts.",
+    "explanationEn": "The word is \"shorts\"."
+  },
+  {
+    "id": "g-320",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "shirts",
+    "hintAsset": "/illustrations/shirts.svg",
+    "hintAlt": "Two light blue shirts.",
+    "explanationEn": "The word is \"shirts\"."
+  },
+  {
+    "id": "g-321",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "shoes",
+    "hintAsset": "/illustrations/shoes.svg",
+    "hintAlt": "A pair of blue sneakers.",
+    "explanationEn": "The word is \"shoes\"."
+  },
+  {
+    "id": "g-322",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "shorts",
+    "hintAsset": "/illustrations/shorts.svg",
+    "hintAlt": "A pair of blue shorts.",
+    "explanationEn": "The word is \"shorts\"."
+  },
+  {
+    "id": "g-323",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/tent.svg",
+      "alt": "An orange tent."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "tent"
+      },
+      {
+        "id": "o2",
+        "textEn": "teapot"
+      },
+      {
+        "id": "o3",
+        "textEn": "blanket"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a tent."
+  },
+  {
+    "id": "g-324",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/teapot.svg",
+      "alt": "A red teapot."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "tent"
+      },
+      {
+        "id": "o2",
+        "textEn": "teapot"
+      },
+      {
+        "id": "o3",
+        "textEn": "blanket"
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a teapot."
+  },
+  {
+    "id": "g-325",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/blanket.svg",
+      "alt": "A folded blanket."
+    },
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "tent"
+      },
+      {
+        "id": "o2",
+        "textEn": "teapot"
+      },
+      {
+        "id": "o3",
+        "textEn": "blanket"
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a blanket."
+  },
+  {
+    "id": "g-326",
+    "kind": "choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Which word ends with \"t\"?",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "tent"
+      },
+      {
+        "id": "o2",
+        "textEn": "bike"
+      },
+      {
+        "id": "o3",
+        "textEn": "sea"
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "\"tent\" ends with \"t\"."
+  },
+  {
+    "id": "g-327",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the tent.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/teapot.svg",
+        "alt": "A red teapot."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/tent.svg",
+        "alt": "An orange tent."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/blanket.svg",
+        "alt": "A folded blanket."
+      }
+    ],
+    "correctOptionId": "o2",
+    "explanationEn": "This is a tent."
+  },
+  {
+    "id": "g-328",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the teapot.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/tent.svg",
+        "alt": "An orange tent."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/blanket.svg",
+        "alt": "A folded blanket."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/teapot.svg",
+        "alt": "A red teapot."
+      }
+    ],
+    "correctOptionId": "o3",
+    "explanationEn": "This is a teapot."
+  },
+  {
+    "id": "g-329",
+    "kind": "picture-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Look and choose.",
+    "questionEn": "Find the blanket.",
+    "options": [
+      {
+        "id": "o1",
+        "asset": "/illustrations/blanket.svg",
+        "alt": "A folded blanket."
+      },
+      {
+        "id": "o2",
+        "asset": "/illustrations/tent.svg",
+        "alt": "An orange tent."
+      },
+      {
+        "id": "o3",
+        "asset": "/illustrations/teapot.svg",
+        "alt": "A red teapot."
+      }
+    ],
+    "correctOptionId": "o1",
+    "explanationEn": "This is a blanket."
+  },
+  {
+    "id": "g-330",
+    "kind": "matching",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Match the word to the picture.",
+    "pairs": [
+      {
+        "id": "pair1",
+        "leftEn": "tent",
+        "rightAsset": "/illustrations/tent.svg",
+        "rightAlt": "An orange tent."
+      },
+      {
+        "id": "pair2",
+        "leftEn": "teapot",
+        "rightAsset": "/illustrations/teapot.svg",
+        "rightAlt": "A red teapot."
+      },
+      {
+        "id": "pair3",
+        "leftEn": "blanket",
+        "rightAsset": "/illustrations/blanket.svg",
+        "rightAlt": "A folded blanket."
+      }
+    ],
+    "explanationEn": "Each word goes with its picture."
+  },
+  {
+    "id": "g-331",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "tent",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "teapot"
+      },
+      {
+        "id": "o2",
+        "textEn": "tent"
+      },
+      {
+        "id": "o3",
+        "textEn": "blanket"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "t _ n t"
+    },
+    "explanationEn": "You heard \"tent\"."
+  },
+  {
+    "id": "g-332",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "teapot",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "tent"
+      },
+      {
+        "id": "o2",
+        "textEn": "blanket"
+      },
+      {
+        "id": "o3",
+        "textEn": "teapot"
+      }
+    ],
+    "correctOptionId": "o3",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "t e _ p o t"
+    },
+    "explanationEn": "You heard \"teapot\"."
+  },
+  {
+    "id": "g-333",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Listen and choose.",
+    "speechTextEn": "blanket",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "blanket"
+      },
+      {
+        "id": "o2",
+        "textEn": "tent"
+      },
+      {
+        "id": "o3",
+        "textEn": "teapot"
+      }
+    ],
+    "correctOptionId": "o1",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "b l _ n k e t"
+    },
+    "explanationEn": "You heard \"blanket\"."
+  },
+  {
+    "id": "g-334",
+    "kind": "listening-choice",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Listen and choose.",
+    "questionEn": "Which letter does it end with?",
+    "speechTextEn": "teapot",
+    "options": [
+      {
+        "id": "o1",
+        "textEn": "k"
+      },
+      {
+        "id": "o2",
+        "textEn": "t"
+      },
+      {
+        "id": "o3",
+        "textEn": "r"
+      }
+    ],
+    "correctOptionId": "o2",
+    "readingFallback": {
+      "promptEn": "Read and choose.",
+      "questionEn": "teapot"
+    },
+    "explanationEn": "\"teapot\" ends with \"t\"."
+  },
+  {
+    "id": "g-335",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/tent.svg",
+      "alt": "An orange tent."
+    },
+    "acceptedAnswers": [
+      "tent",
+      "a tent"
+    ],
+    "explanationEn": "This is a tent."
+  },
+  {
+    "id": "g-336",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/teapot.svg",
+      "alt": "A red teapot."
+    },
+    "acceptedAnswers": [
+      "teapot",
+      "a teapot"
+    ],
+    "explanationEn": "This is a teapot."
+  },
+  {
+    "id": "g-337",
+    "kind": "fill",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Look and write.",
+    "questionEn": "What is this?",
+    "promptImage": {
+      "asset": "/illustrations/blanket.svg",
+      "alt": "A folded blanket."
+    },
+    "acceptedAnswers": [
+      "blanket",
+      "a blanket"
+    ],
+    "explanationEn": "This is a blanket."
+  },
+  {
+    "id": "g-338",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "tent",
+    "blankIndexes": [
+      1
+    ],
+    "hintAsset": "/illustrations/tent.svg",
+    "hintAlt": "An orange tent.",
+    "explanationEn": "The word is \"tent\"."
+  },
+  {
+    "id": "g-339",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "teapot",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/teapot.svg",
+    "hintAlt": "A red teapot.",
+    "explanationEn": "The word is \"teapot\"."
+  },
+  {
+    "id": "g-340",
+    "kind": "spell-fill",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Fill in the missing letter.",
+    "answerEn": "blanket",
+    "blankIndexes": [
+      2
+    ],
+    "hintAsset": "/illustrations/blanket.svg",
+    "hintAlt": "A folded blanket.",
+    "explanationEn": "The word is \"blanket\"."
+  },
+  {
+    "id": "g-341",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "tent",
+    "hintAsset": "/illustrations/tent.svg",
+    "hintAlt": "An orange tent.",
+    "explanationEn": "The word is \"tent\"."
+  },
+  {
+    "id": "g-342",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "teapot",
+    "hintAsset": "/illustrations/teapot.svg",
+    "hintAlt": "A red teapot.",
+    "explanationEn": "The word is \"teapot\"."
+  },
+  {
+    "id": "g-343",
+    "kind": "unscramble",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 2,
+    "promptEn": "Put the letters in order.",
+    "answerEn": "blanket",
+    "hintAsset": "/illustrations/blanket.svg",
+    "hintAlt": "A folded blanket.",
+    "explanationEn": "The word is \"blanket\"."
   }
 ]

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+  <title id="t">zebu</title>
+  <desc id="d">A brown zebu with a big hump.</desc>
+  <defs>
+  <linearGradient id="zebu-zebu-body" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0%" stop-color="#B45309"></stop>
+  <stop offset="70%" stop-color="#92400E"></stop>
+  <stop offset="100%" stop-color="#78350F"></stop>
+  </linearGradient>
+  <linearGradient id="zebu-zebu-back-legs" x1="0" x2="0" y1="0" y2="1">
+  <stop offset="0%" stop-color="#78350F"></stop>
+  <stop offset="100%" stop-color="#451A03"></stop>
+  </linearGradient>
+  </defs>
+  <ellipse cx="64" cy="118" fill="#E2E8F0" rx="44" ry="6"></ellipse>
+  <rect fill="url(#zebu-zebu-back-legs)" height="34" rx="4" stroke="#1E293B" stroke-linejoin="round" stroke-width="3" width="10" x="34" y="80"></rect>
+  <path d="M34 107 L44 107 L44 114 L34 114 Z" fill="#1E293B"></path>
+  <rect fill="url(#zebu-zebu-back-legs)" height="34" rx="4" stroke="#1E293B" stroke-linejoin="round" stroke-width="3" width="10" x="80" y="80"></rect>
+  <path d="M80 107 L90 107 L90 114 L80 114 Z" fill="#1E293B"></path>
+  <path d="M24 64 Q16 72 17 88" fill="none" stroke="#1E293B" stroke-linecap="round" stroke-width="3"></path>
+  <path d="M17 88 C13 93, 14 101, 18 100 C21 97, 21 91, 17 88 Z" fill="#451A03" stroke="#1E293B" stroke-linejoin="round" stroke-width="2.5"></path>
+  <path d="M48 48 C46 32, 60 22, 69 25 C76 27, 78 38, 76 48 Z" fill="#92400E" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5"></path>
+  <path d="M24 62
+                       C23 52, 38 48, 52 48
+                       C64 48, 74 46, 82 48
+                       C88 50, 94 56, 92 68
+                       C90 76, 78 86, 64 88
+                       C44 90, 26 84, 24 62 Z" fill="url(#zebu-zebu-body)" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5"></path>
+  <path d="M38 78 Q58 84 76 78 C72 84, 46 86, 38 78 Z" fill="#D97706"></path>
+  <rect fill="url(#zebu-zebu-body)" height="38" rx="4" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5" width="11" x="28" y="76"></rect>
+  <path d="M28 107 L39 107 L39 114 L28 114 Z" fill="#1E293B"></path>
+  <rect fill="url(#zebu-zebu-body)" height="38" rx="4" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5" width="11" x="72" y="76"></rect>
+  <path d="M72 107 L83 107 L83 114 L72 114 Z" fill="#1E293B"></path>
+  <path d="M84 62 C88 72, 86 86, 79 84 C76 80, 78 70, 80 64 Z" fill="#B45309" stroke="#1E293B" stroke-linejoin="round" stroke-width="3"></path>
+  <path d="M82 72 Q86 78 81 83" stroke="#78350F" stroke-linecap="round" stroke-width="2.5"></path>
+  <path d="M82 46 C84 38, 96 38, 102 44 C108 50, 114 56, 112 66 C110 73, 98 73, 92 68 Z" fill="url(#zebu-zebu-body)" stroke="#1E293B" stroke-linejoin="round" stroke-width="3.5"></path>
+  <ellipse cx="106" cy="64" fill="#FDE68A" rx="7" ry="6" stroke="#1E293B" stroke-width="2.5"></ellipse>
+  <circle cx="107" cy="64" fill="#451A03" r="1.5"></circle>
+  <path d="M87 50 C89 60, 85 70, 82 74 C80 72, 81 60, 84 49 Z" fill="#92400E" stroke="#1E293B" stroke-linejoin="round" stroke-width="3"></path>
+  <path d="M85 54 Q84 64 83 70" stroke="#FDE68A" stroke-linecap="round" stroke-width="2"></path>
+  <path d="M92 40 Q94 30 99 28 Q97 35 95 40 Z" fill="#FEF3C7" stroke="#1E293B" stroke-linejoin="round" stroke-width="2.5"></path>
+  <path d="M86 42 Q86 34 89 31 Q89 37 88 43 Z" fill="#E2E8F0" stroke="#1E293B" stroke-linejoin="round" stroke-width="2.5"></path>
+  <circle cx="95" cy="50" fill="#1E293B" r="3.5"></circle>
+  <circle cx="96" cy="49" fill="#FFFFFF" r="1.2"></circle>
+</svg>
