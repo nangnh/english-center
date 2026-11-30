@@ -32,7 +32,7 @@ import { AudioButton } from "@/components/AudioButton";
 import { ProgressDots } from "@/components/ProgressDots";
 import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
-import { getBrowserSpeechEnv, speak, cancelSpeech } from "@/lib/speech";
+import { getBrowserSpeechEnv, cancelSpeech } from "@/lib/speech";
 import { autoSpeakText, cardListenText, enLang, replayText } from "@/lib/keyword";
 import {
   sentenceText,
@@ -43,6 +43,8 @@ import { QUESTION_KIND_LABELS_VI } from "@/types";
 import { playCorrectSound, playWrongSound, pickEncouragement } from "@/lib/sound";
 import {
   playEncouragement,
+  playText,
+  stopCurrent,
   type AudioEnv,
   type AudioManifest,
 } from "@/lib/audio";
@@ -94,29 +96,35 @@ export function PlayClient({ param }: PlayClientProps) {
   // dựng AudioEnv lazily (await getAudioManifest một lần) rồi gọi playEncouragement
   // (non-blocking, nuốt mọi lỗi/PlayOutcome). KHÔNG await từ caller và KHÔNG đổi
   // trạng thái câu hỏi theo kết quả — phiên học tiếp diễn bất kể PlayOutcome (R8.4).
+  // AudioEnv dùng chung cho lời động viên và phần tự đọc khi đổi câu.
+  const getAudioEnv = useCallback(async (): Promise<AudioEnv> => {
+    let env = encouragementEnvRef.current;
+    if (!env) {
+      if (!encouragementManifestRef.current) {
+        encouragementManifestRef.current = await getAudioManifest();
+      }
+      env = {
+        manifest: encouragementManifestRef.current,
+        createAudio: (src: string) => new Audio(src),
+        speechEnv: getBrowserSpeechEnv(),
+        now: () => Date.now(),
+      };
+      encouragementEnvRef.current = env;
+    }
+    return env;
+  }, []);
+
   const speakEncouragement = useCallback((encouragementText: string) => {
     void (async () => {
       try {
-        let env = encouragementEnvRef.current;
-        if (!env) {
-          if (!encouragementManifestRef.current) {
-            encouragementManifestRef.current = await getAudioManifest();
-          }
-          env = {
-            manifest: encouragementManifestRef.current,
-            createAudio: (src: string) => new Audio(src),
-            speechEnv: getBrowserSpeechEnv(),
-            now: () => Date.now(),
-          };
-          encouragementEnvRef.current = env;
-        }
+        const env = await getAudioEnv();
         // playEncouragement là non-blocking và không ném (R8.2, R8.3, R8.4).
         playEncouragement(env, encouragementText);
       } catch {
         // Nuốt mọi lỗi dựng env — không bao giờ làm gián đoạn phiên học (R8.4).
       }
     })();
-  }, []);
+  }, [getAudioEnv]);
 
   // Khởi tạo lượt sau khi tiến bộ sẵn sàng (resume nếu còn lượt vòng dở).
   useEffect(() => {
@@ -236,11 +244,19 @@ export function PlayClient({ param }: PlayClientProps) {
     }
 
     // Tự phát từ khóa tiếng Anh (trừ listening); trình duyệt có thể chặn.
+    // Đi qua playText như nút Nghe: mp3 tạo sẵn (giọng Aria) trước, thiếu/lỗi mới
+    // dùng Web Speech. Trước đây gọi thẳng speak() nên luôn ra giọng trình duyệt
+    // (vd "Albert" trên Chrome macOS) — lỗi 29/11/2026.
     if (soundOn) {
       const text = autoSpeakText(current);
       if (text) {
-        const env = getBrowserSpeechEnv();
-        speak(env, text); // nếu bị chặn/không có giọng -> im lặng, không lỗi
+        void (async () => {
+          try {
+            await playText(await getAudioEnv(), text);
+          } catch {
+            // bị chặn/không có giọng -> im lặng, không lỗi
+          }
+        })();
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -248,7 +264,11 @@ export function PlayClient({ param }: PlayClientProps) {
 
   // Hủy phát khi rời trang.
   useEffect(() => {
-    return () => cancelSpeech(getBrowserSpeechEnv());
+    return () => {
+      cancelSpeech(getBrowserSpeechEnv());
+      const env = encouragementEnvRef.current;
+      if (env) stopCurrent(env);
+    };
   }, []);
 
   // Sau khi nộp: đưa khung phản hồi vào tầm nhìn (khung nằm ngay dưới các ô
