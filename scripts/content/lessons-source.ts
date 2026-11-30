@@ -181,7 +181,7 @@ export const LESSON_SOURCES: LessonSource[] = [
       phonics: "i",
       words: [
         { en: "sliding", asset: "/illustrations/sliding.svg", alt: "Two children are sliding down a slide." },
-        { en: "riding", asset: "/illustrations/riding.svg", alt: "A girl riding a bike." },
+        { en: "riding", asset: "/illustrations/riding.svg", alt: "A woman riding a bike." },
         { en: "driving", asset: "/illustrations/driving.svg", alt: "A child is driving a toy car." },
       ],
     },

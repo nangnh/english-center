@@ -125,3 +125,67 @@ describe("CT-06: g-096 phương án q (đúng), p, r", () => {
     expect(x.options.find((o) => o.id === x.correctOptionId)!.textEn).toBe("q");
   });
 });
+
+// Cổng 4, lượt 1 (30/11/2026): CR-6, CT-10.
+describe("CR-6: không còn mp3 '___' thừa", () => {
+  const DELETED = ["02ce5d84efb3f7e0", "63aaa614b90642a4", "b1f11982a052e4eb"];
+
+  it("manifest không có khóa/văn bản chứa '___'", () => {
+    const m = manifest as unknown as {
+      byText: Record<string, string>;
+      [k: string]: unknown;
+    };
+    expect(Object.keys(m.byText).filter((k) => k.includes("___"))).toEqual([]);
+    for (const [section, value] of Object.entries(m)) {
+      if (!value || typeof value !== "object") continue;
+      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+        expect(k.includes("___"), `${section}: khóa "${k}"`).toBe(false);
+        const text = (v as { text?: unknown })?.text;
+        if (typeof text === "string") expect(text.includes("___"), `${section}.${k}: "${text}"`).toBe(false);
+      }
+    }
+    const raw = readFileSync(join(ROOT, "public/audio/manifest.json"), "utf8");
+    expect(raw.includes("___")).toBe(false);
+  });
+
+  it.each(DELETED)("%s.mp3 đã bị xóa và không còn được tham chiếu", (hash) => {
+    expect(existsSync(join(ROOT, "public", "audio", `${hash}.mp3`))).toBe(false);
+    const raw = readFileSync(join(ROOT, "public/audio/manifest.json"), "utf8");
+    expect(raw.includes(hash)).toBe(false);
+  });
+});
+
+describe("CT-10: riding = \"A woman riding a bike.\"", () => {
+  const ALT = "A woman riding a bike.";
+
+  it("lessons.json: từ riding có alt mới", () => {
+    const words = lessons.flatMap((l) => l.words ?? []);
+    const riding = words.filter((w) => w.en === "riding");
+    expect(riding.length).toBeGreaterThan(0);
+    for (const w of riding) expect(w.alt).toBe(ALT);
+  });
+
+  it("lesson-questions.json: mọi alt gắn với riding.svg là alt mới, không còn 'girl'", () => {
+    const raw = readFileSync(join(ROOT, "src/data/lesson-questions.json"), "utf8");
+    expect(raw).not.toContain("A girl riding a bike.");
+    const alts: string[] = [];
+    const walk = (v: unknown) => {
+      if (Array.isArray(v)) return v.forEach(walk);
+      if (!v || typeof v !== "object") return;
+      const o = v as Record<string, unknown>;
+      if (o.asset === "/illustrations/riding.svg") alts.push(String(o.alt));
+      if (o.hintAsset === "/illustrations/riding.svg") alts.push(String(o.hintAlt));
+      Object.values(o).forEach(walk);
+    };
+    walk(JSON.parse(raw));
+    expect(alts.length).toBeGreaterThan(0);
+    expect(new Set(alts)).toEqual(new Set([ALT]));
+  });
+
+  it("riding.svg: <desc> là alt mới", () => {
+    const svg = readFileSync(join(ROOT, "public/illustrations/riding.svg"), "utf8");
+    const desc = svg.match(/<desc[^>]*>([^<]*)<\/desc>/)?.[1];
+    expect(desc).toBe(ALT);
+    expect(svg).not.toContain("A girl riding a bike.");
+  });
+});

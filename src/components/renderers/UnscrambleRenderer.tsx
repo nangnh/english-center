@@ -45,6 +45,15 @@ export function UnscrambleRenderer({
   const MIN_TAP = "44px";
   const poolW = { "--tw": `max(${MIN_TAP}, min(2.75rem, ${fit}))` } as React.CSSProperties;
   const slotW = { "--tw": `max(${MIN_TAP}, min(3rem, ${fit}))` } as React.CSSProperties;
+  // DA-06: ở màn hẹp (<640px) hàng từ đang ghép dùng viền 2px, không đệm, để vừa ít nhất
+  // 6 ô 44px mỗi hàng như hàng chữ cái (6 x 44 + 5 x 3 = 279px ≤ 284 - 4px ở màn 360px).
+  // Giữ sẵn chiều cao cuối cùng (số hàng = ceil(n / 6), ô cao 3rem, khe 3px, viền 2 x 2px)
+  // để hàng chữ cái bên dưới không bị đẩy xuống khi trẻ đang bấm.
+  const MOBILE_PER_ROW = 6;
+  const slotRows = Math.ceil(n / MOBILE_PER_ROW);
+  const slotBox = {
+    "--sh": `max(64px, calc(${slotRows} * 3rem + ${(slotRows - 1) * 3}px + 4px))`,
+  } as React.CSSProperties;
   const tileSize = hint
     ? "h-12 max-sm:w-[var(--tw)] text-2xl sm:h-16 sm:w-14 sm:text-3xl"
     : "h-16 w-14 text-3xl";
@@ -72,7 +81,8 @@ export function UnscrambleRenderer({
 
       {/* Khu vực từ đang ghép */}
       <div
-        className={`${hint ? "mb-3 min-h-[64px] gap-[3px] p-1 sm:mb-5 sm:min-h-[80px] sm:gap-2 sm:p-3" : "mb-5 min-h-[80px] gap-2 p-3"} flex flex-wrap items-center rounded-3xl border-[3px] border-dashed ${slotTone}`}
+        style={hint ? slotBox : undefined}
+        className={`${hint ? "mb-3 gap-[3px] max-sm:min-h-[var(--sh)] max-sm:border-2 max-sm:p-0 sm:mb-5 sm:min-h-[80px] sm:gap-2 sm:border-[3px] sm:p-3" : "mb-5 min-h-[80px] gap-2 border-[3px] p-3"} flex flex-wrap items-center rounded-3xl border-dashed ${slotTone}`}
         role="list"
         aria-label="Từ đang ghép"
       >

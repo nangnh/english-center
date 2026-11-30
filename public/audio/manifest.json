@@ -186,13 +186,11 @@
     "There's a river.": "/audio/115e4b8582446c66.mp3",
     "I can see a rainbow.": "/audio/837471f79e9356a2.mp3",
     "I can see a road.": "/audio/8170f54a624c7fb9.mp3",
-    "She's answering a ___.": "/audio/b1f11982a052e4eb.mp3",
     "square": "/audio/4ba3e8e3765f2970.mp3",
     "question": "/audio/1f5087db919ced5c.mp3",
     "quiz": "/audio/9d98ce221dd52ecc.mp3",
     "She's answering a question.": "/audio/cccfdf7d0623cfe9.mp3",
     "This is a square.": "/audio/13dfd6e4e67ca226.mp3",
-    "He's doing a ___.": "/audio/63aaa614b90642a4.mp3",
     "He's doing a quiz.": "/audio/4673216d22028809.mp3",
     "Which word starts with \"q\"?": "/audio/b9f893f6b447853a.mp3",
     "\"quiz\" starts with \"q\".": "/audio/a1fcfd30ebda1089.mp3",
@@ -312,7 +310,6 @@
     "You heard \"riding\".": "/audio/b4123e22a3f3ff98.mp3",
     "You heard \"driving\".": "/audio/6f43b3e22d71f3cb.mp3",
     "\"sliding\" has the letter \"i\".": "/audio/27cf319032389188.mp3",
-    "She's ___ a bike.": "/audio/02ce5d84efb3f7e0.mp3",
     "The word is \"sliding\".": "/audio/56721df13fee77bd.mp3",
     "The word is \"riding\".": "/audio/e86047318c6ec0ac.mp3",
     "The word is \"driving\".": "/audio/def4c36dfd8d3fd4.mp3",
@@ -1336,11 +1333,6 @@
       "voice": "en-US-AriaNeural",
       "rate": 85
     },
-    "b1f11982a052e4eb": {
-      "text": "She's answering a ___.",
-      "voice": "en-US-AriaNeural",
-      "rate": 85
-    },
     "4ba3e8e3765f2970": {
       "text": "square",
       "voice": "en-US-AriaNeural",
@@ -1363,11 +1355,6 @@
     },
     "13dfd6e4e67ca226": {
       "text": "This is a square.",
-      "voice": "en-US-AriaNeural",
-      "rate": 85
-    },
-    "63aaa614b90642a4": {
-      "text": "He's doing a ___.",
       "voice": "en-US-AriaNeural",
       "rate": 85
     },
@@ -1963,11 +1950,6 @@
     },
     "27cf319032389188": {
       "text": "\"sliding\" has the letter \"i\".",
-      "voice": "en-US-AriaNeural",
-      "rate": 85
-    },
-    "02ce5d84efb3f7e0": {
-      "text": "She's ___ a bike.",
       "voice": "en-US-AriaNeural",
       "rate": 85
     },

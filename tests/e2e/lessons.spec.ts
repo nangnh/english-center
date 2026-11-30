@@ -304,3 +304,104 @@ test("DA-02: thẻ bài được focus không bị thanh Học bài tiếp theo 
     expect(card.bottom, `thẻ ${i + 1} bị CTA che (đáy ${card.bottom} > CTA ${bar.top})`).toBeLessThanOrEqual(bar.top);
   }
 });
+
+// DA-06 (cổng 4, 30/11/2026): unscramble ở 360×740. Hàng "Từ đang ghép" vừa 6 ô 44px
+// mỗi hàng và giữ sẵn chiều cao cuối cùng, nên hàng chữ cái không dịch khi trẻ bấm.
+test.describe("DA-06: hàng ghép unscramble @ 360×740", () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  async function openSingle(page: import("@playwright/test").Page, qid: string, round: string) {
+    await page.goto("/");
+    await page.evaluate(
+      ({ qid, round }) => {
+        const now = Date.now();
+        localStorage.setItem(
+          "english-garden:progress:v1",
+          JSON.stringify({
+            schemaVersion: 1,
+            unlockedRoundIds: ["round-1"],
+            bestByRound: {},
+            attempts: [
+              {
+                id: `e2e-${qid}`,
+                mode: "round",
+                roundId: round,
+                questionIds: [qid],
+                answersById: {},
+                evaluationsById: {},
+                currentIndex: 0,
+                startedAtMs: now,
+                deadlineMs: now + 30 * 60 * 1000,
+                status: "playing",
+                audioFallbackIds: [],
+              },
+            ],
+            activeAttemptId: `e2e-${qid}`,
+          })
+        );
+      },
+      { qid, round }
+    );
+    await page.goto(`/play/?round=${round}`);
+  }
+
+  /** Vị trí trên của phần tử so với đầu tài liệu (không phụ thuộc cuộn). */
+  const docTop = (loc: Locator) =>
+    loc.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+
+  async function expectAllTiles44(loc: Locator, label: string) {
+    const boxes = await loc.evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { w: r.width, h: r.height };
+      })
+    );
+    for (const [i, b] of boxes.entries()) {
+      expect(b.w, `${label} ${i + 1} rộng ${b.w}px`).toBeGreaterThanOrEqual(44);
+      expect(b.h, `${label} ${i + 1} cao ${b.h}px`).toBeGreaterThanOrEqual(44);
+    }
+  }
+
+  test('g-042 "kitten": 6 ô đã ghép nằm trên MỘT hàng', async ({ page }) => {
+    await openSingle(page, "g-042", "lesson-02");
+    const pool = page.getByRole("list", { name: "Chữ cái để chọn" }).getByRole("button");
+    await expect(pool).toHaveCount(6);
+    for (let k = 0; k < 6; k += 1) await pool.nth(k).click();
+    const slots = page.getByRole("list", { name: "Từ đang ghép" }).getByRole("button");
+    await expect(slots).toHaveCount(6);
+    const tops = await slots.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top))
+    );
+    expect(new Set(tops).size, `các ô đã ghép ở nhiều hàng: top = ${tops.join(", ")}`).toBe(1);
+    await expectAllTiles44(slots, "ô đã ghép");
+    await expectNoHorizontalScroll(page, "g-042 sau khi ghép");
+  });
+
+  for (const c of [
+    { id: "g-301", word: "grandmother", round: "lesson-14" },
+    { id: "g-103", word: "question", round: "lesson-05" },
+  ]) {
+    test(`${c.id} "${c.word}" (${c.word.length} chữ): hàng chữ cái không dịch khi bấm`, async ({ page }) => {
+      await openSingle(page, c.id, c.round);
+      const poolList = page.getByRole("list", { name: "Chữ cái để chọn" });
+      const pool = poolList.getByRole("button");
+      await expect(pool).toHaveCount(c.word.length);
+      await expectAllTiles44(pool, "ô kho");
+      await expectNoHorizontalScroll(page, `${c.id} trước khi ghép`);
+      const top0 = await docTop(poolList);
+      const slots = page.getByRole("list", { name: "Từ đang ghép" }).getByRole("button");
+      for (let k = 0; k < c.word.length; k += 1) {
+        await pool.nth(k).click();
+        await expect(slots).toHaveCount(k + 1);
+        const top = await docTop(poolList);
+        expect(
+          Math.abs(top - top0),
+          `${c.id}: sau lần bấm ${k + 1}, hàng chữ cái dịch từ ${top0}px sang ${top}px`
+        ).toBeLessThanOrEqual(1);
+        await expectNoHorizontalScroll(page, `${c.id} sau lần bấm ${k + 1}`);
+      }
+      await expectAllTiles44(slots, "ô đã ghép");
+      await expectAllTiles44(pool, "ô kho");
+    });
+  }
+});
