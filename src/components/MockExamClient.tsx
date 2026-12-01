@@ -36,8 +36,8 @@ import { MockExamResult } from "@/components/MockExamResult";
 import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
 import { getAudioManifest } from "@/lib/audioManifest";
-import { playEncouragement } from "@/lib/audio";
-import { getBrowserSpeechEnv } from "@/lib/speech";
+import { playEncouragement, playText, stopCurrent, type AudioEnv } from "@/lib/audio";
+import { cancelSpeech, getBrowserSpeechEnv } from "@/lib/speech";
 
 /**
  * TD-16: phát lời khen ở màn kết quả (mp3 tạo sẵn, thiếu thì Web Speech). Không chặn,
@@ -197,6 +197,76 @@ export function MockExamClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentId]);
 
+  // Tự đọc câu hỏi một lần mỗi khi vào câu (cùng văn bản với nút "Nghe").
+  // Theo MG-01: đi qua playText (mp3 trước, Web Speech khi thiếu/lỗi), không gọi speak().
+  // Trình duyệt chặn tự phát thì im lặng; bé vẫn bấm "Nghe" được.
+  // Câu nghe (listening-choice): chỉ tự phát LẦN ĐẦU vào câu (người dùng duyệt 01/12/2026,
+  // riêng đề thi thử); vào lại thì bé bấm "Nghe". Chế độ câu đọc thay thế thì không phát.
+  const audioEnvRef = useRef<AudioEnv | null>(null);
+  const autoPlayedListeningRef = useRef<Set<string>>(new Set());
+  const fallbackIdsRef = useRef(fallbackIds);
+  fallbackIdsRef.current = fallbackIds;
+  useEffect(() => {
+    if (status === "playing") return;
+    autoPlayedListeningRef.current = new Set();
+  }, [status]);
+  useEffect(() => {
+    if (!current || status !== "playing" || !soundOnRef.current) return;
+    let text = cardListenText(current);
+    if (
+      !text &&
+      current.kind === "listening-choice" &&
+      !fallbackIdsRef.current.includes(current.id) &&
+      !autoPlayedListeningRef.current.has(current.id)
+    ) {
+      autoPlayedListeningRef.current.add(current.id);
+      text = current.speechTextEn;
+    }
+    if (!text) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        let env = audioEnvRef.current;
+        if (!env) {
+          env = {
+            manifest: await getAudioManifest(),
+            createAudio: (src: string) => new Audio(src),
+            speechEnv: getBrowserSpeechEnv(),
+            now: () => Date.now(),
+          };
+          audioEnvRef.current = env;
+        }
+        if (!cancelled) await playText(env, text);
+      } catch {
+        // bị chặn/không có giọng -> im lặng
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // Chỉ chạy khi đổi câu hoặc bắt đầu/kết thúc lượt thi.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentId, status]);
+
+  // Dừng tiếng khi nộp bài hoặc rời trang.
+  useEffect(() => {
+    if (status === "playing") return;
+    const env = audioEnvRef.current;
+    if (env) {
+      stopCurrent(env);
+      cancelSpeech(env.speechEnv);
+    }
+  }, [status]);
+  useEffect(() => {
+    return () => {
+      const env = audioEnvRef.current;
+      if (env) {
+        stopCurrent(env);
+        cancelSpeech(env.speechEnv);
+      }
+    };
+  }, []);
+
   const total = questions.length;
   const remainingSec = exam ? Math.ceil(remainingMs(exam, nowMs) / 1000) : 0;
   const live = useMemo(
@@ -305,7 +375,7 @@ export function MockExamClient() {
   return (
     <div className="flex min-h-screen flex-col bg-garden-sky">
       <header className="border-b-2 border-garden-line bg-white/95 shadow-sm">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-2">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-2 lg:max-w-6xl lg:px-4">
           <button
             type="button"
             onClick={exit}
@@ -321,69 +391,75 @@ export function MockExamClient() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-4">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 text-base font-black text-garden-ink shadow-sm">
-            Câu {index + 1} / {total}
-          </p>
-          <TimerRing remainingSeconds={remainingSec} totalSeconds={CONFIG.durationSeconds} />
-        </div>
-        <p className="sr-only" role="status" aria-live="polite">
-          {live}
-        </p>
-
-        <section className="eg-card mb-4 p-5" aria-labelledby="mock-prompt">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <h1
-                id="mock-prompt"
-                lang={enLang(current.promptEn)}
-                className="text-2xl font-black leading-snug text-garden-ink"
-              >
-                {current.promptEn ?? current.promptVi}
-              </h1>
-              {(current.kind === "choice" || current.kind === "picture-choice" || current.kind === "fill") && (
-                <p className="mt-2 text-xl font-bold text-garden-deep" lang={enLang(current.questionEn)}>
-                  {current.questionEn}
-                </p>
-              )}
-            </div>
-            {cardListen && <AudioButton key={current.id} text={cardListen} variant="round" />}
+      {/* Desktop (lg+): 2 cột, danh sách câu + Nộp bài neo ở cột phải (sticky). Mobile: 1 cột như cũ. */}
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-4 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-6">
+        <div className="flex min-w-0 flex-col">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 text-base font-black text-garden-ink shadow-sm">
+              Câu {index + 1} / {total}
+            </p>
+            <TimerRing remainingSeconds={remainingSec} totalSeconds={CONFIG.durationSeconds} />
           </div>
-          {promptImage && (
-            <div className="mt-4 flex justify-center">
-              <div className="flex h-40 w-40 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={promptImage.asset} alt={promptImage.alt} className="h-full w-full object-contain" />
-              </div>
-            </div>
-          )}
-        </section>
+          <p className="sr-only" role="status" aria-live="polite">
+            {live}
+          </p>
 
-        <div className="pb-4">
-          <QuestionRenderer
-            question={current}
-            draft={draft}
-            onDraftChange={setDraft}
-            locked={false}
-            audioFallback={fallbackIds.includes(current.id)}
-            onUseFallback={() => setFallbackIds((ids) => [...ids, current.id])}
-          />
+          <section className="eg-card mb-4 p-5" aria-labelledby="mock-prompt">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <h1
+                  id="mock-prompt"
+                  lang={enLang(current.promptEn)}
+                  className="text-2xl font-black leading-snug text-garden-ink"
+                >
+                  {current.promptEn ?? current.promptVi}
+                </h1>
+                {(current.kind === "choice" || current.kind === "picture-choice" || current.kind === "fill") && (
+                  <p className="mt-2 text-xl font-bold text-garden-deep" lang={enLang(current.questionEn)}>
+                    {current.questionEn}
+                  </p>
+                )}
+              </div>
+              {cardListen && <AudioButton key={current.id} text={cardListen} variant="round" />}
+            </div>
+            {promptImage && (
+              <div className="mt-4 flex justify-center">
+                <div className="flex h-40 w-40 items-center justify-center rounded-3xl border-2 border-garden-line bg-garden-mint/60 p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={promptImage.asset} alt={promptImage.alt} className="h-full w-full object-contain" />
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div className="pb-4">
+            <QuestionRenderer
+              question={current}
+              draft={draft}
+              onDraftChange={setDraft}
+              locked={false}
+              audioFallback={fallbackIds.includes(current.id)}
+              onUseFallback={() => setFallbackIds((ids) => [...ids, current.id])}
+            />
+          </div>
+
+          <Button
+            size="lg"
+            onClick={commit}
+            disabled={!draft}
+            className="w-full disabled:bg-garden-deep/70 disabled:text-white disabled:opacity-100"
+          >
+            {exam.answersById[current.id] ? "Đổi đáp án" : "Chốt đáp án"}
+          </Button>
+          {!draft && (
+            <p className="mt-2 text-center text-sm font-bold text-garden-soil">Chọn một đáp án trước nhé</p>
+          )}
         </div>
 
-        <Button
-          size="lg"
-          onClick={commit}
-          disabled={!draft}
-          className="w-full disabled:bg-garden-deep/70 disabled:text-white disabled:opacity-100"
+        <nav
+          aria-label="Danh sách câu hỏi"
+          className="mt-5 rounded-[28px] bg-white p-3 shadow-sm lg:sticky lg:top-4 lg:mt-0"
         >
-          {exam.answersById[current.id] ? "Đổi đáp án" : "Chốt đáp án"}
-        </Button>
-        {!draft && (
-          <p className="mt-2 text-center text-sm font-bold text-garden-soil">Chọn một đáp án trước nhé</p>
-        )}
-
-        <nav aria-label="Danh sách câu hỏi" className="mt-5 rounded-[28px] bg-white p-3 shadow-sm">
           <ol className="flex flex-wrap justify-center gap-1">
             {questions.map((q, i) => {
               const done = Boolean(exam.answersById[q.id]);
@@ -416,7 +492,7 @@ export function MockExamClient() {
             Nộp bài ▷
           </Button>
         </nav>
-        <div className="h-6" />
+        <div className="h-6 lg:col-span-2" />
       </main>
       {dialog && (
         <ConfirmDialog

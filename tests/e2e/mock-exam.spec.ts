@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { normalizeText } from "../../src/lib/audio-key";
 import { mockSpeech } from "./helpers";
 
 const STORAGE_KEY = "english-garden:mock-exam:v1";
@@ -89,7 +92,9 @@ test.describe("Đề thi thử", () => {
     await page.clock.install();
     await page.goto("/mock-exam/");
     await expect(page.getByText(/Câu 1 \/ 20/)).toBeVisible();
-    await expect(page.getByText("15:00")).toBeVisible();
+    // Đồng hồ chạy theo thời gian thật từ lúc mở đề; máy chậm (chạy song song) có thể đã
+    // qua vài giây khi kiểm tra, nên chấp nhận 15:00 → 14:50.
+    await expect(page.getByRole("timer").getByText(/^(15:00|14:5\d)$/)).toBeVisible();
 
     await page.clock.runFor(14 * 60 * 1000 + 30 * 1000);
     await expect(page.getByText("Sắp hết giờ")).toBeVisible();
@@ -147,5 +152,82 @@ test.describe("lời khen ở kết quả đề thi thử", () => {
     await submitEmpty(page);
     await page.waitForTimeout(500);
     expect(await plays(page)).not.toContain(NICE_TRY_MP3);
+  });
+
+  // Tự đọc câu hỏi một lần khi vào câu (cùng văn bản nút Nghe), phát mp3 theo MG-01.
+  test("vào câu có nút Nghe: tự phát mp3 câu hỏi; tắt loa thì không phát", async ({ page }) => {
+    const manifest: { byText: Record<string, string> } = JSON.parse(
+      readFileSync(join(process.cwd(), "public/audio/manifest.json"), "utf8")
+    );
+    await page.goto("/mock-exam/");
+    await expect(page.getByText(/Câu 1 \/ 20/)).toBeVisible();
+    const dots = page.getByRole("navigation", { name: "Danh sách câu hỏi" }).getByRole("button");
+    const listen = page.locator("section[aria-labelledby='mock-prompt']").getByRole("button", { name: /Nghe/ });
+    let checked = 0;
+    for (let i = 0; i < 20 && checked < 2; i++) {
+      await dots.nth(i).click();
+      await expect(page.getByText(new RegExp(`Câu ${i + 1} / 20`))).toBeVisible();
+      if ((await listen.count()) === 0) continue;
+      const text = (await page.locator("#mock-prompt + p").textContent())!.trim();
+      const mp3 = manifest.byText[normalizeText(text)];
+      expect(mp3, `manifest thiếu "${text}"`).toBeTruthy();
+      await expect.poll(async () => (await plays(page)).at(-1)).toBe(mp3);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+
+    await page.getByRole("banner").getByRole("button", { name: "Tắt âm thanh" }).click();
+    const before = (await plays(page)).length;
+    for (let i = 0; i < 20; i++) await dots.nth(i).click();
+    await page.waitForTimeout(500);
+    expect((await plays(page)).length).toBe(before);
+  });
+
+  // Câu nghe: tự phát speechTextEn LẦN ĐẦU vào câu; vào lại không tự phát (01/12/2026).
+  test("câu nghe: tự phát lần đầu vào câu, vào lại không phát", async ({ page }) => {
+    const manifest: { byText: Record<string, string> } = JSON.parse(
+      readFileSync(join(process.cwd(), "public/audio/manifest.json"), "utf8")
+    );
+    const qs: { kind: string; speechTextEn?: string }[] = JSON.parse(
+      readFileSync(join(process.cwd(), "src/data/lesson-questions.json"), "utf8")
+    );
+    const listeningMp3 = new Set(
+      qs.filter((q) => q.kind === "listening-choice").map((q) => manifest.byText[normalizeText(q.speechTextEn!)])
+    );
+    // Đề xáo theo thời gian: thử vài mốc giờ cố định tới khi đề có câu nghe.
+    const dots = page.getByRole("navigation", { name: "Danh sách câu hỏi" }).getByRole("button");
+    const promptListen = page.locator("section[aria-labelledby='mock-prompt']").getByRole("button", { name: /Nghe/ });
+    const anyListen = page.locator("main").getByRole("button", { name: /Nghe/ });
+    let found = -1;
+    for (let attempt = 0; attempt < 5 && found < 0; attempt++) {
+      await page.clock.setFixedTime(new Date(2026, 11, 1, 9, attempt));
+      await page.goto("/mock-exam/");
+      await expect(page.getByText(/Câu 1 \/ 20/)).toBeVisible();
+      for (let i = 0; i < 20; i++) {
+        const before = (await plays(page)).length;
+        await dots.nth(i).click();
+        await expect(page.getByText(new RegExp(`Câu ${i + 1} / 20`))).toBeVisible();
+        if ((await promptListen.count()) > 0 || (await anyListen.count()) === 0) continue;
+        if (i === 0) {
+          await expect.poll(async () => (await plays(page)).length).toBeGreaterThan(0);
+        } else {
+          await expect.poll(async () => (await plays(page)).length).toBe(before + 1);
+        }
+        expect(listeningMp3.has((await plays(page)).at(-1)!)).toBe(true);
+        found = i;
+        break;
+      }
+    }
+    expect(found, "không tìm được đề có câu nghe").toBeGreaterThanOrEqual(0);
+    // Sang câu khác rồi quay lại: câu nghe không tự phát lần nữa.
+    const other = found === 0 ? 1 : 0;
+    await dots.nth(other).click();
+    await expect(page.getByText(new RegExp(`Câu ${other + 1} / 20`))).toBeVisible();
+    await page.waitForTimeout(300);
+    const before = (await plays(page)).length;
+    await dots.nth(found).click();
+    await expect(page.getByText(new RegExp(`Câu ${found + 1} / 20`))).toBeVisible();
+    await page.waitForTimeout(500);
+    expect((await plays(page)).length).toBe(before);
   });
 });
