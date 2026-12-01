@@ -6,7 +6,8 @@ import { mockSpeech } from "./helpers";
 
 // "Nghe rồi ghép chữ" (listen-spell) trên dữ liệu thật: âm thanh mp3 (MG-01),
 // đề thay thế khi không phát được, chỉ bàn phím, bố cục 360px và 1440×760.
-// Không phụ thuộc mp3 của promptEn ("Listen and spell." chưa có mp3).
+// Không phụ thuộc mp3 của promptEn (manifest đã có "Listen and spell.", do
+// audio-coverage.test.ts kiểm; ở đây chỉ kiểm mp3 của speechTextEn).
 
 interface LsData {
   id: string;
@@ -41,7 +42,8 @@ const ls = (id: string): LsData => {
   expect(q, `thiếu câu ${id}`).toBeTruthy();
   return q!;
 };
-// Câu có từ dài nhất theo từng biến thể (dữ liệu hiện tại không có "grandmother").
+// Câu có từ dài nhất theo từng biến thể trong dữ liệu thật (tối đa 8 chữ). Từ 11 chữ
+// (REQ-15) kiểm riêng ở khối CR-03 cuối file bằng câu giả qua route mock.
 const longest = (variant: LsData["variant"]): LsData =>
   ALL.filter((q) => q.variant === variant).reduce((a, b) =>
     b.answerEn.length > a.answerEn.length ? b : a
@@ -246,7 +248,25 @@ test.describe("listen-spell: đề thay thế khi không phát được âm than
 
       // Chuyển sang đề thay thế: thông báo tiếng Việt, đề "Look and spell.", tranh gợi ý.
       await expect(page.getByText(FALLBACK_NOTE)).toBeVisible();
-      await expect(page.getByText(q.readingFallback.promptEn, { exact: true })).toBeVisible();
+      // CT-01: tiêu đề h1 đổi sang "Look and spell."; chữ đó cũng có trong khối đề thay thế.
+      await expect(page.locator("h1#q-prompt")).toHaveText(q.readingFallback.promptEn);
+      await expect(page.getByText(q.promptEn, { exact: true })).toHaveCount(0);
+      await expect(
+        page.locator(".eg-ls-audio").getByText(q.readingFallback.promptEn, { exact: true })
+      ).toBeVisible();
+      // CR-02: khối đề thay thế trong vùng aria-live; focus vào vùng trả lời, không về <body>.
+      await expect(page.locator("[aria-live='polite'] .eg-ls-audio")).toHaveCount(1);
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const a = document.activeElement;
+            if (!a || a === document.body) return false;
+            const g = document.querySelector('[role="group"][aria-label^="Từ cần ghép"]');
+            const p = document.querySelector('[role="list"][aria-label="Chữ cái để chọn"]');
+            return Boolean(g?.contains(a) || p?.contains(a));
+          })
+        )
+        .toBe(true);
       const hint = page.locator(`.eg-ls-audio img[src="${q.hintAsset}"]`);
       await expect(hint).toBeVisible();
       // Trước khi nộp, tranh không lộ từ đích qua alt.
@@ -298,6 +318,8 @@ test.describe("listen-spell: chỉ bàn phím", () => {
       if (k < n - 1) await expect(checkBtn(page)).toBeDisabled();
     }
     await expect(checkBtn(page)).toBeEnabled();
+    // CR-01: điền ô cuối bằng bàn phím thì focus tự sang "Kiểm tra" (Enter kế tiếp nộp bài).
+    await expect(checkBtn(page)).toBeFocused();
 
     const s = await score(page);
     await tabTo(page, { text: "Kiểm tra" });
@@ -368,6 +390,148 @@ test.describe("listen-spell: bố cục 360×740 và 1440×760", () => {
         await expectNoHorizontalScroll(page);
         await page.screenshot({
           path: testInfo.outputPath(`listen-spell-${vp.width}x${vp.height}-${q.id}-after.png`),
+          fullPage: true,
+        });
+      });
+    }
+  }
+});
+
+// CR-03 (REQ-15): bố cục từ 11 chữ trên trình duyệt thật. Dữ liệu đã duyệt không có từ
+// 11 chữ, nên test chặn (page.route) chunk JS chứa ngân hàng câu và thay tại chỗ hai câu
+// thật bằng câu giả "grandmother": ls-u05-01 (nghe-từ) và ls-u05-02 (nghe-câu,
+// "This is my grandmother."). Không sửa src/data; nếu chuỗi gốc đổi, test báo lỗi rõ.
+// Giới hạn: tranh gợi ý vẫn là tranh của câu gốc (chỉ ảnh hưởng ảnh, không ảnh hưởng bố cục ô).
+const LONG = "grandmother";
+const FAKE_LONG: Record<string, { from: string; to: string }[]> = {
+  "ls-u05-01": [
+    {
+      from: '"answerEn":"question","speechTextEn":"question"',
+      to: `"answerEn":"${LONG}","speechTextEn":"${LONG}"`,
+    },
+  ],
+  "ls-u05-02": [
+    {
+      from: '"answerEn":"square","speechTextEn":"This is a square."',
+      to: `"answerEn":"${LONG}","speechTextEn":"This is my ${LONG}."`,
+    },
+    { from: '"explanationEn":"This is a square."', to: `"explanationEn":"This is my ${LONG}."` },
+  ],
+};
+
+async function routeFakeLong(page: Page): Promise<() => string[]> {
+  const patched: string[] = [];
+  await page.route("**/_next/static/chunks/**/*.js", async (route) => {
+    const res = await route.fetch();
+    let body = await res.text();
+    for (const [id, reps] of Object.entries(FAKE_LONG)) {
+      const head = `{"id":"${id}","kind":"listen-spell"`;
+      const start = body.indexOf(head);
+      if (start < 0) continue;
+      const end = body.indexOf('},{"id":', start + head.length);
+      let obj = body.slice(start, end < 0 ? undefined : end);
+      for (const r of reps) {
+        expect(obj, `chunk: ${id} phải chứa ${r.from}`).toContain(r.from);
+        obj = obj.replace(r.from, r.to);
+      }
+      body = body.slice(0, start) + obj + (end < 0 ? "" : body.slice(end));
+      patched.push(id);
+    }
+    await route.fulfill({ response: res, body });
+  });
+  return () => patched;
+}
+
+test.describe("listen-spell: bố cục từ 11 chữ (CR-03, câu giả qua route mock)", () => {
+  const viewports = [
+    { width: 360, height: 740 },
+    { width: 1440, height: 760 },
+  ];
+  for (const vp of viewports) {
+    for (const id of ["ls-u05-01", "ls-u05-02"]) {
+      test(`${vp.width}×${vp.height} ${id} → "${LONG}": không cuộn ngang, 11 ô trong khung, dấu chấm dính viên cuối`, async ({
+        page,
+      }, testInfo) => {
+        await mockSpeech(page, true);
+        const patched = await routeFakeLong(page);
+        await page.setViewportSize(vp);
+        await openSeeded(page, [id]);
+        expect(patched(), "route mock phải thay được câu").toContain(id);
+        const n = LONG.length;
+        expect(n).toBe(11);
+
+        await expect(slots(page)).toHaveCount(n);
+        await expect(slotGroup(page)).toHaveAttribute("aria-label", `Từ cần ghép, ${n} chữ`);
+        await expectNoHorizontalScroll(page);
+        const track = page.locator(".eg-ls-track");
+        const trackBox = (await track.boundingBox())!;
+        for (let i = 0; i < n; i += 1) {
+          const slot = slots(page).nth(i);
+          await expect(slot).toBeVisible();
+          await expectTouchTarget(slot, `ô ${i + 1}`);
+          const box = (await slot.boundingBox())!;
+          expect(box.x, `ô ${i + 1} trái`).toBeGreaterThanOrEqual(trackBox.x);
+          expect(box.x + box.width, `ô ${i + 1} phải`).toBeLessThanOrEqual(
+            trackBox.x + trackBox.width
+          );
+          expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
+        }
+        const seeds = pool(page).getByRole("button");
+        await expect(seeds).toHaveCount(n);
+        for (let i = 0; i < n; i += 1) await expectTouchTarget(seeds.nth(i), `hạt ${i + 1}`);
+        // DA-04: không còn một chữ đứng lẻ ở hàng cuối của kho chữ.
+        const rows = new Map<number, number>();
+        for (let i = 0; i < n; i += 1) {
+          const y = Math.round((await seeds.nth(i).boundingBox())!.y);
+          rows.set(y, (rows.get(y) ?? 0) + 1);
+        }
+        for (const c of rows.values()) expect(c, "hàng kho chữ có > 1 hạt").toBeGreaterThan(1);
+
+        if (id === "ls-u05-02") {
+          // DA-01: dấu chấm cùng hàng với viên từ đích (từ cuối câu), không rơi xuống dòng riêng.
+          const group = (await slotGroup(page).boundingBox())!;
+          const dot = track.locator('span[aria-hidden="true"]', { hasText: /^\.$/ });
+          await expect(dot).toHaveCount(1);
+          const d = (await dot.boundingBox())!;
+          expect(d.y + d.height, "dấu chấm cùng hàng viên cuối").toBeLessThanOrEqual(
+            group.y + group.height + 2
+          );
+          expect(d.y).toBeGreaterThanOrEqual(group.y - 2);
+          expect(d.x + d.width).toBeLessThanOrEqual(vp.width);
+        }
+        await page.screenshot({
+          path: testInfo.outputPath(`listen-spell-11-${vp.width}x${vp.height}-${id}-before.png`),
+          fullPage: true,
+        });
+
+        await spellByTap(page, LONG);
+        await expectNoHorizontalScroll(page);
+        await checkBtn(page).scrollIntoViewIfNeeded();
+        await expect(checkBtn(page)).toBeInViewport();
+        await expect(checkBtn(page)).toBeEnabled();
+        await checkBtn(page).click();
+        const line = resultLine(page);
+        await expect(line).toBeVisible();
+        await expect(line).toContainText(LONG);
+        await expectNoHorizontalScroll(page);
+        const lineBox = (await line.boundingBox())!;
+        expect(lineBox.x).toBeGreaterThanOrEqual(0);
+        expect(lineBox.x + lineBox.width).toBeLessThanOrEqual(vp.width);
+        if (id === "ls-u05-02") {
+          // Sau nộp: textContent dòng câu (bỏ ✓) đúng câu giả; dấu chấm cùng hàng viên cuối.
+          const text = ((await line.textContent()) ?? "").replace(/✓/g, "").replace(/\s+/g, " ").trim();
+          expect(text).toBe(`This is my ${LONG}.`);
+          const last = line.locator(":scope > *").last();
+          const pill = last.locator("span").first();
+          const dot = last.locator('span[aria-hidden="true"]', { hasText: /^\.$/ });
+          const pb = (await pill.boundingBox())!;
+          const db = (await dot.boundingBox())!;
+          expect(db.y + db.height).toBeLessThanOrEqual(pb.y + pb.height + 2);
+          expect(db.y).toBeGreaterThanOrEqual(pb.y - 2);
+          expect(db.x + db.width).toBeLessThanOrEqual(vp.width);
+        }
+        await page.screenshot({
+          path: testInfo.outputPath(`listen-spell-11-${vp.width}x${vp.height}-${id}-after.png`),
           fullPage: true,
         });
       });

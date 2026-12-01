@@ -9,8 +9,19 @@ export interface ListenSpellRendererProps extends RendererProps<ListenSpellQuest
   onUseFallback: () => void;
 }
 
-// Từ từ 7 chữ trở lên: viên từ đích chiếm trọn một dòng, ô chữ xuống dòng trong viên.
+// Từ từ 7 chữ trở lên: trên màn hẹp (<640px) viên từ đích chiếm trọn một dòng, ô chữ
+// xuống dòng trong viên (DA-05: màn rộng giữ viên gọn).
 const LONG_WORD = 7;
+
+// DA-04: số hạt tối đa vừa một hàng kho chữ (hạt 52px; 360px: ~328px khả dụng, gap 8px;
+// ≥640px: max-w-md 448px, gap 12px). Khi phải xuống dòng, chia đều số hạt mỗi hàng để
+// không còn một chữ đứng lẻ ở hàng cuối.
+const POOL_COLS_NARROW = 5;
+const POOL_COLS_WIDE = 7;
+function balancedCols(n: number, cap: number): number {
+  if (n <= cap) return Math.max(n, 1);
+  return Math.ceil(n / Math.ceil(n / cap));
+}
 
 // Nghe rồi ghép chữ (phương án thiết kế B, "dòng câu bí mật").
 // Trước khi nộp KHÔNG render answerEn, speechTextEn, hintAsset, hintAlt (kể cả trong
@@ -72,6 +83,20 @@ export function ListenSpellRenderer({
   const slotRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const focusAfterSeed = useRef<number | null>(null);
   const slotsKey = slots.join("|");
+  // CR-02: vừa chuyển sang đề thay thế (nút đang có focus bị gỡ khỏi DOM): đưa focus vào
+  // ô đang chọn, không có thì hạt đầu tiên còn bấm được.
+  const prevFallback = useRef(audioFallback);
+  useEffect(() => {
+    const was = prevFallback.current;
+    prevFallback.current = audioFallback;
+    if (!audioFallback || was || locked) return;
+    const slot = selected >= 0 ? slotRefs.current[selected] : null;
+    const seed = seedRefs.current.find((b) => b && !b.disabled);
+    (slot ?? seed ?? slotRefs.current[n - 1])?.focus();
+    // Chỉ chạy khi audioFallback đổi; selected/locked/n đọc giá trị lúc đó.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audioFallback]);
+
   useEffect(() => {
     const from = focusAfterSeed.current;
     focusAfterSeed.current = null;
@@ -80,6 +105,8 @@ export function ListenSpellRenderer({
     const order = [...seeds.slice(from + 1), ...seeds.slice(0, from + 1)];
     const next = order.find((b) => b && !b.disabled);
     if (next) next.focus();
+    // Đã điền đủ ô: PlayClient đưa focus sang "Kiểm tra" (CR-01, effect của cha chạy sau);
+    // ô cuối chỉ là chỗ đỡ focus khi renderer dùng riêng.
     else slotRefs.current[n - 1]?.focus();
   }, [slotsKey, n]);
 
@@ -182,12 +209,89 @@ export function ListenSpellRenderer({
       />
     ));
   const wordCount = track.before + track.after + 1;
+  const poolCols = balancedCols(n, POOL_COLS_NARROW);
+  const poolColsSm = balancedCols(n, POOL_COLS_WIDE);
+
+  // DA-03: sau khi nộp chỉ giữ hàng ô đã ghép (đúng/sai); câu mở nằm ở ListenSpellResult.
+  const showSentence = !locked && question.variant === "sentence";
+  const targetGroup = (
+    <div
+      role="group"
+      aria-label={`Từ cần ghép, ${n} chữ`}
+      className={`flex min-w-0 max-w-full flex-wrap items-center justify-center gap-[4px] rounded-[22px] border-b-4 border-garden-amber bg-[#fdf3c4] p-1 sm:p-1.5 ${
+        long ? "max-sm:basis-full" : ""
+      }`}
+    >
+      {slots.map((_, i) => (
+        <button
+          key={i}
+          ref={(el) => {
+            slotRefs.current[i] = el;
+          }}
+          type="button"
+          disabled={locked}
+          aria-pressed={!locked ? i === selected : undefined}
+          aria-label={slotLabel(i)}
+          onClick={() => pressSlot(i)}
+          className={slotClass(i)}
+        >
+          {slots[i] !== null ? byId.get(slots[i] as string) : ""}
+        </button>
+      ))}
+    </div>
+  );
+  const endMark = (
+    <span aria-hidden="true" className="self-end text-3xl font-black leading-none text-garden-ink">
+      {track.end}
+    </span>
+  );
+  // DA-01: dấu câu cuối dính với viên cuối (một khối inline-flex) để không rơi xuống dòng riêng.
+  let trackItems: React.ReactNode;
+  if (!showSentence) {
+    trackItems = targetGroup;
+  } else if (!track.end) {
+    trackItems = (
+      <>
+        {masks(track.before, "b")}
+        {targetGroup}
+        {masks(track.after, "a")}
+      </>
+    );
+  } else if (track.after > 0) {
+    trackItems = (
+      <>
+        {masks(track.before, "b")}
+        {targetGroup}
+        {masks(track.after - 1, "a")}
+        <span className="inline-flex shrink-0 items-end gap-1">
+          {masks(1, "z")}
+          {endMark}
+        </span>
+      </>
+    );
+  } else {
+    trackItems = (
+      <>
+        {masks(track.before, "b")}
+        <span
+          className={`inline-flex min-w-0 max-w-full items-end justify-center gap-1 ${
+            long ? "max-sm:basis-full" : ""
+          }`}
+        >
+          {targetGroup}
+          {endMark}
+        </span>
+      </>
+    );
+  }
 
   return (
     <div className="eg-ls">
       {/* Thẻ nghe hoặc đề thay thế. Sau khi nộp, phần nghe lại/tranh do khung phản hồi hiển thị. */}
-      {!locked &&
-        (audioFallback ? (
+      {/* CR-02: vùng loa/đề thay thế là aria-live để trình đọc màn hình báo đã đổi đề. */}
+      {!locked && (
+        <div aria-live="polite">
+        {audioFallback ? (
           <div className="eg-ls-audio mb-4 flex items-center gap-3 rounded-3xl border-2 border-garden-line bg-garden-mint p-3 sm:gap-4 sm:p-4">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-white p-1">
               {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
@@ -235,47 +339,19 @@ export function ListenSpellRenderer({
               Không nghe được? Dùng tranh thay thế
             </button>
           </div>
-        ))}
+        )}
+        </div>
+      )}
 
       {/* Dòng câu: viên che không có chữ, viên từ đích chứa các ô chữ. */}
       <section
         className="eg-ls-track mb-4 rounded-3xl border-2 border-garden-line bg-white p-3 sm:p-4"
         aria-label={
-          question.variant === "sentence" ? `Dòng câu: ${wordCount} từ` : "Ô ghép chữ"
+          showSentence ? `Dòng câu: ${wordCount} từ` : "Ô ghép chữ"
         }
       >
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {masks(track.before, "b")}
-          <div
-            role="group"
-            aria-label={`Từ cần ghép, ${n} chữ`}
-            className={`flex min-w-0 max-w-full flex-wrap items-center justify-center gap-[4px] rounded-[22px] border-b-4 border-garden-amber bg-[#fdf3c4] p-1 sm:p-1.5 ${
-              long ? "basis-full" : ""
-            }`}
-          >
-            {slots.map((_, i) => (
-              <button
-                key={i}
-                ref={(el) => {
-                  slotRefs.current[i] = el;
-                }}
-                type="button"
-                disabled={locked}
-                aria-pressed={!locked ? i === selected : undefined}
-                aria-label={slotLabel(i)}
-                onClick={() => pressSlot(i)}
-                className={slotClass(i)}
-              >
-                {slots[i] !== null ? byId.get(slots[i] as string) : ""}
-              </button>
-            ))}
-          </div>
-          {masks(track.after, "a")}
-          {track.end && (
-            <span aria-hidden="true" className="self-end text-3xl font-black leading-none text-garden-ink">
-              {track.end}
-            </span>
-          )}
+          {trackItems}
         </div>
         {!locked && (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -298,6 +374,12 @@ export function ListenSpellRenderer({
       {!locked && (
         <div
           className="eg-ls-pool mx-auto flex max-w-md flex-wrap justify-center gap-2 sm:gap-3"
+          style={
+            {
+              "--ls-pool-cols": poolCols,
+              "--ls-pool-cols-sm": poolColsSm,
+            } as React.CSSProperties
+          }
           role="list"
           aria-label="Chữ cái để chọn"
         >

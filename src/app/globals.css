@@ -170,3 +170,17 @@ html:has(.eg-play) {
     font-size: 1rem;
   }
 }
+
+/* Nghe rồi ghép chữ, DA-04: kho chữ cân hàng. Độ rộng tối đa vừa đúng số hạt mỗi hàng
+   (biến do ListenSpellRenderer tính, hạt 52px) để không còn một chữ đứng lẻ ở hàng cuối. */
+.eg-ls-pool {
+  max-width: min(100%, calc(var(--ls-pool-cols, 7) * 52px + (var(--ls-pool-cols, 7) - 1) * 0.5rem));
+}
+@media (min-width: 640px) {
+  .eg-ls-pool {
+    max-width: min(
+      100%,
+      calc(var(--ls-pool-cols-sm, 7) * 52px + (var(--ls-pool-cols-sm, 7) - 1) * 0.75rem)
+    );
+  }
+}

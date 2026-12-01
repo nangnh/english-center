@@ -7,6 +7,8 @@ import { findTargetIndex, splitSentence } from "@/lib/listenSpell";
 
 interface ListenSpellResultProps {
   question: ListenSpellQuestion;
+  /** DA-02: kết quả chấm. Sai (lần 2) thì viên từ đích là "đáp án đúng" màu vàng, không có ✓. */
+  correct: boolean;
 }
 
 // Kết quả "Nghe rồi ghép chữ" (phương án thiết kế B, sentence-result).
@@ -14,7 +16,7 @@ interface ListenSpellResultProps {
 // định lúc hiện. Hiện dòng câu đã mở (nghe-câu: mọi từ của câu nguồn; nghe-từ:
 // một viên từ đích), tranh gợi ý và nút "Nghe lại". Âm thanh chỉ qua
 // AudioButton (playText, MG-01).
-export function ListenSpellResult({ question }: ListenSpellResultProps) {
+export function ListenSpellResult({ question, correct }: ListenSpellResultProps) {
   const replay = replayText(question);
 
   let words: string[];
@@ -38,15 +40,20 @@ export function ListenSpellResult({ question }: ListenSpellResultProps) {
       >
         {/* Khoảng trắng " " giữa các viên: trong flex nó không hiện ra (giữ nguyên
             giao diện) nhưng giúp textContent/trình đọc màn hình tách từng từ. */}
-        {words.map((w, i) => (
-          <Fragment key={i}>
-            {i > 0 && " "}
-            {i === target ? (
+        {words.map((w, i) => {
+          const pill =
+            i === target ? (
               <span
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border-b-4 border-garden-deep bg-garden-grass px-5 text-2xl font-black text-white sm:text-3xl"
+                className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border-b-4 px-5 text-2xl font-black sm:text-3xl ${
+                  correct
+                    ? "border-garden-deep bg-garden-grass text-white"
+                    : "border-garden-amber bg-garden-sun text-garden-ink"
+                }`}
               >
                 {w}
-                <span aria-hidden="true" className="text-xl leading-none">✓</span>
+                {correct && (
+                  <span aria-hidden="true" className="text-xl leading-none">✓</span>
+                )}
               </span>
             ) : (
               <span
@@ -54,14 +61,25 @@ export function ListenSpellResult({ question }: ListenSpellResultProps) {
               >
                 {w}
               </span>
-            )}
-          </Fragment>
-        ))}
-        {end && (
-          <span aria-hidden="true" className="self-end text-3xl font-black leading-none text-garden-ink">
-            {end}
-          </span>
-        )}
+            );
+          const isLast = i === words.length - 1;
+          return (
+            <Fragment key={i}>
+              {i > 0 && " "}
+              {/* DA-01: dấu câu cuối dính với viên cuối trong một khối inline-flex. */}
+              {isLast && end ? (
+                <span className="inline-flex max-w-full items-end gap-1">
+                  {pill}
+                  <span aria-hidden="true" className="text-3xl font-black leading-none text-garden-ink">
+                    {end}
+                  </span>
+                </span>
+              ) : (
+                pill
+              )}
+            </Fragment>
+          );
+        })}
       </p>
 
       <div className="eg-ls-result-card flex w-full flex-col items-center gap-4 rounded-3xl border-2 border-garden-line bg-white px-4 py-5">

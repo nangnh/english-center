@@ -283,6 +283,22 @@ export function PlayClient({ param }: PlayClientProps) {
     btn.focus();
     return true;
   }, []);
+  // CR-01: listen-spell vừa điền đủ ô (chuyển từ còn trống sang đủ, cùng một câu) thì
+  // focus sang "Kiểm tra", để Enter tiếp theo nộp bài thay vì trả chữ ở ô cuối.
+  // Effect của cha chạy sau effect của renderer nên ghi đè focus ô cuối.
+  // Lần đầu thấy câu (vd khôi phục lượt đang làm) thì không giành focus.
+  const lsFullRef = useRef<{ qid: string; full: boolean } | null>(null);
+  const lsFull =
+    draft?.kind === "listen-spell" &&
+    draft.slots.length > 0 &&
+    draft.slots.every((s) => s !== null);
+  useEffect(() => {
+    const prev = lsFullRef.current;
+    lsFullRef.current = currentId ? { qid: currentId, full: lsFull } : null;
+    if (!lsFull || isSubmitted || !prev || prev.qid !== currentId || prev.full) return;
+    focusCheck();
+  }, [lsFull, currentId, isSubmitted, focusCheck]);
+
   useEffect(() => {
     if (!isSubmitted && !retryPrompt) return;
     const el = feedbackRef.current;
@@ -460,6 +476,11 @@ export function PlayClient({ param }: PlayClientProps) {
       : ""
   }`;
   const cardListen = cardListenText(current);
+  // CT-01: listen-spell ở đề thay thế: tiêu đề là chỉ dẫn của đề thay thế ("Look and spell.").
+  const promptTitle =
+    current.kind === "listen-spell" && audioFallback
+      ? current.readingFallback.promptEn
+      : current.promptEn;
   const promptImage =
     current.kind === "choice" || current.kind === "fill"
       ? current.promptImage
@@ -528,14 +549,14 @@ export function PlayClient({ param }: PlayClientProps) {
               </span>
               <h1
                 id="q-prompt"
-                lang={enLang(current.promptEn)}
+                lang={enLang(promptTitle)}
                 className={`eg-q-title mt-3 leading-snug text-garden-ink ${
                   promptImage
                     ? "eg-q-title--pic text-xl font-extrabold sm:text-2xl"
                     : "text-2xl font-black sm:text-3xl"
                 }`}
               >
-                {current.promptEn ?? current.promptVi}
+                {promptTitle ?? current.promptVi}
               </h1>
               {(current.kind === "choice" ||
                 current.kind === "picture-choice" ||
@@ -714,7 +735,11 @@ export function PlayClient({ param }: PlayClientProps) {
           )}
           {isSubmitted && current.kind === "listen-spell" && (
             // Chỉ hiện sau khi câu đã được chấm (đúng, hoặc sai lần 2): mở câu và tranh.
-            <ListenSpellResult key={`ls-result-${current.id}`} question={current} />
+            <ListenSpellResult
+              key={`ls-result-${current.id}`}
+              question={current}
+              correct={evaluation?.correct === true}
+            />
           )}
           {retryPrompt ? (
             <Button size="lg" variant="sun" onClick={handleRetry} className="w-full">

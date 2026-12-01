@@ -10,8 +10,10 @@ import { playText } from "@/lib/audio";
 import { speak } from "@/lib/speech";
 import type { Answer, ListenSpellQuestion } from "@/types";
 
-// T-11 (listen-and-spell): test UI với câu giả hai biến thể (chưa có câu listen-spell
-// trong src/data). REQ-6 (không lộ trước khi nộp), REQ-7 (bàn phím, nút nộp),
+// T-11 (listen-and-spell): test UI với câu giả hai biến thể. Câu giả dùng từ dài
+// (grandmother 11 chữ, volleyball 10 chữ) không có trong src/data, theo đúng quy tắc
+// dữ liệu đã duyệt C-3b: topic "lessons"; nghe-từ explanationEn = `The word is "X".`,
+// nghe-câu explanationEn = speechTextEn. REQ-6 (không lộ trước khi nộp), REQ-7 (bàn phím, nút nộp),
 // REQ-11 (đề thay thế), REQ-12 (sau khi nộp), REQ-15 (lang="en"), CT-01.
 //
 // Mock (giống sentence-builder-ui.test.tsx / listening-no-leak.test.tsx):
@@ -25,7 +27,7 @@ const fake = vi.hoisted(() => {
     id: "ls-t-sentence",
     kind: "listen-spell",
     variant: "sentence",
-    topic: "family",
+    topic: "lessons",
     difficulty: 2,
     lessonId: "lesson-14",
     promptEn: "Listen and spell.",
@@ -40,11 +42,11 @@ const fake = vi.hoisted(() => {
     id: "ls-t-word",
     kind: "listen-spell",
     variant: "word",
-    topic: "family",
+    topic: "lessons",
     difficulty: 2,
     lessonId: "lesson-08",
     promptEn: "Listen and spell.",
-    explanationEn: "This is a volleyball.",
+    explanationEn: 'The word is "volleyball".',
     answerEn: "volleyball",
     speechTextEn: "volleyball",
     hintAsset: "/illustrations/volleyball.svg",
@@ -176,6 +178,12 @@ async function keyPlace(user: User, word: string, key = "{Enter}") {
     freeSeed(ch).focus();
     await user.keyboard(key);
   }
+}
+
+/** Focus nằm trong vùng trả lời (hàng ô hoặc kho chữ). */
+function inAnswerArea(el: Element | null): boolean {
+  if (!el || el === document.body) return false;
+  return slotGroup().contains(el) || pool().contains(el);
 }
 
 function escapeRe(s: string) {
@@ -375,6 +383,44 @@ describe("listen-spell UI (câu giả: grandmother nghe-câu, volleyball nghe-t�
     });
   });
 
+  describe("CR-01: điền ô cuối bằng bàn phím -> focus sang Kiểm tra", () => {
+    it("chưa đủ ô: focus không nhảy sang Kiểm tra; đủ ô: focus Kiểm tra, Enter nộp và không trả chữ", async () => {
+      const { user } = await setup("ls-word");
+      const answer = WORD.answerEn;
+      await keyPlace(user, answer.slice(0, -1));
+      expect(document.activeElement).not.toBe(submitBtn());
+      expect(pool().contains(document.activeElement)).toBe(true);
+
+      await keyPlace(user, answer.slice(-1));
+      expect(slotText().join("")).toBe(answer);
+      await waitFor(() => expect(document.activeElement).toBe(submitBtn()));
+
+      // Enter tiếp theo (không di chuyển focus) nộp bài; chữ ô cuối không bị trả về kho.
+      await user.keyboard("{Enter}");
+      expect(await screen.findByText(/Tuyệt vời/)).toBeInTheDocument();
+      expect(slotText().join("")).toBe(answer);
+      expect(activeAttempt().evaluationsById[WORD.id]).toMatchObject({
+        correct: true,
+        score: 10,
+      });
+    });
+
+    it("trả một chữ rồi điền lại ô đó: focus lại sang Kiểm tra", async () => {
+      const { user } = await setup("ls-word");
+      const answer = WORD.answerEn;
+      await keyPlace(user, answer);
+      await waitFor(() => expect(document.activeElement).toBe(submitBtn()));
+      slotButtons()[2].focus();
+      await user.keyboard("{Enter}");
+      expect(slotText()[2]).toBe("");
+      expect(submitBtn()).toBeDisabled();
+      expect(document.activeElement).not.toBe(submitBtn());
+      await keyPlace(user, answer[2]);
+      expect(slotText().join("")).toBe(answer);
+      await waitFor(() => expect(document.activeElement).toBe(submitBtn()));
+    });
+  });
+
   describe("đề thay thế khi không phát được âm thanh (REQ-11, CT-01)", () => {
     it("có nút chuyển trước khi lỗi; playText unavailable -> chuyển sang tranh, giữ ô đã đặt, không lộ chữ, ghép đúng được 10 điểm", async () => {
       mockedPlayText.mockImplementation(async () => "unavailable");
@@ -400,9 +446,20 @@ describe("listen-spell UI (câu giả: grandmother nghe-câu, volleyball nghe-t�
       expect(imgs[0].getAttribute("src")).toBe(SENTENCE.hintAsset);
       expect(imgs[0].getAttribute("alt")).toBe("");
       expect(imgs[0].getAttribute("aria-hidden")).toBe("true");
-      const fb = screen.getByText(SENTENCE.readingFallback.promptEn);
+      // CT-01: tiêu đề h1 đổi sang chỉ dẫn của đề thay thế, không còn "Listen and spell.".
+      const h1 = view.container.querySelector("h1#q-prompt") as HTMLElement;
+      expect(h1.textContent).toBe(SENTENCE.readingFallback.promptEn);
+      expect(h1.closest("[lang='en']")).not.toBeNull();
+      expect(screen.queryByText(SENTENCE.promptEn as string)).toBeNull();
+      // Chữ "Look and spell." trong khối đề thay thế, lang="en".
+      const card = view.container.querySelector(".eg-ls-audio") as HTMLElement;
+      const fb = within(card).getByText(SENTENCE.readingFallback.promptEn);
       expect(fb.closest("[lang='en']")).not.toBeNull();
       expect(listenButtons()).toHaveLength(0);
+      // CR-02: khối đề thay thế nằm trong vùng aria-live; focus (nút loa vừa bị gỡ)
+      // chuyển vào vùng trả lời, không rơi về <body>.
+      expect(card.closest("[aria-live='polite']")).not.toBeNull();
+      await waitFor(() => expect(inAnswerArea(document.activeElement)).toBe(true));
 
       // Ô đã đặt giữ nguyên, không lộ chữ của câu.
       expect(slotText().slice(0, 3)).toEqual([...answer.slice(0, 3)]);
@@ -428,6 +485,32 @@ describe("listen-spell UI (câu giả: grandmother nghe-câu, volleyball nghe-t�
       expect(view.container.querySelector("img")?.getAttribute("src")).toBe(WORD.hintAsset);
       expectNoLeak(view.container, WORD);
       expect(mockedPlayText).not.toHaveBeenCalled();
+    });
+
+    it("CR-02: bấm 'Không nghe được?' bằng bàn phím -> focus vào ô đang chọn (vùng trả lời), vùng đề là aria-live", async () => {
+      const { user, view } = await setup("ls-sentence");
+      const answer = SENTENCE.answerEn;
+      await keyPlace(user, answer.slice(0, 2));
+      const live = view.container.querySelector("[aria-live='polite']") as HTMLElement;
+      expect(live).not.toBeNull();
+      const toFallback = screen.getByRole("button", {
+        name: "Không nghe được? Dùng tranh thay thế",
+      });
+      expect(live.contains(toFallback)).toBe(true);
+      toFallback.focus();
+      await user.keyboard("{Enter}");
+      expect(
+        await screen.findByText("(Đây là bài nhìn tranh thay thế, không phải bài nghe.)")
+      ).toBeInTheDocument();
+      // Đề thay thế hiện trong vùng aria-live (cùng phần tử, nội dung đổi).
+      const card = view.container.querySelector(".eg-ls-audio") as HTMLElement;
+      expect(card.closest("[aria-live='polite']")).not.toBeNull();
+      // Focus ở ô đang chọn (ô 3), không rơi về <body>.
+      await waitFor(() => expect(document.activeElement).toBe(slotButtons()[2]));
+      expect(document.activeElement).not.toBe(document.body);
+      // Tiếp tục bằng bàn phím được ngay.
+      await keyPlace(user, answer.slice(2));
+      expect(slotText().join("")).toBe(answer);
     });
 
     it("renderer riêng: chế độ thay thế không có hintAlt/answerEn/speechTextEn trong DOM", () => {
@@ -460,12 +543,19 @@ describe("listen-spell UI (câu giả: grandmother nghe-câu, volleyball nghe-t�
       const line = view.container.querySelector(".eg-ls-result-line") as HTMLElement;
       expect(line).not.toBeNull();
       expect(line.getAttribute("lang")).toBe("en");
-      // Mỗi từ là một viên riêng, dấu câu cuối nằm ngoài viên: ghép lại đúng câu nguồn.
-      const pieces = Array.from(line.children).map((el) =>
-        (el.textContent ?? "").replace(/✓/g, "").trim()
-      );
-      expect(pieces.slice(0, -1).join(" ") + pieces[pieces.length - 1]).toBe(
-        SENTENCE.speechTextEn
+      // Mỗi từ là một viên riêng (cách nhau bằng khoảng trắng); dấu câu cuối dính với
+      // viên cuối (DA-01): textContent của dòng (bỏ ✓) đúng bằng câu nguồn.
+      expect(
+        (line.textContent ?? "").replace(/✓/g, "").replace(/\s+/g, " ").trim()
+      ).toBe(SENTENCE.speechTextEn);
+      // DA-01: viên cuối và dấu chấm nằm cùng một phần tử con của dòng.
+      const lastWord = sentenceWords(SENTENCE).at(-1) as string;
+      const lastChild = line.lastElementChild as HTMLElement;
+      expect(lastChild.textContent).toContain(lastWord);
+      expect((lastChild.textContent ?? "").trim().endsWith(".")).toBe(true);
+      // Đúng: viên từ đích có ✓ (đối chứng cho DA-02).
+      expect(within(line).getByText(SENTENCE.answerEn, { exact: true }).textContent).toContain(
+        "✓"
       );
       for (const w of sentenceWords(SENTENCE)) {
         expect(within(line).getByText(w, { exact: true })).toBeInTheDocument();
@@ -525,10 +615,37 @@ describe("listen-spell UI (câu giả: grandmother nghe-câu, volleyball nghe-t�
         correct: false,
         score: 0,
       });
-      expect(view.container.querySelector(".eg-ls-result-line")?.textContent).toContain(
-        SENTENCE.answerEn
-      );
+      const line = view.container.querySelector(".eg-ls-result-line") as HTMLElement;
+      expect(line.textContent).toContain(SENTENCE.answerEn);
+      // DA-02: sai lần 2 thì viên từ đích là "đáp án đúng", không có ✓ ở bất kỳ đâu trên dòng.
+      const pill = within(line).getByText(SENTENCE.answerEn, { exact: true });
+      expect(pill.textContent).not.toContain("✓");
+      expect(line.textContent).not.toContain("✓");
       expect(screen.getByRole("img", { name: SENTENCE.hintAlt })).toBeInTheDocument();
+    });
+
+    it("DA-03: sau khi nộp chỉ còn một dòng câu; hàng ô đã ghép giữ lại, không còn viên che/dấu câu", async () => {
+      const { user, view } = await setup("ls-sentence");
+      const { container } = view;
+      // Trước khi nộp: có viên che.
+      expect(container.querySelectorAll(".eg-ls-mask").length).toBeGreaterThan(0);
+      await keyPlace(user, SENTENCE.answerEn);
+      await user.click(submitBtn());
+      await screen.findByText(/Tuyệt vời/);
+
+      expect(container.querySelectorAll(".eg-ls-mask")).toHaveLength(0);
+      expect(container.querySelectorAll(".eg-ls-result-line")).toHaveLength(1);
+      expect(screen.queryByRole("region", { name: /^Dòng câu/ })).toBeNull();
+      const track = container.querySelector(".eg-ls-track") as HTMLElement;
+      expect(track.getAttribute("aria-label")).toBe("Ô ghép chữ");
+      // Hàng ô đã ghép (phản hồi đúng/sai) vẫn còn, chỉ chứa chữ của từ đích.
+      expect(slotText().join("")).toBe(SENTENCE.answerEn);
+      expect((track.textContent ?? "").replace(/\s+/g, "")).toBe(SENTENCE.answerEn);
+      // Câu nguồn chỉ xuất hiện một lần trên trang.
+      const words = sentenceWords(SENTENCE);
+      const firstWord = words[0];
+      const count = (container.textContent ?? "").split(firstWord).length - 1;
+      expect(count, `"${firstWord}" chỉ một lần`).toBe(1);
     });
   });
 });
