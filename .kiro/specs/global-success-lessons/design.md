@@ -124,3 +124,41 @@ Quy trình: Stitch (SVG nội tuyến lấy từ HTML) → thay bằng Noto Emoj
 
 ### Âm thanh (MG-01)
 Mọi văn bản phát cho trẻ đi qua `playText` (mp3 trong `public/audio/manifest.json` trước, Web Speech chỉ khi thiếu/lỗi); không gọi thẳng `speak()` từ UI. T-16 chạy `npm run audio:gen` một lần: 220 mp3 mới, 185 cũ không đổi (kiểm `shasum`), không `--prune`. Báo cáo: `artifacts/audio-gen-report.md`.
+
+## Nghe rồi ghép chữ (01/12/2026)
+Run `2026-12-01-listen-and-spell`, thiết kế B. Nguyên văn quyết định: `.ai/runs/2026-12-01-listen-and-spell/artifacts/content-decisions.md` (Cổng A, Đợt duyệt B, Đợt duyệt C); plan: `artifacts/plan.json`.
+
+### Quyết định cổng plan
+- P-1: thêm kind `listen-spell` (biến thể `word`/`sentence`; trường `answerEn`, `speechTextEn`, `hintAsset`, `hintAlt`, `readingFallback.promptEn`) và Answer `{ kind: "listen-spell", slots }`. Chỉ cộng thêm; không đổi khóa localStorage, `schemaVersion`. Không thuộc `QUESTION_KINDS` (bộ 7 dạng), có trong `ALL_QUESTION_KINDS`.
+- P-2: id câu mới `ls-uNN-MM` (vd `ls-u01-01`), không tiếp dãy `g-`.
+- P-3: ô đang chọn mặc định là ô trống đầu tiên; bấm hạt chữ thì đặt vào ô đó và chuyển sang ô trống kế tiếp; bấm ô để chọn hoặc trả chữ về kho. Mọi ô/hạt là `<button>`.
+- P-4: chip dạng "Nghe rồi ghép chữ", nút sau nộp "Nghe lại". Không thêm dòng phụ tiếng Việt dưới đề.
+
+### Quyết định Cổng A
+- C-1: mỗi bài 2 câu (1 nghe-từ, 1 nghe-câu, khác từ đích), tổng 32. Không dùng yo-yos, ox làm đích.
+- C-2: loại câu nguồn "Find …", "Which one is …"; chấp nhận "This is …"/"These are …"/"That's …"/"It's …" dù trùng câu khác trong vòng; chỉ câu cùng bài, không chứa từ đích bài khác (Unit 2 dùng `sb-u2-03`, Unit 11 dùng `g-213`); duyệt 16 câu nguồn nguyên văn.
+- C-3: `promptEn` "Listen and spell."; `explanationEn` nghe-từ `The word is "X".`, nghe-câu là chính câu nguồn; đề thay thế "Look and spell.".
+- C-4: độ khó nghe-từ bằng câu `unscramble` cùng từ; nghe-câu +1, tối đa 3.
+- C-5: giữ vòng 20 câu; mỗi vòng thay listening-choice ô 1.3 và choice ô 2.1; câu bị thay vẫn ở ngân hàng câu.
+- C-6: có trong luyện nhanh theo bài, không có trong đề thi thử (`examPool()` loại kind này).
+- C-7: không gợi ý ngoài viên vàng và số ô.
+- C-8: `npm run audio:gen` chạy một lần: thêm 1 mp3 cho "Listen and spell.", 405 mp3 cũ không đổi (`artifacts/audio-gen-report.md`).
+
+### Đợt duyệt B và C
+- Đợt duyệt B: sinh đúng 32 câu `ls-u01-01` … `ls-u16-02` và thay 32 câu trong 16 vòng. Chấp nhận các mục P2: IR-01 (tên file tranh chứa từ đích), IR-02/CT-03 (tranh brother/sister/village ở đề thay thế), IR-03 (tranh xe đồ chơi cho "He's driving a car."), CT-02/IR-05 (đồng âm sail/sale, see/sea), IR-04 (hai biến thể cùng đề "Listen and spell."), IR-06 (câu nghe đã hiện thành chữ trước đó trong vòng).
+- Đợt duyệt C: chấp nhận 32 câu đã sinh và dạng mới. Mở rộng scope thêm `tests/unit/lesson-content.test.ts`, chỉ để ca "lesson-01 chỉ chứa câu g- hoặc sb-u1-" nhận thêm tiền tố `ls-u01-`; vẫn kiểm "không chứa câu cũ".
+
+### Phương án bị loại
+Thiết kế A; tăng vòng bài lên 24 câu (C-5 phương án B, phải đổi quy tắc 20 câu); chỉ ở luyện nhanh (C-5 phương án C); id `g-344…` (làm đỏ hàng rào hồi quy Unit 1–4); yo-yos với dấu gạch nối cố định.
+
+### Giữ bất biến câu cũ
+- `tests/unit/approved-content-changes.ts` có `APPROVED_ROUND_SWAPS`: mỗi vòng `lesson-NN` ghi 2 cặp id mới → id cũ. Test hồi quy hoàn nguyên đúng các cặp này (`revertApprovedSwaps`) rồi mới băm vòng, nên chuỗi snapshot cũ giữ nguyên.
+- `tests/unit/listen-spell-regression.test.ts` ghi snapshot hash một lần trước khi có dữ liệu mới: câu không phải `listen-spell`, vòng, luyện nhanh theo chủ đề, đề thi thử. Cấm chạy `vitest -u` trên file này; hash lệch thì dừng và báo người dùng.
+- `sentence-builder-regression.test.ts` giữ chuỗi snapshot cũ của Unit 1–4.
+
+### Việc để sau
+- Khi sai lần 2, viên từ đích ở màn kết quả vẫn tick xanh; chưa phân biệt với lúc làm đúng.
+- Ở 360px, câu "It's thirteen." có dấu chấm đứng riêng một dòng.
+
+### Ảnh thiết kế Stitch
+Ảnh phương án tải bằng công cụ MCP `download_file` của Stitch. Gọi REST bằng API key bị từ chối (401), nên không dùng cách này.

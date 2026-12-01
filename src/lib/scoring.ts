@@ -2,6 +2,7 @@
 import type { Answer, Evaluation, Question } from "@/types";
 import { assembleUnscramble, buildScrambledTiles, normalizeLetter } from "./letters";
 import { isSentenceCorrect } from "./sentence";
+import { assembleSlots, buildListenSpellTiles } from "./listenSpell";
 
 export const CORRECT_SCORE = 10;
 
@@ -87,6 +88,19 @@ export function evaluate(question: Question, answer: Answer | undefined): Evalua
     case "sentence-builder": {
       if (answer.kind === "sentence-builder") {
         correct = isSentenceCorrect(question, answer.order);
+      }
+      break;
+    }
+    case "listen-spell": {
+      if (answer.kind === "listen-spell") {
+        // Đúng khi mọi ô có chữ và chuỗi ghép (không phân biệt hoa/thường) = từ đích.
+        // Hai ô cùng chữ đổi chỗ vẫn đúng vì so theo chuỗi, không theo id ô.
+        const tiles = buildListenSpellTiles(question);
+        correct =
+          answer.slots.length === question.answerEn.length &&
+          answer.slots.every((id) => typeof id === "string") &&
+          normalizeLetter(assembleSlots(tiles, answer.slots)) ===
+            normalizeLetter(question.answerEn);
       }
       break;
     }

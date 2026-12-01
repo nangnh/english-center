@@ -21,6 +21,8 @@ import {
   ODD_QUESTION_SOURCES,
   LESSON_ROUND_SOURCES,
   SENTENCE_QUESTION_SOURCES,
+  LISTEN_SPELL_QUESTION_SOURCES,
+  listenSpellDecisions,
   WORD_SOURCE,
   NEW_LESSON_IDS,
 } from "./lessons-source.js";
@@ -73,7 +75,7 @@ export function checkSources(
   ]) {
     need(sourceRef, `câu ${question.id}`);
     need(proposalRef, `câu ${question.id} (proposalRef)`);
-    if (question.kind === "spell-fill" || question.kind === "unscramble") {
+    if (question.kind === "spell-fill" || question.kind === "unscramble" || question.kind === "listen-spell") {
       if (!question.hintAsset || !assetExists(question.hintAsset)) {
         errors.push(`Câu ${question.id}: thiếu hoặc sai hintAsset: ${question.hintAsset}`);
       }
@@ -84,6 +86,12 @@ export function checkSources(
       if (!w || w.asset !== question.hintAsset || w.alt !== question.hintAlt) {
         errors.push(`Câu ${question.id}: hint không khớp asset/alt của từ đích "${question.answerEn}"`);
       }
+    }
+    // Câu listen-spell (run 2026-12-01-listen-and-spell): nguồn S-00, đề xuất đúng id.
+    if (question.kind === "listen-spell") {
+      if (sourceRef !== "S-00") errors.push(`Câu ${question.id}: sourceRef phải là S-00 (hiện ${sourceRef})`);
+      if (proposalRef !== `listen-spell-proposals.md: ${question.id}`)
+        errors.push(`Câu ${question.id}: proposalRef sai (${proposalRef})`);
     }
     if (qIds.has(question.id)) errors.push(`Trùng id câu: ${question.id}`);
     qIds.add(question.id);
@@ -215,6 +223,17 @@ export function buildTraceability(): string {
       .map((o) => o.join(" ") + question.endPunctuation)
       .join("; ");
     L.push(`| ${question.id} | ${question.lessonId} | ${text} | ${question.words.length} | ${nonsense || "none"} | ${sourceRef} | ${proposalRef} |`);
+  }
+  L.push("");
+  L.push("## Nghe rồi ghép chữ (lesson-questions.json, run 2026-12-01-listen-and-spell)");
+  L.push("Đề xuất: `listen-spell-proposals.md` (= bảng mục 4 `content-decisions-proposal.md`). Quyết định: `content-decisions.md` (Cổng A \"duyệt hết\" P-2, C-1…C-8; \"Đợt duyệt B\" 01/12/2026). Nguồn S-00 (dữ liệu nội bộ), không câu mới, không từ mới.");
+  L.push("Câu nguồn chép nguyên văn từ trường gốc; câu bị thay vẫn ở ngân hàng câu (C-5b). Không vào đề thi thử (C-6).");
+  L.push("");
+  L.push("| Id | Bài | Biến thể | Từ | Câu nguồn | Văn bản nghe | Câu bị thay (vòng) | Quyết định | Nguồn | Mục đề xuất |");
+  L.push("|---|---|---|---|---|---|---|---|---|---|");
+  for (const { sourceRef, proposalRef, speechRef, replacesId, question } of LISTEN_SPELL_QUESTION_SOURCES) {
+    if (question.kind !== "listen-spell") continue;
+    L.push(`| ${question.id} | ${question.lessonId} | ${question.variant} | ${question.answerEn} | ${speechRef ?? "–"} | ${question.speechTextEn} | ${replacesId} | ${listenSpellDecisions(question.id)} | ${sourceRef} | ${proposalRef} |`);
   }
   L.push("");
   L.push("## Câu odd-one-out (odd-questions.json)");

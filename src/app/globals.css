@@ -133,6 +133,33 @@ html:has(.eg-play) {
   .eg-play .eg-fill-label {
     margin-bottom: 4px;
   }
+  /* Nghe rồi ghép chữ: gọn thẻ loa và dòng câu để kho chữ + "Kiểm tra" vừa 760px. */
+  .eg-play .eg-ls-audio {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    gap: 2px;
+  }
+  .eg-play .eg-ls-track {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+  }
+  /* DA-06: kết quả listen-spell sau khi nộp vừa 1440x760 (nút "Tiếp theo" không bị khuất):
+     tranh nhỏ lại và nằm cạnh nút "Nghe lại" thay vì chồng lên nhau. */
+  .eg-play .eg-ls-result {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .eg-play .eg-ls-result-card {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+    padding: 12px 16px;
+  }
+  .eg-play .eg-ls-result-pic {
+    width: 160px;
+    height: 128px;
+    padding: 8px;
+  }
   .eg-play .eg-feedback {
     margin-top: 0;
   }
@@ -158,5 +185,19 @@ html:has(.eg-play) {
   .eg-play .eg-fb-text {
     margin-top: 0;
     font-size: 1rem;
+  }
+}
+
+/* Nghe rồi ghép chữ, DA-04: kho chữ cân hàng. Độ rộng tối đa vừa đúng số hạt mỗi hàng
+   (biến do ListenSpellRenderer tính, hạt 52px) để không còn một chữ đứng lẻ ở hàng cuối. */
+.eg-ls-pool {
+  max-width: min(100%, calc(var(--ls-pool-cols, 7) * 52px + (var(--ls-pool-cols, 7) - 1) * 0.5rem));
+}
+@media (min-width: 640px) {
+  .eg-ls-pool {
+    max-width: min(
+      100%,
+      calc(var(--ls-pool-cols-sm, 7) * 52px + (var(--ls-pool-cols-sm, 7) - 1) * 0.75rem)
+    );
   }
 }

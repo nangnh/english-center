@@ -921,10 +921,159 @@ export const SENTENCE_QUESTION_SOURCES: LessonQuestionSource[] = SENTENCE_SPECS.
 );
 
 // Thứ tự trong JSON: câu g- Unit 1–4, câu sb-*, rồi câu g- Unit 5–16 (g-085…), để phần cũ giữ nguyên.
-export const LESSON_QUESTION_SOURCES: LessonQuestionSource[] = [
+const BASE_LESSON_QUESTION_SOURCES: LessonQuestionSource[] = [
   ...BUILDS.slice(0, 4).flatMap((b) => b.questions),
   ...SENTENCE_QUESTION_SOURCES,
   ...BUILDS.slice(4).flatMap((b) => b.questions),
+];
+
+// ---------------------------------------------------------------------------
+// NGHE RỒI GHÉP CHỮ (run 2026-12-01-listen-and-spell), người dùng duyệt 01/12/2026:
+// Cổng A ("duyệt hết": P-2, C-1…C-8) và "Đợt duyệt B" (content-decisions.md).
+// 32 câu = đúng bảng listen-spell-proposals.md (= bảng mục 4 content-decisions-proposal.md).
+// Không câu mới, không từ mới: từ đích là từ của bài; câu nghe (variant "sentence")
+// lấy NGUYÊN VĂN từ trường gốc của câu nguồn đã có (C-2d), nguồn S-00.
+// - promptEn "Listen and spell." (C-3a); readingFallback.promptEn "Look and spell." (C-3c).
+// - explanationEn: nghe-từ `The word is "X".`; nghe-câu = câu nguồn (C-3b).
+// - difficulty: nghe-từ = difficulty của unscramble cùng từ; nghe-câu = +1, tối đa 3 (C-4).
+// - Vòng (C-5a, C-5b): câu mới thay đúng câu đã duyệt, cùng vị trí (word: ô 1.3
+//   listening-choice; sentence: ô 2.1 choice); câu bị thay vẫn ở ngân hàng câu.
+// - C-6: có trong luyện nhanh theo bài; examPool() loại kind listen-spell (session.ts).
+// ---------------------------------------------------------------------------
+interface ListenSpellSpec {
+  id: string;
+  lessonId: string;
+  variant: "word" | "sentence";
+  word: string;
+  /** Chỉ nghe-câu: câu nguồn (id + trường gốc) trong BASE_LESSON_QUESTION_SOURCES. */
+  speechSource?: { questionId: string; field: "explanationEn" };
+  difficulty: 1 | 2 | 3;
+  /** Câu bị thay trong vòng lessonId (id, dạng, vị trí 0-based trong 20 câu). */
+  replaces: { questionId: string; kind: "listening-choice" | "choice"; index: number };
+}
+
+const LS_W = (id: string, lessonId: string, word: string, difficulty: 1 | 2 | 3, replacedId: string): ListenSpellSpec => ({
+  id, lessonId, variant: "word", word, difficulty,
+  replaces: { questionId: replacedId, kind: "listening-choice", index: 2 }, // ô 1.3
+});
+const LS_S = (
+  id: string, lessonId: string, word: string, sourceId: string, difficulty: 1 | 2 | 3, replacedId: string,
+): ListenSpellSpec => ({
+  id, lessonId, variant: "sentence", word, difficulty,
+  speechSource: { questionId: sourceId, field: "explanationEn" },
+  replaces: { questionId: replacedId, kind: "choice", index: 5 }, // ô 2.1
+});
+
+const LISTEN_SPELL_SPECS: ListenSpellSpec[] = [
+  LS_W("ls-u01-01", "lesson-01", "pasta", 1, "g-009"),
+  LS_S("ls-u01-02", "lesson-01", "popcorn", "sb-u1-03", 3, "g-002"),
+  LS_W("ls-u02-01", "lesson-02", "kite", 1, "g-030"),
+  LS_S("ls-u02-02", "lesson-02", "kitten", "sb-u2-03", 3, "g-023"),
+  LS_W("ls-u03-01", "lesson-03", "sail", 2, "g-051"),
+  LS_S("ls-u03-02", "lesson-03", "sand", "sb-u3-02", 2, "g-044"),
+  LS_W("ls-u04-01", "lesson-04", "rainbow", 2, "g-072"),
+  LS_S("ls-u04-02", "lesson-04", "river", "sb-u4-02", 2, "g-065"),
+  LS_W("ls-u05-01", "lesson-05", "question", 3, "g-093"),
+  LS_S("ls-u05-02", "lesson-05", "square", "g-086", 3, "g-086"),
+  LS_W("ls-u06-01", "lesson-06", "box", 1, "g-114"),
+  LS_S("ls-u06-02", "lesson-06", "fox", "g-107", 2, "g-107"),
+  LS_W("ls-u07-01", "lesson-07", "juice", 1, "g-135"),
+  LS_S("ls-u07-02", "lesson-07", "jelly", "g-128", 3, "g-128"),
+  LS_W("ls-u08-01", "lesson-08", "village", 2, "g-156"),
+  LS_S("ls-u08-02", "lesson-08", "van", "g-149", 2, "g-149"),
+  LS_W("ls-u09-01", "lesson-09", "yogurt", 2, "g-177"),
+  LS_S("ls-u09-02", "lesson-09", "yams", "g-170", 3, "g-170"),
+  LS_W("ls-u10-01", "lesson-10", "zoo", 1, "g-198"),
+  LS_S("ls-u10-02", "lesson-10", "zebu", "g-191", 3, "g-191"),
+  LS_W("ls-u11-01", "lesson-11", "sliding", 2, "g-219"),
+  LS_S("ls-u11-02", "lesson-11", "driving", "g-213", 3, "g-212"),
+  LS_W("ls-u12-01", "lesson-12", "grapes", 1, "g-241"),
+  LS_S("ls-u12-02", "lesson-12", "cake", "g-234", 2, "g-234"),
+  LS_W("ls-u13-01", "lesson-13", "eleven", 2, "g-264"),
+  LS_S("ls-u13-02", "lesson-13", "thirteen", "g-255", 3, "g-255"),
+  LS_W("ls-u14-01", "lesson-14", "brother", 1, "g-289"),
+  LS_S("ls-u14-02", "lesson-14", "sister", "g-282", 2, "g-282"),
+  LS_W("ls-u15-01", "lesson-15", "shirts", 2, "g-310"),
+  LS_S("ls-u15-02", "lesson-15", "shoes", "g-303", 2, "g-303"),
+  LS_W("ls-u16-01", "lesson-16", "tent", 1, "g-331"),
+  LS_S("ls-u16-02", "lesson-16", "teapot", "g-324", 3, "g-324"),
+];
+
+/** Mã quyết định áp cho câu (content-decisions.md), như cột "Quyết định" của bảng đề xuất. */
+export function listenSpellDecisions(id: string): string {
+  const s = LISTEN_SPELL_SPECS.find((x) => x.id === id);
+  if (!s) throw new Error(`Không có câu listen-spell ${id}`);
+  const c2 = s.variant === "sentence"
+    ? ["C-2a", "C-2b", ...(s.lessonId === "lesson-02" || s.lessonId === "lesson-11" ? ["C-2c"] : []), "C-2d"]
+    : [];
+  return ["P-2", "C-1", ...c2, "C-3a", "C-3b", "C-3c", "C-4", "C-5a", "C-5b"].join(", ");
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export interface ListenSpellQuestionSource extends LessonQuestionSource {
+  /** Câu nguồn của văn bản nghe ("sb-u1-03.explanationEn"), hoặc undefined với nghe-từ. */
+  speechRef?: string;
+  /** Câu bị thay trong vòng (id). */
+  replacesId: string;
+}
+
+export const LISTEN_SPELL_QUESTION_SOURCES: ListenSpellQuestionSource[] = LISTEN_SPELL_SPECS.map(
+  (s): ListenSpellQuestionSource => {
+    const ls = LESSON_SOURCES.find((x) => x.lesson.id === s.lessonId);
+    if (!ls) throw new Error(`${s.id}: không có bài ${s.lessonId}`);
+    const w = ls.lesson.words.find((x) => x.en === s.word);
+    if (!w) throw new Error(`${s.id}: "${s.word}" không phải từ của ${s.lessonId}`);
+    // C-4: difficulty kiểm theo unscramble cùng từ.
+    const un = BASE_LESSON_QUESTION_SOURCES.map((x) => x.question).find(
+      (q) => q.kind === "unscramble" && q.lessonId === s.lessonId && q.answerEn === s.word,
+    );
+    if (!un) throw new Error(`${s.id}: không có unscramble cho "${s.word}"`);
+    const expectDiff = s.variant === "word" ? un.difficulty : Math.min(3, un.difficulty + 1);
+    if (expectDiff !== s.difficulty)
+      throw new Error(`${s.id}: difficulty ${s.difficulty} khác quy tắc C-4 (${expectDiff})`);
+
+    let speechTextEn = s.word;
+    let speechRef: string | undefined;
+    if (s.variant === "sentence") {
+      if (!s.speechSource) throw new Error(`${s.id}: nghe-câu thiếu speechSource`);
+      const { questionId, field } = s.speechSource;
+      const src = BASE_LESSON_QUESTION_SOURCES.find((x) => x.question.id === questionId)?.question;
+      if (!src) throw new Error(`${s.id}: không có câu nguồn ${questionId}`);
+      if (src.lessonId !== s.lessonId) throw new Error(`${s.id}: câu nguồn ${questionId} khác bài`);
+      const text = (src as unknown as Record<string, unknown>)[field];
+      if (typeof text !== "string" || text.trim() === "")
+        throw new Error(`${s.id}: câu nguồn ${questionId} không có trường ${field}`);
+      if (!new RegExp(`\\b${escapeRe(s.word)}\\b`, "i").test(text))
+        throw new Error(`${s.id}: câu nguồn "${text}" không chứa từ "${s.word}"`);
+      speechTextEn = text;
+      speechRef = `${questionId}.${field}`;
+    }
+    return {
+      sourceRef: "S-00",
+      proposalRef: `listen-spell-proposals.md: ${s.id}`,
+      speechRef,
+      replacesId: s.replaces.questionId,
+      question: {
+        id: s.id, kind: "listen-spell", topic: "lessons", lessonId: s.lessonId,
+        difficulty: s.difficulty,
+        promptEn: "Listen and spell.",
+        variant: s.variant,
+        answerEn: s.word,
+        speechTextEn,
+        hintAsset: w.asset,
+        hintAlt: w.alt,
+        readingFallback: { promptEn: "Look and spell." },
+        explanationEn: s.variant === "word" ? `The word is "${s.word}".` : speechTextEn,
+      },
+    };
+  },
+);
+
+// Câu listen-spell NỐI SAU cùng: mọi câu cũ giữ vị trí, id, nội dung.
+export const LESSON_QUESTION_SOURCES: LessonQuestionSource[] = [
+  ...BASE_LESSON_QUESTION_SOURCES,
+  ...LISTEN_SPELL_QUESTION_SOURCES,
 ];
 
 // Mẫu vòng: 15 câu của bài + 5 câu ôn, 4 chặng x 5 câu.
@@ -965,6 +1114,15 @@ export const LESSON_ROUND_SOURCES: LessonRoundSource[] = LESSON_SOURCES.map(
       tok.startsWith("R") ? extra[Number(tok.slice(1))] : BUILDS[i].bank[swap[tok] ?? tok],
     );
     for (const id of questionIds) if (!id) throw new Error(`${ls.lesson.id}: ô vòng trống`);
+    // C-5b: câu listen-spell thay đúng câu đã duyệt, cùng vị trí; câu bị thay vẫn ở ngân hàng.
+    for (const s of LISTEN_SPELL_SPECS.filter((x) => x.lessonId === ls.lesson.id)) {
+      const { questionId, kind, index } = s.replaces;
+      if (questionIds[index] !== questionId)
+        throw new Error(`${ls.lesson.id}: ô ${index} là ${questionIds[index]}, không phải câu bị thay ${questionId} (${s.id})`);
+      const old = BASE_LESSON_QUESTION_SOURCES.find((x) => x.question.id === questionId)?.question;
+      if (old?.kind !== kind) throw new Error(`${s.id}: câu bị thay ${questionId} không phải dạng ${kind}`);
+      questionIds[index] = s.id;
+    }
     return {
       sourceRef: "S-00",
       id: ls.lesson.id,

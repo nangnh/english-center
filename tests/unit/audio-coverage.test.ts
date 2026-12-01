@@ -171,6 +171,36 @@ describe("Audio coverage (real data, no network)", () => {
     }
   });
 
+  it("covers every listen-spell question", () => {
+    const spell = questions.filter((q) => q.kind === "listen-spell");
+    expect(spell.length).toBeGreaterThan(0);
+    const bad: string[] = [];
+    for (const q of spell) {
+      if (q.kind !== "listen-spell") continue;
+      const replay = replayText(q);
+      // Sau khi nộp phải đọc lại đúng văn bản đã nghe.
+      if (replay !== q.speechTextEn) bad.push(`${q.id} replayText: ${String(replay)}`);
+      const texts: Array<[string, string | undefined | null]> = [
+        ["speechTextEn", q.speechTextEn],
+        ["promptEn", q.promptEn],
+        ["explanationEn", q.explanationEn],
+        ["replayText", replay],
+      ];
+      for (const [field, text] of texts) {
+        if (!text) {
+          bad.push(`${q.id} ${field}: empty`);
+          continue;
+        }
+        const key = normalizeText(text);
+        if (!hasEntry(key)) bad.push(`${q.id} ${field} no key: ${key}`);
+        else if (!mp3Exists(manifest.byText[key])) {
+          bad.push(`${q.id} ${field} no mp3: ${key} -> ${manifest.byText[key]}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("every manifest entry points to an existing mp3", () => {
     const entries = Object.entries(manifest.byText);
     expect(entries.length).toBeGreaterThan(0);

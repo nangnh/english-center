@@ -8230,5 +8230,549 @@
     "hintAsset": "/illustrations/blanket.svg",
     "hintAlt": "A folded blanket.",
     "explanationEn": "The word is \"blanket\"."
+  },
+  {
+    "id": "ls-u01-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "pasta",
+    "speechTextEn": "pasta",
+    "hintAsset": "/illustrations/pasta.svg",
+    "hintAlt": "A plate of pasta with red tomato sauce.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"pasta\"."
+  },
+  {
+    "id": "ls-u01-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-01",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "popcorn",
+    "speechTextEn": "The popcorn is yummy.",
+    "hintAsset": "/illustrations/popcorn.svg",
+    "hintAlt": "A red and white striped box full of fluffy popcorn.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The popcorn is yummy."
+  },
+  {
+    "id": "ls-u02-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "kite",
+    "speechTextEn": "kite",
+    "hintAsset": "/illustrations/kite.svg",
+    "hintAlt": "A red and yellow diamond kite with a long string and bows.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"kite\"."
+  },
+  {
+    "id": "ls-u02-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-02",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "kitten",
+    "speechTextEn": "She's playing with a kitten.",
+    "hintAsset": "/illustrations/kitten.svg",
+    "hintAlt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "She's playing with a kitten."
+  },
+  {
+    "id": "ls-u03-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "sail",
+    "speechTextEn": "sail",
+    "hintAsset": "/illustrations/sail.svg",
+    "hintAlt": "A red boat with a big white sail and a yellow sail on blue water.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"sail\"."
+  },
+  {
+    "id": "ls-u03-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-03",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "sand",
+    "speechTextEn": "I can see the sand.",
+    "hintAsset": "/illustrations/sand.svg",
+    "hintAlt": "A pile of golden sand with tiny grains.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "I can see the sand."
+  },
+  {
+    "id": "ls-u04-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "rainbow",
+    "speechTextEn": "rainbow",
+    "hintAsset": "/illustrations/rainbow.svg",
+    "hintAlt": "A rainbow with bright colors and two white clouds.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"rainbow\"."
+  },
+  {
+    "id": "ls-u04-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-04",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "river",
+    "speechTextEn": "There's a river.",
+    "hintAsset": "/illustrations/river.svg",
+    "hintAlt": "A blue river winding through green land with trees.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "There's a river."
+  },
+  {
+    "id": "ls-u05-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "question",
+    "speechTextEn": "question",
+    "hintAsset": "/illustrations/question.svg",
+    "hintAlt": "A girl with a big question mark in a thought bubble.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"question\"."
+  },
+  {
+    "id": "ls-u05-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-05",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "square",
+    "speechTextEn": "This is a square.",
+    "hintAsset": "/illustrations/square.svg",
+    "hintAlt": "A big red square.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "This is a square."
+  },
+  {
+    "id": "ls-u06-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "box",
+    "speechTextEn": "box",
+    "hintAsset": "/illustrations/box.svg",
+    "hintAlt": "A brown box.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"box\"."
+  },
+  {
+    "id": "ls-u06-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-06",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "fox",
+    "speechTextEn": "This is a fox.",
+    "hintAsset": "/illustrations/fox.svg",
+    "hintAlt": "An orange fox face.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "This is a fox."
+  },
+  {
+    "id": "ls-u07-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "juice",
+    "speechTextEn": "juice",
+    "hintAsset": "/illustrations/juice.svg",
+    "hintAlt": "A box of juice with a straw.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"juice\"."
+  },
+  {
+    "id": "ls-u07-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-07",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "jelly",
+    "speechTextEn": "This is jelly.",
+    "hintAsset": "/illustrations/jelly.svg",
+    "hintAlt": "A red jelly on a blue plate.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "This is jelly."
+  },
+  {
+    "id": "ls-u08-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "village",
+    "speechTextEn": "village",
+    "hintAsset": "/illustrations/village.svg",
+    "hintAlt": "Some small houses.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"village\"."
+  },
+  {
+    "id": "ls-u08-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-08",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "van",
+    "speechTextEn": "This is a van.",
+    "hintAsset": "/illustrations/van.svg",
+    "hintAlt": "A small white van.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "This is a van."
+  },
+  {
+    "id": "ls-u09-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "yogurt",
+    "speechTextEn": "yogurt",
+    "hintAsset": "/illustrations/yogurt.svg",
+    "hintAlt": "A cup of yogurt with a strawberry and a spoon.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"yogurt\"."
+  },
+  {
+    "id": "ls-u09-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-09",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "yams",
+    "speechTextEn": "These are yams.",
+    "hintAsset": "/illustrations/yams.svg",
+    "hintAlt": "Two brown yams in a basket.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "These are yams."
+  },
+  {
+    "id": "ls-u10-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "zoo",
+    "speechTextEn": "zoo",
+    "hintAsset": "/illustrations/zoo.svg",
+    "hintAlt": "A zoo gate with a giraffe behind the fence.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"zoo\"."
+  },
+  {
+    "id": "ls-u10-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-10",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "zebu",
+    "speechTextEn": "That's a zebu.",
+    "hintAsset": "/illustrations/zebu.svg",
+    "hintAlt": "A brown zebu with a big hump.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "That's a zebu."
+  },
+  {
+    "id": "ls-u11-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "sliding",
+    "speechTextEn": "sliding",
+    "hintAsset": "/illustrations/sliding.svg",
+    "hintAlt": "Two children are sliding down a slide.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"sliding\"."
+  },
+  {
+    "id": "ls-u11-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-11",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "driving",
+    "speechTextEn": "He's driving a car.",
+    "hintAsset": "/illustrations/driving.svg",
+    "hintAlt": "A child is driving a toy car.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "He's driving a car."
+  },
+  {
+    "id": "ls-u12-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "grapes",
+    "speechTextEn": "grapes",
+    "hintAsset": "/illustrations/grapes.svg",
+    "hintAlt": "A bunch of purple grapes.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"grapes\"."
+  },
+  {
+    "id": "ls-u12-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-12",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "cake",
+    "speechTextEn": "This is a cake.",
+    "hintAsset": "/illustrations/cake.svg",
+    "hintAlt": "A cake with candles on top.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "This is a cake."
+  },
+  {
+    "id": "ls-u13-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "eleven",
+    "speechTextEn": "eleven",
+    "hintAsset": "/illustrations/number-11.svg",
+    "hintAlt": "The number 11.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"eleven\"."
+  },
+  {
+    "id": "ls-u13-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-13",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "thirteen",
+    "speechTextEn": "It's thirteen.",
+    "hintAsset": "/illustrations/number-13.svg",
+    "hintAlt": "The number 13.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "It's thirteen."
+  },
+  {
+    "id": "ls-u14-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "brother",
+    "speechTextEn": "brother",
+    "hintAsset": "/illustrations/family-brother.svg",
+    "hintAlt": "A boy with short spiky hair.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"brother\"."
+  },
+  {
+    "id": "ls-u14-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-14",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "sister",
+    "speechTextEn": "She's my sister.",
+    "hintAsset": "/illustrations/family-sister.svg",
+    "hintAlt": "A girl with two pigtails and pink bows.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "She's my sister."
+  },
+  {
+    "id": "ls-u15-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "shirts",
+    "speechTextEn": "shirts",
+    "hintAsset": "/illustrations/shirts.svg",
+    "hintAlt": "Two light blue shirts.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"shirts\"."
+  },
+  {
+    "id": "ls-u15-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-15",
+    "difficulty": 2,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "shoes",
+    "speechTextEn": "These are shoes.",
+    "hintAsset": "/illustrations/shoes.svg",
+    "hintAlt": "A pair of blue sneakers.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "These are shoes."
+  },
+  {
+    "id": "ls-u16-01",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 1,
+    "promptEn": "Listen and spell.",
+    "variant": "word",
+    "answerEn": "tent",
+    "speechTextEn": "tent",
+    "hintAsset": "/illustrations/tent.svg",
+    "hintAlt": "An orange tent.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "The word is \"tent\"."
+  },
+  {
+    "id": "ls-u16-02",
+    "kind": "listen-spell",
+    "topic": "lessons",
+    "lessonId": "lesson-16",
+    "difficulty": 3,
+    "promptEn": "Listen and spell.",
+    "variant": "sentence",
+    "answerEn": "teapot",
+    "speechTextEn": "This is a teapot.",
+    "hintAsset": "/illustrations/teapot.svg",
+    "hintAlt": "A red teapot.",
+    "readingFallback": {
+      "promptEn": "Look and spell."
+    },
+    "explanationEn": "This is a teapot."
   }
 ]

@@ -27,6 +27,10 @@ import { normalizeText } from "../../src/lib/audio-key.js";
  * - `spell-fill`       → `answerEn` (từ đầy đủ — R1.6 phát trọn vẹn một lần).
  * - `unscramble`       → `answerEn`.
  * - `sentence-builder` → trọn câu (`words.join(" ") + endPunctuation`).
+ * - `listen-spell`     → `speechTextEn` (từ đích hoặc câu nguồn). KHÔNG lấy
+ *   `answerEn` riêng (biến thể câu không phát từ lẻ) và KHÔNG lấy
+ *   `readingFallback.promptEn` (chỉ hiển thị). Văn bản "Nghe lại"
+ *   (= speechTextEn), `promptEn`, `explanationEn` đi qua vòng chung bên dưới.
  * - `fill`             → (không có văn bản tiếng Anh độc lập để phát).
  * - `picture-choice`   → (không phát âm; dùng tranh).
  */
@@ -77,6 +81,9 @@ export function extractQuestionTexts(questions: Question[]): string[] {
         // Trọn câu đúng (đọc ở "Nghe lại" sau khi nộp). Tính tại chỗ, tương
         // đương sentenceText() trong src/lib/sentence.ts.
         texts.push(question.words.join(" ") + question.endPunctuation);
+        break;
+      case "listen-spell":
+        texts.push(question.speechTextEn);
         break;
       default: {
         const _exhaustive: never = question;

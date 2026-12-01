@@ -10,6 +10,13 @@ import type {
   Topic,
 } from "@/types";
 import { ALL_QUESTION_KINDS, QUESTION_KINDS, TOPICS } from "@/types";
+import {
+  LISTEN_SPELL_ANSWER_RE,
+  countWholeWord,
+  findTargetIndex,
+  forbiddenSourceMatch,
+  splitSentence,
+} from "./listenSpell";
 
 export interface ValidationResult {
   ok: boolean;
@@ -297,6 +304,60 @@ export function validateQuestion(q: Question): string[] {
       }
       break;
     }
+    case "listen-spell": {
+      if (!nonEmptyString(q.lessonId))
+        errors.push(`${where}: nghe rồi ghép chữ cần lessonId.`);
+      for (const [field, value] of [
+        ["promptEn", q.promptEn],
+        ["explanationEn", q.explanationEn],
+        ["readingFallback.promptEn", q.readingFallback?.promptEn],
+      ] as const) {
+        if (!nonEmptyString(value))
+          errors.push(`${where}: nghe rồi ghép chữ cần ${field}.`);
+        else if (VIET_CHARS.test(value))
+          errors.push(`${where}: ${field} phải là tiếng Anh.`);
+      }
+      if (q.promptVi !== undefined)
+        errors.push(`${where}: nghe rồi ghép chữ không dùng promptVi.`);
+      if (q.explanationVi !== undefined)
+        errors.push(`${where}: nghe rồi ghép chữ không dùng explanationVi.`);
+      const answer = typeof q.answerEn === "string" ? q.answerEn : "";
+      const answerOk = LISTEN_SPELL_ANSWER_RE.test(answer);
+      if (!answerOk)
+        errors.push(
+          `${where}: answerEn phải gồm chữ thường a–z, ít nhất 2 chữ (hiện "${answer}").`
+        );
+      const speech = q.speechTextEn;
+      if (!nonEmptyString(speech)) {
+        errors.push(`${where}: thiếu speechTextEn.`);
+      } else if (VIET_CHARS.test(speech)) {
+        errors.push(`${where}: speechTextEn phải là tiếng Anh.`);
+      } else if (q.variant === "word") {
+        if (speech !== answer)
+          errors.push(`${where}: nghe từ: speechTextEn phải bằng đúng answerEn.`);
+      } else if (q.variant === "sentence") {
+        if (answerOk) {
+          const n = countWholeWord(speech, answer);
+          if (n !== 1)
+            errors.push(
+              `${where}: nghe câu: speechTextEn phải chứa từ "${answer}" đúng 1 lần (hiện ${n}).`
+            );
+          else if (findTargetIndex(splitSentence(speech).words, answer) === -1)
+            errors.push(
+              `${where}: nghe câu: không xác định được viên chứa từ "${answer}".`
+            );
+        }
+        const bad = forbiddenSourceMatch(speech);
+        if (bad !== null)
+          errors.push(`${where}: nghe câu: câu nguồn khớp mẫu bị cấm (${bad}).`);
+      } else {
+        errors.push(`${where}: variant phải là "word" hoặc "sentence".`);
+      }
+      if (!nonEmptyString(q.hintAsset) || !nonEmptyString(q.hintAlt))
+        errors.push(`${where}: nghe rồi ghép chữ cần hintAsset và hintAlt.`);
+      errors.push(...validateHint(q, where));
+      break;
+    }
     default: {
       // Bảo đảm xử lý đủ mọi kind.
       const _exhaustive: never = q;
@@ -325,7 +386,10 @@ function collectAssets(q: Question): string[] {
   if (q.kind === "picture-choice") out.push(...q.options.map((o) => o.asset));
   if (q.kind === "odd-one-out")
     for (const o of q.options ?? []) if (o.asset) out.push(o.asset);
-  if ((q.kind === "spell-fill" || q.kind === "unscramble") && q.hintAsset)
+  if (
+    (q.kind === "spell-fill" || q.kind === "unscramble" || q.kind === "listen-spell") &&
+    q.hintAsset
+  )
     out.push(q.hintAsset);
   if (q.kind === "matching")
     for (const p of q.pairs) if (p.rightAsset) out.push(p.rightAsset);
@@ -337,7 +401,8 @@ function collectAssets(q: Question): string[] {
  * - ID câu hỏi duy nhất; mỗi câu hợp lệ
  * - vòng (exam và lesson): 20 câu, 4 chặng x 5, đủ 7 dạng, không lặp
  * - vòng lesson: lessonId hợp lệ, >= 70% câu thuộc bài
- * - câu sentence-builder chỉ được nằm trong vòng lesson, không vào vòng exam
+ * - câu sentence-builder và listen-spell chỉ được nằm trong vòng lesson, không vào vòng exam
+ * - câu listen-spell (khi có lessons): answerEn là từ của bài, hint khớp tranh của từ
  * - bài: id/unit duy nhất, asset tồn tại (khi có assetExists)
  */
 export function validateBank(
@@ -397,9 +462,24 @@ export function validateBank(
           errors.push(`${lw}: từ "${w.en}" thiếu alt.`);
       }
     }
+    const lessonById = new Map(lessons.map((l) => [l.id, l]));
     for (const q of questions) {
       if (q.lessonId !== undefined && !lessonIds.has(q.lessonId))
         errors.push(`Câu "${q.id}": lessonId "${q.lessonId}" không tồn tại.`);
+      if (q.kind === "listen-spell" && q.lessonId !== undefined) {
+        const lesson = lessonById.get(q.lessonId);
+        if (lesson) {
+          const word = (lesson.words ?? []).find((w) => w.en === q.answerEn);
+          if (!word)
+            errors.push(
+              `Câu "${q.id}": answerEn "${q.answerEn}" không có trong từ của bài "${q.lessonId}".`
+            );
+          else if (word.asset !== q.hintAsset || word.alt !== q.hintAlt)
+            errors.push(
+              `Câu "${q.id}": hintAsset/hintAlt phải khớp tranh của từ "${q.answerEn}" trong bài.`
+            );
+        }
+      }
     }
   }
 
@@ -432,6 +512,10 @@ export function validateBank(
         if (q.kind === "sentence-builder" && r.kind !== "lesson")
           errors.push(
             `${rw}: câu sắp xếp từ thành câu "${qid}" không được nằm trong vòng thi.`
+          );
+        if (q.kind === "listen-spell" && r.kind !== "lesson")
+          errors.push(
+            `${rw}: câu nghe rồi ghép chữ "${qid}" không được nằm trong vòng thi.`
           );
       }
     }

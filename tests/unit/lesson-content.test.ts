@@ -132,9 +132,14 @@ describe("(c2) sửa P1 content review (CT-01..CT-04)", () => {
     }
   });
 
-  it("lesson-01 chỉ chứa câu g- hoặc sb-u1-, không chứa câu cũ", () => {
+  // 01/12/2026 (run listen-and-spell, người dùng duyệt): vòng có thêm câu "Nghe rồi ghép chữ" ls-u01-.
+  it("lesson-01 chỉ chứa câu g-, sb-u1- hoặc ls-u01-, không chứa câu cũ", () => {
     const r = LESSON_ROUNDS.find((x) => x.id === "lesson-01");
-    expect(r?.questionIds.every((id) => id.startsWith("g-") || id.startsWith("sb-u1-"))).toBe(true);
+    expect(
+      r?.questionIds.every(
+        (id) => id.startsWith("g-") || id.startsWith("sb-u1-") || id.startsWith("ls-u01-")
+      )
+    ).toBe(true);
     for (const old of ["c-043", "p-060", "l-056", "s-070", "u-079"])
       expect(r?.questionIds).not.toContain(old);
   });
