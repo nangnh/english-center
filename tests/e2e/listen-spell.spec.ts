@@ -401,13 +401,36 @@ test.describe("listen-spell: bố cục 360×740 và 1440×760", () => {
 // 11 chữ, nên test chặn (page.route) chunk JS chứa ngân hàng câu và thay tại chỗ hai câu
 // thật bằng câu giả "grandmother": ls-u05-01 (nghe-từ) và ls-u05-02 (nghe-câu,
 // "This is my grandmother."). Không sửa src/data; nếu chuỗi gốc đổi, test báo lỗi rõ.
-// Giới hạn: tranh gợi ý vẫn là tranh của câu gốc (chỉ ảnh hưởng ảnh, không ảnh hưởng bố cục ô).
+// CR-05: vá cả explanationEn và tranh gợi ý (hintAsset/hintAlt lấy từ từ "grandmother"
+// trong src/data/lessons.json) để màn hình sau nộp không ghép "grandmother" với giải
+// thích hay tranh của từ gốc.
 const LONG = "grandmother";
+const LESSON_WORDS = (
+  JSON.parse(readFileSync(join(process.cwd(), "src/data/lessons.json"), "utf8")) as {
+    words?: { en: string; asset: string; alt: string }[];
+  }[]
+).flatMap((l) => l.words ?? []);
+const LONG_PIC = (() => {
+  const w = LESSON_WORDS.find((x) => x.en === LONG);
+  if (!w) throw new Error(`lessons.json thiếu từ "${LONG}"`);
+  // Giá trị được chèn thẳng vào chuỗi JSON trong chunk JS: không được chứa " hoặc \.
+  if (/["\\]/.test(`${w.asset}${w.alt}`)) throw new Error(`tranh "${LONG}" có ký tự cần thoát`);
+  return { asset: w.asset, alt: w.alt };
+})();
 const FAKE_LONG: Record<string, { from: string; to: string }[]> = {
   "ls-u05-01": [
     {
       from: '"answerEn":"question","speechTextEn":"question"',
       to: `"answerEn":"${LONG}","speechTextEn":"${LONG}"`,
+    },
+    {
+      from: '"hintAsset":"/illustrations/question.svg","hintAlt":"A girl with a big question mark in a thought bubble."',
+      to: `"hintAsset":"${LONG_PIC.asset}","hintAlt":"${LONG_PIC.alt}"`,
+    },
+    // Trong chunk, JSON nằm trong chuỗi JS nên dấu " của giải thích là \\" (hai gạch).
+    {
+      from: '"explanationEn":"The word is \\\\"question\\\\"."',
+      to: `"explanationEn":"The word is \\\\"${LONG}\\\\"."`,
     },
   ],
   "ls-u05-02": [
@@ -415,8 +438,16 @@ const FAKE_LONG: Record<string, { from: string; to: string }[]> = {
       from: '"answerEn":"square","speechTextEn":"This is a square."',
       to: `"answerEn":"${LONG}","speechTextEn":"This is my ${LONG}."`,
     },
+    {
+      from: '"hintAsset":"/illustrations/square.svg","hintAlt":"A big red square."',
+      to: `"hintAsset":"${LONG_PIC.asset}","hintAlt":"${LONG_PIC.alt}"`,
+    },
     { from: '"explanationEn":"This is a square."', to: `"explanationEn":"This is my ${LONG}."` },
   ],
+};
+const FAKE_EXPLANATION: Record<string, string> = {
+  "ls-u05-01": `The word is "${LONG}".`,
+  "ls-u05-02": `This is my ${LONG}.`,
 };
 
 async function routeFakeLong(page: Page): Promise<() => string[]> {
@@ -513,6 +544,17 @@ test.describe("listen-spell: bố cục từ 11 chữ (CR-03, câu giả qua rou
         const line = resultLine(page);
         await expect(line).toBeVisible();
         await expect(line).toContainText(LONG);
+        // CR-05: giải thích và tranh sau nộp khớp câu giả, không còn của từ gốc.
+        if (id === "ls-u05-02") {
+          // Nghe-câu: explanationEn trùng câu nguồn nên PlayClient ẩn dòng giải thích; nếu
+          // explanationEn chưa được vá ("This is a square.") thì dòng đó sẽ hiện ra.
+          await expect(page.locator(".eg-fb-text")).toHaveCount(0);
+        } else {
+          await expect(page.locator(".eg-fb-text")).toHaveText(FAKE_EXPLANATION[id]);
+        }
+        const pic = page.getByRole("img", { name: LONG_PIC.alt, exact: true });
+        await expect(pic).toBeVisible();
+        await expect(pic).toHaveAttribute("src", LONG_PIC.asset);
         await expectNoHorizontalScroll(page);
         const lineBox = (await line.boundingBox())!;
         expect(lineBox.x).toBeGreaterThanOrEqual(0);
@@ -536,5 +578,86 @@ test.describe("listen-spell: bố cục từ 11 chữ (CR-03, câu giả qua rou
         });
       });
     }
+  }
+});
+
+// DA-06: ở 1440×760 (laptop thấp) màn listen-spell không cuộn dọc, trước và sau khi nộp,
+// và nút "Kiểm tra" / "Tiếp theo" ("Xem kết quả") nằm trọn trong khung nhìn mà không cần
+// cuộn. Cùng dung sai với tests/e2e/g1-no-scroll.spec.ts. Câu thật nghe-từ, nghe-câu và
+// từ 11 chữ (câu giả CR-03). Nhánh sai lần 2 (viên vàng + lời động viên) cũng phải vừa.
+test.describe("listen-spell: DA-06 vừa 1440×760, không cuộn dọc trước/sau nộp", () => {
+  const TOL = 1; // dung sai 1px, như g1-no-scroll.spec.ts
+  const VP = { width: 1440, height: 760 };
+  const cases: { id: string; fake: boolean; wrong?: boolean }[] = [
+    { id: "ls-u05-01", fake: false },
+    { id: "ls-u13-02", fake: false },
+    { id: "ls-u13-02", fake: false, wrong: true },
+    { id: "ls-u05-01", fake: true },
+    { id: "ls-u05-02", fake: true },
+    { id: "ls-u05-02", fake: true, wrong: true },
+  ];
+
+  async function expectFits(page: Page, label: string, button: Locator) {
+    await page.waitForTimeout(150);
+    const m = await page.evaluate(() => ({
+      s: document.documentElement.scrollHeight,
+      h: window.innerHeight,
+      y: window.scrollY,
+    }));
+    expect(
+      m.s,
+      `${label}: scrollHeight=${m.s} > innerHeight=${m.h} (thừa ${m.s - m.h}px)`
+    ).toBeLessThanOrEqual(m.h + TOL);
+    expect(m.y, `${label}: trang không được cuộn`).toBeLessThanOrEqual(TOL);
+    await expect(button, `${label}: nút trong khung nhìn`).toBeInViewport({ ratio: 1 });
+    const box = (await button.boundingBox())!;
+    expect(box.y + box.height, `${label}: đáy nút`).toBeLessThanOrEqual(VP.height + TOL);
+  }
+
+  for (const c of cases) {
+    const word = c.fake ? LONG : ls(c.id).answerEn;
+    test(`${c.id}${c.fake ? ` → "${LONG}"` : ""} ${ls(c.id).variant}${c.wrong ? " (sai 2 lần)" : ""}: vừa 760px`, async ({
+      page,
+    }, testInfo) => {
+      await mockSpeech(page, true);
+      const patched = c.fake ? await routeFakeLong(page) : null;
+      await page.setViewportSize(VP);
+      await openSeeded(page, [c.id]);
+      if (patched) expect(patched()).toContain(c.id);
+      await expect(slots(page)).toHaveCount(word.length);
+
+      await expectFits(page, "trước khi ghép", checkBtn(page));
+      if (c.wrong) {
+        // Sai 2 lần: đảo hai chữ đầu (khác nhau) để ra từ sai.
+        const k = [...word].findIndex((ch, i) => i > 0 && ch !== word[0]);
+        const bad = [...word];
+        [bad[0], bad[k]] = [bad[k], bad[0]];
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          await spellByTap(page, bad.join(""));
+          await expectFits(page, `đã ghép sai lần ${attempt + 1}`, checkBtn(page));
+          await checkBtn(page).click();
+          if (attempt === 0) {
+            const retry = page.getByRole("button", { name: /Thử lại/ });
+            await expect(retry).toBeVisible();
+            await retry.click();
+          }
+        }
+      } else {
+        await spellByTap(page, word);
+        await expectFits(page, "đã ghép, trước khi nộp", checkBtn(page));
+        await checkBtn(page).click();
+      }
+      await expect(resultLine(page)).toBeVisible();
+      await expect(resultLine(page)).toContainText(word);
+      await expect(page.getByRole("button", { name: /Thử lại/ })).toHaveCount(0);
+      await page.screenshot({
+        path: testInfo.outputPath(
+          `listen-spell-da06-${c.id}${c.fake ? "-11" : ""}${c.wrong ? "-wrong" : ""}-after.png`
+        ),
+      });
+      // Không tự cuộn bù: đưa về đầu trang rồi mới đo (PlayClient có thể đã cuộn khung phản hồi).
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expectFits(page, "sau khi nộp", nextBtn(page));
+    });
   }
 });

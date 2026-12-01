@@ -83,7 +83,7 @@ export function ListenSpellResult({ question, correct }: ListenSpellResultProps)
       </p>
 
       <div className="eg-ls-result-card flex w-full flex-col items-center gap-4 rounded-3xl border-2 border-garden-line bg-white px-4 py-5">
-        <div className="flex h-32 w-40 items-center justify-center rounded-3xl bg-garden-mint/60 p-3 sm:h-40 sm:w-48">
+        <div className="eg-ls-result-pic flex h-32 w-40 items-center justify-center rounded-3xl bg-garden-mint/60 p-3 sm:h-40 sm:w-48">
           {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

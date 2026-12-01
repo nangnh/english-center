@@ -143,6 +143,23 @@ html:has(.eg-play) {
     margin-bottom: 8px;
     padding: 8px 12px;
   }
+  /* DA-06: kết quả listen-spell sau khi nộp vừa 1440x760 (nút "Tiếp theo" không bị khuất):
+     tranh nhỏ lại và nằm cạnh nút "Nghe lại" thay vì chồng lên nhau. */
+  .eg-play .eg-ls-result {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .eg-play .eg-ls-result-card {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+    padding: 12px 16px;
+  }
+  .eg-play .eg-ls-result-pic {
+    width: 160px;
+    height: 128px;
+    padding: 8px;
+  }
   .eg-play .eg-feedback {
     margin-top: 0;
   }
