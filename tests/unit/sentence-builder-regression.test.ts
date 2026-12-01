@@ -9,6 +9,11 @@
 // số câu g- = 84, hash g-) giữ nguyên chuỗi cũ: trên dữ liệu lúc đó tập con = toàn bộ.
 // Snapshot mới (câu sb-*, round lesson-01…lesson-04) được ghi MỘT LẦN bằng `-u` ngày
 // 29/11/2026 trên dữ liệu hiện có.
+//
+// 01/12/2026 — run 2026-12-01-listen-and-spell, T-3: vòng lesson-01…lesson-04 được băm SAU
+// khi `revertApprovedSwaps` (approved-content-changes.ts) đưa các câu thay thế đã duyệt về
+// id cũ, nên chuỗi "92d72e71…" giữ nguyên. Câu mới dùng tiền tố `ls-` (P-2), không phải
+// `g-`, nên test câu g- Unit 1–4 (84 câu, "4869fc03…") không cần lọc thêm.
 // TỪ NAY KHÔNG AI ĐƯỢC CHẠY `vitest -u` TRÊN FILE NÀY. Hash lệch = dừng lại và báo cáo
 // cho người dùng; không cập nhật snapshot để test xanh.
 import { describe, it, expect } from "vitest";
@@ -25,6 +30,7 @@ import {
 import { computeBadges } from "@/lib/badges";
 import { getQuestion } from "@/data";
 import type { Attempt, Progress } from "@/types";
+import { revertApprovedSwaps } from "./approved-content-changes";
 
 const ROOT = process.cwd();
 const readNow = (path: string): unknown => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
@@ -70,7 +76,9 @@ describe("T-14 dữ liệu cũ khớp snapshot", () => {
   });
 
   it("lesson-rounds.json: round lesson-01…lesson-04 giữ nguyên (giữ thứ tự)", () => {
-    const rounds = (readNow("src/data/lesson-rounds.json") as WithId[]).filter((r) => UNIT_1_4.includes(r.id));
+    const rounds = (readNow("src/data/lesson-rounds.json") as (WithId & { questionIds: string[] })[])
+      .filter((r) => UNIT_1_4.includes(r.id))
+      .map(revertApprovedSwaps);
     expect(rounds.map((r) => r.id)).toEqual(UNIT_1_4);
     expect(contentHash(rounds)).toMatchInlineSnapshot(`"92d72e7187ae53d566fe3edbcd9f82e45bf9f4f3a67ce700a82ee25bda0c17ec"`);
   });

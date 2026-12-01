@@ -41,7 +41,8 @@ export type QuestionKind =
   | "spell-fill"
   | "unscramble"
   | "odd-one-out"
-  | "sentence-builder";
+  | "sentence-builder"
+  | "listen-spell";
 
 // Bộ 7 dạng bắt buộc cho MỖI vòng (thi và bài). Không gồm odd-one-out.
 export const QUESTION_KINDS: QuestionKind[] = [
@@ -59,6 +60,7 @@ export const ALL_QUESTION_KINDS: QuestionKind[] = [
   ...QUESTION_KINDS,
   "odd-one-out",
   "sentence-builder",
+  "listen-spell",
 ];
 
 export const QUESTION_KIND_LABELS_VI: Record<QuestionKind, string> = {
@@ -71,6 +73,7 @@ export const QUESTION_KIND_LABELS_VI: Record<QuestionKind, string> = {
   unscramble: "Sắp xếp chữ cái",
   "odd-one-out": "Tìm từ khác loại",
   "sentence-builder": "Sắp xếp từ thành câu",
+  "listen-spell": "Nghe rồi ghép chữ",
 };
 
 export type Difficulty = 1 | 2 | 3;
@@ -195,6 +198,21 @@ export interface SentenceBuilderQuestion extends QuestionBase {
   nonsenseOrders?: string[][];
 }
 
+// Nghe rồi ghép chữ: nghe từ (variant "word") hoặc câu có chứa từ (variant
+// "sentence"), rồi ghép các chữ cái thành từ đích. Chỉ dùng trong bài học
+// (bắt buộc lessonId, promptEn, explanationEn); không vào vòng thi, đề thi thử.
+// Câu nguồn (id câu gốc + trường gốc) chỉ ghi trong scripts/content/lessons-source.ts.
+export interface ListenSpellQuestion extends QuestionBase {
+  kind: "listen-spell";
+  variant: "word" | "sentence";
+  answerEn: string; // = LessonWord.en của bài lessonId; chỉ chữ a–z, >= 2 chữ
+  speechTextEn: string; // word: = answerEn; sentence: câu nguồn nguyên văn
+  hintAsset: string; // = asset của từ trong lessons.json; chỉ hiện sau khi nộp hoặc ở đề thay thế
+  hintAlt: string; // = alt của từ trong lessons.json
+  // Đề thay thế khi không phát được âm thanh (chỉ hiển thị, không phát).
+  readingFallback: { promptEn: string };
+}
+
 export type Question =
   | ChoiceQuestion
   | PictureChoiceQuestion
@@ -204,7 +222,8 @@ export type Question =
   | SpellFillQuestion
   | UnscrambleQuestion
   | OddOneOutQuestion
-  | SentenceBuilderQuestion;
+  | SentenceBuilderQuestion
+  | ListenSpellQuestion;
 
 export type RoundKind = "exam" | "lesson";
 
@@ -249,7 +268,10 @@ export type Answer =
   | { kind: "spell-fill"; letters: Record<number, string> } // vị trí khuyết -> chữ đã điền
   | { kind: "unscramble"; order: string[] } // danh sách id ô chữ đã chọn theo thứ tự
   | { kind: "odd-one-out"; optionId: string }
-  | { kind: "sentence-builder"; order: string[] }; // danh sách id thẻ từ đã chọn theo thứ tự
+  | { kind: "sentence-builder"; order: string[] } // danh sách id thẻ từ đã chọn theo thứ tự
+  // Id ô chữ theo từng ô trả lời (null = ô trống); độ dài = answerEn.length.
+  // Dạng mảng theo ô vì trẻ có thể chọn ô trước, điền không theo thứ tự.
+  | { kind: "listen-spell"; slots: Array<string | null> };
 
 export interface Evaluation {
   correct: boolean;

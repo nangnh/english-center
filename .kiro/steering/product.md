@@ -10,6 +10,7 @@ Xây website luyện tiếng Anh cho học sinh lớp 2, lấy cảm hứng từ
 - Chủ đề: alphabet, colors, animals, family, school things, numbers 1–20, food. Đây là phạm vi tham khảo phù hợp lứa tuổi; không tuyên bố đã được Bộ GDĐT thẩm định hoặc khớp một bộ sách cụ thể.
 - MVP: 8 vòng, mỗi vòng 20 câu/4 chặng; chế độ luyện nhanh 5 câu không giới hạn thời gian; chế độ thử thách tối đa 30 phút/vòng.
 - 7 dạng câu: chọn đáp án, chọn tranh, nối cặp, điền chữ/từ ngắn, nghe chọn đáp án, điền chữ cái còn thiếu (spell-fill), sắp xếp chữ cái (unscramble). Hai dạng chữ cái là trò chơi chữ phổ thông tự sáng tác, không mô phỏng nhận diện IOE. Không cần nhận diện giọng nói.
+- Dạng thêm "Nghe rồi ghép chữ" (`listen-spell`, người dùng duyệt 01/12/2026): nghe từ hoặc câu ngắn rồi ghép chữ thành từ đích. Chỉ có trong bài học, không vào đề thi thử, không thuộc bộ 7 dạng trên.
 - Điểm, lịch sử, mở khóa vòng, huy hiệu và bảng thành tích chỉ lưu trên thiết bị. Không giả vờ có bảng xếp hạng toàn quốc.
 
 ## Nguyên tắc

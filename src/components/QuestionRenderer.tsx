@@ -9,6 +9,7 @@ import { SpellFillRenderer } from "./renderers/SpellFillRenderer";
 import { OddOneOutRenderer } from "./renderers/OddOneOutRenderer";
 import { UnscrambleRenderer } from "./renderers/UnscrambleRenderer";
 import { SentenceBuilderRenderer } from "./renderers/SentenceBuilderRenderer";
+import { ListenSpellRenderer } from "./renderers/ListenSpellRenderer";
 
 interface QuestionRendererProps {
   question: Question;
@@ -124,6 +125,18 @@ export function QuestionRenderer({
           locked={locked}
           correct={correct}
           onComplete={onSentenceComplete}
+        />
+      );
+    case "listen-spell":
+      return (
+        <ListenSpellRenderer
+          question={question}
+          draft={draft}
+          onDraftChange={onDraftChange}
+          locked={locked}
+          correct={correct}
+          audioFallback={audioFallback}
+          onUseFallback={onUseFallback}
         />
       );
     default: {

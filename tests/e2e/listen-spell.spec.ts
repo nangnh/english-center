@@ -1,0 +1,376 @@
+import { test, expect, type Page, type Locator } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { normalizeText } from "../../src/lib/audio-key";
+import { mockSpeech } from "./helpers";
+
+// "Nghe rồi ghép chữ" (listen-spell) trên dữ liệu thật: âm thanh mp3 (MG-01),
+// đề thay thế khi không phát được, chỉ bàn phím, bố cục 360px và 1440×760.
+// Không phụ thuộc mp3 của promptEn ("Listen and spell." chưa có mp3).
+
+interface LsData {
+  id: string;
+  kind: "listen-spell";
+  lessonId: string;
+  variant: "word" | "sentence";
+  answerEn: string;
+  speechTextEn: string;
+  hintAsset: string;
+  hintAlt: string;
+  promptEn: string;
+  readingFallback: { promptEn: string };
+}
+
+const ALL: LsData[] = (
+  JSON.parse(readFileSync(join(process.cwd(), "src/data/lesson-questions.json"), "utf8")) as {
+    kind: string;
+  }[]
+).filter((q) => q.kind === "listen-spell") as LsData[];
+
+const MANIFEST: { byText: Record<string, string> } = JSON.parse(
+  readFileSync(join(process.cwd(), "public/audio/manifest.json"), "utf8")
+);
+const mp3Of = (text: string): string => {
+  const p = MANIFEST.byText[normalizeText(text)];
+  expect(p, `manifest thiếu "${text}"`).toBeTruthy();
+  return p;
+};
+
+const ls = (id: string): LsData => {
+  const q = ALL.find((x) => x.id === id);
+  expect(q, `thiếu câu ${id}`).toBeTruthy();
+  return q!;
+};
+// Câu có từ dài nhất theo từng biến thể (dữ liệu hiện tại không có "grandmother").
+const longest = (variant: LsData["variant"]): LsData =>
+  ALL.filter((q) => q.variant === variant).reduce((a, b) =>
+    b.answerEn.length > a.answerEn.length ? b : a
+  );
+
+const STORAGE_KEY = "english-garden:progress:v1";
+const UNAVAILABLE = "Không phát được giọng tiếng Anh trên thiết bị này.";
+const FALLBACK_NOTE = /không phải bài nghe/;
+
+const pool = (page: Page) => page.getByRole("list", { name: "Chữ cái để chọn" });
+const slotGroup = (page: Page) => page.getByRole("group", { name: /^Từ cần ghép, \d+ chữ$/ });
+const slots = (page: Page) => slotGroup(page).getByRole("button");
+const checkBtn = (page: Page) => page.getByRole("button", { name: "Kiểm tra" });
+const nextBtn = (page: Page) => page.getByRole("button", { name: /Tiếp theo|Xem kết quả/ });
+const scoreText = (page: Page) => page.getByText(/^Điểm: ⭐ \d+$/);
+const bigListen = (page: Page) => page.getByRole("button", { name: "Nghe phát âm tiếng Anh" });
+const replayBtn = (page: Page) => page.getByRole("button", { name: "Nghe lại", exact: true });
+const resultLine = (page: Page) => page.locator("p.eg-ls-result-line");
+const score = async (page: Page) =>
+  Number((await scoreText(page).innerText()).replace(/\D/g, ""));
+
+// Gỡ Web Speech và ghi lại mọi lần HTMLMediaElement.play (src), phát "xong" ngay.
+async function removeSpeechAndRecordPlays(page: Page) {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "speechSynthesis", { value: undefined, configurable: true });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      value: undefined,
+      configurable: true,
+    });
+    const w = window as unknown as { __plays: string[] };
+    w.__plays = [];
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__plays.push(new URL(this.currentSrc || this.src, location.href).pathname);
+      setTimeout(() => this.dispatchEvent(new Event("ended")), 20);
+      return Promise.resolve();
+    };
+    HTMLMediaElement.prototype.pause = function () {};
+  });
+}
+const plays = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __plays: string[] }).__plays);
+
+// Gỡ Web Speech hoàn toàn (không ghi lại play: để mp3 thật tải/lỗi).
+async function removeSpeech(page: Page) {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "speechSynthesis", { value: undefined, configurable: true });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      value: undefined,
+      configurable: true,
+    });
+  });
+}
+
+// Mở /play/?round=<lessonId> với lượt đang làm chỉ gồm các câu cho trước.
+async function openSeeded(page: Page, questionIds: string[]) {
+  const roundId = ls(questionIds[0]).lessonId;
+  await page.goto("/lessons/?unit=1"); // cần origin để ghi localStorage
+  await page.evaluate(
+    ([key, rid, ids]) => {
+      const now = Date.now();
+      const attemptId = `e2e-ls-${rid}`;
+      localStorage.setItem(
+        key as string,
+        JSON.stringify({
+          schemaVersion: 1,
+          unlockedRoundIds: ["round-1"],
+          bestByRound: {},
+          attempts: [
+            {
+              id: attemptId,
+              mode: "round",
+              roundId: rid,
+              questionIds: ids,
+              answersById: {},
+              evaluationsById: {},
+              currentIndex: 0,
+              startedAtMs: now,
+              deadlineMs: now + 30 * 60 * 1000,
+              status: "playing",
+              audioFallbackIds: [],
+            },
+          ],
+          activeAttemptId: attemptId,
+        })
+      );
+    },
+    [STORAGE_KEY, roundId, questionIds] as const
+  );
+  await page.goto(`/play/?round=${roundId}`);
+  await expect(slotGroup(page)).toBeVisible();
+}
+
+async function storedAttempt(page: Page) {
+  return page.evaluate((key) => {
+    const p = JSON.parse(localStorage.getItem(key) ?? "{}");
+    return (p.attempts ?? []).find((a: { id: string }) => a.id === p.activeAttemptId) as
+      | { audioFallbackIds: string[]; evaluationsById: Record<string, { correct: boolean }> }
+      | undefined;
+  }, STORAGE_KEY);
+}
+
+// Ghép đúng đáp án bằng chuột/chạm: mỗi chữ bấm hạt khả dụng đầu tiên có chữ đó.
+async function spellByTap(page: Page, word: string) {
+  for (const ch of word) {
+    await pool(page).locator(`button[aria-label="Chữ ${ch}"]:not([disabled])`).first().click();
+  }
+}
+
+async function expectTouchTarget(loc: Locator, what: string) {
+  const box = await loc.boundingBox();
+  expect(box, `${what} phải hiển thị`).not.toBeNull();
+  expect(box!.width, `${what} rộng`).toBeGreaterThanOrEqual(44);
+  expect(box!.height, `${what} cao`).toBeGreaterThanOrEqual(44);
+}
+
+async function expectNoHorizontalScroll(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow, "không được cuộn ngang").toBeLessThanOrEqual(0);
+}
+
+// Chữ hiển thị trên trang không được chứa từ đích / chữ của câu nghe (trước khi nộp).
+async function expectNoLeak(page: Page, q: LsData) {
+  const text = (await page.locator("body").innerText()).toLowerCase();
+  expect(text).not.toContain(q.answerEn.toLowerCase());
+  if (q.variant === "sentence") expect(text).not.toContain(q.speechTextEn.toLowerCase());
+}
+
+// Chỉ bàn phím: nhấn Tab tới khi focus ở nút khả dụng khớp (aria-label hoặc chữ).
+async function tabTo(page: Page, target: { label?: string; text?: string }) {
+  const focused = () =>
+    page.evaluate(({ label, text }) => {
+      const a = document.activeElement as HTMLButtonElement | null;
+      if (!a || a.tagName !== "BUTTON" || a.disabled) return false;
+      if (label !== undefined) return a.getAttribute("aria-label") === label;
+      return (a.textContent ?? "").trim() === text;
+    }, target);
+  for (let i = 0; i < 120; i += 1) {
+    if (await focused()) return;
+    await page.keyboard.press("Tab");
+  }
+  throw new Error(`Không Tab tới được ${JSON.stringify(target)}`);
+}
+
+test.describe("listen-spell: âm thanh mp3 (MG-01)", () => {
+  test("nghe-từ và nghe-câu: bấm loa phát đúng mp3 của speechTextEn, không tự phát", async ({
+    page,
+  }) => {
+    await removeSpeechAndRecordPlays(page);
+    const word = ls("ls-u01-01");
+    const sentence = ls("ls-u01-02");
+    expect(word.variant).toBe("word");
+    expect(sentence.variant).toBe("sentence");
+    await openSeeded(page, [word.id, sentence.id]);
+
+    for (const q of [word, sentence]) {
+      await expect(slots(page)).toHaveCount(q.answerEn.length);
+      await expect(page.getByText(q.promptEn, { exact: true })).toBeVisible();
+      // Không tự phát văn bản nghe khi câu hiện ra (REQ-9).
+      await page.waitForTimeout(500);
+      expect(await plays(page)).not.toContain(mp3Of(q.speechTextEn));
+      await expectNoLeak(page, q);
+
+      const before = (await plays(page)).length;
+      await bigListen(page).click();
+      await expect.poll(async () => (await plays(page)).slice(before)).toContain(
+        mp3Of(q.speechTextEn)
+      );
+      // Bấm lại được nhiều lần (nút "Nghe lại").
+      const again = (await plays(page)).length;
+      await replayBtn(page).click();
+      await expect.poll(async () => (await plays(page)).slice(again)).toContain(
+        mp3Of(q.speechTextEn)
+      );
+      await expect(page.getByText(UNAVAILABLE)).toHaveCount(0);
+      await expect(page.getByText(FALLBACK_NOTE)).toHaveCount(0);
+
+      const s = await score(page);
+      await spellByTap(page, q.answerEn);
+      await checkBtn(page).click();
+      await expect(scoreText(page)).toHaveText(`Điểm: ⭐ ${s + 10}`);
+      await expect(resultLine(page)).toBeVisible();
+      if (q === word) await nextBtn(page).click();
+    }
+  });
+});
+
+test.describe("listen-spell: đề thay thế khi không phát được âm thanh", () => {
+  test("chặn mp3 + gỡ speechSynthesis ⇒ thông báo, đề tranh, ghép đúng 10 điểm", async ({
+    page,
+  }) => {
+    await removeSpeech(page);
+    await page.route("**/*.mp3", (route) => route.abort());
+    const word = ls("ls-u01-01");
+    const sentence = ls("ls-u01-02");
+    await openSeeded(page, [word.id, sentence.id]);
+
+    for (const q of [word, sentence]) {
+      await expect(slots(page)).toHaveCount(q.answerEn.length);
+      await bigListen(page).click();
+
+      // Chuyển sang đề thay thế: thông báo tiếng Việt, đề "Look and spell.", tranh gợi ý.
+      await expect(page.getByText(FALLBACK_NOTE)).toBeVisible();
+      await expect(page.getByText(q.readingFallback.promptEn, { exact: true })).toBeVisible();
+      const hint = page.locator(`.eg-ls-audio img[src="${q.hintAsset}"]`);
+      await expect(hint).toBeVisible();
+      // Trước khi nộp, tranh không lộ từ đích qua alt.
+      await expect(hint).toHaveAttribute("alt", "");
+      await expect(bigListen(page)).toHaveCount(0);
+      await expectNoLeak(page, q);
+      expect((await storedAttempt(page))?.audioFallbackIds).toContain(q.id);
+
+      // Chấm như thường: ghép đúng được 10 điểm, kết quả mở câu + tranh.
+      const s = await score(page);
+      await spellByTap(page, q.answerEn);
+      await checkBtn(page).click();
+      await expect(scoreText(page)).toHaveText(`Điểm: ⭐ ${s + 10}`);
+      await expect(resultLine(page)).toContainText(q.answerEn);
+      await expect(page.getByRole("img", { name: q.hintAlt })).toBeVisible();
+      expect((await storedAttempt(page))?.evaluationsById[q.id]?.correct).toBe(true);
+      if (q === word) await nextBtn(page).click();
+    }
+  });
+});
+
+test.describe("listen-spell: chỉ bàn phím", () => {
+  test("Tab + Enter/Space: đặt ô, trả ô, ghép lại, nộp; sau nộp thấy câu mở + tranh", async ({
+    page,
+  }) => {
+    await mockSpeech(page, true);
+    const q = ls("ls-u01-02"); // nghe-câu: "The popcorn is yummy."
+    await openSeeded(page, [q.id]);
+    const word = q.answerEn;
+    const n = word.length;
+
+    await expect(checkBtn(page)).toBeDisabled();
+
+    // Đặt nhầm chữ cuối vào ô 1 rồi trả lại bằng bàn phím.
+    const wrong = word[n - 1];
+    await tabTo(page, { label: `Chữ ${wrong}` });
+    await page.keyboard.press("Enter");
+    await expect(slots(page).nth(0)).toHaveAttribute("aria-label", `Ô 1, chữ ${wrong}`);
+    await tabTo(page, { label: `Ô 1, chữ ${wrong}` });
+    await page.keyboard.press("Space");
+    await expect(slots(page).nth(0)).toHaveAttribute("aria-label", "Ô 1, trống");
+    await expect(pool(page).locator("button:not([disabled])")).toHaveCount(n);
+
+    // Ghép lại đúng thứ tự, xen kẽ Enter/Space.
+    for (let k = 0; k < n; k += 1) {
+      await tabTo(page, { label: `Chữ ${word[k]}` });
+      await page.keyboard.press(k % 2 === 0 ? "Enter" : "Space");
+      await expect(slots(page).nth(k)).toHaveAttribute("aria-label", `Ô ${k + 1}, chữ ${word[k]}`);
+      if (k < n - 1) await expect(checkBtn(page)).toBeDisabled();
+    }
+    await expect(checkBtn(page)).toBeEnabled();
+
+    const s = await score(page);
+    await tabTo(page, { text: "Kiểm tra" });
+    await page.keyboard.press("Enter");
+
+    await expect(scoreText(page)).toHaveText(`Điểm: ⭐ ${s + 10}`);
+    // Câu mở đủ các từ của câu nguồn, có lang="en", kèm tranh gợi ý (alt tiếng Anh).
+    const line = resultLine(page);
+    await expect(line).toBeVisible();
+    await expect(line).toHaveAttribute("lang", "en");
+    for (const w of q.speechTextEn.replace(/[.?!]+$/, "").split(/\s+/)) {
+      await expect(line).toContainText(w);
+    }
+    await expect(page.getByRole("img", { name: q.hintAlt })).toBeVisible();
+    await expect(replayBtn(page)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Thử lại/ })).toHaveCount(0);
+    await expect(nextBtn(page)).toBeVisible();
+  });
+});
+
+test.describe("listen-spell: bố cục 360×740 và 1440×760", () => {
+  const viewports = [
+    { width: 360, height: 740 },
+    { width: 1440, height: 760 },
+  ];
+  const cases = [longest("word"), longest("sentence")];
+
+  for (const vp of viewports) {
+    for (const q of cases) {
+      test(`${vp.width}×${vp.height} ${q.variant} "${q.answerEn}" (${q.id}): không cuộn ngang, đủ ô, vùng chạm ≥ 44`, async ({
+        page,
+      }, testInfo) => {
+        await mockSpeech(page, true);
+        await page.setViewportSize(vp);
+        await openSeeded(page, [q.id]);
+        const n = q.answerEn.length;
+
+        await expectNoHorizontalScroll(page);
+        // Đủ ô chữ của từ dài nhất, mỗi ô nằm trọn trong bề ngang khung nhìn.
+        await expect(slots(page)).toHaveCount(n);
+        for (let i = 0; i < n; i += 1) {
+          const slot = slots(page).nth(i);
+          await expect(slot).toBeVisible();
+          await expectTouchTarget(slot, `ô ${i + 1}`);
+          const box = (await slot.boundingBox())!;
+          expect(box.x).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
+        }
+        const seeds = pool(page).getByRole("button");
+        await expect(seeds).toHaveCount(n);
+        for (let i = 0; i < n; i += 1) await expectTouchTarget(seeds.nth(i), `hạt ${i + 1}`);
+        await expectTouchTarget(bigListen(page), "nút loa");
+        await expectTouchTarget(replayBtn(page), "nút Nghe lại");
+
+        await page.screenshot({
+          path: testInfo.outputPath(`listen-spell-${vp.width}x${vp.height}-${q.id}-before.png`),
+          fullPage: true,
+        });
+
+        // Điền đủ: nút Kiểm tra bật và tới được (cuộn dọc).
+        await spellByTap(page, q.answerEn);
+        await expectNoHorizontalScroll(page);
+        await checkBtn(page).scrollIntoViewIfNeeded();
+        await expect(checkBtn(page)).toBeInViewport();
+        await expect(checkBtn(page)).toBeEnabled();
+        await checkBtn(page).click();
+        await expect(resultLine(page)).toBeVisible();
+        await expectNoHorizontalScroll(page);
+        await page.screenshot({
+          path: testInfo.outputPath(`listen-spell-${vp.width}x${vp.height}-${q.id}-after.png`),
+          fullPage: true,
+        });
+      });
+    }
+  }
+});

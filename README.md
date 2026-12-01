@@ -83,6 +83,15 @@ trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn t�
 - Thêm dạng câu **tìm từ khác loại** (odd-one-out): chọn từ không cùng nhóm với
   các từ còn lại. Dạng này là phần thêm, không nằm trong bộ 7 dạng bắt buộc của
   mỗi vòng.
+- Thêm dạng câu **Nghe rồi ghép chữ** (`listen-spell`, duyệt 01/12/2026): bé
+  nghe một từ hoặc một câu ngắn, rồi bấm chữ trong kho để ghép từ đích vào các
+  ô. Mỗi bài có 2 câu dạng này (1 nghe từ, 1 nghe câu), thay 2 câu trong vòng
+  bài; vòng vẫn 20 câu. Dạng này chỉ có trong bài học (vòng bài và luyện nhanh
+  theo bài), không vào đề thi thử, không nằm trong bộ 7 dạng bắt buộc.
+- Âm thanh của dạng này cần mp3 tạo sẵn (Web Speech khi thiếu hoặc lỗi mp3).
+  Khi không phát được âm thanh, trang tự chuyển (hoặc bé bấm "Không nghe
+  được? Dùng tranh thay thế") sang **đề thay thế** "Look and spell." (xem tranh
+  rồi ghép chữ), không bị trừ điểm.
 - Mọi văn bản bài học được đọc to có **mp3 tạo sẵn** (Unit 5–16 thêm 220 mp3,
   giọng en-US-AriaNeural); Web Speech chỉ dùng khi thiếu hoặc lỗi mp3.
 - Tranh lấy từ **Noto Emoji** (Apache 2.0) và tạo bằng **Google Stitch**; nguồn

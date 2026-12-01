@@ -405,7 +405,8 @@
     "The word is \"blanket\".": "/audio/10ebdfb7b9848cce.mp3",
     "She's answering a ...": "/audio/48130cd90f643d58.mp3",
     "He's doing a ...": "/audio/3ee2cac18a5aad62.mp3",
-    "She's ... a bike.": "/audio/0ba73ac6e7129e67.mp3"
+    "She's ... a bike.": "/audio/0ba73ac6e7129e67.mp3",
+    "Listen and spell.": "/audio/7e23c3e3f1812991.mp3"
   },
   "byHash": {
     "0b12ba39ab4d0851": {
@@ -2430,6 +2431,11 @@
     },
     "0ba73ac6e7129e67": {
       "text": "She's ... a bike.",
+      "voice": "en-US-AriaNeural",
+      "rate": 85
+    },
+    "7e23c3e3f1812991": {
+      "text": "Listen and spell.",
       "voice": "en-US-AriaNeural",
       "rate": 85
     }

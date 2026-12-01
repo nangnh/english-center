@@ -29,6 +29,7 @@ import { Timer } from "@/components/Timer";
 import { QuestionRenderer } from "@/components/QuestionRenderer";
 import { Confetti } from "@/components/Confetti";
 import { AudioButton } from "@/components/AudioButton";
+import { ListenSpellResult } from "@/components/ListenSpellResult";
 import { ProgressDots } from "@/components/ProgressDots";
 import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
@@ -303,6 +304,8 @@ export function PlayClient({ param }: PlayClientProps) {
 
   const handleSubmit = useCallback(() => {
     if (!attempt || !current || !draft) return;
+    // REQ-7: listen-spell còn ô trống thì không nộp.
+    if (draft.kind === "listen-spell" && draft.slots.some((s) => s === null)) return;
     // Cách xếp "đúng ngữ pháp nhưng vô nghĩa" đã duyệt: cảnh báo nhẹ, trả thẻ về.
     // KHÔNG gọi engine (không answersById/retryIds/evaluation), KHÔNG lưu,
     // không âm thanh sai, không đọc to -> không tính lượt sai, không trừ điểm.
@@ -379,6 +382,8 @@ export function PlayClient({ param }: PlayClientProps) {
     // ô nhập thì focus nút đầu tiên còn bấm được trong vùng trả lời (đã bỏ inert).
     requestAnimationFrame(() => {
       const area = inputFocusRef.current;
+      // Bé đã tự đưa focus vào vùng trả lời (vd chọn hạt chữ) thì không giật lại.
+      if (area && area.contains(document.activeElement)) return;
       const node =
         area?.querySelector<HTMLInputElement>("input[type='text']") ??
         area?.querySelector<HTMLButtonElement>("button:not(:disabled)");
@@ -460,6 +465,14 @@ export function PlayClient({ param }: PlayClientProps) {
       ? current.promptImage
       : undefined;
   const replay = isSubmitted ? replayText(current) : null;
+  // Dạng có khối kết quả riêng (câu lớn + nút nghe): không hiện nút "Nghe lại" chung.
+  const ownResultBlock =
+    current.kind === "sentence-builder" || current.kind === "listen-spell";
+  // listen-spell nghe-câu: explanationEn chính là câu nguồn, đã hiện ở khối kết quả.
+  const hideExplanation =
+    current.kind === "sentence-builder" ||
+    (current.kind === "listen-spell" &&
+      current.explanationEn?.trim() === current.speechTextEn.trim());
   const correct = evaluation?.correct === true;
   const isLast = index >= totalQ - 1;
 
@@ -656,7 +669,7 @@ export function PlayClient({ param }: PlayClientProps) {
                   </p>
                 )}
                 {/* sentence-builder: explanationEn chính là câu đích, đã hiện ở khung câu lớn bên dưới. */}
-                {current.kind !== "sentence-builder" && (
+                {!hideExplanation && (
                   <p
                     className="eg-fb-text mt-1 text-lg font-semibold text-garden-ink"
                     lang={enLang(current.explanationEn)}
@@ -664,7 +677,7 @@ export function PlayClient({ param }: PlayClientProps) {
                     {current.explanationEn ?? current.explanationVi}
                   </p>
                 )}
-                {replay && current.kind !== "sentence-builder" && (
+                {replay && !ownResultBlock && (
                   <div className="mt-2">
                     <AudioButton
                       key={`replay-${current.id}`}
@@ -699,6 +712,10 @@ export function PlayClient({ param }: PlayClientProps) {
               )}
             </div>
           )}
+          {isSubmitted && current.kind === "listen-spell" && (
+            // Chỉ hiện sau khi câu đã được chấm (đúng, hoặc sai lần 2): mở câu và tranh.
+            <ListenSpellResult key={`ls-result-${current.id}`} question={current} />
+          )}
           {retryPrompt ? (
             <Button size="lg" variant="sun" onClick={handleRetry} className="w-full">
               ↺ Thử lại
@@ -727,7 +744,10 @@ export function PlayClient({ param }: PlayClientProps) {
               <Button
                 size="lg"
                 onClick={handleSubmit}
-                disabled={!draft}
+                disabled={
+                  !draft ||
+                  (draft.kind === "listen-spell" && draft.slots.some((s) => s === null))
+                }
                 className="w-full"
                 ref={checkButtonRef}
               >

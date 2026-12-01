@@ -131,6 +131,21 @@ async function fillCurrent(page: Page) {
     return;
   }
 
+  // listen-spell? có nhóm ô "Từ cần ghép, N chữ" và kho hạt "Chữ cái để chọn".
+  // Bấm lần lượt hạt khả dụng (mỗi lần bấm điền ô đang chọn rồi sang ô trống kế tiếp)
+  // cho tới khi đủ ô; hạt bị khóa khi đã dùng hoặc khi hết ô trống.
+  const lsGroup = page.getByRole("group", { name: /^Từ cần ghép, \d+ chữ$/ });
+  if (await lsGroup.isVisible().catch(() => false)) {
+    const pool = page.getByRole("list", { name: "Chữ cái để chọn" });
+    const n = await pool.getByRole("button").count();
+    for (let k = 0; k < n; k += 1) {
+      const enabled = pool.locator("button:not([disabled])");
+      if ((await enabled.count()) === 0) break;
+      await enabled.first().click();
+    }
+    return;
+  }
+
   // unscramble? có danh sách "Chữ cái để chọn".
   const tileList = page.getByRole("list", { name: "Chữ cái để chọn" });
   if (await tileList.isVisible().catch(() => false)) {

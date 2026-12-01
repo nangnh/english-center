@@ -10,6 +10,14 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+// listen-spell: dùng lại logic thuần của app (không phụ thuộc React/DOM) để kiểm khớp
+// đúng như runtime/validation: ranh giới từ, mẫu câu nguồn bị cấm, khóa tra manifest.
+import {
+  LISTEN_SPELL_ANSWER_RE,
+  countWholeWord,
+  forbiddenSourceMatch,
+} from "../../../src/lib/listenSpell";
+import { normalizeText } from "../../../src/lib/audio-key";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const QUESTIONS_PATH = resolve(ROOT, "src/data/questions.json");
@@ -34,6 +42,11 @@ const lessons = optionalArray("src/data/lessons.json");
 const lessonQuestions = optionalArray("src/data/lesson-questions.json");
 const lessonRounds = optionalArray("src/data/lesson-rounds.json");
 const oddQuestions = optionalArray("src/data/odd-questions.json");
+// Manifest audio (tùy chọn): chỉ dùng để CẢNH BÁO khi văn bản phát chưa có mp3.
+const AUDIO_MANIFEST_PATH = resolve(ROOT, "public/audio/manifest.json");
+const audioByText: Record<string, string> | null = existsSync(AUDIO_MANIFEST_PATH)
+  ? (readJson<{ byText?: Record<string, string> }>(AUDIO_MANIFEST_PATH).byText ?? {})
+  : null;
 
 const questions = [
   ...readJson<any[]>(QUESTIONS_PATH),
@@ -57,6 +70,7 @@ const isNewContent = (q: any) =>
   q?.topic === "lessons" ||
   q?.kind === "odd-one-out" ||
   q?.kind === "sentence-builder" ||
+  q?.kind === "listen-spell" ||
   typeof q?.lessonId === "string";
 
 // sentence-builder: chỉ các trường này được phép (không có thẻ nhiễu như distractors/extraWords).
@@ -77,7 +91,27 @@ const SENTENCE_BUILDER_FIELDS = new Set([
 ]);
 const END_PUNCTUATION = new Set([".", "?", "!"]);
 
+// listen-spell: chỉ các trường này được phép. promptVi/explanationVi bị chặn ở kiểm English-first.
+const LISTEN_SPELL_FIELDS = new Set([
+  "id",
+  "topic",
+  "difficulty",
+  "kind",
+  "lessonId",
+  "promptEn",
+  "explanationEn",
+  "promptVi",
+  "explanationVi",
+  "variant",
+  "answerEn",
+  "speechTextEn",
+  "hintAsset",
+  "hintAlt",
+  "readingFallback",
+]);
+
 const lessonIds = new Set<string>(lessons.map((l) => l?.id));
+const lessonById = new Map<string, any>(lessons.map((l) => [l?.id, l]));
 
 const KNOWN_TOPICS = new Set([
   "alphabet",
@@ -99,6 +133,7 @@ const KNOWN_KINDS = new Set([
   "unscramble",
   "odd-one-out",
   "sentence-builder",
+  "listen-spell",
 ]);
 
 // ---- Kiểm bài học (lessons.json) ----
@@ -323,6 +358,60 @@ for (const q of questions) {
       }
       break;
     }
+    case "listen-spell": {
+      // Chỉ dùng trong bài học: bắt buộc lessonId (promptEn/explanationEn kiểm ở English-first).
+      if (typeof q.lessonId !== "string" || q.lessonId.trim() === "")
+        fail(id, "listen-spell phải có lessonId (chỉ dùng trong bài học).");
+      for (const key of Object.keys(q))
+        if (!LISTEN_SPELL_FIELDS.has(key)) fail(id, `listen-spell có trường không hợp lệ '${key}'.`);
+      if (q.variant !== "word" && q.variant !== "sentence")
+        fail(id, `variant phải là "word" hoặc "sentence", nhận: ${JSON.stringify(q.variant)}`);
+
+      // Đáp án: chữ thường a–z, ≥ 2 chữ, và là từ của đúng bài lessonId.
+      const answer = typeof q.answerEn === "string" ? q.answerEn : "";
+      if (!LISTEN_SPELL_ANSWER_RE.test(answer))
+        fail(id, `answerEn phải gồm chữ thường a–z, ít nhất 2 chữ (hiện "${answer}").`);
+      const lesson = lessonById.get(q.lessonId);
+      const lessonWord = lesson?.words?.find((w: any) => w?.en === answer);
+      if (lesson && !lessonWord) fail(id, `answerEn "${answer}" không phải từ của bài ${q.lessonId}.`);
+
+      // Tranh gợi ý: bắt buộc, tồn tại, alt tiếng Anh; nên khớp tranh của từ trong bài.
+      if (typeof q.hintAsset !== "string" || q.hintAsset.trim() === "") fail(id, "listen-spell thiếu hintAsset.");
+      else {
+        if (!existsSync(resolve(ROOT, "public", q.hintAsset.replace(/^\//, ""))))
+          fail(id, `hintAsset không tồn tại: ${q.hintAsset}`);
+        if (lessonWord && lessonWord.asset !== q.hintAsset)
+          fail(id, `hintAsset "${q.hintAsset}" không khớp tranh của từ "${answer}" (${lessonWord.asset}).`);
+      }
+      if (typeof q.hintAlt !== "string" || q.hintAlt.trim() === "") fail(id, "listen-spell thiếu hintAlt.");
+      else if (hasVietnamese(q.hintAlt)) fail(id, "hintAlt chứa tiếng Việt.");
+
+      // Đề thay thế khi không phát được âm thanh (chỉ hiển thị).
+      const fbPrompt = q.readingFallback?.promptEn;
+      if (typeof fbPrompt !== "string" || fbPrompt.trim() === "")
+        fail(id, "readingFallback.promptEn trống.");
+      else if (hasVietnamese(fbPrompt) || q.readingFallback?.promptVi != null)
+        fail(id, "readingFallback phải dùng promptEn tiếng Anh.");
+
+      // Văn bản phát.
+      const speech = q.speechTextEn;
+      checkText("speechTextEn", speech);
+      if (typeof speech === "string" && speech.trim() !== "") {
+        if (hasVietnamese(speech)) fail(id, "speechTextEn chứa tiếng Việt.");
+        if (q.variant === "word") {
+          if (speech !== answer) fail(id, `Nghe-từ: speechTextEn "${speech}" phải bằng đúng answerEn "${answer}".`);
+        } else if (q.variant === "sentence") {
+          const n = answer ? countWholeWord(speech, answer) : 0;
+          if (n !== 1)
+            fail(id, `Nghe-câu: speechTextEn phải chứa từ "${answer}" nguyên vẹn đúng 1 lần (hiện ${n}).`);
+          const bad = forbiddenSourceMatch(speech);
+          if (bad) fail(id, `Nghe-câu: speechTextEn khớp mẫu câu nguồn bị cấm (${bad}).`);
+        }
+        if (audioByText && !(normalizeText(speech) in audioByText))
+          warn(id, `speechTextEn "${speech}" chưa có mp3 trong public/audio/manifest.json.`);
+      }
+      break;
+    }
     case "fill": {
       checkText("questionEn", q.questionEn);
       if (newContent && hasVietnamese(q.questionEn)) fail(id, "questionEn chứa tiếng Việt.");
@@ -412,6 +501,7 @@ function collectEnglishStrings(q: any): string[] {
   for (const p of q.pairs ?? []) push(p.leftEn);
   for (const a of q.acceptedAnswers ?? []) push(a);
   if (q.kind === "sentence-builder" && Array.isArray(q.words)) for (const w of q.words) push(w);
+  if (q.kind === "listen-spell") push(q.hintAlt);
   return out;
 }
 for (const q of questions) {
@@ -425,6 +515,7 @@ for (const q of questions) {
 
 // ---- Kiểm rounds ----
 const roundIds = new Set<string>();
+const questionById = new Map<string, any>(questions.map((q) => [q?.id, q]));
 for (const r of rounds) {
   const id = r?.id ?? "(thiếu id round)";
   if (!r.id) fail(id, "Round thiếu id.");
@@ -435,6 +526,11 @@ for (const r of rounds) {
     fail(id, `Round bài học có lessonId '${r.lessonId}' không có trong lessons.json.`);
   const qids: string[] = r.questionIds ?? [];
   if (new Set(qids).size !== qids.length) fail(id, "Round có questionId trùng.");
+  // listen-spell chỉ dùng trong vòng bài học; vòng không ghi kind là vòng thi.
+  if (r.kind !== "lesson")
+    for (const qid of qids)
+      if (questionById.get(qid)?.kind === "listen-spell")
+        fail(id, `Vòng thi chứa câu listen-spell ${qid} (chỉ dùng trong bài học).`);
   for (const qid of qids)
     if (!idSet.has(qid)) fail(id, `Round tham chiếu câu không tồn tại: ${qid}`);
 

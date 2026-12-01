@@ -124,12 +124,13 @@ export const MOCK_EXAM_LESSON_IDS: readonly string[] = [
 
 /**
  * Nguồn câu cho đề thi thử: câu của bài trong MOCK_EXAM_LESSON_IDS + câu odd-one-out.
- * Đề thi thử không dùng dạng sentence-builder.
+ * Đề thi thử không dùng dạng sentence-builder và listen-spell.
  */
 export function examPool(questions: readonly Question[] = ALL_QUESTIONS): Question[] {
   return questions.filter(
     (q) =>
       q.kind !== "sentence-builder" &&
+      q.kind !== "listen-spell" &&
       ((q.lessonId !== undefined && MOCK_EXAM_LESSON_IDS.includes(q.lessonId)) ||
         q.kind === "odd-one-out")
   );

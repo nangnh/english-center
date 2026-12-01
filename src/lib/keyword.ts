@@ -58,6 +58,10 @@ export function replayText(question: Question): string | null {
       // Sau khi nộp: đọc trọn câu đúng.
       text = sentenceText(question);
       break;
+    case "listen-spell":
+      // Sau khi nộp: đọc lại đúng văn bản đã nghe (từ hoặc câu nguồn).
+      text = question.speechTextEn;
+      break;
     default:
       text = null;
   }
@@ -107,6 +111,8 @@ export function autoSpeakText(question: Question): string | null {
       return null; // đọc từ sẽ không có nghĩa; không có từ khóa gõ
     case "sentence-builder":
       return null; // đọc câu trước khi nộp sẽ lộ đáp án
+    case "listen-spell":
+      return null; // chỉ phát khi trẻ bấm loa (như listening-choice)
     default: {
       const _exhaustive: never = question;
       void _exhaustive;
