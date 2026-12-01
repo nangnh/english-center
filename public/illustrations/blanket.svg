@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
-  <title id="t">blanket</title>
-  <desc id="d">A folded blanket.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="blanket-t blanket-d">
+  <title id="blanket-t">blanket</title>
+  <desc id="blanket-d">A folded blanket.</desc>
   <defs>
     <pattern id="blanket-gingham" width="16" height="16" patternUnits="userSpaceOnUse">
       <rect width="16" height="16" fill="#FFF5F5" />

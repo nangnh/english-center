@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">sea</title>
-<desc id="d">Blue sea waves under a sunny sky.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="sea-t sea-d">
+<title id="sea-t">sea</title>
+<desc id="sea-d">Blue sea waves under a sunny sky.</desc>
 <rect x="4" y="12" width="120" height="48" rx="12" fill="#bfe9ff"/>
 <circle cx="98" cy="34" r="14" fill="#ffd54f"/>
 <path d="M4 56 H124 V108 Q124 118 114 118 H14 Q4 118 4 108Z" fill="#1e88e5"/>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">orange</title>
-<desc id="d">An orange circle.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="colour-orange-t colour-orange-d">
+<title id="colour-orange-t">orange</title>
+<desc id="colour-orange-d">An orange circle.</desc>
 <g>
 	<circle style="fill:#F77E00;" cx="63.93" cy="64" r="60"/>
 	<circle style="fill:#FF9800;" cx="60.03" cy="63.1" r="56.1"/>

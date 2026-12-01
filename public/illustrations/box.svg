@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">box</title>
-<desc id="d">A brown box.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="box-t box-d">
+<title id="box-t">box</title>
+<desc id="box-d">A brown box.</desc>
 <g id="box-Layer_2" style="display:none;">
 	<g style="display:inline;">
 		<path style="fill:#F29657;" d="M62.54,4.84L10.71,31.52c-2.52,1.48-1.8,5.09-1.8,5.09l55.17,28.3l55.07-27.86

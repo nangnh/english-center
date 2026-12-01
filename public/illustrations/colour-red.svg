@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">red</title>
-<desc id="d">A red circle.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="colour-red-t colour-red-d">
+<title id="colour-red-t">red</title>
+<desc id="colour-red-d">A red circle.</desc>
 <g>
 	<circle style="fill:#CC3333;" cx="63.93" cy="64" r="60"/>
 	<circle style="fill:#F44336;" cx="60.03" cy="63.1" r="56.1"/>

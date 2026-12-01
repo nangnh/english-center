@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">zebra</title>
-<desc id="d">A zebra with black and white stripes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="zebra-t zebra-d">
+<title id="zebra-t">zebra</title>
+<desc id="zebra-d">A zebra with black and white stripes.</desc>
 <path style="fill:#464C4F;" d="M26.27,17.42c0,0-2.9-2.82-5.6-4.52c-1.44-0.91-3.33-2.5-1.78-3.93s16.37-8.91,31.13,2.38
 	S64.95,41.9,64.95,41.9L39,27.66L26.27,17.42L26.27,17.42z"/>
 <path style="fill:#DFDFE0;" d="M56.57,35.04c0,0,2.58-2.64,3.16-3.1s2.9-2.57,2.9-2.57s0.52,1.32,0.73,2.12

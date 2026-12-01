@@ -31,6 +31,13 @@ export function SpellFillRenderer({
     : "border-garden-sun bg-garden-cream";
 
   const hint = Boolean(question.hintAsset);
+  // TD-22: từ dài (≥10 chữ, vd "volleyball", "grandmother") nằm một hàng ở ≥sm nhờ khe
+  // 8px thay vì 12px (11 x 56 + 10 x 8 = 696px); ở màn hẹp khe 3px để vừa 6 ô 44px/hàng
+  // (6 x 44 + 5 x 3 = 279px) thay vì 5.
+  const long = cells.length >= 10;
+  const cellGap = hint
+    ? `gap-[3px] ${long ? "sm:gap-2" : "sm:gap-3"}`
+    : `gap-2 ${long ? "sm:gap-2" : "sm:gap-3"}`;
   // Có tranh gợi ý: thu nhỏ khoảng cách/ô chữ ở màn hẹp để không cuộn thêm.
   const cellSize = hint
     ? "h-12 w-11 text-2xl sm:h-16 sm:w-14 sm:text-3xl"
@@ -39,8 +46,10 @@ export function SpellFillRenderer({
   return (
     <div>
       <div className={hint ? "mb-2 flex items-center gap-3 sm:mb-4" : ""}>
+        {/* TD-23: tranh gợi ý ≥64px trên điện thoại (khung 80px, đệm 4px; trước khung 56px, hình
+            chỉ ~40px). Desktop giữ khung 72px để màn 1440x760 không cuộn. */}
         {question.hintAsset && (
-          <div className="eg-q-img flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1.5 max-sm:h-14 max-sm:w-14">
+          <div className="eg-q-img flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1 sm:h-[72px] sm:w-[72px] sm:p-1.5">
             {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -57,7 +66,7 @@ export function SpellFillRenderer({
         </p>
       </div>
       <div
-        className="flex flex-wrap items-center gap-2 sm:gap-3"
+        className={`flex flex-wrap items-center ${cellGap}`}
         role="group"
         aria-label="Các chữ cái của từ"
       >

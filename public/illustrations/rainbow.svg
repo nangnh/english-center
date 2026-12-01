@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">rainbow</title>
-<desc id="d">A rainbow with bright colors and two white clouds.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="rainbow-t rainbow-d">
+<title id="rainbow-t">rainbow</title>
+<desc id="rainbow-d">A rainbow with bright colors and two white clouds.</desc>
 <g fill="none" stroke-width="8">
 <path d="M10 100 A54 54 0 0 1 118 100" stroke="#e53935"/>
 <path d="M18 100 A46 46 0 0 1 110 100" stroke="#fb8c00"/>

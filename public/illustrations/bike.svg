@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">bike</title>
-<desc id="d">A bicycle with two wheels, a seat and handlebars.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="bike-t bike-d">
+<title id="bike-t">bike</title>
+<desc id="bike-d">A bicycle with two wheels, a seat and handlebars.</desc>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="30" cy="88" r="24" stroke="#37474f" stroke-width="6"/><circle cx="98" cy="88" r="24" stroke="#37474f" stroke-width="6"/>
 <circle cx="30" cy="88" r="3" fill="#90a4ae"/><circle cx="98" cy="88" r="3" fill="#90a4ae"/>

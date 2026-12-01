@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
-  <title id="t">sliding</title>
-  <desc id="d">Two children are sliding down a slide.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="sliding-t sliding-d">
+  <title id="sliding-t">sliding</title>
+  <desc id="sliding-d">Two children are sliding down a slide.</desc>
   <defs>
     <filter id="sliding-slide-shadow" x="12" y="30" width="108" height="92" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#1A202C" flood-opacity="0.12" />

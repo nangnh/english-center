@@ -10,6 +10,8 @@ interface PageHeaderProps {
   subtitle?: string;
   /** Nút phụ bên phải nút quay lại (vd nút loa, TD-12). */
   actions?: ReactNode;
+  /** Ngôn ngữ của tiêu đề khi khác trang (vd "en" cho tên bài tiếng Anh, TD-24). */
+  titleLang?: string;
 }
 
 // Đầu trang chung cho các trang phụ: nút quay lại dạng viên + tiêu đề lớn.
@@ -20,6 +22,7 @@ export function PageHeader({
   backLabel = "Trang chủ",
   subtitle,
   actions,
+  titleLang,
 }: PageHeaderProps) {
   return (
     <header className="mb-6">
@@ -35,7 +38,7 @@ export function PageHeader({
             {icon}
           </span>
         )}
-        {title}
+        <span lang={titleLang}>{title}</span>
       </h1>
       {subtitle && (
         <p className="mt-2 text-lg font-semibold text-garden-soil">{subtitle}</p>

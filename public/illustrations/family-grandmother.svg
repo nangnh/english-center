@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
-  <title id="t">grandmother</title>
-  <desc id="d">A smiling grandmother with gray hair in a bun, round glasses and a shawl.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="family-grandmother-t family-grandmother-d">
+  <title id="family-grandmother-t">grandmother</title>
+  <desc id="family-grandmother-d">A smiling grandmother with gray hair in a bun, round glasses and a shawl.</desc>
   <circle cx="60" cy="22" r="13" fill="#c9ced3"/>
   <path d="M14 120 q2-30 46-30 q44 0 46 30z" fill="#b48ad6"/>
   <path d="M30 104 q30 10 60 0 l4 16 h-68z" fill="#d9c2ee"/>

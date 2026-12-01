@@ -115,6 +115,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
     <main className="mx-auto max-w-xl px-4 pb-12 pt-5 sm:px-6">
       <PageHeader
         title={`Unit ${lesson.unit}: ${lesson.titleEn}`}
+        titleLang="en"
         icon="📖"
         backHref="/lessons/"
         backLabel="Bài học"

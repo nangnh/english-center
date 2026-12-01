@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">pasta</title>
-<desc id="d">A plate of pasta with red tomato sauce.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="pasta-t pasta-d">
+<title id="pasta-t">pasta</title>
+<desc id="pasta-d">A plate of pasta with red tomato sauce.</desc>
 <ellipse cx="64" cy="88" rx="52" ry="22" fill="#e8eef5" stroke="#9fb0c3" stroke-width="3"/>
 <ellipse cx="64" cy="84" rx="38" ry="14" fill="#cfd9e6"/>
 <path d="M30 80 C40 50 56 100 66 66 S90 98 98 76" fill="none" stroke="#f4c542" stroke-width="7" stroke-linecap="round"/>

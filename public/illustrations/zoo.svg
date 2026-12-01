@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-  <title id="t">zoo</title>
-  <desc id="d">A zoo gate with a giraffe behind the fence.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="zoo-t zoo-d">
+  <title id="zoo-t">zoo</title>
+  <desc id="zoo-d">A zoo gate with a giraffe behind the fence.</desc>
   <defs>
   <linearGradient id="zoo-zoo-arch" x1="0" x2="0" y1="0" y2="1">
   <stop offset="0%" stop-color="#FACC15"></stop>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">pencil</title>
-<desc id="d">A yellow pencil.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="pencil-t pencil-d">
+<title id="pencil-t">pencil</title>
+<desc id="pencil-d">A yellow pencil.</desc>
 <g>
 	<path style="fill:#FFECB3;" d="M123.87,118.8l-6.18-16.49l-4.25-11.35c-0.96-2.93-1.14-4.14-2.77-5.77L98.85,73.37L73.39,98.83
 		l11.83,11.83c0.97,0.97,2.83,1.8,5.76,2.76l11.35,4.25l16.49,6.18C121.93,124.86,124.88,121.91,123.87,118.8z"/>

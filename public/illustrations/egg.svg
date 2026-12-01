@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">egg</title>
-<desc id="d">A brown egg.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="egg-t egg-d">
+<title id="egg-t">egg</title>
+<desc id="egg-d">A brown egg.</desc>
 <path style="fill:#F2A05B;" d="M63.43,4.51c31.68-0.07,51.67,51.46,43.78,84.12c-6.98,28.92-27.03,34.91-43.08,34.91
 	s-35.54-7.78-43.08-33.79C12.33,59.63,33.87,4.58,63.43,4.51z"/>
 <path style="fill:#FECC88;" d="M39.26,29.03c-3.8,6.07-7.63,13.71-8.45,20.08c-1.5,11.73,7.13,13.05,10.14,7.23

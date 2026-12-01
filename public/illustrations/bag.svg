@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">bag</title>
-<desc id="d">A red school bag.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="bag-t bag-d">
+<title id="bag-t">bag</title>
+<desc id="bag-d">A red school bag.</desc>
 <g>
 	<polygon style="fill:#C62828;" points="31.37,26.45 31.54,8.02 40,5.43 49.75,22.16 	"/>
 	<path style="opacity:0.59;fill:#37474F;" d="M36.76,20.48c0,0-2.6-11.89,0.34-13.07c5.23-2.09,9.31,11.65,9.31,11.65L36.76,20.48z"

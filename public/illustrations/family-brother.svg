@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
-  <title id="t">brother</title>
-  <desc id="d">A smiling little brother with short spiky hair and a green T-shirt.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="family-brother-t family-brother-d">
+  <title id="family-brother-t">brother</title>
+  <desc id="family-brother-d">A smiling little brother with short spiky hair and a green T-shirt.</desc>
   <path d="M22 120 q2-24 38-24 q36 0 38 24z" fill="#7bc47f"/>
   <path d="M50 96 q10 8 20 0" fill="none" stroke="#4c9a56" stroke-width="3"/>
   <rect x="52" y="82" width="16" height="14" rx="6" fill="#e9c196"/>

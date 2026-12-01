@@ -61,8 +61,10 @@ export function UnscrambleRenderer({
   return (
     <div>
       <div className={hint ? "mb-2 flex items-center gap-3 sm:mb-3" : ""}>
+        {/* TD-23: tranh gợi ý ≥64px trên điện thoại (khung 80px, đệm 4px; trước khung 56px, hình
+            chỉ ~40px). Desktop giữ khung 72px để màn 1440x760 không cuộn. */}
         {question.hintAsset && (
-          <div className="eg-q-img flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1.5 max-sm:h-14 max-sm:w-14">
+          <div className="eg-q-img flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-garden-line bg-garden-mint/60 p-1 sm:h-[72px] sm:w-[72px] sm:p-1.5">
             {/* SVG tĩnh trong /public; dùng img để tránh tối ưu hóa SVG. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -108,8 +110,9 @@ export function UnscrambleRenderer({
 
       {/* Các ô chữ cái xáo trộn. TD-13: đã nộp và mọi chữ đã dùng thì hàng chữ chỉ còn
           ô xám bị khóa, ẩn đi để khung giải thích không làm màn 1440x760 phải cuộn. */}
+      {/* TD-22: từ ≥10 chữ dùng khe 8px ở ≥sm để nằm một hàng (11 x 56 + 10 x 8 = 696px). */}
       {!(locked && used.size === tiles.length) && (
-        <div className={`flex flex-wrap ${hint ? "gap-[3px] sm:gap-3" : "gap-3"}`} role="list" aria-label="Chữ cái để chọn">
+        <div className={`flex flex-wrap ${hint ? `gap-[3px] ${n >= 10 ? "sm:gap-2" : "sm:gap-3"}` : n >= 10 ? "gap-2" : "gap-3"}`} role="list" aria-label="Chữ cái để chọn">
           {tiles.map((t) => (
             <button
               key={t.id}

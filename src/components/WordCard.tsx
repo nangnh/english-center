@@ -10,7 +10,7 @@ export function WordCard({ word }: { word: LessonWord }) {
         alt={word.alt}
         className="h-56 w-full max-w-xs rounded-3xl bg-garden-mint object-contain p-3 sm:h-64"
       />
-      <p className="text-4xl font-black text-garden-ink sm:text-5xl">{word.en}</p>
+      <p lang="en" className="text-4xl font-black text-garden-ink sm:text-5xl">{word.en}</p>
       <AudioButton text={word.en} variant="round" label="Listen" labelLang="en" />
     </div>
   );

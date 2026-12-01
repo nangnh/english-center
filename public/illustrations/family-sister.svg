@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
-  <title id="t">sister</title>
-  <desc id="d">A smiling little sister with two pigtails and pink bows.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="family-sister-t family-sister-d">
+  <title id="family-sister-t">sister</title>
+  <desc id="family-sister-d">A smiling little sister with two pigtails and pink bows.</desc>
   <circle cx="26" cy="64" r="12" fill="#a0522d"/>
   <circle cx="94" cy="64" r="12" fill="#a0522d"/>
   <path d="M26 120 q2-24 34-24 q32 0 34 24z" fill="#ffd966"/>

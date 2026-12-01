@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
-  <title id="t">jam</title>
-  <desc id="d">A jar of red jam with a green lid.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="jam-t jam-d">
+  <title id="jam-t">jam</title>
+  <desc id="jam-d">A jar of red jam with a green lid.</desc>
   <ellipse cx="64" cy="116" rx="40" ry="7" fill="#CBD5E1" opacity="0.6"/>
   <path d="M29 50 C29 42 37 40 46 40 L82 40 C91 40 99 42 99 50 L95 102 C95 110 88 114 78 114 L50 114 C40 114 33 110 33 102 Z" fill="#93C5FD" opacity="0.35"/>
   <path d="M33 54 C33 49 39 47 48 47 L80 47 C89 47 95 49 95 54 L92 100 C92 107 86 111 76 111 L52 111 C42 111 36 107 36 100 Z" fill="#E11D48"/>

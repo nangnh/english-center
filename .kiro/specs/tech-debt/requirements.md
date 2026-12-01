@@ -26,11 +26,11 @@ Mã `TD-xx` là mã chung của sổ này; cột "Mã gốc" là mã trong revie
 | TD-18 | G3 | UI | P3 | Font Nunito chỉ hiện nếu máy đã cài (không tải font từ mạng) | **Đóng 29/11**: người dùng bỏ qua | Hỏi nếu muốn đổi (dependency/asset) | — |
 | TD-19 | G4 | QA | P2 | Chưa thử Safari/iPad thật và giọng đọc thật | **Đóng 29/11**: người dùng bỏ qua | Người dùng | — |
 | TD-20 | — | Sổ sách | P3 | `global-success-lessons/tasks.md` và `ui-v2-stitch/tasks.md` (G1, G2) chưa đánh dấu dù đã làm qua các run; mục audio cũ trong backlog chưa đóng | **Xong 29/11** | Tự làm (chỉ tài liệu) | 1 |
-| TD-21 | — | Tính năng | — | Giai đoạn 2: bài học Unit 5–16 | Đang làm: request `.ai/requests/lessons-unit-5-16.md` (29/11) | **Gate nội dung + phạm vi** | Spec riêng |
-| TD-22 | DA-03 (run lessons-unit-5-16, design-auditor) | UI | P2 | Spell-fill: từ dài bị tách 2–3 hàng trên điện thoại (ô 44px, ~5 chữ/hàng; "grandmother" 5+5+1) và 2 hàng ở 1440x760 (`SpellFillRenderer.tsx`); pool unscramble ≥sm cũng vậy. Đề xuất: co ô theo số chữ, sàn 44px | Còn mở | Tự làm (UI) | Sau |
-| TD-23 | DA-04 (run lessons-unit-5-16, design-auditor) | UI | P2 | Tranh gợi ý spell-fill/unscramble chỉ ~40px trên điện thoại (khung 56px), nhỏ hơn mức 64px đã duyệt; yams, zebu, zoo, village khó nhận ra. Đề xuất: chụp màn hình cỡ thật cho người dùng xem, hoặc tăng khung lên 72px | Còn mở | Người dùng xem ảnh chụp | Sau |
-| TD-24 | DA-05 (run lessons-unit-5-16, design-auditor) | Truy cập | P2 | Tên bài tiếng Anh ở h1 (`PageHeader` qua `LessonsClient.tsx`) và từ trên thẻ từ (`WordCard.tsx`) thiếu `lang="en"`, trình đọc màn hình đọc giọng Việt. Đề xuất: `lang="en"` cho `<p>` của WordCard, thêm titleLang cho PageHeader | Còn mở | Tự làm | Sau |
-| TD-25 | DA-07 (run lessons-unit-5-16, design-auditor) | Truy cập | P2 | SVG mới (`question.svg`, `quiz.svg`, `sliding.svg`, `riding.svg`) và nhiều SVG cũ dùng chung `<title id="t">`/`<desc id="d">` với `aria-labelledby="t d"`. Nạp qua `<img>` (alt lấy từ dữ liệu) nên id tách biệt, hiện không lỗi; nếu sau này nhúng SVG nội tuyến thì hai tranh trên cùng màn (chọn tranh, nối cặp) trùng id, tên truy cập sai. Đề xuất: id riêng theo file (vd `question-title`, `question-desc`) khi tạo lại các file này | Còn mở | Tự làm | Sau |
+| TD-21 | — | Tính năng | — | Giai đoạn 2: bài học Unit 5–16 | **Xong 30/11**: run `2026-11-29-lessons-unit-5-16` COMPLETED, v0.4.0 (merge da333de, release 543231e) | **Gate nội dung + phạm vi** | Spec riêng |
+| TD-22 | DA-03 (run lessons-unit-5-16, design-auditor) | UI | P2 | Spell-fill: từ dài bị tách 2–3 hàng trên điện thoại (ô 44px, ~5 chữ/hàng; "grandmother" 5+5+1) và 2 hàng ở 1440x760 (`SpellFillRenderer.tsx`); pool unscramble ≥sm cũng vậy. Đề xuất: co ô theo số chữ, sàn 44px | **Xong 30/11** (đợt 3) | Tự làm (UI) | 3 |
+| TD-23 | DA-04 (run lessons-unit-5-16, design-auditor) | UI | P2 | Tranh gợi ý spell-fill/unscramble chỉ ~40px trên điện thoại (khung 56px), nhỏ hơn mức 64px đã duyệt; yams, zebu, zoo, village khó nhận ra. Đề xuất: chụp màn hình cỡ thật cho người dùng xem, hoặc tăng khung lên 72px | **Xong 30/11** (đợt 3) | Người dùng xem ảnh chụp | 3 |
+| TD-24 | DA-05 (run lessons-unit-5-16, design-auditor) | Truy cập | P2 | Tên bài tiếng Anh ở h1 (`PageHeader` qua `LessonsClient.tsx`) và từ trên thẻ từ (`WordCard.tsx`) thiếu `lang="en"`, trình đọc màn hình đọc giọng Việt. Đề xuất: `lang="en"` cho `<p>` của WordCard, thêm titleLang cho PageHeader | **Xong 30/11** (đợt 3) | Tự làm | 3 |
+| TD-25 | DA-07 (run lessons-unit-5-16, design-auditor) | Truy cập | P2 | SVG mới (`question.svg`, `quiz.svg`, `sliding.svg`, `riding.svg`) và nhiều SVG cũ dùng chung `<title id="t">`/`<desc id="d">` với `aria-labelledby="t d"`. Nạp qua `<img>` (alt lấy từ dữ liệu) nên id tách biệt, hiện không lỗi; nếu sau này nhúng SVG nội tuyến thì hai tranh trên cùng màn (chọn tranh, nối cặp) trùng id, tên truy cập sai. Đề xuất: id riêng theo file (vd `question-title`, `question-desc`) khi tạo lại các file này | **Xong 30/11** (đợt 3) | Tự làm | 3 |
 
 Đã đóng, không làm (ghi để khỏi mở lại):
 - CR-NEW-1 (alt tranh sister "buns"/"pigtails"): đã sửa, `c-156`/`f-162` và SVG đều là "two pigtails".
@@ -89,3 +89,12 @@ IF người dùng không duyệt, giữ nguyên và đóng TD-03 là "chấp nh�
 - [x] Không đổi khóa/schema localStorage, không thêm dependency, không đổi cấu hình build/CI.
 - [x] 253 câu cũ không đổi, trừ TD-03 đã duyệt (diff `questions.json` chỉ ở `acceptedAnswers` của f-160, f-161, f-165).
 - [x] Sổ nợ ở trên cập nhật trạng thái từng TD đã làm.
+
+## Đợt 3 (30/11/2026): TD-22…TD-25
+Người dùng: "tiếp tục clear các nợ còn lại".
+- TD-22: `SpellFillRenderer`/`UnscrambleRenderer`: từ ≥10 chữ dùng khe 8px ở ≥sm nên nằm một hàng ở 1440x760 (11 x 56 + 10 x 8 = 696px); spell-fill có tranh dùng khe 3px ở màn hẹp, 6 ô 44px/hàng ("grandmother" 6+5 thay vì 5+5+1). Ô vẫn ≥44px.
+- TD-23: khung tranh gợi ý 80px, đệm 4px ở màn hẹp (hình ≥64px, mức người dùng đã duyệt); desktop giữ 72px để không cuộn.
+- TD-24: `WordCard` `<p lang="en">`; `PageHeader` có prop `titleLang`, trang bài truyền `"en"`.
+- TD-25: 81 SVG đổi `id="t"/"d"` thành `<tên-file>-t/-d`, `aria-labelledby` khớp.
+- Test: `tests/e2e/tech-debt-3.spec.ts` (một hàng ở desktop, 2 hàng ở 360px, ô ≥44px, tranh ≥64px, lang="en"), `tests/unit/svg-ids-unique.test.ts`. Kết quả: unit 888/888, e2e 125 passed / 9 skipped (bản build cổng 3200), typecheck, lint sạch, validate-content 0 FAIL.
+

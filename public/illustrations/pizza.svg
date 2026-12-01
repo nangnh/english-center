@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">pizza</title>
-<desc id="d">A round pizza with cheese, red toppings and green bits, cut into slices.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="pizza-t pizza-d">
+<title id="pizza-t">pizza</title>
+<desc id="pizza-d">A round pizza with cheese, red toppings and green bits, cut into slices.</desc>
 <circle cx="64" cy="64" r="52" fill="#e4a447"/>
 <circle cx="64" cy="64" r="44" fill="#ffd54f"/>
 <path d="M64 64 L64 20 M64 64 L103 82 M64 64 L25 82" stroke="#e4a447" stroke-width="3"/>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
-  <title id="t">3</title>
-  <desc id="d">The number 3.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="number-3-t number-3-d">
+  <title id="number-3-t">3</title>
+  <desc id="number-3-d">The number 3.</desc>
   <rect x="4" y="4" width="112" height="112" rx="24" fill="#fff6dc"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <g stroke="#2f8f4e" stroke-width="20"><path d="M40 36 C58 18 84 28 80 48 C77 58 64 60 56 60 C72 60 86 68 82 82 C78 98 52 100 36 86"/></g>

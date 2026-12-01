@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-  <title id="t">table</title>
-  <desc id="d">An empty wooden table.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="table-t table-d">
+  <title id="table-t">table</title>
+  <desc id="table-d">An empty wooden table.</desc>
   <rect x="28" y="52" width="10" height="48" rx="3" fill="#78350F" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round" />
   <rect x="90" y="52" width="10" height="48" rx="3" fill="#78350F" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round" />
   <rect x="24" y="46" width="80" height="14" rx="2" fill="#92400E" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round" />

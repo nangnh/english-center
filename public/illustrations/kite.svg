@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">kite</title>
-<desc id="d">A red and yellow diamond kite with a long string and bows.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="kite-t kite-d">
+<title id="kite-t">kite</title>
+<desc id="kite-d">A red and yellow diamond kite with a long string and bows.</desc>
 <path d="M70 8 L104 44 L70 86 L36 44Z" fill="#e53935" stroke="#a82020" stroke-width="3" stroke-linejoin="round"/>
 <path d="M70 8 L70 86 M36 44 H104" stroke="#fff" stroke-width="3"/>
 <path d="M70 8 L104 44 H70Z" fill="#fdd835"/><path d="M70 86 L36 44 H70Z" fill="#fdd835"/>

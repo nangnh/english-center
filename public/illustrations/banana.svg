@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">banana</title>
-<desc id="d">A yellow banana.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="banana-t banana-d">
+<title id="banana-t">banana</title>
+<desc id="banana-d">A yellow banana.</desc>
 <path style="fill:#FF8E00;" d="M119.22,95.12c-1.14,2.36-5.91,2.21-8.54,1.38c-6.72-2.12-10.9-7.9-10.9-7.9L65.14,73.9l-10.61-5.57
 	c0,0-2.06-3.5,2.06-6.17s7.01-2.87,7.01-2.87l11.94,7.6c0,0,7.71-6,15.54-6.91c7.48-0.86,16.79,5.22,19.24,16.7
 	c1.99,9.31,5.14,12.59,6.09,13.8C117.36,91.7,120.2,93.1,119.22,95.12z"/>

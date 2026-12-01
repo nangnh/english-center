@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">shorts</title>
-<desc id="d">A pair of blue shorts.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="shorts-t shorts-d">
+<title id="shorts-t">shorts</title>
+<desc id="shorts-d">A pair of blue shorts.</desc>
 <g>
 	<path style="fill:#29B6F6;" d="M112.44,23.63H64.01h-0.02H15.56L6.91,88.04l51.98,11.61l3.6-20.25c0.15-0.84,0.83-1.25,1.5-1.24
 		c0.68-0.01,1.35,0.41,1.5,1.24l3.6,20.25l51.98-11.61L112.44,23.63z"/>

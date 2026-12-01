@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">duck</title>
-<desc id="d">A duck with a green head.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="duck-t duck-d">
+<title id="duck-t">duck</title>
+<desc id="duck-d">A duck with a green head.</desc>
 <linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="47.4891" y1="11.504" x2="51.0205" y2="45.1025">
 	<stop  offset="0.1705" style="stop-color:#01AB46"/>
 	<stop  offset="0.3448" style="stop-color:#089E42"/>

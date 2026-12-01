@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">sand</title>
-<desc id="d">A pile of golden sand with tiny grains.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="sand-t sand-d">
+<title id="sand-t">sand</title>
+<desc id="sand-d">A pile of golden sand with tiny grains.</desc>
 <path d="M6 108 C26 100 40 48 64 38 C88 48 102 100 122 108Z" fill="#f2cf7e" stroke="#d9a94a" stroke-width="3" stroke-linejoin="round"/>
 <path d="M30 100 C42 70 52 58 64 54 C78 60 88 78 98 100Z" fill="#fadf9a"/>
 <g fill="#c9983a"><circle cx="44" cy="96" r="2.5"/><circle cx="60" cy="84" r="2.5"/><circle cx="76" cy="94" r="2.5"/><circle cx="88" cy="100" r="2.5"/><circle cx="64" cy="66" r="2"/><circle cx="52" cy="76" r="2"/><circle cx="80" cy="78" r="2"/><circle cx="30" cy="104" r="2"/><circle cx="104" cy="104" r="2"/><circle cx="70" cy="104" r="2.5"/></g>

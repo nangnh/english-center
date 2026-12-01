@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">fish</title>
-<desc id="d">A blue fish.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="fish-t fish-d">
+<title id="fish-t">fish</title>
+<desc id="fish-d">A blue fish.</desc>
 <linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="55.2728" y1="43.1059" x2="55.2728" y2="106.9005">
 	<stop  offset="0.0793" style="stop-color:#1483BC"/>
 	<stop  offset="0.1888" style="stop-color:#1F8CC2"/>

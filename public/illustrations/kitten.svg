@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">kitten</title>
-<desc id="d">A small gray kitten with big eyes, pointy ears and whiskers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="kitten-t kitten-d">
+<title id="kitten-t">kitten</title>
+<desc id="kitten-d">A small gray kitten with big eyes, pointy ears and whiskers.</desc>
 <path d="M24 62 L26 22 L52 40Z M104 62 L102 22 L76 40Z" fill="#9e9e9e" stroke="#757575" stroke-width="3" stroke-linejoin="round"/>
 <path d="M31 42 L31 30 L42 38Z M97 42 L97 30 L86 38Z" fill="#f8bbd0"/>
 <ellipse cx="64" cy="76" rx="44" ry="38" fill="#bdbdbd" stroke="#757575" stroke-width="3"/>

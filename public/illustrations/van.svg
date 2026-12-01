@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">van</title>
-<desc id="d">A small white van.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="van-t van-d">
+<title id="van-t">van</title>
+<desc id="van-d">A small white van.</desc>
 <path style="fill:#E0E0E0;" d="M18.46,70.63l12.63-24.24c0,0-3.69-2.3-3.59-8.02c0.09-5.71,3.96-8.2,5.62-8.3
 	c1.84-0.1,73.28,0.28,74.29,0.37c1.01,0.09,5.44,1.01,7.65,6.91s4.32,20.74,5.53,27.74c1.2,6.91,3.04,19.26,3.5,22.58
 	s0.65,6.54,0.65,6.54l-79.27,0.92L4.73,96.25l-1.2-10.97c0,0,0.37-6.19,3.59-9.95C11.38,70.37,18.46,70.63,18.46,70.63z"/>

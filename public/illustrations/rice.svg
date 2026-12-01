@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">rice</title>
-<desc id="d">A bowl of white rice.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="rice-t rice-d">
+<title id="rice-t">rice</title>
+<desc id="rice-d">A bowl of white rice.</desc>
 <path style="fill:#77A3AB;" d="M83.49,99.04c-1.82,0.36-44.99,5.83-44.99,5.83s-0.91,7.65,0.36,10.2c1.27,2.55,9.47,8.38,24.95,8.38
 	s24.04-4.92,25.32-7.83s-0.55-15.3-0.55-15.3L83.49,99.04z"/>
 <path style="fill:#A7D0D6;" d="M34.07,42.84L4.68,56.45c0,0,2.35,27.69,20.73,42.85c26.45,21.81,66.05,15.31,84.3-6.03

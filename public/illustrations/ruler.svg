@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">ruler</title>
-<desc id="d">A ruler.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="ruler-t ruler-d">
+<title id="ruler-t">ruler</title>
+<desc id="ruler-d">A ruler.</desc>
 <path style="fill:#7EAAB3;" d="M19.51,24.56L7.22,27.32l-2.58,3.87c0,0,91.18,92.82,93.01,92.82c0.66,0,25.72-25.49,25.72-25.89
 	c0-0.27-2.06-4.24-2.06-4.24L19.51,24.56z"/>
 <path style="fill:#A6CFD6;" d="M7.22,27.32c0,0,4.43-5.72,6.39-8.05s5.29-5.41,5.29-5.41l91.46,91.34l-12.29,12.66L7.22,27.32z"/>

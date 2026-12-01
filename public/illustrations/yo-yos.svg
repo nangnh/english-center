@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">yo-yos</title>
-<desc id="d">Two red yo-yos.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="yo-yos-t yo-yos-d">
+<title id="yo-yos-t">yo-yos</title>
+<desc id="yo-yos-d">Two red yo-yos.</desc>
 <g transform="translate(0 18) scale(0.52)">
 <path style="fill:#DB0D2A;" d="M74.36,5.37c0,0,18.48-1.19,34.59,21.13c14.25,19.74,8.96,49.29-2.73,61.93
 	c-10.81,11.69-20.27,15.11-30.5,16.02S51.94,56.83,52.67,55.19C53.4,53.55,74.36,5.37,74.36,5.37z"/>

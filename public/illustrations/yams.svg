@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-  <title id="t">yams</title>
-  <desc id="d">Two brown yams in a basket.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="yams-t yams-d">
+  <title id="yams-t">yams</title>
+  <desc id="yams-d">Two brown yams in a basket.</desc>
   <ellipse cx="64" cy="116" rx="46" ry="7" fill="#2d3748" opacity="0.14" />
   <g id="yams-yam-back">
     <path d="M22 66 Q16 63 18 57" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round" fill="none"/>

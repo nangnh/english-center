@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
-  <title id="t">quiz</title>
-  <desc id="d">A boy holding a quiz paper with check boxes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="quiz-t quiz-d">
+  <title id="quiz-t">quiz</title>
+  <desc id="quiz-d">A boy holding a quiz paper with check boxes.</desc>
   <defs>
     <filter id="quiz-quiz-paper-shadow" x="50" y="18" width="68" height="96" filterUnits="userSpaceOnUse">
       <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#1A202C" flood-opacity="0.14" />

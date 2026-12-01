@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-  <title id="t">yogurt</title>
-  <desc id="d">A cup of yogurt with a strawberry and a spoon.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="yogurt-t yogurt-d">
+  <title id="yogurt-t">yogurt</title>
+  <desc id="yogurt-d">A cup of yogurt with a strawberry and a spoon.</desc>
   <defs>
   <linearGradient id="yogurt-yg-pink-stripe" x1="0" x2="0" y1="0" y2="1">
   <stop offset="0%" stop-color="#FF6B93"></stop>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="t d">
-  <title id="t">question</title>
-  <desc id="d">A girl with a big question mark in a thought bubble.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="question-t question-d">
+  <title id="question-t">question</title>
+  <desc id="question-d">A girl with a big question mark in a thought bubble.</desc>
   <defs>
     <filter id="question-shadow-q" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.08"/>

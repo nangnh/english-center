@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t d">
-  <title id="t">15</title>
-  <desc id="d">The number 15.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="number-15-t number-15-d">
+  <title id="number-15-t">15</title>
+  <desc id="number-15-d">The number 15.</desc>
   <rect x="4" y="4" width="112" height="112" rx="24" fill="#fff6dc"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <g stroke="#2f8f4e" stroke-width="20">

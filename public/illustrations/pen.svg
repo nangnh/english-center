@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">pen</title>
-<desc id="d">A blue pen.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="pen-t pen-d">
+<title id="pen-t">pen</title>
+<desc id="pen-d">A blue pen.</desc>
 <g>
 	<path style="fill:#BDBDBD;" d="M11.83,121.98c5.36-2.78,13.09-8.23,23.31-16.66l-12.1-12c-8.33,10.12-13.78,17.85-16.56,23.31
 		C9.45,116.72,11.73,119.1,11.83,121.98z"/>

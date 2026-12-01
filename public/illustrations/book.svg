@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">book</title>
-<desc id="d">An open book.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="book-t book-d">
+<title id="book-t">book</title>
+<desc id="book-d">An open book.</desc>
 	<g>
 		<g>
 			<path fill="#01579B" d="M70.2399979,100.7900009l48.5499954,4.6200027

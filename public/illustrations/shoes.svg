@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">shoes</title>
-<desc id="d">A pair of blue sneakers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="shoes-t shoes-d">
+<title id="shoes-t">shoes</title>
+<desc id="shoes-d">A pair of blue sneakers.</desc>
 <g id="shoes-1" transform="translate(-2 4) scale(0.56)">
 <g>
 	<g>

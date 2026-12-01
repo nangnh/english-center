@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">apple</title>
-<desc id="d">A red apple with a green leaf.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="apple-t apple-d">
+<title id="apple-t">apple</title>
+<desc id="apple-d">A red apple with a green leaf.</desc>
 <path style="fill:#DC0D28;" d="M45.43,68.14l-5.45-13.51l0.15-21.87c0,0,14.68-2.2,22.39-3.26s23.04-7.52,37.02-1.33
 	c15.88,7.03,24.3,23.3,20.06,48.1s-22.83,44.87-39.57,47.03c-8.29,1.07-9.77-2.15-16.12-1.69c-5.14,0.37-4.86,3.04-13.63,2.59
 	c-8.77-0.45-16.21-3.71-20.59-9.15S45.43,68.14,45.43,68.14z"/>

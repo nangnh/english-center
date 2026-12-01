@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">shirts</title>
-<desc id="d">Two light blue shirts.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="shirts-t shirts-d">
+<title id="shirts-t">shirts</title>
+<desc id="shirts-d">Two light blue shirts.</desc>
 <g transform="translate(0 6) scale(0.62)">
 <g>
 	<path style="fill:#B7E4EA;" d="M122.9,34.04c0,0-16.33-14.01-25.99-18.59c-6.68-3.16-16.63-4.73-17.18-4.73

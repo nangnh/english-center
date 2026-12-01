@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">sail</title>
-<desc id="d">A red boat with a big white sail and a yellow sail on blue water.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="sail-t sail-d">
+<title id="sail-t">sail</title>
+<desc id="sail-d">A red boat with a big white sail and a yellow sail on blue water.</desc>
 <path d="M62 14 V94" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>
 <path d="M68 18 C96 40 100 70 100 86 H68Z" fill="#fff" stroke="#90a4ae" stroke-width="3" stroke-linejoin="round"/>
 <path d="M56 30 C40 52 34 72 32 86 H56Z" fill="#ffd54f" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/>
