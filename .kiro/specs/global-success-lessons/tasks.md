@@ -41,4 +41,4 @@ Quyết định: `design.md` mục "Giai đoạn 2". Bằng chứng kiểm thử
 - [x] T-16. `npm run audio:gen` một lần: 220 mới, 185 tái dùng, 0 lỗi. Bằng chứng: `audio-gen-report.md` (`shasum` mp3 cũ OK, `audio-coverage.test.ts` 9/9 lúc chạy).
 - [x] T-17. Ca "covers the Unit 5–16 lesson words explicitly" trong `audio-coverage.test.ts` pass (bỏ `questionEn` của listening-choice khỏi danh sách trực tiếp vì app chỉ hiển thị, không phát). Bằng chứng: vitest 865/865.
 - [x] T-18. README, `design.md`, `tasks.md` (bản này).
-- [ ] Review code, QA cuối (gồm `npm run test:e2e`) và phát hành: chưa làm.
+- [x] Review code, QA cuối (gồm `npm run test:e2e`) và phát hành. Bằng chứng (run `.ai/runs/2026-11-29-lessons-unit-5-16`, state COMPLETED, merge 30/11/2026): `qa-report.json` build/lint/typecheck/unit/e2e pass (unit 886/886, e2e 120 passed, 8 skipped); `reviews/code-reviewer.json` chỉ còn 2 P2, `reviews/content-reviewer.json` P1 CT-01 đã giải quyết, `validate-content` 0 FAIL; `reviews/design-auditor.json` approved (P2 chuyển sang TD-22…25, đã làm ở v0.4.1). Phát hành v0.4.0 (commit `543231e`).

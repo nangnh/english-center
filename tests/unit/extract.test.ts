@@ -288,3 +288,82 @@ describe("extract Pronounceable_Text (native-pronunciation, Property 17)", () =>
     );
   });
 });
+
+// Task 3.3 (native-pronunciation, R3.5): ví dụ loại trừ. Câu nghe kiểu cũ có
+// lựa chọn tiếng Việt; extract chỉ lấy speechTextEn, không lấy lựa chọn,
+// rightVi hay questionEn tiếng Việt-hóa.
+describe("extract: loại trừ đáp án câu nghe và trường tiếng Việt (task 3.3)", () => {
+  const base = {
+    topic: "animals" as const,
+    difficulty: 1 as const,
+    promptVi: "Nghe và chọn nghĩa đúng",
+    explanationVi: "“cat” là con mèo.",
+  };
+  const listening: Question = {
+    ...base,
+    id: "l-x1",
+    kind: "listening-choice",
+    speechTextEn: "cat",
+    options: [
+      { id: "o1", textEn: "con mèo" },
+      { id: "o2", textEn: "con chó" },
+      { id: "o3", textEn: "con cá" },
+    ],
+    correctOptionId: "o1",
+    readingFallback: { promptVi: "Đọc và chọn nghĩa đúng", questionEn: "cat" },
+  };
+  const matching: Question = {
+    ...base,
+    id: "m-x1",
+    kind: "matching",
+    pairs: [
+      { id: "p1", leftEn: "dog", rightVi: "con chó" },
+      { id: "p2", leftEn: "fish", rightVi: "con cá" },
+    ],
+  };
+  const choice: Question = {
+    ...base,
+    id: "c-x1",
+    kind: "choice",
+    questionEn: "“con vịt” là từ nào?",
+    options: [
+      { id: "o1", textEn: "duck" },
+      { id: "o2", textEn: "frog" },
+    ],
+    correctOptionId: "o1",
+  };
+
+  it("câu nghe chỉ sinh speechTextEn, không có lựa chọn nào", () => {
+    const texts = extractQuestionTexts([listening]);
+    expect(new Set(texts)).toEqual(new Set(["cat"]));
+    for (const option of (listening as Extract<Question, { kind: "listening-choice" }>).options) {
+      expect(texts).not.toContain(option.textEn);
+    }
+  });
+
+  it("không lấy rightVi của matching và questionEn tiếng Việt-hóa của choice", () => {
+    const texts = extractQuestionTexts([matching, choice]);
+    expect(texts).toEqual(expect.arrayContaining(["dog", "fish", "duck", "frog"]));
+    for (const vi of ["con chó", "con cá", "“con vịt” là từ nào?"]) {
+      expect(texts).not.toContain(vi);
+    }
+    for (const t of texts) expect(VIETNAMESE_RE.test(t), t).toBe(false);
+  });
+
+  it("dữ liệu thật: câu nghe kiểu cũ (lựa chọn tiếng Việt) không đưa lựa chọn vào audio", async () => {
+    const { default: questions } = await import("../../src/data/questions.json");
+    const legacy = (questions as Question[]).filter(
+      (q): q is Extract<Question, { kind: "listening-choice" }> =>
+        q.kind === "listening-choice"
+    );
+    expect(legacy.length).toBeGreaterThan(0);
+    for (const q of legacy) {
+      const texts = extractQuestionTexts([q]);
+      for (const option of q.options) {
+        if (VIETNAMESE_RE.test(option.textEn)) {
+          expect(texts, `${q.id}: ${option.textEn}`).not.toContain(option.textEn);
+        }
+      }
+    }
+  });
+});

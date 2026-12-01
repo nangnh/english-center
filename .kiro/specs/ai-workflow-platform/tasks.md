@@ -62,7 +62,7 @@ Quy ước: đánh dấu `[x]` chỉ khi có bằng chứng test. Mỗi nhóm ta
   - [x] 10.1 State `DESIGNING`, `WAITING_DESIGN_SELECTION`, checkpoint D (5), trường `has_ui`, `design.schema.json`
   - [x] 10.2 Agent `ui-designer` (Stitch MCP), kiểm >= 2 phương án khác nhau, ảnh có thật, chọn bằng `--design`
   - [x] 10.3 Plan phải có `design_ref`; chặn sửa UI khi `has_ui=false`; test cho từng quy tắc
-  - [ ] 10.4 Chạy thật với Stitch trên một feature thật (chưa làm)
+  - [x] 10.4 Chạy thật với Stitch trên một feature thật. Bằng chứng: người dùng xác nhận 01/12/2026 đã chạy live, Stitch hoạt động tốt; run `.ai/runs/2026-11-29-lessons-unit-5-16` (COMPLETED) có `artifacts/designs.json` (Stitch project `8225666561380369084`, phương án A/B), `artifacts/designs/A`, `artifacts/designs/B`, `artifacts/stitch-illustrations/`.
 
 ## Phase 2 trở đi
 Còn lại, chưa làm:

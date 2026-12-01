@@ -533,3 +533,8 @@ Thêm khối cho `/audio/*` với cache dài hạn ≥ 7 ngày (R5.3). Tệp đ�
 ```
 
 `manifest.json` nên cache ngắn hơn (hoặc `no-cache`/revalidate) để client luôn lấy ánh xạ mới sau mỗi lần deploy; vì manifest được bundle vào JS build hoặc fetch cùng origin, thực tế có thể import trực tiếp lúc build để tránh một vòng mạng runtime.
+
+## Nhật ký quyết định
+
+- **01/12/2026, phạm vi Property 11 (task 8.2).** Property 11 viết khi mọi câu nghe còn là kiểu cũ (lựa chọn tiếng Việt). Câu nghe bài học mới (`g-`, English-first) cố ý có lựa chọn tiếng Anh, trong đó một lựa chọn chính là từ được đọc (vd `g-009`: đọc "pasta", chọn pizza/pasta/popcorn): nghe rồi chọn đúng từ là nội dung bài, không phải lộ đáp án. Test áp vế "khác mọi `options[].textEn`" cho câu nghe kiểu cũ (sinh ngẫu nhiên + dữ liệu thật `l-`), còn vế "văn bản phát = `speechTextEn`, không tự phát, không nút Nghe nào khác trước khi nộp" cho mọi câu nghe. Phương án bị loại: giữ nguyên property cho mọi câu (sai với 49 câu bài học hợp lệ).
+- **01/12/2026, kiểm R5.4 (task 11.2).** Máy chủ e2e mặc định (`python3 -m http.server`) không gửi `Cache-Control`, nên trình duyệt có lúc tải lại mp3 (test chập chờn). Test cache dựng một máy chủ Node nhỏ ngay trong test, phục vụ `out/` và áp tiêu đề đọc từ `public/_headers`, giống Cloudflare Pages lúc triển khai; đếm số lần máy chủ nhận request mp3. Đã kiểm ngược: đổi sang `no-store` thì test fail.

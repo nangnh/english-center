@@ -57,7 +57,7 @@ Ngôn ngữ: TypeScript (theo đúng thiết kế và codebase hiện tại). Te
     - Sinh `Question` ngẫu nhiên bằng `fast-check`; khẳng định mọi chuỗi trả về không rỗng sau `normalizeText` và không chứa ký tự dấu đặc trưng tiếng Việt (nguyên âm có dấu, `đ/Đ`)
     - Tối thiểu 100 vòng, có comment nhãn property
 
-  - [ ]* 3.3 Viết ví dụ loại trừ đáp án câu nghe
+  - [x]* 3.3 Viết ví dụ loại trừ đáp án câu nghe. Bằng chứng: `tests/unit/extract.test.ts` (describe "task 3.3", 3 ca) pass.
     - Khẳng định `extractQuestionTexts` không bao giờ lấy `options[].textEn` của `listening-choice` hay `rightVi`/`questionEn` tiếng Việt-hóa
     - _Requirements: 3.5_
 
@@ -101,7 +101,7 @@ Ngôn ngữ: TypeScript (theo đúng thiết kế và codebase hiện tại). Te
     - **Validates: Requirements 2.8, 7.5**
     - Mỗi property ≥ 100 vòng, có comment nhãn
 
-  - [ ]* 4.6 Viết unit test ví dụ cho generator
+  - [x]* 4.6 Viết unit test ví dụ cho generator. Bằng chứng: `tests/unit/generate-audio.examples.test.ts` 6/6 pass. R2.8 kiểm qua `report.failed`/`missing` (chính là dữ liệu CLI in ra), vì `main()` không export.
     - Ghi `.mp3` ra thư mục (R2.2); cấu trúc `manifest.json` (R2.3); voice mặc định `en-US`/`en-GB` (R1.4); rate trong [80,90] (R1.5); từ đơn truyền nguyên văn một lần (R1.6); message lỗi chứa văn bản khi dừng build (R2.8)
     - _Requirements: 2.2, 2.3, 1.4, 1.5, 1.6, 2.8_
 
@@ -162,7 +162,7 @@ Ngôn ngữ: TypeScript (theo đúng thiết kế và codebase hiện tại). Te
     - Bảo đảm phiên học tiếp diễn bất kể `PlayOutcome`
     - _Requirements: 8.2, 8.3, 8.4_
 
-  - [ ]* 8.2 Viết test luồng trả lời sai
+  - [x]* 8.2 Viết test luồng trả lời sai. Bằng chứng: `tests/unit/listening-no-leak.test.tsx` 5/5 pass. Phạm vi Property 11 điều chỉnh cho câu nghe English-first, xem "Nhật ký quyết định" trong `design.md`.
     - **Property 11: Không lộ đáp án khi fallback câu nghe**
     - **Validates: Requirements 3.5**
     - Sinh `ListeningChoiceQuestion`; khẳng định text phát == `speechTextEn` và khác mọi `options[].textEn`; ≥ 100 vòng, có comment nhãn
@@ -177,19 +177,19 @@ Ngôn ngữ: TypeScript (theo đúng thiết kế và codebase hiện tại). Te
     - Thêm khối `/audio/*` với `Cache-Control: public, max-age=604800, immutable` (≥ 7 ngày)
     - _Requirements: 5.3_
 
-  - [ ]* 9.3 Viết unit test cho `_headers`
+  - [x]* 9.3 Viết unit test cho `_headers`. Bằng chứng: `tests/unit/headers.test.ts` pass.
     - Parse `public/_headers`; khối `/audio/*` có `max-age >= 604800`
     - _Requirements: 5.3_
 
 - [x] 10. Checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ]* 11. Integration / e2e smoke (tùy chọn)
-  - [ ]* 11.1 e2e Playwright thời gian bắt đầu phát
+- [x]* 11. Integration / e2e smoke (tùy chọn). Bằng chứng: `tests/e2e/audio-timing.spec.ts` pass 2 project, lặp 3 lần (18/18).
+  - [x]* 11.1 e2e Playwright thời gian bắt đầu phát (ngưỡng 300 ms, chuột và Enter, đo trên bản build local)
     - Đo thời gian bắt đầu phát với 1–2 ví dụ (R1.2, R5.1, R6.2)
     - _Requirements: 1.2, 5.1, 6.2_
 
-  - [ ]* 11.2 Smoke sau build và cache lần phát thứ hai
+  - [x]* 11.2 Smoke sau build và cache lần phát thứ hai (máy chủ test áp tiêu đề từ `public/_headers`, xem `design.md`)
     - Sau `npm run build`, `out/audio/` tồn tại với số tệp đúng (R2.5); lần phát thứ hai không tạo request mạng mới (R5.4)
     - _Requirements: 2.5, 5.4_
 

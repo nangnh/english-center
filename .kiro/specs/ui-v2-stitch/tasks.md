@@ -91,6 +91,6 @@ Ngoại lệ: Kiro thêm mục "Nhật ký quyết định" vào cuối `.kiro/s
 - [x] G1. 40 câu chưa có tranh (family, alphabet, numbers): làm sau. Đề xuất: numbers dùng chữ số to; alphabet bỏ dạng "chữ A → A"; family cần 6 SVG mới.
 - [x] G2. Spec `global-success-lessons` (Unit 1–4): chưa bắt đầu. Còn 5 điểm nội dung chờ duyệt (câu phonics viết tiếng Việt trong `design.md`, "bike" không bắt đầu bằng k, kitten/cat, sail, sea/river/road).
   - Đối chiếu 29/11/2026 (tech-debt TD-20): G1 làm ở run `2026-11-23-g1-picture-prompts` (v0.2.0, merge 62ae708): 26 câu family/numbers có tranh; 14 câu alphabet giữ nguyên theo quyết định run. G2 làm ở run `2026-11-27-lessons-and-mock-exam` và `2026-11-28-lesson-audio`, đã merge.
-- [ ] G3. Font Nunito chỉ hiện nếu máy đã cài (không tải font từ mạng).
-- [ ] G4. Chưa thử trên Safari/iPad thật và TTS thật.
-- [ ] G5. Commit: chờ người dùng yêu cầu.
+- [x] G3. Font Nunito chỉ hiện nếu máy đã cài (không tải font từ mạng). Quyết định 01/12/2026 (người dùng): giữ nguyên, không đóng gói font; máy chưa cài Nunito dùng font dự phòng.
+- [x] G4. Chưa thử trên Safari/iPad thật và TTS thật. Quyết định 01/12/2026 (người dùng): không thực hiện, đóng mục; chưa có bằng chứng chạy trên Safari/iPad thật.
+- [x] G5. Commit: đã commit ở `e6f4818` (21/11/2026, "Apply Stitch UI v2, picture prompts, retry on wrong answer"), có trong `main`. Đối chiếu 01/12/2026.
