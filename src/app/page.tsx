@@ -60,7 +60,7 @@ export default function HomePage() {
               aria-label="Dành cho phụ huynh"
               className="eg-press flex h-12 w-12 items-center justify-center rounded-full border-2 border-garden-line bg-white text-xl shadow-press-soft hover:bg-garden-mint"
             >
-              <span aria-hidden>🛡</span>
+              <span aria-hidden>🛡️</span>
             </button>
             <span aria-hidden className="whitespace-nowrap text-xs font-bold text-garden-soil">
               Phụ huynh
@@ -158,7 +158,7 @@ export default function HomePage() {
 
         {/* 4. Lối vào phụ: danh sách dọc (B) / lưới 2x2 "Luyện thêm" (A) */}
         <nav aria-label="Lối vào khác">
-          <h2 className="mb-3 hidden items-center gap-2 px-1 text-2xl font-black text-garden-ink lg:flex">
+          <h2 className="sr-only text-2xl font-black text-garden-ink lg:not-sr-only lg:mb-3 lg:flex lg:items-center lg:gap-2 lg:px-1">
             <span aria-hidden>🌱</span> Luyện thêm
           </h2>
           <div className="grid gap-3 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-2 lg:gap-4">
@@ -183,7 +183,7 @@ export default function HomePage() {
             <HomeTile
               href="/mock-exam/"
               icon="📝"
-              iconClass="bg-garden-meadow border-garden-line"
+              iconClass="bg-garden-cream border-garden-petal"
               title="Đề thi thử"
               sub="Làm bài như thi thật"
             />
@@ -235,7 +235,7 @@ export default function HomePage() {
         >
           <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-[20px] px-5 py-3 text-lg font-bold text-garden-soil [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-3">
-              <span aria-hidden>🛡</span> Dành cho phụ huynh
+              <span aria-hidden>🛡️</span> Dành cho phụ huynh
             </span>
             <span aria-hidden className="transition-transform group-open:rotate-180">
               ▾
@@ -279,16 +279,16 @@ function HomeTile({
   return (
     <Link
       href={href}
-      className="eg-press flex min-h-[64px] items-center gap-2 rounded-3xl border-2 border-garden-line bg-white px-3 py-2 shadow-press-soft min-[400px]:gap-3 min-[400px]:px-4 hover:bg-garden-mint lg:min-h-[96px] lg:gap-4 lg:p-5"
+      className="eg-press flex min-h-[64px] items-center gap-1.5 rounded-3xl border-2 border-garden-line bg-white px-2.5 py-2 shadow-press-soft min-[400px]:gap-3 min-[400px]:px-4 hover:bg-garden-mint lg:min-h-[96px] lg:gap-4 lg:p-5"
     >
       <span
         aria-hidden
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-xl min-[400px]:h-12 min-[400px]:w-12 min-[400px]:text-2xl lg:h-16 lg:w-16 lg:text-3xl ${iconClass}`}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 text-xl min-[400px]:h-12 min-[400px]:w-12 min-[400px]:text-2xl lg:h-16 lg:w-16 lg:text-3xl ${iconClass}`}
       >
         {icon}
       </span>
       <div className="flex min-w-0 flex-1 flex-col">
-        <h3 className="text-[17px] font-black leading-tight text-garden-ink min-[375px]:text-base min-[400px]:text-lg lg:text-2xl">
+        <h3 className="text-base font-black leading-tight text-garden-ink min-[440px]:text-lg lg:text-2xl">
           {title}
         </h3>
         <span className="text-sm font-bold leading-snug text-garden-soil lg:text-base">{sub}</span>

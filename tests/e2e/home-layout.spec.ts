@@ -219,7 +219,12 @@ for (const vp of VIEWPORTS) {
         await expect(otherRounds).toBeVisible();
         await expect(quickLong).toBeVisible();
         await expect(pathHeading).toBeHidden();
-        await expect(moreHeading).toBeHidden();
+        // Heading "Luyện thêm" vẫn trong cây truy cập (sr-only), chỉ ẩn khỏi mắt nhìn.
+        await expect(moreHeading).toHaveCount(1);
+        await expect(moreHeading).toHaveClass(/(^|\s)sr-only(\s|$)/);
+        const mh = (await moreHeading.boundingBox())!;
+        expect(mh.width, `heading Luyện thêm rộng ${mh.width}px`).toBeLessThanOrEqual(1);
+        expect(mh.height, `heading Luyện thêm cao ${mh.height}px`).toBeLessThanOrEqual(1);
         await expect(topicsHeading).toBeHidden();
         await expect(allRounds).toBeHidden();
         await expect(page.locator('a[href^="/play/?round=quick-"]:visible')).toHaveCount(0);
