@@ -15,6 +15,7 @@ import {
   loadMockExamStore,
   type MockExamResult,
 } from "@/lib/mockExamStorage";
+import { clearGamesStore } from "@/lib/games/storage";
 
 function formatTime(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -50,6 +51,8 @@ export default function ProgressPage() {
     // Q2 (duyệt 29/11/2026): xóa cả kết quả đề thi thử.
     clearMockExamStore(getLocalStorageSafe());
     setMockBest([]);
+    // S-3 (run 2026-12-02-game-corner): xóa cả kỷ lục Góc chơi.
+    clearGamesStore(getLocalStorageSafe());
     setConfirmStep(0);
   }
 

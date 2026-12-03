@@ -28,3 +28,27 @@ E2E: mobile 360px + desktop; luyện nhanh; vòng hoàn chỉnh; fail/pass/retry
 - Luyện nhanh trộn dạng câu (`src/lib/quickPick.ts`): xoay vòng theo dạng, ổn định theo seed, mỗi chủ đề ≥3 dạng trong 5 câu.
 - Đề tranh (người dùng duyệt): choice/fill có tranh dùng `promptImage` + "What is this?"/"What color is this?". 46 câu đổi (animals, food, school-things, colors); family/alphabet/numbers chưa có tranh nên giữ nguyên. Câu điền có tranh nhận cả "a/an + từ" (trừ danh từ không đếm được rice/bread/milk và màu sắc).
 - `normalizeFill` gộp khoảng trắng liên tiếp cho khớp hướng dẫn "Khoảng trắng thừa sẽ được bỏ qua".
+
+## Góc chơi (02/12/2026)
+Run `2026-12-02-game-corner`, thiết kế B (Stitch). Khu cộng thêm: logic thuần ở `src/lib/games/`, UI ở `src/components/games/`, route `/games/` và `/games/play/`. Không đổi engine, storage, vòng, bài học, đề thi thử.
+- S-1: kỷ lục lưu ở khóa riêng `english-garden:games:v1` (schemaVersion 1), hỏng/sai phiên bản thì về mặc định. Không đổi `english-garden:progress:v1`, không migration.
+- S-2: kỷ lục theo trò × lựa chọn bài (`lesson-NN` hoặc `mix`), so bằng điểm lượt 60 giây, hòa thì so số đúng; lưu kèm số đúng, sao, thời điểm.
+- S-3: nút xóa ở trang Tiến bộ xóa luôn kỷ lục trò chơi; Tiến bộ không có khối kỷ lục.
+- S-4: rời trang/tải lại giữa lượt thì hủy lượt, không lưu; không dùng `active-lock:v1`.
+- P-1: `/games/` và `/games/play/?game=…&lesson=…` (query, hợp với `output: 'export'`).
+- P-2: lối vào là khối riêng "Góc chơi" sau nav "Lối vào khác"; nav giữ 4 link nên `home-layout.spec.ts` không đổi.
+- P-3: đúng = 10 điểm × hệ số combo (3 đúng liên tiếp x2, 5 đúng x3, tối đa x3); đúng trong 3 giây +5; sai về x1, không trừ điểm/giây. Ít giờ = còn ≤ 10 giây. Đếm ngược 3-2-1 rồi "Go!". Ngưỡng sao theo trò ở `src/lib/games/rules.ts`.
+- P-4: "bài đã học" = có lượt hoàn thành trong `progress.bestByRound`; chưa có thì `lesson-01`. Chỉ đọc progress.
+- P-5 (chọn b): `playText(env, text, { onEnded, maxWaitMs })` báo lúc phát xong (`ended`/`error`/`timeout`/`stopped`/`unavailable`, đúng một lần, `ENDED_TIMEOUT_MS` = 8000). Không truyền `onEnded` thì hành vi cũ giữ nguyên. Đồng hồ trò dừng (pause `audio`) từ lúc gọi tới khi `onEnded`. Sửa thêm: lượt mp3 cũ còn chờ trong cửa sổ fallback 3 giây bị hủy khi có `playText` mới hoặc `stopCurrent`, nên không còn fallback Web Speech muộn làm tắt tiếng lượt mới.
+- P-6: nút điều khiển/điều hướng tiếng Việt ("Tạm dừng", "Chơi lại", "Về Góc chơi"…); tên trò, đề, thẻ, đáp án, lời trong trò tiếng Anh.
+- C-1: 66 câu nguồn từ bài học, gồm câu "This is …" Unit 1–4. `src/data/game-sentences.json` chỉ chứa tham chiếu (id + trường nguồn), văn bản đọc từ `lesson-questions.json`.
+- C-2: Xếp câu nhanh bỏ lesson-13 và g-211 (2 thẻ).
+- C-3: hết câu thì trộn lại, không lặp hai lần liền. Xếp câu nhanh gộp "She's riding a bike." (giữ sb-u2-02); Câu thiếu từ giữ cả sb-u2-02 (che "bike") và g-212 (che "riding").
+- C-4: Xếp câu chấm theo đúng thứ tự nguồn, mỗi câu một thứ tự đúng.
+- C-5: Câu thiếu từ 3 phương án, nhiễu cùng bài, loại nhiễu dễ nhầm; giữ 6 câu lộ đáp án nhờ ngữ pháp, luôn hiện tranh của từ bị che. C-5b: bỏ sb-u3-03 khỏi Câu thiếu từ (vẫn dùng ở Xếp câu nhanh).
+- C-6: chỉ đồng hồ 60 giây mỗi lượt, không giờ riêng từng câu.
+- C-7: Nghe và tìm 3 tranh cùng bài.
+- C-8: Lật thẻ một bài = mọi từ của bài (lesson-13 4 cặp), Trộn = 4 cặp, hết cặp chia bàn mới; không để bike/riding, ox/zebu cùng bàn.
+- C-9: tên trò "Find the Pairs", "Listen and Find", "Quick Sentences", "Missing Word"; đề và lời ("Ready?", "Go!", "Time's up!", "New record!") ở `src/lib/games/strings.ts`; combo chỉ hiện "x2"/"x3" kèm lửa.
+- C-10: không đọc to chuỗi mới, không chạy `audio:gen`.
+- Phương án bị loại: thiết kế A; thêm trường vào progress (phải tăng schemaVersion + migration); thẻ thứ 5 trong nav "Lối vào khác" (phải đổi lưới 2×2 và test); cộng giây thưởng (giữ đúng 60 giây).
