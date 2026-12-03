@@ -34,14 +34,133 @@ export type PlayOutcome =
   | "fallback-spoken" // đã suy biến sang Web Speech và đọc được
   | "unavailable"; // cả hai đều không được -> UI hiện thông báo
 
+/** Lý do kết thúc phát, báo qua `PlayTextOptions.onEnded`. */
+export type PlayEndReason =
+  | "ended" // phát xong (mp3 'ended' / utterance 'end')
+  | "error" // lỗi sau khi đã phát (mp3 'error' / utterance 'error')
+  | "timeout" // không có sự kiện kết thúc trong maxWaitMs
+  | "stopped" // bị stopCurrent hoặc playText mới thay thế
+  | "unavailable"; // không đọc được (cả mp3 và Web Speech đều không phát)
+
+/** Thời gian chờ tối đa mặc định cho sự kiện kết thúc, tính từ lúc gọi playText. */
+export const ENDED_TIMEOUT_MS = 8000;
+
+export interface PlayTextOptions {
+  /** Gọi đúng một lần khi phát xong / lỗi / bị thay / không phát được / hết giờ. */
+  onEnded?: (reason: PlayEndReason) => void;
+  /** Mặc định ENDED_TIMEOUT_MS. */
+  maxWaitMs?: number;
+}
+
 /** Ngưỡng chuyển fallback khi phát tệp (R3.2). */
 const PLAY_TIMEOUT_MS = 3000;
 
 // Audio hiện đang được module phát; dùng để dừng trước khi phát mới (R6.3).
 let currentAudio: HTMLAudioElement | null = null;
 
-/** Dừng audio đang phát (R6.3). An toàn khi không có gì đang phát. */
-export function stopCurrent(_env: AudioEnv): void {
+/**
+ * Theo dõi lúc kết thúc của một lượt playText có onEnded. Chỉ tạo khi caller
+ * truyền options.onEnded; không có thì không thêm listener/timer nào.
+ */
+interface EndTracker {
+  /** Kết thúc lượt (lần đầu thắng), dọn listener/timer, báo onEnded. */
+  finish: (reason: PlayEndReason) => void;
+  /** Đăng ký hàm dọn dẹp (gỡ listener) chạy khi finish. */
+  addCleanup: (fn: () => void) => void;
+  /** Gọi khi Promise<PlayOutcome> của playText đã resolve. */
+  markResolved: () => void;
+}
+
+// Lượt có onEnded đang chờ kết thúc; bị thay bởi playText mới hoặc stopCurrent.
+let pendingEnd: EndTracker | null = null;
+
+/**
+ * Lượt phát mp3 còn đang chờ tín hiệu phát được ('playing'/'canplay'/play()
+ * resolve) trong cửa sổ 3s. Mỗi lượt là một token riêng; khi bị thay (playText
+ * mới) hoặc bị stopCurrent, lượt cũ bị hủy ngay: xóa timer 3s, gỡ listener,
+ * KHÔNG fallback Web Speech, KHÔNG pause audio của lượt khác.
+ */
+interface PendingTurn {
+  abort: () => void;
+}
+let pendingTurn: PendingTurn | null = null;
+
+/** Hủy lượt mp3 còn chờ phát (nếu có). */
+function abortPendingTurn(): void {
+  const turn = pendingTurn;
+  pendingTurn = null;
+  turn?.abort();
+}
+
+function createEndTracker(options: PlayTextOptions): EndTracker | null {
+  const onEnded = options.onEnded;
+  if (typeof onEnded !== "function") return null;
+
+  let finished = false;
+  let resolved = false;
+  let reason: PlayEndReason | null = null;
+  let notified = false;
+  const cleanups: Array<() => void> = [];
+  let timerId: ReturnType<typeof setTimeout> | undefined;
+
+  const notify = () => {
+    if (notified || reason === null || !resolved) return;
+    notified = true;
+    try {
+      onEnded(reason);
+    } catch {
+      // không để lỗi của caller lan vào luồng phát
+    }
+  };
+
+  const tracker: EndTracker = {
+    finish: (r) => {
+      if (finished) return;
+      finished = true;
+      reason = r;
+      if (timerId !== undefined) clearTimeout(timerId);
+      for (const fn of cleanups.splice(0)) {
+        try {
+          fn();
+        } catch {
+          // bỏ qua
+        }
+      }
+      if (pendingEnd === tracker) pendingEnd = null;
+      // onEnded luôn đến sau khi Promise<PlayOutcome> resolve.
+      notify();
+    },
+    addCleanup: (fn) => {
+      if (finished) {
+        fn();
+        return;
+      }
+      cleanups.push(fn);
+    },
+    markResolved: () => {
+      resolved = true;
+      notify();
+    },
+  };
+
+  const maxWaitMs =
+    typeof options.maxWaitMs === "number" && options.maxWaitMs >= 0
+      ? options.maxWaitMs
+      : ENDED_TIMEOUT_MS;
+  timerId = setTimeout(() => tracker.finish("timeout"), maxWaitMs);
+
+  return tracker;
+}
+
+/** Kết thúc lượt có onEnded đang chờ (nếu có) với lý do 'stopped'. */
+function stopPendingEnd(): void {
+  const pending = pendingEnd;
+  pendingEnd = null;
+  pending?.finish("stopped");
+}
+
+/** Dừng phần tử audio đang phát, không đụng tới lượt onEnded đang chờ. */
+function pauseCurrentAudio(): void {
   const audio = currentAudio;
   currentAudio = null;
   if (!audio) return;
@@ -52,11 +171,49 @@ export function stopCurrent(_env: AudioEnv): void {
   }
 }
 
+/** Dừng audio đang phát (R6.3). An toàn khi không có gì đang phát. */
+export function stopCurrent(_env: AudioEnv): void {
+  abortPendingTurn();
+  stopPendingEnd();
+  pauseCurrentAudio();
+}
+
+/**
+ * Bọc makeUtterance để gắn 'end'/'error' của utterance vào tracker (không sửa
+ * speech.ts; speak() vẫn chọn giọng, lọc giọng vui như cũ).
+ */
+function trackedSpeechEnv(env: AudioEnv, tracker: EndTracker): SpeechEnv {
+  const base = env.speechEnv;
+  return {
+    synth: base.synth,
+    makeUtterance: (text: string) => {
+      const u = base.makeUtterance(text);
+      if (u && typeof u.addEventListener === "function") {
+        const onEnd = () => tracker.finish("ended");
+        const onErr = () => tracker.finish("error");
+        u.addEventListener("end", onEnd);
+        u.addEventListener("error", onErr);
+        tracker.addCleanup(() => {
+          u.removeEventListener("end", onEnd);
+          u.removeEventListener("error", onErr);
+        });
+      }
+      return u;
+    },
+  };
+}
+
 /** Suy biến sang Web Speech cho `rawText`; ánh xạ kết quả sang PlayOutcome. */
-function fallbackSpeak(env: AudioEnv, rawText: string): PlayOutcome {
-  return speak(env.speechEnv, rawText) === "spoken"
-    ? "fallback-spoken"
-    : "unavailable";
+function fallbackSpeak(
+  env: AudioEnv,
+  rawText: string,
+  tracker: EndTracker | null = null
+): PlayOutcome {
+  const speechEnv = tracker ? trackedSpeechEnv(env, tracker) : env.speechEnv;
+  const outcome: PlayOutcome =
+    speak(speechEnv, rawText) === "spoken" ? "fallback-spoken" : "unavailable";
+  if (tracker && outcome === "unavailable") tracker.finish("unavailable");
+  return outcome;
 }
 
 /**
@@ -72,17 +229,45 @@ function fallbackSpeak(env: AudioEnv, rawText: string): PlayOutcome {
  * Caller cho câu listening-choice truyền đúng speechTextEn làm rawText nên fallback
  * chỉ đọc văn bản nguồn, không lộ đáp án (R3.5 do caller giữ, không đọc options ở đây).
  */
-export function playText(env: AudioEnv, rawText: string): Promise<PlayOutcome> {
+export function playText(
+  env: AudioEnv,
+  rawText: string,
+  options?: PlayTextOptions
+): Promise<PlayOutcome> {
+  // Lượt trước (nếu còn chờ phát mp3) bị hủy; lượt có onEnded trước đó bị thay.
+  abortPendingTurn();
+  stopPendingEnd();
+  const tracker = options ? createEndTracker(options) : null;
+  if (tracker) pendingEnd = tracker;
+
+  const result = playTextInner(env, rawText, tracker);
+  if (tracker) {
+    void result.then(
+      () => tracker.markResolved(),
+      () => {
+        tracker.markResolved();
+        tracker.finish("unavailable");
+      }
+    );
+  }
+  return result;
+}
+
+function playTextInner(
+  env: AudioEnv,
+  rawText: string,
+  tracker: EndTracker | null
+): Promise<PlayOutcome> {
   const key = normalizeText(rawText);
   const src = env.manifest.byText[key];
 
   // Miss manifest → fallback ngay (R3.1 / R3.4).
   if (!src) {
-    return Promise.resolve(fallbackSpeak(env, rawText));
+    return Promise.resolve(fallbackSpeak(env, rawText, tracker));
   }
 
   // Hit → dừng audio cũ rồi phát tệp (R6.3).
-  stopCurrent(env);
+  pauseCurrentAudio();
 
   return new Promise<PlayOutcome>((resolve) => {
     let audio: HTMLAudioElement;
@@ -90,28 +275,77 @@ export function playText(env: AudioEnv, rawText: string): Promise<PlayOutcome> {
       audio = env.createAudio(src);
     } catch {
       // Không tạo được audio tệp → fallback (R3.2).
-      resolve(fallbackSpeak(env, rawText));
+      resolve(fallbackSpeak(env, rawText, tracker));
       return;
     }
 
     currentAudio = audio;
 
+    // Chỉ khi có onEnded: theo dõi 'ended'/'error' của tệp sau khi đã phát.
+    let filePlayed = false;
+    let detachEndTracking = () => {};
+    if (tracker) {
+      const onFileEnded = () => tracker.finish("ended");
+      const onFileError = () => {
+        if (filePlayed) tracker.finish("error");
+      };
+      audio.addEventListener("ended", onFileEnded);
+      audio.addEventListener("error", onFileError);
+      detachEndTracking = () => {
+        audio.removeEventListener("ended", onFileEnded);
+        audio.removeEventListener("error", onFileError);
+      };
+      tracker.addCleanup(detachEndTracking);
+    }
+
     let settled = false;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
+    // Token của lượt này; bị hủy khi có playText mới hoặc stopCurrent.
+    const turn: PendingTurn = {
+      abort: () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        detachEndTracking();
+        // Chỉ dừng audio của chính lượt này (chưa phát), không đụng lượt khác.
+        if (currentAudio === audio) currentAudio = null;
+        try {
+          audio.pause();
+        } catch {
+          // bỏ qua
+        }
+        // Chọn "played-file" (không thêm giá trị mới): lượt bị thay/dừng không
+        // phải lỗi, nên không để UI hiện thông báo "không phát được"
+        // (AudioButton coi "unavailable" là tắt nút). onEnded báo 'stopped'.
+        resolve("played-file");
+      },
+    };
+    pendingTurn = turn;
+
     const cleanup = () => {
+      if (pendingTurn === turn) pendingTurn = null;
       if (timeoutId !== undefined) clearTimeout(timeoutId);
       audio.removeEventListener("playing", onPlaying);
-      audio.removeEventListener("canplay", onPlaying);
+      audio.removeEventListener("canplay", onCanPlay);
       audio.removeEventListener("error", onError);
     };
+
+    // Lượt đã settle chỉ nhờ 'canplay' (chưa có 'playing'/play() resolve).
+    let settledViaCanplay = false;
 
     // Phát được → played-file (R2.4).
     const onPlaying = () => {
       if (settled) return;
       settled = true;
+      filePlayed = true;
       cleanup();
       resolve("played-file");
+    };
+    const onCanPlay = () => {
+      if (settled) return;
+      settledViaCanplay = true;
+      onPlaying();
     };
 
     // Lỗi tải/phát HOẶC quá 3s chưa phát → dừng tệp + fallback (R3.2).
@@ -119,14 +353,31 @@ export function playText(env: AudioEnv, rawText: string): Promise<PlayOutcome> {
       if (settled) return;
       settled = true;
       cleanup();
-      stopCurrent(env);
-      resolve(fallbackSpeak(env, rawText));
+      // Tệp không phát được: bỏ theo dõi 'ended' của tệp, theo dõi utterance.
+      detachEndTracking();
+      pauseCurrentAudio();
+      resolve(fallbackSpeak(env, rawText, tracker));
     };
 
     const onError = () => fallback();
 
+    // CR-02: play() bị từ chối (vd chặn autoplay) SAU khi đã settle qua 'canplay':
+    // tệp không phát và sẽ không có 'ended'. Chỉ khi có tracker (onEnded): kết thúc
+    // ngay bằng 'unavailable' để caller chuyển sang chữ, không chờ ENDED_TIMEOUT_MS.
+    // Không có tracker thì giữ hành vi cũ (bỏ qua, như fallback khi đã settle).
+    const onPlayRejected = () => {
+      if (!settled) {
+        fallback();
+        return;
+      }
+      if (!tracker || !settledViaCanplay) return;
+      detachEndTracking();
+      if (currentAudio === audio) pauseCurrentAudio();
+      tracker.finish("unavailable");
+    };
+
     audio.addEventListener("playing", onPlaying);
-    audio.addEventListener("canplay", onPlaying);
+    audio.addEventListener("canplay", onCanPlay);
     audio.addEventListener("error", onError);
 
     // Timeout 3s dựa trên env.now()/setTimeout; quá hạn chưa phát → fallback (R3.2).
@@ -142,7 +393,7 @@ export function playText(env: AudioEnv, rawText: string): Promise<PlayOutcome> {
     try {
       const p = audio.play() as unknown;
       if (p && typeof (p as Promise<void>).then === "function") {
-        (p as Promise<void>).then(onPlaying, fallback);
+        (p as Promise<void>).then(onPlaying, onPlayRejected);
       }
     } catch {
       fallback();

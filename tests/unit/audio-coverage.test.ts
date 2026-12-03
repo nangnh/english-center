@@ -11,6 +11,8 @@ import { normalizeText } from "@/lib/audio-key";
 import { playText, type AudioEnv, type AudioManifest } from "@/lib/audio";
 import { ENCOURAGEMENTS } from "@/lib/encouragements";
 import { mockEncouragement } from "@/lib/mockExam";
+import { LESSON_IDS_IN_ORDER, wordsOf } from "@/lib/games/lessonPool";
+import { buildSentenceSource, GAME_SENTENCE_REFS } from "@/lib/games/sentenceSources";
 import type { Lesson, Question } from "@/types";
 import type { SpeechEnv } from "@/lib/speech";
 
@@ -196,6 +198,36 @@ describe("Audio coverage (real data, no network)", () => {
         else if (!mp3Exists(manifest.byText[key])) {
           bad.push(`${q.id} ${field} no mp3: ${key} -> ${manifest.byText[key]}`);
         }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("covers every Game Corner spoken text", () => {
+    // C-10: Góc chơi chỉ đọc to từ của trò từ (Lật thẻ, Nghe và tìm, Câu thiếu từ) và câu
+    // nguồn của trò câu; không đọc chuỗi mới. Mọi văn bản đó phải có mp3 (MG-01).
+    const words = LESSON_IDS_IN_ORDER.flatMap((id) => wordsOf(id));
+    expect(LESSON_IDS_IN_ORDER.length).toBe(lessons.length);
+    expect(words.length).toBeGreaterThan(0);
+    const sentences = GAME_SENTENCE_REFS.map(buildSentenceSource);
+    expect(sentences.length).toBe(GAME_SENTENCE_REFS.length);
+    expect(sentences.length).toBeGreaterThan(0);
+
+    const texts: Array<[string, string]> = [
+      ...words.map((w): [string, string] => [`word ${w.lessonId}`, w.en]),
+      ...sentences.map((s): [string, string] => [`sentence ${s.sourceQuestionId}`, s.text]),
+    ];
+    const bad: string[] = [];
+    for (const [label, text] of texts) {
+      const key = normalizeText(text);
+      if (!key) {
+        bad.push(`${label} empty: ${text}`);
+        continue;
+      }
+      if (!isEnglishOnly(text)) bad.push(`${label} not English-only: ${text}`);
+      if (!hasEntry(key)) bad.push(`${label} no key: ${key}`);
+      else if (!mp3Exists(manifest.byText[key])) {
+        bad.push(`${label} no mp3: ${key} -> ${manifest.byText[key]}`);
       }
     }
     expect(bad).toEqual([]);

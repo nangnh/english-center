@@ -197,6 +197,27 @@ export default function HomePage() {
           </div>
         </nav>
 
+        {/* 4b. Góc chơi (P-2, run 2026-12-02-game-corner): khối riêng ngoài nav
+            "Lối vào khác" (nav giữ đúng 4 link); nhìn thấy ở cả hai bố cục.
+            Desktop: ô chiếm một cột lưới 2 cột để không lớn hơn nút chính. */}
+        <section aria-labelledby="games-h">
+          <h2
+            id="games-h"
+            className="mb-3 flex items-center gap-2 px-1 text-xl font-black text-garden-ink lg:text-2xl"
+          >
+            <span aria-hidden>🎈</span> Góc chơi
+          </h2>
+          <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+            <HomeTile
+              href="/games/"
+              icon="🎮"
+              iconClass="bg-garden-sky border-garden-grass"
+              title="Vào Góc chơi"
+              sub="Trò chơi nhanh 60 giây"
+            />
+          </div>
+        </section>
+
         {/* 5. Chủ đề (chỉ desktop): 7 chip hiện đủ, không vuốt ngang */}
         <section aria-labelledby="topics-h" className="hidden lg:block">
           <div className="mb-3 px-1">

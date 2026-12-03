@@ -105,6 +105,31 @@ trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn t�
   toàn quốc.
 - Đây là đề luyện do dự án tự thiết kế, **không phải quy chế hay đề thi IOE**.
 
+### Góc chơi (`/games`)
+- Trang chủ có khối **Góc chơi** dẫn tới `/games`. Bé chọn một trong 4 trò
+  (hoặc bấm **Chơi ngẫu nhiên**), chọn một bài hoặc **Trộn bài đã học**, rồi
+  bấm **Bắt đầu**.
+- 4 trò, mỗi lượt **60 giây** (đếm ngược 3-2-1 rồi "Go!"):
+  - **Find the Pairs**: lật thẻ tìm cặp từ và tranh của bài.
+  - **Listen and Find**: nghe từ rồi chọn 1 trong 3 tranh cùng bài.
+  - **Quick Sentences**: xếp thẻ từ thành câu, chỉ một thứ tự đúng.
+  - **Missing Word**: xem tranh, chọn từ còn thiếu trong câu (3 phương án).
+- Từ và câu lấy lại từ bài học Unit 1–16 đã duyệt, không có từ hay câu mới.
+  "Bài đã học" là bài đã hoàn thành ít nhất một lượt; chưa có bài nào thì dùng
+  Unit 1.
+- Đúng liên tiếp được hệ số x2/x3 và thưởng nhanh; sai không trừ điểm, không
+  trừ giây, không cộng giây thưởng. Có nút **Tạm dừng**; đồng hồ cũng dừng khi
+  chuyển tab và khi đang phát âm thanh.
+- Kết quả trò chơi **không ảnh hưởng** điểm vòng, huy hiệu, mở khóa hay lịch sử
+  lượt. Rời trang hoặc tải lại giữa lượt thì lượt đó bị hủy, không lưu.
+- **Kỷ lục** (theo trò và bài đã chọn) chỉ lưu **trên thiết bị này**, ở khóa
+  riêng `english-garden:games:v1`. Không có bảng xếp hạng. Nút xóa dữ liệu ở
+  trang **Tiến bộ** xóa luôn kỷ lục trò chơi.
+- Âm thanh: trò Nghe phát mp3 tạo sẵn (Web Speech khi thiếu hoặc lỗi mp3), cần
+  thao tác của bé nên trình duyệt có thể chặn phát tự động. Khi không phát được,
+  trò tự chuyển sang hiện chữ, không phạt. Lời trong trò ("Ready?", "Go!",
+  "Time's up!", "New record!") chỉ hiện chữ, không đọc to.
+
 Cấu trúc MVP (8 vòng, 30 phút, mốc 150 điểm…) là **quyết định thiết kế riêng**,
 không phải cấu trúc hay quy chế thi IOE chính thức. Nội dung phù hợp lứa tuổi
 nên được phụ huynh/giáo viên duyệt trước khi dùng rộng rãi.
