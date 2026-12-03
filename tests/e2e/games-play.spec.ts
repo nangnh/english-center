@@ -290,6 +290,29 @@ for (const game of GAME_IDS) {
   });
 }
 
+test("tạm dừng: đóng bằng Esc hoặc Tiếp tục → focus về nút Tạm dừng (CR-05)", async ({ page }) => {
+  await openGame(page, "pairs");
+  await startButton(page).click();
+  await waitRunning(page);
+  const dialog = page.getByRole("dialog", { name: /Tạm dừng/ });
+
+  await pauseButton(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(resumeButton(page)).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(pauseButton(page)).toBeEnabled();
+  await expect(pauseButton(page)).toBeFocused();
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
+
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Enter"); // "Tiếp tục" đang focus
+  await expect(dialog).toHaveCount(0);
+  await expect(pauseButton(page)).toBeFocused();
+});
+
 test.describe("giảm chuyển động", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 

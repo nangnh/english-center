@@ -242,14 +242,25 @@ function GameRun({ game, selection }: { game: GameId; selection: LessonSelection
     [soundOn, playAudio]
   );
 
+  /** CR-05: đóng lớp phủ (Tiếp tục/Esc) thì trả focus về nút ⏸ sau khi nút bật lại,
+   *  không để focus rơi về <body>. */
+  const pauseButtonRef = useRef<HTMLButtonElement>(null);
+  const refocusPauseRef = useRef(false);
   const doPause = useCallback(() => {
     pause("user");
     setUserPaused(true);
   }, [pause]);
   const doResume = useCallback(() => {
     resume("user");
+    refocusPauseRef.current = true;
     setUserPaused(false);
   }, [resume]);
+  useEffect(() => {
+    if (userPaused || !refocusPauseRef.current) return;
+    refocusPauseRef.current = false;
+    const btn = pauseButtonRef.current;
+    if (btn && !btn.disabled) btn.focus();
+  }, [userPaused]);
 
   const phase = snapshot.phase;
   const running = phase === "running";
@@ -289,6 +300,7 @@ function GameRun({ game, selection }: { game: GameId; selection: LessonSelection
           {name}
         </h1>
         <button
+          ref={pauseButtonRef}
           type="button"
           onClick={doPause}
           disabled={!canPause}

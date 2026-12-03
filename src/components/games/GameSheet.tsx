@@ -78,7 +78,8 @@ export function GameSheet({ game, store, onClose }: GameSheetProps) {
 
   const optionClass = (checked: boolean) =>
     `flex min-h-[48px] w-full cursor-pointer items-center gap-2 rounded-bubble border-2 px-4 py-2 text-base font-bold ` +
-    `focus-within:outline focus-within:outline-4 focus-within:outline-offset-2 focus-within:outline-garden-sun ` +
+    // DA-06: viền chỉ khi focus bằng bàn phím (input ẩn :focus-visible), chạm tay không hiện.
+    `has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-garden-sun ` +
     (checked
       ? "border-garden-deep bg-garden-mint text-garden-deep"
       : "border-garden-line bg-white text-garden-ink hover:bg-garden-meadow");
@@ -147,7 +148,8 @@ export function GameSheet({ game, store, onClose }: GameSheetProps) {
           <p id={groupLabelId} className="shrink-0 text-base font-black text-garden-ink">
             Chọn bài
           </p>
-          <div className="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
+          {/* p-1.5 (6px) = outline 4px + offset 2px: hộp cuộn không cắt viền focus (DA-06). */}
+          <div className="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5">
             <label className={optionClass(selection === "mix")}>
               <input
                 type="radio"
