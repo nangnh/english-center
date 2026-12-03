@@ -159,6 +159,41 @@ for (const vp of VIEWPORTS) {
       await expect(startButton(page)).toHaveCount(0);
       await expect(timer(page)).toBeVisible({ timeout: 10_000 });
     });
+
+    test("DA-07: mũi tên tới Unit 16 thì hộp cuộn cuộn theo, nhãn được chọn nằm trong vùng nhìn thấy", async ({
+      page,
+    }) => {
+      await page.goto("/games/");
+      await stations(page).first().click();
+      const dlg = sheet(page);
+      await expect(dlg).toBeVisible();
+      const last = LESSONS[LESSONS.length - 1];
+      expect(last.unit).toBe(16);
+      await tabTo(page, dlg.getByRole("radio", { name: /Trộn bài đã học/ }));
+      for (let i = 0; i < LESSONS.length; i += 1) await page.keyboard.press("ArrowDown");
+      const radio16 = dlg.getByRole("radio", { name: `Unit 16: ${last.titleEn}` });
+      await expect(radio16).toBeChecked();
+      await expect(radio16).toBeFocused();
+      const label = dlg.locator("label", { hasText: `Unit 16: ${last.titleEn}` });
+      // Đo nhãn so với hộp cuộn (tổ tiên gần nhất có overflow-y auto/scroll).
+      await expect
+        .poll(() =>
+          label.evaluate((el) => {
+            let box = el.parentElement;
+            while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+            if (!box) return { found: false, inside: false, scrollTop: 0 };
+            const r = el.getBoundingClientRect();
+            const b = box.getBoundingClientRect();
+            return {
+              found: true,
+              inside: r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5,
+              scrollTop: box.scrollTop,
+            };
+          })
+        )
+        .toMatchObject({ found: true, inside: true });
+      await expect(label).toBeInViewport();
+    });
   });
 }
 

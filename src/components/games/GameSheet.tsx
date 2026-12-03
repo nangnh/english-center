@@ -73,11 +73,17 @@ export function GameSheet({ game, store, onClose }: GameSheetProps) {
     }
   }
 
+  // DA-07: khi radio nhận focus (Tab/mũi tên), cuộn cả nhãn vào vùng nhìn thấy của hộp cuộn.
+  function revealOption(e: React.FocusEvent<HTMLInputElement>) {
+    e.currentTarget.closest("label")?.scrollIntoView({ block: "nearest" });
+  }
+
   const record = store ? getGameRecord(store, game, selection) : null;
   const kindLabel = `${GAME_KIND_LABELS_VI[entry.kind]} • ${TURN_SECONDS} giây`;
 
   const optionClass = (checked: boolean) =>
-    `flex min-h-[48px] w-full cursor-pointer items-center gap-2 rounded-bubble border-2 px-4 py-2 text-base font-bold ` +
+    // DA-07: `relative` để input sr-only (absolute) nằm trong hộp cuộn, không định vị theo dialog.
+    `relative flex min-h-[48px] w-full cursor-pointer items-center gap-2 rounded-bubble border-2 px-4 py-2 text-base font-bold ` +
     // DA-06: viền chỉ khi focus bằng bàn phím (input ẩn :focus-visible), chạm tay không hiện.
     `has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-garden-sun ` +
     (checked
@@ -157,6 +163,7 @@ export function GameSheet({ game, store, onClose }: GameSheetProps) {
                 value="mix"
                 checked={selection === "mix"}
                 onChange={() => setSelection("mix")}
+                onFocus={revealOption}
                 className="sr-only"
               />
               <span aria-hidden>✨</span>
@@ -172,6 +179,7 @@ export function GameSheet({ game, store, onClose }: GameSheetProps) {
                       value={l.id}
                       checked={selection === l.id}
                       onChange={() => setSelection(l.id)}
+                      onFocus={revealOption}
                       className="sr-only"
                     />
                     <span lang="en">{lessonLabel(l)}</span>
