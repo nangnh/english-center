@@ -1,0 +1,3618 @@
+[
+  {
+    "lessonId": "lesson-01",
+    "unit": 1,
+    "sound": "p",
+    "titleEn": "Sound p",
+    "meet": [
+      {
+        "en": "pasta",
+        "asset": "/illustrations/pasta.svg",
+        "alt": "A plate of pasta with red tomato sauce.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "popcorn",
+        "asset": "/illustrations/popcorn.svg",
+        "alt": "A red and white striped box full of fluffy popcorn.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          },
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "pizza",
+        "asset": "/illustrations/pizza.svg",
+        "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u01-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"pasta\" has the \"p\" sound.",
+        "options": [
+          {
+            "id": "ph-u01-f1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u01-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u01-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u01-f1-pasta",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u01-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"popcorn\" has the \"p\" sound.",
+        "options": [
+          {
+            "id": "ph-u01-f2-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u01-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u01-f2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u01-f2-popcorn",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u01-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"pizza\" has the \"p\" sound.",
+        "options": [
+          {
+            "id": "ph-u01-f3-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u01-f3-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u01-f3-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u01-f3-pizza",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u01-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"grapes\" has the \"p\" sound.",
+        "options": [
+          {
+            "id": "ph-u01-f4-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u01-f4-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u01-f4-grapes",
+            "en": "grapes",
+            "asset": "/illustrations/grapes.svg",
+            "alt": "A bunch of purple grapes.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u01-f4-grapes",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u01-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"jam\" does not have the \"p\" sound.",
+        "options": [
+          {
+            "id": "ph-u01-o1-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u01-o1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u01-o1-teapot",
+            "en": "teapot",
+            "asset": "/illustrations/teapot.svg",
+            "alt": "A red teapot.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u01-o1-jam",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u01-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"cake\" does not have the \"p\" sound.",
+        "options": [
+          {
+            "id": "ph-u01-o2-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u01-o2-grapes",
+            "en": "grapes",
+            "asset": "/illustrations/grapes.svg",
+            "alt": "A bunch of purple grapes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u01-o2-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u01-o2-cake",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-02",
+    "unit": 2,
+    "sound": "k",
+    "titleEn": "Sound k",
+    "meet": [
+      {
+        "en": "kite",
+        "asset": "/illustrations/kite.svg",
+        "alt": "A red and yellow diamond kite with a long string and bows.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "bike",
+        "asset": "/illustrations/bike.svg",
+        "alt": "A bicycle with two wheels, a seat and handlebars.",
+        "marks": [
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "middle"
+      },
+      {
+        "en": "kitten",
+        "asset": "/illustrations/kitten.svg",
+        "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u02-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"kite\" has the \"k\" sound.",
+        "options": [
+          {
+            "id": "ph-u02-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u02-f1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u02-f1-kite",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u02-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"bike\" has the \"k\" sound.",
+        "options": [
+          {
+            "id": "ph-u02-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u02-f2-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u02-f2-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u02-f2-bike",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u02-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"kitten\" has the \"k\" sound.",
+        "options": [
+          {
+            "id": "ph-u02-f3-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u02-f3-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-f3-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u02-f3-kitten",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u02-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"cake\" has the \"k\" sound.",
+        "options": [
+          {
+            "id": "ph-u02-f4-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u02-f4-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-f4-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u02-f4-cake",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u02-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"volleyball\" does not have the \"k\" sound.",
+        "options": [
+          {
+            "id": "ph-u02-o1-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-o1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-o1-volleyball",
+            "en": "volleyball",
+            "asset": "/illustrations/volleyball.svg",
+            "alt": "A white volleyball.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u02-o1-volleyball",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u02-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"yo-yos\" does not have the \"k\" sound.",
+        "options": [
+          {
+            "id": "ph-u02-o2-blanket",
+            "en": "blanket",
+            "asset": "/illustrations/blanket.svg",
+            "alt": "A folded blanket.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u02-o2-yo-yos",
+            "en": "yo-yos",
+            "asset": "/illustrations/yo-yos.svg",
+            "alt": "Two red yo-yos.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u02-o2-yo-yos",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-03",
+    "unit": 3,
+    "sound": "s",
+    "titleEn": "Sound s",
+    "meet": [
+      {
+        "en": "sail",
+        "asset": "/illustrations/sail.svg",
+        "alt": "A red boat with a big white sail and a yellow sail on blue water.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "sand",
+        "asset": "/illustrations/sand.svg",
+        "alt": "A pile of golden sand with tiny grains.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "sea",
+        "asset": "/illustrations/sea.svg",
+        "alt": "Blue sea waves under a sunny sky.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u03-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"sail\" has the \"s\" sound.",
+        "options": [
+          {
+            "id": "ph-u03-f1-sail",
+            "en": "sail",
+            "asset": "/illustrations/sail.svg",
+            "alt": "A red boat with a big white sail and a yellow sail on blue water.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-f1-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u03-f1-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u03-f1-sail",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u03-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"sand\" has the \"s\" sound.",
+        "options": [
+          {
+            "id": "ph-u03-f2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u03-f2-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-f2-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u03-f2-sand",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u03-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"sea\" has the \"s\" sound.",
+        "options": [
+          {
+            "id": "ph-u03-f3-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-f3-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u03-f3-tent",
+            "en": "tent",
+            "asset": "/illustrations/tent.svg",
+            "alt": "An orange tent.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u03-f3-sea",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u03-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"pasta\" has the \"s\" sound.",
+        "options": [
+          {
+            "id": "ph-u03-f4-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-f4-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u03-f4-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u03-f4-pasta",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u03-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"river\" does not have the \"s\" sound.",
+        "options": [
+          {
+            "id": "ph-u03-o1-sister",
+            "en": "sister",
+            "asset": "/illustrations/family-sister.svg",
+            "alt": "A girl with two pigtails and pink bows.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-o1-sail",
+            "en": "sail",
+            "asset": "/illustrations/sail.svg",
+            "alt": "A red boat with a big white sail and a yellow sail on blue water.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-o1-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u03-o1-river",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u03-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"road\" does not have the \"s\" sound.",
+        "options": [
+          {
+            "id": "ph-u03-o2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u03-o2-sliding",
+            "en": "sliding",
+            "asset": "/illustrations/sliding.svg",
+            "alt": "Two children are sliding down a slide.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u03-o2-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u03-o2-road",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-04",
+    "unit": 4,
+    "sound": "r",
+    "titleEn": "Sound r",
+    "meet": [
+      {
+        "en": "rainbow",
+        "asset": "/illustrations/rainbow.svg",
+        "alt": "A rainbow with bright colors and two white clouds.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "river",
+        "asset": "/illustrations/river.svg",
+        "alt": "A blue river winding through green land with trees.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "road",
+        "asset": "/illustrations/road.svg",
+        "alt": "A gray road with white dashes going into the distance between green grass.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u04-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"rainbow\" has the \"r\" sound.",
+        "options": [
+          {
+            "id": "ph-u04-f1-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u04-f1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u04-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u04-f1-rainbow",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u04-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"river\" has the \"r\" sound.",
+        "options": [
+          {
+            "id": "ph-u04-f2-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u04-f2-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u04-f2-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u04-f2-river",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u04-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"road\" has the \"r\" sound.",
+        "options": [
+          {
+            "id": "ph-u04-f3-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u04-f3-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u04-f3-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u04-f3-road",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u04-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"zebra\" has the \"r\" sound.",
+        "options": [
+          {
+            "id": "ph-u04-f4-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u04-f4-zebra",
+            "en": "zebra",
+            "asset": "/illustrations/zebra.svg",
+            "alt": "A zebra with black and white stripes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u04-f4-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u04-f4-zebra",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u04-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"sand\" does not have the \"r\" sound.",
+        "options": [
+          {
+            "id": "ph-u04-o1-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u04-o1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u04-o1-grapes",
+            "en": "grapes",
+            "asset": "/illustrations/grapes.svg",
+            "alt": "A bunch of purple grapes.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u04-o1-sand",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u04-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"sail\" does not have the \"r\" sound.",
+        "options": [
+          {
+            "id": "ph-u04-o2-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u04-o2-sail",
+            "en": "sail",
+            "asset": "/illustrations/sail.svg",
+            "alt": "A red boat with a big white sail and a yellow sail on blue water.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u04-o2-brother",
+            "en": "brother",
+            "asset": "/illustrations/family-brother.svg",
+            "alt": "A boy with short spiky hair.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u04-o2-sail",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-05",
+    "unit": 5,
+    "sound": "q",
+    "titleEn": "Sound qu",
+    "meet": [
+      {
+        "en": "question",
+        "asset": "/illustrations/question.svg",
+        "alt": "A girl with a big question mark in a thought bubble.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 2
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "square",
+        "asset": "/illustrations/square.svg",
+        "alt": "A big red square.",
+        "marks": [
+          {
+            "start": 1,
+            "end": 3
+          }
+        ],
+        "position": "middle"
+      },
+      {
+        "en": "quiz",
+        "asset": "/illustrations/quiz.svg",
+        "alt": "A boy holding a quiz paper with check boxes.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 2
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u05-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"question\" has the \"qu\" sound.",
+        "options": [
+          {
+            "id": "ph-u05-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u05-f1-question",
+            "en": "question",
+            "asset": "/illustrations/question.svg",
+            "alt": "A girl with a big question mark in a thought bubble.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u05-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u05-f1-question",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u05-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"square\" has the \"qu\" sound.",
+        "options": [
+          {
+            "id": "ph-u05-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u05-f2-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u05-f2-square",
+            "en": "square",
+            "asset": "/illustrations/square.svg",
+            "alt": "A big red square.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u05-f2-square",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u05-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"quiz\" has the \"qu\" sound.",
+        "options": [
+          {
+            "id": "ph-u05-f3-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u05-f3-sail",
+            "en": "sail",
+            "asset": "/illustrations/sail.svg",
+            "alt": "A red boat with a big white sail and a yellow sail on blue water.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u05-f3-quiz",
+            "en": "quiz",
+            "asset": "/illustrations/quiz.svg",
+            "alt": "A boy holding a quiz paper with check boxes.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u05-f3-quiz",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u05-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"river\" does not have the \"qu\" sound.",
+        "options": [
+          {
+            "id": "ph-u05-o1-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u05-o1-question",
+            "en": "question",
+            "asset": "/illustrations/question.svg",
+            "alt": "A girl with a big question mark in a thought bubble.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u05-o1-quiz",
+            "en": "quiz",
+            "asset": "/illustrations/quiz.svg",
+            "alt": "A boy holding a quiz paper with check boxes.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u05-o1-river",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u05-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"rainbow\" does not have the \"qu\" sound.",
+        "options": [
+          {
+            "id": "ph-u05-o2-question",
+            "en": "question",
+            "asset": "/illustrations/question.svg",
+            "alt": "A girl with a big question mark in a thought bubble.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u05-o2-square",
+            "en": "square",
+            "asset": "/illustrations/square.svg",
+            "alt": "A big red square.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u05-o2-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u05-o2-rainbow",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-06",
+    "unit": 6,
+    "sound": "x",
+    "titleEn": "Sound x",
+    "meet": [
+      {
+        "en": "box",
+        "asset": "/illustrations/box.svg",
+        "alt": "A brown box.",
+        "marks": [
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "fox",
+        "asset": "/illustrations/fox.svg",
+        "alt": "An orange fox face.",
+        "marks": [
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "ox",
+        "asset": "/illustrations/ox.svg",
+        "alt": "A brown ox with horns.",
+        "marks": [
+          {
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "position": "end"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u06-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"box\" has the \"x\" sound.",
+        "options": [
+          {
+            "id": "ph-u06-f1-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u06-f1-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-f1-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u06-f1-box",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u06-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"fox\" has the \"x\" sound.",
+        "options": [
+          {
+            "id": "ph-u06-f2-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-f2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u06-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u06-f2-fox",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u06-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"ox\" has the \"x\" sound.",
+        "options": [
+          {
+            "id": "ph-u06-f3-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u06-f3-ox",
+            "en": "ox",
+            "asset": "/illustrations/ox.svg",
+            "alt": "A brown ox with horns.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-f3-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u06-f3-ox",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u06-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kitten\" does not have the \"x\" sound.",
+        "options": [
+          {
+            "id": "ph-u06-o1-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-o1-ox",
+            "en": "ox",
+            "asset": "/illustrations/ox.svg",
+            "alt": "A brown ox with horns.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-o1-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u06-o1-kitten",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u06-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"x\" sound.",
+        "options": [
+          {
+            "id": "ph-u06-o2-ox",
+            "en": "ox",
+            "asset": "/illustrations/ox.svg",
+            "alt": "A brown ox with horns.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-o2-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u06-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u06-o2-kite",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-07",
+    "unit": 7,
+    "sound": "j",
+    "titleEn": "Sound j",
+    "meet": [
+      {
+        "en": "juice",
+        "asset": "/illustrations/juice.svg",
+        "alt": "A box of juice with a straw.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "jelly",
+        "asset": "/illustrations/jelly.svg",
+        "alt": "A red jelly on a blue plate.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "jam",
+        "asset": "/illustrations/jam.svg",
+        "alt": "A jar of red jam with a green lid.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u07-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"juice\" has the \"j\" sound.",
+        "options": [
+          {
+            "id": "ph-u07-f1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-f1-juice",
+            "en": "juice",
+            "asset": "/illustrations/juice.svg",
+            "alt": "A box of juice with a straw.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u07-f1-juice",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u07-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"jelly\" has the \"j\" sound.",
+        "options": [
+          {
+            "id": "ph-u07-f2-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-f2-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u07-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u07-f2-jelly",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u07-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"jam\" has the \"j\" sound.",
+        "options": [
+          {
+            "id": "ph-u07-f3-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-f3-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-f3-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u07-f3-jam",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u07-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"pasta\" does not have the \"j\" sound.",
+        "options": [
+          {
+            "id": "ph-u07-o1-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u07-o1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-o1-juice",
+            "en": "juice",
+            "asset": "/illustrations/juice.svg",
+            "alt": "A box of juice with a straw.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u07-o1-pasta",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u07-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"popcorn\" does not have the \"j\" sound.",
+        "options": [
+          {
+            "id": "ph-u07-o2-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u07-o2-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u07-o2-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u07-o2-popcorn",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-08",
+    "unit": 8,
+    "sound": "v",
+    "titleEn": "Sound v",
+    "meet": [
+      {
+        "en": "village",
+        "asset": "/illustrations/village.svg",
+        "alt": "Some small houses.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "van",
+        "asset": "/illustrations/van.svg",
+        "alt": "A small white van.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "volleyball",
+        "asset": "/illustrations/volleyball.svg",
+        "alt": "A white volleyball.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u08-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"village\" has the \"v\" sound.",
+        "options": [
+          {
+            "id": "ph-u08-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-f1-village",
+            "en": "village",
+            "asset": "/illustrations/village.svg",
+            "alt": "Some small houses.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u08-f1-village",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u08-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"van\" has the \"v\" sound.",
+        "options": [
+          {
+            "id": "ph-u08-f2-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-f2-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-f2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u08-f2-van",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u08-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"volleyball\" has the \"v\" sound.",
+        "options": [
+          {
+            "id": "ph-u08-f3-volleyball",
+            "en": "volleyball",
+            "asset": "/illustrations/volleyball.svg",
+            "alt": "A white volleyball.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u08-f3-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-f3-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u08-f3-volleyball",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u08-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"river\" has the \"v\" sound.",
+        "options": [
+          {
+            "id": "ph-u08-f4-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-f4-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u08-f4-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u08-f4-river",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u08-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"road\" does not have the \"v\" sound.",
+        "options": [
+          {
+            "id": "ph-u08-o1-village",
+            "en": "village",
+            "asset": "/illustrations/village.svg",
+            "alt": "Some small houses.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u08-o1-driving",
+            "en": "driving",
+            "asset": "/illustrations/driving.svg",
+            "alt": "A child is driving a toy car.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u08-o1-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u08-o1-road",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u08-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"v\" sound.",
+        "options": [
+          {
+            "id": "ph-u08-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u08-o2-eleven",
+            "en": "eleven",
+            "asset": "/illustrations/number-11.svg",
+            "alt": "The number 11.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u08-o2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u08-o2-kite",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-09",
+    "unit": 9,
+    "sound": "y",
+    "titleEn": "Sound y",
+    "meet": [
+      {
+        "en": "yogurt",
+        "asset": "/illustrations/yogurt.svg",
+        "alt": "A cup of yogurt with a strawberry and a spoon.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "yams",
+        "asset": "/illustrations/yams.svg",
+        "alt": "Three brown yams in a basket.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "yo-yos",
+        "asset": "/illustrations/yo-yos.svg",
+        "alt": "Two red yo-yos.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          },
+          {
+            "start": 3,
+            "end": 4
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u09-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"yogurt\" has the \"y\" sound.",
+        "options": [
+          {
+            "id": "ph-u09-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u09-f1-yogurt",
+            "en": "yogurt",
+            "asset": "/illustrations/yogurt.svg",
+            "alt": "A cup of yogurt with a strawberry and a spoon.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u09-f1-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u09-f1-yogurt",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u09-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"yams\" has the \"y\" sound.",
+        "options": [
+          {
+            "id": "ph-u09-f2-yams",
+            "en": "yams",
+            "asset": "/illustrations/yams.svg",
+            "alt": "Three brown yams in a basket.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u09-f2-pizza",
+            "en": "pizza",
+            "asset": "/illustrations/pizza.svg",
+            "alt": "A round pizza with cheese, red toppings and green bits, cut into slices.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u09-f2-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u09-f2-yams",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u09-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"yo-yos\" has the \"y\" sound.",
+        "options": [
+          {
+            "id": "ph-u09-f3-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u09-f3-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u09-f3-yo-yos",
+            "en": "yo-yos",
+            "asset": "/illustrations/yo-yos.svg",
+            "alt": "Two red yo-yos.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u09-f3-yo-yos",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u09-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"pasta\" does not have the \"y\" sound.",
+        "options": [
+          {
+            "id": "ph-u09-o1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u09-o1-yogurt",
+            "en": "yogurt",
+            "asset": "/illustrations/yogurt.svg",
+            "alt": "A cup of yogurt with a strawberry and a spoon.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u09-o1-yams",
+            "en": "yams",
+            "asset": "/illustrations/yams.svg",
+            "alt": "Three brown yams in a basket.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u09-o1-pasta",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u09-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"y\" sound.",
+        "options": [
+          {
+            "id": "ph-u09-o2-yams",
+            "en": "yams",
+            "asset": "/illustrations/yams.svg",
+            "alt": "Three brown yams in a basket.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u09-o2-yo-yos",
+            "en": "yo-yos",
+            "asset": "/illustrations/yo-yos.svg",
+            "alt": "Two red yo-yos.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u09-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u09-o2-kite",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-10",
+    "unit": 10,
+    "sound": "z",
+    "titleEn": "Sound z",
+    "meet": [
+      {
+        "en": "zoo",
+        "asset": "/illustrations/zoo.svg",
+        "alt": "A zoo gate with a giraffe behind the fence.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "zebu",
+        "asset": "/illustrations/zebu.svg",
+        "alt": "A brown zebu with a big hump.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "zebra",
+        "asset": "/illustrations/zebra.svg",
+        "alt": "A zebra with black and white stripes.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u10-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"zoo\" has the \"z\" sound.",
+        "options": [
+          {
+            "id": "ph-u10-f1-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-f1-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u10-f1-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u10-f1-zoo",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u10-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"zebu\" has the \"z\" sound.",
+        "options": [
+          {
+            "id": "ph-u10-f2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u10-f2-zebu",
+            "en": "zebu",
+            "asset": "/illustrations/zebu.svg",
+            "alt": "A brown zebu with a big hump.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u10-f2-zebu",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u10-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"zebra\" has the \"z\" sound.",
+        "options": [
+          {
+            "id": "ph-u10-f3-zebra",
+            "en": "zebra",
+            "asset": "/illustrations/zebra.svg",
+            "alt": "A zebra with black and white stripes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-f3-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u10-f3-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u10-f3-zebra",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u10-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"quiz\" has the \"z\" sound.",
+        "options": [
+          {
+            "id": "ph-u10-f4-quiz",
+            "en": "quiz",
+            "asset": "/illustrations/quiz.svg",
+            "alt": "A boy holding a quiz paper with check boxes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-f4-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u10-f4-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u10-f4-quiz",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u10-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kitten\" does not have the \"z\" sound.",
+        "options": [
+          {
+            "id": "ph-u10-o1-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u10-o1-zebra",
+            "en": "zebra",
+            "asset": "/illustrations/zebra.svg",
+            "alt": "A zebra with black and white stripes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-o1-zebu",
+            "en": "zebu",
+            "asset": "/illustrations/zebu.svg",
+            "alt": "A brown zebu with a big hump.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u10-o1-kitten",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u10-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"z\" sound.",
+        "options": [
+          {
+            "id": "ph-u10-o2-zebra",
+            "en": "zebra",
+            "asset": "/illustrations/zebra.svg",
+            "alt": "A zebra with black and white stripes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-o2-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u10-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u10-o2-kite",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-11",
+    "unit": 11,
+    "sound": "i",
+    "titleEn": "Sound i",
+    "meet": [
+      {
+        "en": "sliding",
+        "asset": "/illustrations/sliding.svg",
+        "alt": "Two children are sliding down a slide.",
+        "marks": [
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "middle"
+      },
+      {
+        "en": "riding",
+        "asset": "/illustrations/riding.svg",
+        "alt": "A woman riding a bike.",
+        "marks": [
+          {
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "position": "middle"
+      },
+      {
+        "en": "driving",
+        "asset": "/illustrations/driving.svg",
+        "alt": "A child is driving a toy car.",
+        "marks": [
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "middle"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u11-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"sliding\" has the \"i\" sound.",
+        "options": [
+          {
+            "id": "ph-u11-f1-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-f1-sliding",
+            "en": "sliding",
+            "asset": "/illustrations/sliding.svg",
+            "alt": "Two children are sliding down a slide.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u11-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u11-f1-sliding",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u11-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"riding\" has the \"i\" sound.",
+        "options": [
+          {
+            "id": "ph-u11-f2-jam",
+            "en": "jam",
+            "asset": "/illustrations/jam.svg",
+            "alt": "A jar of red jam with a green lid.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-f2-riding",
+            "en": "riding",
+            "asset": "/illustrations/riding.svg",
+            "alt": "A woman riding a bike.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u11-f2-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u11-f2-riding",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u11-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"driving\" has the \"i\" sound.",
+        "options": [
+          {
+            "id": "ph-u11-f3-yo-yos",
+            "en": "yo-yos",
+            "asset": "/illustrations/yo-yos.svg",
+            "alt": "Two red yo-yos.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-f3-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-f3-driving",
+            "en": "driving",
+            "asset": "/illustrations/driving.svg",
+            "alt": "A child is driving a toy car.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u11-f3-driving",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u11-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"kite\" has the \"i\" sound.",
+        "options": [
+          {
+            "id": "ph-u11-f4-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-f4-yo-yos",
+            "en": "yo-yos",
+            "asset": "/illustrations/yo-yos.svg",
+            "alt": "Two red yo-yos.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-f4-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u11-f4-kite",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u11-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"box\" does not have the \"i\" sound.",
+        "options": [
+          {
+            "id": "ph-u11-o1-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u11-o1-sliding",
+            "en": "sliding",
+            "asset": "/illustrations/sliding.svg",
+            "alt": "Two children are sliding down a slide.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u11-o1-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u11-o1-box",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u11-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"jelly\" does not have the \"i\" sound.",
+        "options": [
+          {
+            "id": "ph-u11-o2-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u11-o2-riding",
+            "en": "riding",
+            "asset": "/illustrations/riding.svg",
+            "alt": "A woman riding a bike.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u11-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u11-o2-jelly",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-12",
+    "unit": 12,
+    "sound": "a",
+    "titleEn": "Sound a",
+    "meet": [
+      {
+        "en": "grapes",
+        "asset": "/illustrations/grapes.svg",
+        "alt": "A bunch of purple grapes.",
+        "marks": [
+          {
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "position": "middle"
+      },
+      {
+        "en": "cake",
+        "asset": "/illustrations/cake.svg",
+        "alt": "A cake with candles on top.",
+        "marks": [
+          {
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "position": "middle"
+      },
+      {
+        "en": "table",
+        "asset": "/illustrations/table.svg",
+        "alt": "An empty wooden table.",
+        "marks": [
+          {
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "position": "middle"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u12-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"grapes\" has the \"a\" sound.",
+        "options": [
+          {
+            "id": "ph-u12-f1-grapes",
+            "en": "grapes",
+            "asset": "/illustrations/grapes.svg",
+            "alt": "A bunch of purple grapes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u12-f1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-f1-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u12-f1-grapes",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u12-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"cake\" has the \"a\" sound.",
+        "options": [
+          {
+            "id": "ph-u12-f2-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-f2-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-f2-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u12-f2-cake",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u12-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"table\" has the \"a\" sound.",
+        "options": [
+          {
+            "id": "ph-u12-f3-yo-yos",
+            "en": "yo-yos",
+            "asset": "/illustrations/yo-yos.svg",
+            "alt": "Two red yo-yos.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-f3-table",
+            "en": "table",
+            "asset": "/illustrations/table.svg",
+            "alt": "An empty wooden table.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u12-f3-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u12-f3-table",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u12-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"rainbow\" has the \"a\" sound.",
+        "options": [
+          {
+            "id": "ph-u12-f4-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-f4-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-f4-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u12-f4-rainbow",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u12-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"jelly\" does not have the \"a\" sound.",
+        "options": [
+          {
+            "id": "ph-u12-o1-sail",
+            "en": "sail",
+            "asset": "/illustrations/sail.svg",
+            "alt": "A red boat with a big white sail and a yellow sail on blue water.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u12-o1-grapes",
+            "en": "grapes",
+            "asset": "/illustrations/grapes.svg",
+            "alt": "A bunch of purple grapes.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u12-o1-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u12-o1-jelly",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u12-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"juice\" does not have the \"a\" sound.",
+        "options": [
+          {
+            "id": "ph-u12-o2-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u12-o2-juice",
+            "en": "juice",
+            "asset": "/illustrations/juice.svg",
+            "alt": "A box of juice with a straw.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u12-o2-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u12-o2-juice",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-13",
+    "unit": 13,
+    "sound": "n",
+    "titleEn": "Sound n",
+    "meet": [
+      {
+        "en": "eleven",
+        "asset": "/illustrations/number-11.svg",
+        "alt": "The number 11.",
+        "marks": [
+          {
+            "start": 5,
+            "end": 6
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "thirteen",
+        "asset": "/illustrations/number-13.svg",
+        "alt": "The number 13.",
+        "marks": [
+          {
+            "start": 7,
+            "end": 8
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "fourteen",
+        "asset": "/illustrations/number-14.svg",
+        "alt": "The number 14.",
+        "marks": [
+          {
+            "start": 7,
+            "end": 8
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "fifteen",
+        "asset": "/illustrations/number-15.svg",
+        "alt": "The number 15.",
+        "marks": [
+          {
+            "start": 6,
+            "end": 7
+          }
+        ],
+        "position": "end"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u13-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"eleven\" has the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-f1-pasta",
+            "en": "pasta",
+            "asset": "/illustrations/pasta.svg",
+            "alt": "A plate of pasta with red tomato sauce.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f1-eleven",
+            "en": "eleven",
+            "asset": "/illustrations/number-11.svg",
+            "alt": "The number 11.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u13-f1-sea",
+            "en": "sea",
+            "asset": "/illustrations/sea.svg",
+            "alt": "Blue sea waves under a sunny sky.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u13-f1-eleven",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u13-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"thirteen\" has the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-f2-thirteen",
+            "en": "thirteen",
+            "asset": "/illustrations/number-13.svg",
+            "alt": "The number 13.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u13-f2-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u13-f2-thirteen",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u13-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"fourteen\" has the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-f3-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f3-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f3-fourteen",
+            "en": "fourteen",
+            "asset": "/illustrations/number-14.svg",
+            "alt": "The number 14.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u13-f3-fourteen",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u13-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"fifteen\" has the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-f4-table",
+            "en": "table",
+            "asset": "/illustrations/table.svg",
+            "alt": "An empty wooden table.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f4-fifteen",
+            "en": "fifteen",
+            "asset": "/illustrations/number-15.svg",
+            "alt": "The number 15.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u13-f4-grapes",
+            "en": "grapes",
+            "asset": "/illustrations/grapes.svg",
+            "alt": "A bunch of purple grapes.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u13-f4-fifteen",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u13-f5",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"van\" has the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-f5-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f5-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-f5-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u13-f5-van",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u13-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"bike\" does not have the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-o1-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-o1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u13-o1-eleven",
+            "en": "eleven",
+            "asset": "/illustrations/number-11.svg",
+            "alt": "The number 11.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u13-o1-bike",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u13-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"n\" sound.",
+        "options": [
+          {
+            "id": "ph-u13-o2-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u13-o2-fourteen",
+            "en": "fourteen",
+            "asset": "/illustrations/number-14.svg",
+            "alt": "The number 14.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u13-o2-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u13-o2-kite",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-14",
+    "unit": 14,
+    "sound": "er",
+    "titleEn": "Sound er",
+    "meet": [
+      {
+        "en": "brother",
+        "asset": "/illustrations/family-brother.svg",
+        "alt": "A boy with short spiky hair.",
+        "marks": [
+          {
+            "start": 5,
+            "end": 7
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "sister",
+        "asset": "/illustrations/family-sister.svg",
+        "alt": "A girl with two pigtails and pink bows.",
+        "marks": [
+          {
+            "start": 4,
+            "end": 6
+          }
+        ],
+        "position": "end"
+      },
+      {
+        "en": "grandmother",
+        "asset": "/illustrations/family-grandmother.svg",
+        "alt": "An older woman with gray hair and glasses.",
+        "marks": [
+          {
+            "start": 9,
+            "end": 11
+          }
+        ],
+        "position": "end"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u14-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"brother\" has the \"er\" sound.",
+        "options": [
+          {
+            "id": "ph-u14-f1-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-f1-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-f1-brother",
+            "en": "brother",
+            "asset": "/illustrations/family-brother.svg",
+            "alt": "A boy with short spiky hair.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u14-f1-brother",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u14-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"sister\" has the \"er\" sound.",
+        "options": [
+          {
+            "id": "ph-u14-f2-sister",
+            "en": "sister",
+            "asset": "/illustrations/family-sister.svg",
+            "alt": "A girl with two pigtails and pink bows.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u14-f2-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-f2-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u14-f2-sister",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u14-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"grandmother\" has the \"er\" sound.",
+        "options": [
+          {
+            "id": "ph-u14-f3-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-f3-grandmother",
+            "en": "grandmother",
+            "asset": "/illustrations/family-grandmother.svg",
+            "alt": "An older woman with gray hair and glasses.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u14-f3-jelly",
+            "en": "jelly",
+            "asset": "/illustrations/jelly.svg",
+            "alt": "A red jelly on a blue plate.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u14-f3-grandmother",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u14-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"river\" has the \"er\" sound.",
+        "options": [
+          {
+            "id": "ph-u14-f4-sand",
+            "en": "sand",
+            "asset": "/illustrations/sand.svg",
+            "alt": "A pile of golden sand with tiny grains.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-f4-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-f4-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u14-f4-river",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u14-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"er\" sound.",
+        "options": [
+          {
+            "id": "ph-u14-o1-brother",
+            "en": "brother",
+            "asset": "/illustrations/family-brother.svg",
+            "alt": "A boy with short spiky hair.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u14-o1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u14-o1-sister",
+            "en": "sister",
+            "asset": "/illustrations/family-sister.svg",
+            "alt": "A girl with two pigtails and pink bows.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u14-o1-kite",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u14-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"box\" does not have the \"er\" sound.",
+        "options": [
+          {
+            "id": "ph-u14-o2-sister",
+            "en": "sister",
+            "asset": "/illustrations/family-sister.svg",
+            "alt": "A girl with two pigtails and pink bows.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u14-o2-grandmother",
+            "en": "grandmother",
+            "asset": "/illustrations/family-grandmother.svg",
+            "alt": "An older woman with gray hair and glasses.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u14-o2-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u14-o2-box",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-15",
+    "unit": 15,
+    "sound": "sh",
+    "titleEn": "Sound sh",
+    "meet": [
+      {
+        "en": "shirts",
+        "asset": "/illustrations/shirts.svg",
+        "alt": "Two light blue shirts.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 2
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "shoes",
+        "asset": "/illustrations/shoes.svg",
+        "alt": "A pair of blue sneakers.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 2
+          }
+        ],
+        "position": "start"
+      },
+      {
+        "en": "shorts",
+        "asset": "/illustrations/shorts.svg",
+        "alt": "A pair of blue shorts.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 2
+          }
+        ],
+        "position": "start"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u15-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"shirts\" has the \"sh\" sound.",
+        "options": [
+          {
+            "id": "ph-u15-f1-popcorn",
+            "en": "popcorn",
+            "asset": "/illustrations/popcorn.svg",
+            "alt": "A red and white striped box full of fluffy popcorn.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u15-f1-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u15-f1-shirts",
+            "en": "shirts",
+            "asset": "/illustrations/shirts.svg",
+            "alt": "Two light blue shirts.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u15-f1-shirts",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u15-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"shoes\" has the \"sh\" sound.",
+        "options": [
+          {
+            "id": "ph-u15-f2-shoes",
+            "en": "shoes",
+            "asset": "/illustrations/shoes.svg",
+            "alt": "A pair of blue sneakers.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u15-f2-kitten",
+            "en": "kitten",
+            "asset": "/illustrations/kitten.svg",
+            "alt": "A small gray kitten with big eyes, pointy ears and whiskers.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u15-f2-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u15-f2-shoes",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u15-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"shorts\" has the \"sh\" sound.",
+        "options": [
+          {
+            "id": "ph-u15-f3-van",
+            "en": "van",
+            "asset": "/illustrations/van.svg",
+            "alt": "A small white van.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u15-f3-shorts",
+            "en": "shorts",
+            "asset": "/illustrations/shorts.svg",
+            "alt": "A pair of blue shorts.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u15-f3-rainbow",
+            "en": "rainbow",
+            "asset": "/illustrations/rainbow.svg",
+            "alt": "A rainbow with bright colors and two white clouds.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u15-f3-shorts",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u15-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"kite\" does not have the \"sh\" sound.",
+        "options": [
+          {
+            "id": "ph-u15-o1-shoes",
+            "en": "shoes",
+            "asset": "/illustrations/shoes.svg",
+            "alt": "A pair of blue sneakers.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u15-o1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u15-o1-shirts",
+            "en": "shirts",
+            "asset": "/illustrations/shirts.svg",
+            "alt": "Two light blue shirts.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u15-o1-kite",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u15-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"road\" does not have the \"sh\" sound.",
+        "options": [
+          {
+            "id": "ph-u15-o2-road",
+            "en": "road",
+            "asset": "/illustrations/road.svg",
+            "alt": "A gray road with white dashes going into the distance between green grass.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u15-o2-shorts",
+            "en": "shorts",
+            "asset": "/illustrations/shorts.svg",
+            "alt": "A pair of blue shorts.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u15-o2-shoes",
+            "en": "shoes",
+            "asset": "/illustrations/shoes.svg",
+            "alt": "A pair of blue sneakers.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u15-o2-road",
+        "difficulty": 2
+      }
+    ]
+  },
+  {
+    "lessonId": "lesson-16",
+    "unit": 16,
+    "sound": "t",
+    "titleEn": "Sound t",
+    "meet": [
+      {
+        "en": "tent",
+        "asset": "/illustrations/tent.svg",
+        "alt": "An orange tent.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          },
+          {
+            "start": 3,
+            "end": 4
+          }
+        ],
+        "position": "start-end"
+      },
+      {
+        "en": "teapot",
+        "asset": "/illustrations/teapot.svg",
+        "alt": "A red teapot.",
+        "marks": [
+          {
+            "start": 0,
+            "end": 1
+          },
+          {
+            "start": 5,
+            "end": 6
+          }
+        ],
+        "position": "start-end"
+      },
+      {
+        "en": "blanket",
+        "asset": "/illustrations/blanket.svg",
+        "alt": "A folded blanket.",
+        "marks": [
+          {
+            "start": 6,
+            "end": 7
+          }
+        ],
+        "position": "end"
+      }
+    ],
+    "items": [
+      {
+        "id": "ph-u16-f1",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"tent\" has the \"t\" sound.",
+        "options": [
+          {
+            "id": "ph-u16-f1-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-f1-bike",
+            "en": "bike",
+            "asset": "/illustrations/bike.svg",
+            "alt": "A bicycle with two wheels, a seat and handlebars.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-f1-tent",
+            "en": "tent",
+            "asset": "/illustrations/tent.svg",
+            "alt": "An orange tent.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u16-f1-tent",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u16-f2",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"teapot\" has the \"t\" sound.",
+        "options": [
+          {
+            "id": "ph-u16-f2-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-f2-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-f2-teapot",
+            "en": "teapot",
+            "asset": "/illustrations/teapot.svg",
+            "alt": "A red teapot.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u16-f2-teapot",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u16-f3",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"blanket\" has the \"t\" sound.",
+        "options": [
+          {
+            "id": "ph-u16-f3-zoo",
+            "en": "zoo",
+            "asset": "/illustrations/zoo.svg",
+            "alt": "A zoo gate with a giraffe behind the fence.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-f3-blanket",
+            "en": "blanket",
+            "asset": "/illustrations/blanket.svg",
+            "alt": "A folded blanket.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u16-f3-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u16-f3-blanket",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u16-f4",
+        "step": "find",
+        "promptEn": "Which picture has this sound?",
+        "explanationEn": "\"table\" has the \"t\" sound.",
+        "options": [
+          {
+            "id": "ph-u16-f4-table",
+            "en": "table",
+            "asset": "/illustrations/table.svg",
+            "alt": "An empty wooden table.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u16-f4-fox",
+            "en": "fox",
+            "asset": "/illustrations/fox.svg",
+            "alt": "An orange fox face.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-f4-cake",
+            "en": "cake",
+            "asset": "/illustrations/cake.svg",
+            "alt": "A cake with candles on top.",
+            "hasSound": false
+          }
+        ],
+        "correctOptionId": "ph-u16-f4-table",
+        "difficulty": 1
+      },
+      {
+        "id": "ph-u16-o1",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"box\" does not have the \"t\" sound.",
+        "options": [
+          {
+            "id": "ph-u16-o1-tent",
+            "en": "tent",
+            "asset": "/illustrations/tent.svg",
+            "alt": "An orange tent.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u16-o1-box",
+            "en": "box",
+            "asset": "/illustrations/box.svg",
+            "alt": "A brown box.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-o1-kite",
+            "en": "kite",
+            "asset": "/illustrations/kite.svg",
+            "alt": "A red and yellow diamond kite with a long string and bows.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u16-o1-box",
+        "difficulty": 2
+      },
+      {
+        "id": "ph-u16-o2",
+        "step": "odd",
+        "promptEn": "Find the odd one out.",
+        "explanationEn": "\"river\" does not have the \"t\" sound.",
+        "options": [
+          {
+            "id": "ph-u16-o2-teapot",
+            "en": "teapot",
+            "asset": "/illustrations/teapot.svg",
+            "alt": "A red teapot.",
+            "hasSound": true
+          },
+          {
+            "id": "ph-u16-o2-river",
+            "en": "river",
+            "asset": "/illustrations/river.svg",
+            "alt": "A blue river winding through green land with trees.",
+            "hasSound": false
+          },
+          {
+            "id": "ph-u16-o2-yogurt",
+            "en": "yogurt",
+            "asset": "/illustrations/yogurt.svg",
+            "alt": "A cup of yogurt with a strawberry and a spoon.",
+            "hasSound": true
+          }
+        ],
+        "correctOptionId": "ph-u16-o2-river",
+        "difficulty": 2
+      }
+    ]
+  }
+]

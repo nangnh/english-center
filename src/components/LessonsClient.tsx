@@ -11,6 +11,9 @@ import { useProgress } from "@/components/useProgress";
 import { LESSONS } from "@/data";
 import { lessonRoundId } from "@/lib/badges";
 import { PASS_SCORE } from "@/lib/engine";
+import { hasPhonicsSet, phonicsLabel } from "@/lib/phonics/labels";
+import { getPhonicsBest, loadPhonicsStore, type PhonicsBest } from "@/lib/phonics/storage";
+import { getLocalStorageSafe } from "@/lib/storage";
 import type { Lesson, Progress } from "@/types";
 
 function isDone(progress: Progress, lesson: Lesson): boolean {
@@ -94,6 +97,12 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const total = lesson.words.length;
   const word = lesson.words[index];
   const rid = lessonRoundId(lesson);
+  const sound = phonicsLabel(lesson);
+  // S-3: sao tốt nhất của Luyện âm, đọc sau mount để tránh hydration mismatch.
+  const [phonicsBest, setPhonicsBest] = useState<PhonicsBest | null>(null);
+  useEffect(() => {
+    setPhonicsBest(getPhonicsBest(loadPhonicsStore(getLocalStorageSafe()).store, lesson.id));
+  }, [lesson.id]);
 
   const go = useCallback(
     (d: number) => setIndex((i) => Math.min(total - 1, Math.max(0, i + d))),
@@ -121,14 +130,14 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         backLabel="Bài học"
         actions={<SoundToggle />}
       />
-      {lesson.phonics && (
+      {sound && (
         <p className="mb-3">
           <span
             lang="en"
-            aria-label={`Phonics: ${lesson.phonics}`}
+            aria-label={`Sound ${sound}`}
             className="inline-block rounded-full border-2 border-garden-line bg-garden-mint px-4 py-1 text-lg font-black text-garden-ink"
           >
-            {phonicsChip(lesson.phonics)}
+            {sound}
           </span>
         </p>
       )}
@@ -184,14 +193,29 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         <Link href={`/play/?round=quick-${rid}`} className={buttonClass("sun", "lg", "w-full text-xl")}>
           <span aria-hidden>⚡</span> Luyện nhanh 5 câu
         </Link>
+        {/* P-2: lối vào luyện âm (/sounds/?unit=N). Chữ đích hiện thẳng, không "/…/" vì không phải ký hiệu phiên âm.
+            Nhãn theo C-2/C-14 (vd "qu" cho U5), cùng nhãn với chip âm ở trên. */}
+        {sound && hasPhonicsSet(lesson.id) && (
+          <Link
+            href={`/sounds/?unit=${lesson.unit}`}
+            className={buttonClass("secondary", "lg", "w-full text-xl")}
+          >
+            {/* DA-07: một dòng ở 360px; cụm chữ không bẻ, sao nhỏ hơn và không co. */}
+            <span className="whitespace-nowrap">
+              <span aria-hidden>🔤</span> Luyện âm <span lang="en">{sound}</span>
+            </span>
+            {phonicsBest && (
+              <span
+                aria-label={`Tốt nhất: ${phonicsBest.stars}/3 sao`}
+                className="shrink-0 whitespace-nowrap text-lg text-garden-amber"
+              >
+                {"★".repeat(phonicsBest.stars)}
+                <span className="opacity-30">{"★".repeat(3 - phonicsBest.stars)}</span>
+              </span>
+            )}
+          </Link>
+        )}
       </div>
     </main>
   );
-}
-
-/** "p" -> "Pp /p/"; nhóm nhiều chữ như "sh" -> "Sh /sh/". */
-function phonicsChip(phonics: string): string {
-  const sound = phonics.trim().toLowerCase();
-  const upper = sound.charAt(0).toUpperCase() + sound.slice(1);
-  return `${upper}${sound.length === 1 ? sound : ""} /${sound}/`;
 }

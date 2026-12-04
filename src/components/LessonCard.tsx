@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { phonicsLabel } from "@/lib/phonics/labels";
 import type { Lesson } from "@/types";
 
 // TD-11 (DA-002): thẻ pastel theo thiết kế B, xoay vòng 4 màu theo unit.
@@ -12,6 +13,8 @@ const THEMES = [
 
 export function LessonCard({ lesson, done }: { lesson: Lesson; done: boolean }) {
   const theme = THEMES[(lesson.unit - 1 + THEMES.length) % THEMES.length];
+  // CR-02/CT-01: cùng nhãn âm với trang bài (vd "qu" ở U5), không "/…/".
+  const sound = phonicsLabel(lesson);
   return (
     <Link
       href={`/lessons/?unit=${lesson.unit}`}
@@ -42,9 +45,9 @@ export function LessonCard({ lesson, done }: { lesson: Lesson; done: boolean }) 
         {lesson.titleEn}
       </span>
       <span className="mt-auto flex flex-wrap items-center gap-1.5 text-sm font-bold text-garden-ink">
-        {lesson.phonics && (
+        {sound && (
           <span lang="en" className="rounded-full bg-white/80 px-2.5 py-0.5">
-            /{lesson.phonics}/
+            {sound}
           </span>
         )}
         <span className="rounded-full bg-white/80 px-2.5 py-0.5">

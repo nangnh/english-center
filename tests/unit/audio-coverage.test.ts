@@ -13,6 +13,8 @@ import { ENCOURAGEMENTS } from "@/lib/encouragements";
 import { mockEncouragement } from "@/lib/mockExam";
 import { LESSON_IDS_IN_ORDER, wordsOf } from "@/lib/games/lessonPool";
 import { buildSentenceSource, GAME_SENTENCE_REFS } from "@/lib/games/sentenceSources";
+import { PHONICS_SETS } from "@/data/phonics";
+import { isBareSound, spokenTextsOf, vocabularyOf } from "@/lib/phonics/spoken";
 import type { Lesson, Question } from "@/types";
 import type { SpeechEnv } from "@/lib/speech";
 
@@ -230,6 +232,36 @@ describe("Audio coverage (real data, no network)", () => {
         bad.push(`${label} no mp3: ${key} -> ${manifest.byText[key]}`);
       }
     }
+    expect(bad).toEqual([]);
+  });
+
+  it("covers every phonics spoken text", () => {
+    // REQ-4/REQ-10/MG-01: Luyện âm chỉ phát từ trong spokenTextsOf(set), qua mp3;
+    // không bao giờ phát chữ/âm đứng riêng.
+    expect(PHONICS_SETS.length).toBeGreaterThan(0);
+    const bad: string[] = [];
+    let count = 0;
+    for (const set of PHONICS_SETS) {
+      const texts = spokenTextsOf(set);
+      if (texts.length === 0) bad.push(`${set.lessonId}: no spoken texts`);
+      const vocab = vocabularyOf(set);
+      for (const text of texts) {
+        count += 1;
+        const label = `${set.lessonId} "${text}"`;
+        if (isBareSound(text, vocab)) bad.push(`${label} is a bare sound`);
+        const key = normalizeText(text);
+        if (!key) {
+          bad.push(`${label} empty key`);
+          continue;
+        }
+        if (!isEnglishOnly(text)) bad.push(`${label} not English-only`);
+        if (!hasEntry(key)) bad.push(`${label} no key: ${key}`);
+        else if (!mp3Exists(manifest.byText[key])) {
+          bad.push(`${label} no mp3: ${key} -> ${manifest.byText[key]}`);
+        }
+      }
+    }
+    expect(count).toBeGreaterThan(0);
     expect(bad).toEqual([]);
   });
 

@@ -44,7 +44,8 @@ test("trang chủ → Bài học → danh sách 16 thẻ bài", async ({ page })
   await expectTouchTarget(page.getByRole("link", { name: /Học bài tiếp theo/ }));
   // TD-11 (DA-002): thẻ chào, chip phonics và số từ mới theo thiết kế B.
   await expect(page.getByText("Vườn bài học Lớp 2")).toBeVisible();
-  await expect(cards.first()).toContainText("/p/");
+  await expect(cards.first().locator('span[lang="en"]').nth(1)).toHaveText("p");
+  await expect(cards.nth(4).locator('span[lang="en"]').nth(1)).toHaveText("qu");
   await expect(cards.first()).toContainText("3 từ mới");
   // Tên bài không bị ngắt giữa chữ: mỗi từ nằm trọn trong thẻ.
   for (let i = 0; i < 16; i += 1) {
