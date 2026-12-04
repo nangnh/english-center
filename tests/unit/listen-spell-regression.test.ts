@@ -47,7 +47,8 @@ describe("T-3 câu cũ trong lesson-questions.json giữ nguyên (REQ-5)", () =>
   it("hash toàn bộ câu không phải listen-spell (theo id)", () => {
     const old = oldLessonQuestions();
     expect(old.length).toMatchInlineSnapshot(`360`);
-    expect(contentHash(old)).toMatchInlineSnapshot(`"a93c686e742edb3907c0bc16d9fcb4d273e5bdb4ff444d2e47ffbc947eeaab72"`);
+    // 03/12/2026: người dùng duyệt đổi hash theo TD-28 (alt tranh yams "Two" → "Three", 9 chỗ). Không đổi câu nào khác.
+    expect(contentHash(old)).toMatchInlineSnapshot(`"dbed584d79d8f1787d74def8f54e7c4b12478766d00d28eee07ed3645a41448e"`);
   });
 
   it("số câu spell-fill / unscramble / sentence-builder", () => {

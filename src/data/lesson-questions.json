@@ -4270,7 +4270,7 @@
     "questionEn": "What are these?",
     "promptImage": {
       "asset": "/illustrations/yams.svg",
-      "alt": "Two brown yams in a basket."
+      "alt": "Three brown yams in a basket."
     },
     "options": [
       {
@@ -4360,7 +4360,7 @@
       {
         "id": "o2",
         "asset": "/illustrations/yams.svg",
-        "alt": "Two brown yams in a basket."
+        "alt": "Three brown yams in a basket."
       },
       {
         "id": "o3",
@@ -4388,7 +4388,7 @@
       {
         "id": "o2",
         "asset": "/illustrations/yams.svg",
-        "alt": "Two brown yams in a basket."
+        "alt": "Three brown yams in a basket."
       },
       {
         "id": "o3",
@@ -4416,7 +4416,7 @@
       {
         "id": "o2",
         "asset": "/illustrations/yams.svg",
-        "alt": "Two brown yams in a basket."
+        "alt": "Three brown yams in a basket."
       },
       {
         "id": "o3",
@@ -4445,7 +4445,7 @@
         "id": "pair2",
         "leftEn": "yams",
         "rightAsset": "/illustrations/yams.svg",
-        "rightAlt": "Two brown yams in a basket."
+        "rightAlt": "Three brown yams in a basket."
       },
       {
         "id": "pair3",
@@ -4600,7 +4600,7 @@
     "questionEn": "What are these?",
     "promptImage": {
       "asset": "/illustrations/yams.svg",
-      "alt": "Two brown yams in a basket."
+      "alt": "Three brown yams in a basket."
     },
     "acceptedAnswers": [
       "yams"
@@ -4651,7 +4651,7 @@
       1
     ],
     "hintAsset": "/illustrations/yams.svg",
-    "hintAlt": "Two brown yams in a basket.",
+    "hintAlt": "Three brown yams in a basket.",
     "explanationEn": "The word is \"yams\"."
   },
   {
@@ -4690,7 +4690,7 @@
     "promptEn": "Put the letters in order.",
     "answerEn": "yams",
     "hintAsset": "/illustrations/yams.svg",
-    "hintAlt": "Two brown yams in a basket.",
+    "hintAlt": "Three brown yams in a basket.",
     "explanationEn": "The word is \"yams\"."
   },
   {
@@ -8531,7 +8531,7 @@
     "answerEn": "yams",
     "speechTextEn": "These are yams.",
     "hintAsset": "/illustrations/yams.svg",
-    "hintAlt": "Two brown yams in a basket.",
+    "hintAlt": "Three brown yams in a basket.",
     "readingFallback": {
       "promptEn": "Look and spell."
     },

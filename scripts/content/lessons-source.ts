@@ -153,7 +153,7 @@ export const LESSON_SOURCES: LessonSource[] = [
       phonics: "y",
       words: [
         { en: "yogurt", asset: "/illustrations/yogurt.svg", alt: "A cup of yogurt with a strawberry and a spoon." },
-        { en: "yams", asset: "/illustrations/yams.svg", alt: "Two brown yams in a basket." },
+        { en: "yams", asset: "/illustrations/yams.svg", alt: "Three brown yams in a basket." },
         { en: "yo-yos", asset: "/illustrations/yo-yos.svg", alt: "Two red yo-yos." },
       ],
     },
