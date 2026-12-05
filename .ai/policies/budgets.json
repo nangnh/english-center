@@ -1,7 +1,7 @@
 {
   "max_retries_same_error": 3,
   "max_remediation_rounds": 3,
-  "max_stage_minutes": 30,
+  "max_stage_minutes": 60,
   "max_agent_calls_per_run": 40,
   "infra_retry": 1
 }
