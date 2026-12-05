@@ -17,6 +17,11 @@ import {
 } from "@/lib/mockExamStorage";
 import { clearGamesStore } from "@/lib/games/storage";
 import { clearPhonicsStore } from "@/lib/phonics/storage";
+import { clearReviewStore } from "@/lib/review/storage";
+import { CLEAR_DATA_DESCRIPTION, STORAGE_UNAVAILABLE } from "@/lib/review/labels";
+import { useReviewStore } from "@/components/review/useReviewStore";
+import { ReviewBookSection } from "@/components/review/ReviewBookSection";
+import { StreakCalendar } from "@/components/review/StreakCalendar";
 
 function formatTime(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -28,6 +33,7 @@ function formatTime(ms: number): string {
 export default function ProgressPage() {
   const { ready, progress, mode, message, clearAll } = useProgress();
   const [confirmStep, setConfirmStep] = useState(0);
+  const review = useReviewStore();
   // TD-02: kết quả thi thử nằm ở khóa riêng; chỉ đọc sau mount (tránh hydration mismatch).
   const [mockBest, setMockBest] = useState<MockExamResult[] | null>(null);
   useEffect(() => {
@@ -56,6 +62,9 @@ export default function ProgressPage() {
     clearGamesStore(getLocalStorageSafe());
     // S-3 (run 2026-12-04-phonics-practice): xóa cả kết quả Luyện âm.
     clearPhonicsStore(getLocalStorageSafe());
+    // S-6 (run 2026-12-05-daily-review): xóa cả sổ ôn tập và chuỗi ngày.
+    clearReviewStore(getLocalStorageSafe());
+    review.reload();
     setConfirmStep(0);
   }
 
@@ -74,6 +83,14 @@ export default function ProgressPage() {
           <p className="text-base">
             {message ??
               "Đang dùng chế độ bộ nhớ tạm. Tiến bộ có thể không được giữ sau khi đóng tab."}
+          </p>
+        </Card>
+      )}
+
+      {review.ready && (review.mode === "memory" || review.message) && (
+        <Card className="mt-4 !border-garden-sun bg-garden-cream" role="status">
+          <p className="text-base">
+            {review.mode === "memory" ? STORAGE_UNAVAILABLE : review.message}
           </p>
         </Card>
       )}
@@ -206,13 +223,21 @@ export default function ProgressPage() {
         )}
       </section>
 
+      {review.ready && (
+        <>
+          <ReviewBookSection store={review.store} />
+          <StreakCalendar store={review.store} nowMs={review.nowMs} />
+        </>
+      )}
+
       <section aria-labelledby="reset-h" className="mt-8">
         <h2 id="reset-h" className="text-2xl font-black">
           Dành cho phụ huynh: xóa dữ liệu
         </h2>
         <Card className="mt-3 bg-[#f7fafc]">
           <p className="text-base">
-            Thao tác này xóa toàn bộ điểm, huy hiệu, tiến bộ và kết quả đề thi thử trên thiết bị này.
+            {CLEAR_DATA_DESCRIPTION}
+            {" "}
             Không thể hoàn tác.
           </p>
           <div className="mt-3 flex items-center gap-3">

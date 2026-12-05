@@ -5,6 +5,7 @@
 // thông báo lưu tạm/phục hồi cho phụ huynh (CR-05), hiện ở màn kết quả.
 import Link from "next/link";
 import { useCallback, useMemo } from "react";
+import { useReviewStore } from "@/components/review/useReviewStore";
 import { buttonClass } from "@/components/ui/Button";
 import { getPhonicsSet } from "@/data/phonics";
 import { phonicsLabel } from "@/lib/phonics/labels";
@@ -43,6 +44,8 @@ export function SoundsClient({ unitParam }: { unitParam: string }) {
     [rawSet]
   );
 
+  const { markStudied } = useReviewStore();
+
   const handleComplete = useCallback((r: PhonicsCompleteResult) => {
     const kv = getLocalStorageSafe();
     // Đọc trước khi ghi để biết dữ liệu cũ có hỏng (đã phục hồi) hay không.
@@ -57,8 +60,10 @@ export function SoundsClient({ unitParam }: { unitParam: string }) {
     // Ghi rơi về bộ nhớ tạm: đọc lại để lấy thông báo "chỉ giữ tạm".
     const message =
       saved.mode === "memory" ? (loadPhonicsStore(kv).message ?? before.message) : before.message;
+    // Hoàn thành một lượt Luyện âm tính là ngày học cho chuỗi (P-14); không ghi sổ ôn tập.
+    markStudied();
     return { isNewBest: saved.isNewBest, message };
-  }, []);
+  }, [markStudied]);
 
   if (!set) {
     return (

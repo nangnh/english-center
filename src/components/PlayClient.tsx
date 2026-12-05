@@ -50,6 +50,17 @@ import {
   type AudioManifest,
 } from "@/lib/audio";
 import { getAudioManifest } from "@/lib/audioManifest";
+import { useReviewStore } from "@/components/review/useReviewStore";
+import { ReviewResult } from "@/components/review/ReviewResult";
+import { firstTryOutcome, matchingWrongPairs, studyActivityFor } from "@/lib/review/recorder";
+import { pickReviewIds, dueCount, REVIEW_BATCH_SIZE } from "@/lib/review/pick";
+import { recordWrong } from "@/lib/review/book";
+import {
+  GO_HOME,
+  REVIEW_NONE_LEFT,
+  REVIEW_PLAY_TITLE,
+  reviewProgressPill,
+} from "@/lib/review/labels";
 
 interface PlayClientProps {
   param: string;
@@ -59,13 +70,19 @@ export function PlayClient({ param }: PlayClientProps) {
   const router = useRouter();
   const { ready, progress, update } = useProgress();
   const { soundOn, toggleSound } = useSettings();
+  // Lượt ôn (/play/?round=review): Attempt chỉ sống trong bộ nhớ, không bao giờ vào
+  // progress (attempts, bestByRound, activeAttemptId) và không điều hướng /results/.
+  const isReview = param === "review";
   const resolved: ResolvedPlay | null = useMemo(
-    () => resolvePlayParam(param),
-    [param]
+    () => (isReview ? null : resolvePlayParam(param)),
+    [param, isReview]
   );
+  const rv = useReviewStore();
+  const [reviewPhase, setReviewPhase] = useState<"loading" | "empty" | "active">("loading");
+  const [reviewStats, setReviewStats] = useState({ correct: 0, graduated: 0 });
 
   const [attempt, dispatch] = useReducer(
-    (state: Attempt | null, action: Parameters<typeof engineReducer>[1] | { type: "SET"; attempt: Attempt }) => {
+    (state: Attempt | null, action: Parameters<typeof engineReducer>[1] | { type: "SET"; attempt: Attempt | null }) => {
       if (action.type === "SET") return action.attempt;
       if (!state) return state;
       return engineReducer(state, action);
@@ -156,6 +173,39 @@ export function PlayClient({ param }: PlayClientProps) {
     }
   }, [ready, resolved, attempt, progress, update]);
 
+  // Lượt ôn: chọn câu từ sổ sau khi nạp, dựng Attempt trong bộ nhớ (không lưu).
+  useEffect(() => {
+    if (!isReview || !rv.ready || reviewPhase !== "loading" || attempt) return;
+    const now = Date.now();
+    const ids = pickReviewIds(
+      rv.store.entries,
+      (id) => getQuestion(id) !== undefined,
+      now,
+      REVIEW_BATCH_SIZE
+    );
+    if (ids.length === 0) {
+      setReviewPhase("empty");
+      return;
+    }
+    dispatch({
+      type: "SET",
+      attempt: buildAttempt(
+        { mode: "quick", questionIds: ids, titleVi: REVIEW_PLAY_TITLE },
+        now
+      ),
+    });
+    setReviewPhase("active");
+  }, [isReview, rv.ready, rv.store, reviewPhase, attempt]);
+
+  // Lượt ôn kết thúc: chỉ ghi sổ ôn tập (ngày học + đã ôn hôm nay), không đụng progress.
+  const reviewDoneRef = useRef(false);
+  const { markReviewDone, markStudied, recordWrongAnswer, update: updateReview, recordOutcome } = rv;
+  useEffect(() => {
+    if (!isReview || !attempt || attempt.status !== "finished" || reviewDoneRef.current) return;
+    reviewDoneRef.current = true;
+    markReviewDone();
+  }, [isReview, attempt, markReviewDone]);
+
   // Đồng hồ tick mỗi giây cho chế độ vòng.
   useEffect(() => {
     if (!attempt || attempt.mode !== "round" || attempt.status !== "playing") {
@@ -196,6 +246,8 @@ export function PlayClient({ param }: PlayClientProps) {
 
   // Khi lượt kết thúc: lưu kết quả + cập nhật best/unlock đúng một lần.
   useEffect(() => {
+    // Lượt ôn không bao giờ vào progress hay /results/ (xem effect riêng ở trên).
+    if (isReview) return;
     if (!attempt || attempt.status !== "finished" || persistedRef.current) {
       return;
     }
@@ -206,8 +258,10 @@ export function PlayClient({ param }: PlayClientProps) {
     } else {
       update(setActiveAttempt(upsertAttempt(progress, attempt), null));
     }
+    // Ngày học (P-14): chỉ vòng bài học và luyện nhanh theo bài; ghi sau lưu tiến bộ cũ.
+    if (studyActivityFor(param, attempt.mode)) markStudied();
     router.push(`/results/?attempt=${attempt.id}`);
-  }, [attempt, progress, update, router]);
+  }, [isReview, attempt, progress, update, router, param, markStudied]);
 
   const current = attempt
     ? getQuestion(attempt.questionIds[attempt.currentIndex])
@@ -345,6 +399,30 @@ export function PlayClient({ param }: PlayClientProps) {
     dispatch({ type: "SET", attempt: next });
     persistPlaying(next);
 
+    // Sổ ôn tập (P-1, P-4, P-8): chỉ lần chấm đầu của câu; thêm sau hành vi cũ, không đổi chấm.
+    const outcome = firstTryOutcome(attempt, next, current.id);
+    if (outcome) {
+      if (isReview) {
+        if (outcome === "first-correct") {
+          const graduated = recordOutcome(current.id, "first-correct");
+          setReviewStats((st) => ({
+            correct: st.correct + 1,
+            graduated: st.graduated + (graduated ? 1 : 0),
+          }));
+        } else {
+          const focus = matchingWrongPairs(current, draft);
+          const qid = current.id;
+          const now = Date.now();
+          updateReview((s) => {
+            const w = recordWrong(s, qid, now, focus);
+            return { ...w, entries: { ...w.entries, [qid]: { ...w.entries[qid], lastReviewedAtMs: now } } };
+          });
+        }
+      } else if (outcome === "wrong") {
+        recordWrongAnswer(current.id, matchingWrongPairs(current, draft));
+      }
+    }
+
     // Phản hồi tương tác sau khi chấm.
     const result = next.evaluationsById[current.id];
     if (!result) {
@@ -372,7 +450,18 @@ export function PlayClient({ param }: PlayClientProps) {
       setEncouragement(null);
       if (soundOn) playWrongSound();
     }
-  }, [attempt, current, draft, persistPlaying, soundOn, speakEncouragement]);
+  }, [
+    attempt,
+    current,
+    draft,
+    persistPlaying,
+    soundOn,
+    speakEncouragement,
+    isReview,
+    recordOutcome,
+    recordWrongAnswer,
+    updateReview,
+  ]);
 
   // Sau cảnh báo vô nghĩa: nút "Kiểm tra" bị khóa (draft rỗng) nên đưa focus
   // về thẻ đầu tiên của kho từ để người dùng bàn phím không mất vị trí.
@@ -435,6 +524,11 @@ export function PlayClient({ param }: PlayClientProps) {
   }, [attempt, current, persistPlaying]);
 
   const handleExit = useCallback(() => {
+    if (isReview) {
+      // Không có lượt dở cần giữ: thoát thẳng về trang chủ.
+      router.push("/");
+      return;
+    }
     const ok =
       attempt && attempt.mode === "round" && attempt.status === "playing"
         ? window.confirm(
@@ -442,9 +536,32 @@ export function PlayClient({ param }: PlayClientProps) {
           )
         : true;
     if (ok) router.push(attempt?.mode === "round" ? "/rounds" : "/topics");
-  }, [attempt, router]);
+  }, [attempt, router, isReview]);
 
-  if (!resolved) {
+  const handleReviewMore = useCallback(() => {
+    reviewDoneRef.current = false;
+    setReviewStats({ correct: 0, graduated: 0 });
+    setDraft(undefined);
+    setRetryPrompt(false);
+    setConfetti(false);
+    setReviewPhase("loading");
+    dispatch({ type: "SET", attempt: null });
+  }, []);
+
+  if (isReview && reviewPhase === "empty") {
+    return (
+      <main className="mx-auto max-w-2xl px-4 py-8">
+        <Card>
+          <p className="text-lg font-bold">{REVIEW_NONE_LEFT}</p>
+          <Button className="mt-4" onClick={() => router.push("/")}>
+            {GO_HOME}
+          </Button>
+        </Card>
+      </main>
+    );
+  }
+
+  if (!isReview && !resolved) {
     return (
       <main className="mx-auto max-w-2xl px-4 py-8">
         <Card>
@@ -454,6 +571,19 @@ export function PlayClient({ param }: PlayClientProps) {
           </Button>
         </Card>
       </main>
+    );
+  }
+
+  if (isReview && attempt && attempt.status === "finished") {
+    return (
+      <ReviewResult
+        firstTryCorrect={reviewStats.correct}
+        total={attempt.questionIds.length}
+        graduated={reviewStats.graduated}
+        moreCount={dueCount(rv.store.entries, (id) => getQuestion(id) !== undefined, rv.nowMs || Date.now())}
+        onHome={() => router.push("/")}
+        onMore={handleReviewMore}
+      />
     );
   }
 
@@ -526,10 +656,19 @@ export function PlayClient({ param }: PlayClientProps) {
             />
           </div>
           <div className="order-4 flex w-full items-center justify-center gap-2 sm:order-3 sm:w-auto">
+            {isReview ? (
+              <>
+                <span className="text-base font-black text-garden-ink">{REVIEW_PLAY_TITLE}</span>
+                <span className="inline-flex h-10 items-center rounded-full border-2 border-garden-sun/70 bg-garden-cream px-3 text-base font-black text-garden-ink sm:h-12">
+                  {reviewProgressPill(index + 1, totalQ)}
+                </span>
+              </>
+            ) : (
             <span className="inline-flex h-10 items-center gap-1 rounded-full border-2 border-garden-sun/70 bg-garden-cream px-3 text-base font-black text-garden-ink sm:h-12">
               <span className="sr-only">Điểm: </span>⭐ {totalScore(attempt)}
             </span>
-            {attempt.mode === "round" && <Timer seconds={remaining} />}
+            )}
+            {!isReview && attempt.mode === "round" && <Timer seconds={remaining} />}
           </div>
           <SoundToggle
             soundOn={soundOn}
