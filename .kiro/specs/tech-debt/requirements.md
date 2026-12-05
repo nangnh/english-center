@@ -37,6 +37,13 @@ Mã `TD-xx` là mã chung của sổ này; cột "Mã gốc" là mã trong revie
 | TD-29 | DA-08 (run phonics-practice, design-auditor) | UI | P2 | Luyện âm: `fitWordStyle` (`src/components/phonics/SoundCard.tsx`) co từ dài quá mức; "volleyball" dưới tranh còn 12.8px ở 360px trong khi ô đủ ~16px. Đề xuất: hệ số 0.64 → ~0.55 hoặc sàn 15–16px | Mở 04/12 | Tự làm (UI) | — |
 | TD-30 | CT-04 (run phonics-practice, content-reviewer) | Truy cập | P2 | Nhãn đọc màn hình nút loa không thống nhất: `PictureTile.tsx` "Nghe từ kite"/"Không phát được âm thanh từ kite", `SoundCard.tsx` "Nghe từ: kite"/"Không phát được âm thanh: kite". Đề xuất: dùng chung dạng có dấu hai chấm, cập nhật test | Mở 04/12 | Tự làm | — |
 | TD-31 | ghi chú code-reviewer (run phonics-practice) | Code | P3 | `src/lib/phonics/validate.ts` dòng 15–23 còn comment "CHỜ GATE-CONTENT" dù C-5, C-6, C-7, C-10 đã duyệt | Mở 04/12 | Tự làm (chỉ comment) | — |
+| TD-32 | DA-01 (run daily-review, design-auditor) | UI | P2 | Màn lượt ôn hiện "Câu x/n" hai lần (dưới hàng chấm và trong pill), tiêu đề "Ôn tập" nhỏ hơn thiết kế A (`PlayClient.tsx` ~650–665) | Mở 05/12 | Tự làm (UI) | — |
+| TD-33 | DA-02 / CR-01 (run daily-review) | UI | P2 | Lịch 7 ngày (`StreakCalendar.tsx`) xếp cột T2…CN bằng CSS `order`, ngày cũ nhất có thể nằm sau hôm nay, ô hôm nay không đánh dấu; thứ tự nhìn khác thứ tự DOM. Đề xuất: 7 ngày gần nhất trái→phải, đánh dấu hôm nay | Mở 05/12 | **Hỏi người dùng (chạm C-9)** | — |
+| TD-34 | DA-03 (run daily-review) | UI | P2 | Màn ôn khi sổ trống khác kiểu màn kết thúc (dán sát mép trên, không tiêu đề, khác nền) (`PlayClient.tsx` ~551–561) | Mở 05/12 | Tự làm (UI) | — |
+| TD-35 | CR-02 (run daily-review) | Truy cập | P2 | Khi `ReviewResult` hiện, focus rơi về body; nên chuyển focus tới tiêu đề kết quả | Mở 05/12 | Tự làm | — |
+| TD-36 | CR-03 (run daily-review) | Test | P2 | `review-ui.test.tsx:431-436` chấp nhận cả khóa progress lẫn review; `mock-exam-ui.test.tsx` ép `mockExamWrongIds` nên không chứng minh câu sai thật qua UI được ghi | Mở 05/12 | Tự làm | — |
+| TD-37 | CR-04 (run daily-review) | Storage | P3 | `review/storage.ts` (cùng mẫu games/phonics) coi `schemaVersion` khác là hỏng và ghi đè; rủi ro khi hạ phiên bản | Mở 05/12 | Hỏi trước (schema) | — |
+| TD-38 | DA-04 (run daily-review, ngoài phạm vi) | Truy cập | P2 | Trang Tiến bộ: mô tả huy hiệu chưa đạt chỉ 3.44:1 do `opacity-70` (có từ trước) | Mở 05/12 | Tự làm (UI) | — |
 
 Đã đóng, không làm (ghi để khỏi mở lại):
 - CR-NEW-1 (alt tranh sister "buns"/"pigtails"): đã sửa, `c-156`/`f-162` và SVG đều là "two pigtails".
