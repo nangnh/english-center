@@ -379,7 +379,8 @@ describe("engine: scope, nội dung, ngân sách", () => {
     expect(decide(1, "approve").ok).toBe(true);
     sim.clean = false; // PREPARING đứng chờ cây git sạch
     expect(adv().state).toBe("PREPARING");
-    sim.now = T0 + 31 * 60_000;
+    // Vượt đúng ngân sách hiện hành (.ai/policies/budgets.json), không viết cứng số phút.
+    sim.now = T0 + (ctx.budgets.max_stage_minutes + 1) * 60_000;
     expect(adv().state).toBe("BLOCKED");
     expect(readAudit(ctx.root, RUN).some((e) => e.type === "timeout")).toBe(true);
   });
