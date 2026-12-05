@@ -152,6 +152,31 @@ trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn t�
 - Khi không phát được âm thanh, trang hiện **chữ của từ dưới mỗi tranh** cho
   cả lượt (chưa tô chữ đích trước khi chấm), không trừ điểm.
 
+### Ôn tập hằng ngày (trang chủ, `/progress`)
+- Trang chủ có thẻ **Ôn tập hôm nay**, nằm ngay dưới thẻ chào. Thẻ cho biết có
+  bao nhiêu câu cần ôn, chuỗi ngày học và nút **Ôn ngay**. Sổ trống thì thẻ gợi
+  ý **Học Bài N** (bài đầu tiên chưa đạt), dẫn tới `/play/?round=lesson-NN`.
+- **Ghi sổ khi sai ở lần trả lời đầu**: ở bài học, vòng luyện và luyện nhanh,
+  câu bị chấm sai ở lần 1 vào sổ ngay (làm đúng ở lần làm lại vẫn ở trong sổ).
+  Ở **đề thi thử**, các câu đã trả lời mà sai được ghi lúc nộp bài (kể cả tự nộp
+  khi hết giờ); câu bỏ trống không ghi. Góc chơi và Luyện âm không ghi sổ.
+- **Lượt ôn** có tối đa **5 câu**, không giới hạn giờ, ở `/play/?round=review`.
+  Lượt ôn dùng lại màn làm bài sẵn có, ưu tiên câu lâu chưa ôn nhất. Kết quả hiện
+  ngay tại màn làm bài, **không** vào lịch sử lượt.
+- **Ra khỏi sổ** khi câu được trả lời **đúng ngay ở lần 1** trong lượt ôn vào
+  **2 ngày lịch khác nhau** (ngày trùng với lần sai gần nhất không tính). Sai lại
+  ở bất kỳ đâu thì tính lại từ đầu.
+- **Chuỗi ngày** tính khi bé xong một lượt ôn, một lượt vòng bài học
+  (`lesson-NN`), luyện nhanh theo bài hoặc Luyện âm. Góc chơi, vòng thi, luyện
+  nhanh theo chủ đề và đề thi thử không tính. Ngày tính theo giờ thiết bị; học
+  hôm qua thì chuỗi vẫn hiện, bỏ quá một ngày thì về 0 (không có lời trách).
+- Trang **Tiến bộ** có mục **Sổ ôn tập** (các từ cần ôn, kèm số lần sai) và
+  **Chuỗi ngày học** (lịch 7 ngày gần nhất).
+- Sổ và chuỗi ngày chỉ lưu **trên thiết bị này**, ở khóa riêng
+  `english-garden:review:v1`. Sổ giữ tối đa 100 câu. Nút xóa dữ liệu ở trang
+  **Tiến bộ** xóa luôn khóa này. Sổ ôn tập **không** vào điểm, huy hiệu, mở khóa
+  hay lịch sử lượt. Không có tiếng mới: lượt ôn dùng đường âm thanh sẵn có.
+
 Cấu trúc MVP (8 vòng, 30 phút, mốc 150 điểm…) là **quyết định thiết kế riêng**,
 không phải cấu trúc hay quy chế thi IOE chính thức. Nội dung phù hợp lứa tuổi
 nên được phụ huynh/giáo viên duyệt trước khi dùng rộng rãi.

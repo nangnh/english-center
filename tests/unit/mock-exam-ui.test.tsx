@@ -6,6 +6,19 @@ import { MOCK_EXAM_STORAGE_KEY } from "@/lib/mockExamStorage";
 import { CORRECT_SCORE } from "@/lib/scoring";
 import mockConfig from "@/data/mock-exam.json";
 
+import { REVIEW_STORAGE_KEY } from "@/lib/review/storage";
+
+// Chỉ để canh ghi sổ ôn tập (T-13): mặc định chạy hàm thật, ca riêng ép danh sách câu sai.
+const wrongOverride = vi.hoisted(() => ({ ids: null as string[] | null }));
+vi.mock("@/lib/review/recorder", async (orig) => {
+  const actual = await orig<typeof import("@/lib/review/recorder")>();
+  return {
+    ...actual,
+    mockExamWrongIds: (...a: Parameters<typeof actual.mockExamWrongIds>) =>
+      wrongOverride.ids ?? actual.mockExamWrongIds(...a),
+  };
+});
+
 const push = vi.fn();
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push, replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -41,6 +54,7 @@ describe("MockExamClient", () => {
     vi.setSystemTime(new Date("2026-11-27T08:00:00Z"));
     window.localStorage.clear();
     push.mockClear();
+    wrongOverride.ids = null;
   });
   afterEach(() => {
     cleanup();
@@ -112,6 +126,38 @@ describe("MockExamClient", () => {
     const stored = JSON.parse(window.localStorage.getItem(MOCK_EXAM_STORAGE_KEY) ?? "{}");
     expect(stored.best).toHaveLength(2);
     expect(stored.best.some((r: { submitReason: string }) => r.submitReason === "timeout")).toBe(true);
+  });
+
+  it("sổ ôn tập: nộp hết giờ khi bỏ trống thì không ghi câu nào và không đánh dấu ngày học", async () => {
+    await start();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(DURATION_MS + 1000);
+    });
+    expect(screen.getByText("Hết giờ làm bài")).toBeInTheDocument();
+    const raw = window.localStorage.getItem(REVIEW_STORAGE_KEY);
+    const st = raw ? JSON.parse(raw) : { entries: {} };
+    expect(Object.keys(st.entries ?? {})).toHaveLength(0);
+    expect(st.studyDays ?? []).toEqual([]);
+  });
+
+  it("sổ ôn tập: ghi câu sai đúng một lần khi nộp, không ghi lại khi render lại", async () => {
+    wrongOverride.ids = ["c-001", "c-002"];
+    const { rerender } = render(<MockExamClient />);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(DURATION_MS + 1000);
+    });
+    const read = () => JSON.parse(window.localStorage.getItem(REVIEW_STORAGE_KEY) ?? "{}");
+    const first = read();
+    expect(Object.keys(first.entries).sort()).toEqual(["c-001", "c-002"]);
+    expect(first.studyDays).toEqual([]);
+    rerender(<MockExamClient />);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+    expect(read()).toEqual(first);
   });
 
   it("so với điểm tốt nhất trước đó đã lưu", async () => {

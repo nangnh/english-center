@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { Mascot } from "@/components/Mascot";
 import { SoundToggle } from "@/components/SoundToggle";
 import { GardenPath } from "@/components/GardenPath";
+import { ReviewTodayCard } from "@/components/review/ReviewTodayCard";
 import { RoundDots } from "@/components/RoundDots";
 import { buttonClass } from "@/components/ui/Button";
 import { useProgress } from "@/components/useProgress";
@@ -134,6 +135,9 @@ export default function HomePage() {
       {/* Phần dưới: thứ tự DOM = thứ tự hiển thị (WCAG 2.4.3):
           Vòng luyện (chỉ desktop) → lối vào → Chủ đề (chỉ desktop) → Phụ huynh. */}
       <div className="mt-6 flex flex-col gap-6 lg:gap-7">
+        {/* 2b. Ôn tập hôm nay: section riêng ngay dưới thẻ chào (T-15) */}
+        <ReviewTodayCard progress={progress} />
+
         {/* 3. Vòng luyện (chỉ desktop) */}
         <section
           aria-labelledby="path-h"

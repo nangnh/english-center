@@ -326,6 +326,102 @@ for (const vp of VIEWPORTS) {
       }
     });
 
+    // T-22 (run 2026-12-05-daily-review): thẻ "Ôn tập hôm nay" có mặt nhưng không phá (a), (d), (f), (g).
+    for (const card of ["due", "done-today", "empty"] as const) {
+      test(`thẻ Ôn tập hôm nay (${card}) không phá nút chính, lối vào, vùng chạm, hydration`, async ({
+        page,
+      }) => {
+        const logs: string[] = [];
+        page.on("console", (m) => logs.push(m.text()));
+        page.on("pageerror", (e) => logs.push(e.message));
+        await seed(page, SEEDS.fresh);
+        await page.addInitScript(
+          ({ reviewKey, kind }) => {
+            if (sessionStorage.getItem("__eg_review_seeded__")) return;
+            sessionStorage.setItem("__eg_review_seeded__", "1");
+            if (kind === "empty") return;
+            const p = (n: number) => String(n).padStart(2, "0");
+            const day = (off: number) => {
+              const d = new Date();
+              d.setDate(d.getDate() - off);
+              return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+            };
+            const t = Date.now() - 24 * 3600 * 1000;
+            localStorage.setItem(
+              reviewKey,
+              JSON.stringify({
+                schemaVersion: 1,
+                entries: {
+                  "c-001": {
+                    wrongCount: 1,
+                    firstWrongAtMs: t,
+                    lastWrongAtMs: t,
+                    lastWrongDay: day(1),
+                    correctDays: [],
+                  },
+                },
+                studyDays: [day(0)],
+                streak: { lastDay: day(0), length: 1 },
+                lastReviewDoneDay: kind === "done-today" ? day(0) : null,
+              })
+            );
+          },
+          { reviewKey: "english-garden:review:v1", kind: card }
+        );
+        await page.goto("/");
+        const btn = await primary(page, "Bắt đầu");
+        const reviewCard = page.locator('section[aria-labelledby="review-h"]');
+        await expect(reviewCard.getByRole("heading", { name: "Ôn tập hôm nay" })).toBeVisible();
+
+        // Link/nút riêng của từng trạng thái thẻ.
+        let cardLink: Locator;
+        if (card === "due") {
+          await expect(reviewCard.getByText("1 câu cần ôn")).toBeVisible();
+          cardLink = reviewCard.getByRole("link", { name: "Ôn ngay 1 câu" });
+          await expect(cardLink).toHaveAttribute("href", "/play/?round=review");
+        } else if (card === "done-today") {
+          await expect(reviewCard.getByText("Hôm nay bé đã ôn xong. Giỏi lắm!")).toBeVisible();
+          cardLink = reviewCard.getByRole("link", { name: "Ôn thêm 1 câu" });
+          await expect(cardLink).toHaveAttribute("href", "/play/?round=review");
+        } else {
+          await expect(reviewCard.getByText("Chưa có câu cần ôn.")).toBeVisible();
+          cardLink = reviewCard.getByRole("link", { name: "Học Bài 1" });
+          await expect(cardLink).toHaveAttribute("href", /\/play\/\?round=lesson-\d{2}$/);
+        }
+        await expect(cardLink).toBeVisible();
+
+        // (a) nút chính vẫn trong màn đầu và lớn nhất (thẻ ôn không được lớn hơn).
+        const box = (await btn.boundingBox())!;
+        expect(box.y + box.height, "nút chính trong màn đầu").toBeLessThanOrEqual(vp.height);
+        const mine = box.width * box.height;
+        const items = await visibleInteractives(page);
+        const bigger = items
+          .filter((it) => !(it.tag === "a" && it.href === EXPECTED.fresh.href && it.label.includes("Bắt đầu")))
+          .filter((it) => it.area >= mine)
+          .map((it) => `${it.tag} "${it.label}" ${it.width.toFixed(1)}×${it.height.toFixed(1)}`);
+        expect(bigger, "phần tử không nhỏ hơn nút chính").toEqual([]);
+
+        // (d) mỗi đích đúng một link; nav 4 lối vào đúng thứ tự.
+        const counts = await linkCounts(page);
+        for (const d of DESTS) expect(counts[d], `số link nhìn thấy tới ${d}`).toBe(1);
+        const tiles = page.getByRole("navigation", { name: "Lối vào khác" }).locator("a[href]");
+        await expect(tiles).toHaveCount(4);
+        expect(await tiles.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([
+          "/lessons/",
+          "/topics/",
+          "/mock-exam/",
+          "/progress/",
+        ]);
+
+        // (f) vùng chạm của link trong thẻ ôn ≥ 44px.
+        const cb = (await cardLink.boundingBox())!;
+        expect(cb.height, `cao link thẻ ôn ${cb.height}`).toBeGreaterThanOrEqual(44);
+
+        // (g) không lỗi hydration.
+        expect(logs.filter((t) => HYDRATION.test(t)), "hydration").toEqual([]);
+      });
+    }
+
     // (e) REQ-4: phụ huynh + SoundToggle.
     test("(e) phần phụ huynh mở được và nút âm thanh đổi tên", async ({ page }) => {
       await seed(page, null);

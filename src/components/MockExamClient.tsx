@@ -35,6 +35,9 @@ import { TimerRing } from "@/components/TimerRing";
 import { MockExamResult } from "@/components/MockExamResult";
 import { SoundToggle } from "@/components/SoundToggle";
 import { useSettings } from "@/components/useSettings";
+import { useReviewStore } from "@/components/review/useReviewStore";
+import { mockExamWrongIds } from "@/lib/review/recorder";
+import { recordWrong } from "@/lib/review/book";
 import { getAudioManifest } from "@/lib/audioManifest";
 import { playEncouragement, playText, stopCurrent, type AudioEnv } from "@/lib/audio";
 import { cancelSpeech, getBrowserSpeechEnv } from "@/lib/speech";
@@ -89,6 +92,7 @@ function announcement(remainingSec: number, totalSec: number): string {
 export function MockExamClient() {
   const router = useRouter();
   const { soundOn, toggleSound } = useSettings();
+  const { update: updateReview } = useReviewStore();
   // Đọc trong effect lưu kết quả (chỉ phụ thuộc [exam]) mà không làm effect chạy lại.
   const soundOnRef = useRef(soundOn);
   soundOnRef.current = soundOn;
@@ -163,6 +167,12 @@ export function MockExamClient() {
       CONFIG
     );
     const saved = saveMockExamStore(store, next);
+    // Sổ ôn tập (P-2): chỉ câu đã trả lời mà sai, kể cả nộp do hết giờ. Không đánh dấu ngày học (P-14).
+    const wrongIds = mockExamWrongIds(exam);
+    if (wrongIds.length > 0) {
+      const at = exam.endedAtMs ?? Date.now();
+      updateReview((st) => wrongIds.reduce((acc, qid) => recordWrong(acc, qid, at), st));
+    }
     const ratio = summary.totalQuestions > 0 ? summary.correct / summary.totalQuestions : 0;
     const encouragement = mockEncouragement(ratio);
     setResult({
@@ -176,7 +186,7 @@ export function MockExamClient() {
     setPhase("result");
     // Chỉ đọc lời khen (đã có mp3), không đọc "Time's up!" (không có mp3).
     if (soundOnRef.current) playResultEncouragement(encouragement);
-  }, [exam]);
+  }, [exam, updateReview]);
 
   // Cảnh báo trước khi rời trang khi đang thi.
   useEffect(() => {
