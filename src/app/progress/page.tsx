@@ -16,6 +16,7 @@ import {
   type MockExamResult,
 } from "@/lib/mockExamStorage";
 import { clearGamesStore } from "@/lib/games/storage";
+import { clearPhonicsStore } from "@/lib/phonics/storage";
 
 function formatTime(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -53,6 +54,8 @@ export default function ProgressPage() {
     setMockBest([]);
     // S-3 (run 2026-12-02-game-corner): xóa cả kỷ lục Góc chơi.
     clearGamesStore(getLocalStorageSafe());
+    // S-3 (run 2026-12-04-phonics-practice): xóa cả kết quả Luyện âm.
+    clearPhonicsStore(getLocalStorageSafe());
     setConfirmStep(0);
   }
 

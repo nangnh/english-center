@@ -56,11 +56,13 @@ export async function buildSentenceByTap(page: Page, words: string[]) {
 
 // Mock speechSynthesis để e2e không phụ thuộc TTS thật.
 // Mặc định: có giọng tiếng Anh (phát "thành công" nhưng không kêu).
+// Dùng Object.defineProperty: gán thẳng `window.speechSynthesis = …` không thay được
+// thuộc tính này trong Chromium (CR-06, xem sounds-helpers.ts).
 export async function mockSpeech(page: Page, hasEnglish = true) {
   await page.addInitScript((has: boolean) => {
     const voices = has ? [{ lang: "en-US", name: "Mock EN" }] : [{ lang: "vi-VN", name: "VN" }];
-    // @ts-expect-error gán mock
-    window.speechSynthesis = {
+    const synth = {
+      __mock: true,
       getVoices: () => voices,
       cancel: () => {},
       speak: () => {},
@@ -68,17 +70,18 @@ export async function mockSpeech(page: Page, hasEnglish = true) {
       removeEventListener: () => {},
       onvoiceschanged: null,
     };
-    // @ts-expect-error gán mock
-    window.SpeechSynthesisUtterance = function (text: string) {
-      // @ts-expect-error this
+    function Utterance(this: Record<string, unknown>, text: string) {
       this.text = text;
-      // @ts-expect-error this
       this.lang = "";
-      // @ts-expect-error this
       this.rate = 1;
-    };
+    }
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { value: Utterance, configurable: true });
   }, hasEnglish);
 }
+/** Mock của mockSpeech đã thật sự thay window.speechSynthesis (gọi sau page.goto). */
+export const speechIsMocked = (page: Page) =>
+  page.evaluate(() => (window.speechSynthesis as unknown as { __mock?: unknown } | undefined)?.__mock === true);
 
 // Trả lời tuần tự tất cả câu trong một lượt bằng cách luôn chọn
 // lựa chọn/ô đầu tiên khả dụng, rồi Kiểm tra -> Tiếp theo.

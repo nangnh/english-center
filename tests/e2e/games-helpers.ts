@@ -112,13 +112,18 @@ export async function clearStorage(page: Page) {
 
 // ---- Âm thanh ----
 
-/** Mock speechSynthesis (giống helpers.ts, có giọng en-US, không kêu). */
+/**
+ * Mock speechSynthesis (giống helpers.ts, có giọng en-US, không kêu).
+ * Dùng Object.defineProperty: gán thẳng `w.speechSynthesis = …` không thay được
+ * thuộc tính này trong Chromium (CR-06, xem sounds-helpers.ts).
+ */
 export async function mockSpeech(page: Page) {
   await page.addInitScript(() => {
     const voices = [{ lang: "en-US", name: "Mock EN" }];
-    const w = window as unknown as Record<string, unknown> & { __spoken: string[] };
+    const w = window as unknown as { __spoken: string[] };
     w.__spoken = [];
-    w.speechSynthesis = {
+    const synth = {
+      __mock: true,
       getVoices: () => voices,
       cancel: () => {},
       speak: (u: { text: string }) => w.__spoken.push(u.text),
@@ -130,15 +135,20 @@ export async function mockSpeech(page: Page) {
       removeEventListener: () => {},
       onvoiceschanged: null,
     };
-    w.SpeechSynthesisUtterance = function (this: Record<string, unknown>, text: string) {
+    function Utterance(this: Record<string, unknown>, text: string) {
       this.text = text;
       this.lang = "";
       this.rate = 1;
       this.addEventListener = () => {};
       this.removeEventListener = () => {};
-    };
+    }
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { value: Utterance, configurable: true });
   });
 }
+/** Mock của mockSpeech đã thật sự thay window.speechSynthesis (gọi sau page.goto). */
+export const speechIsMocked = (page: Page) =>
+  page.evaluate(() => (window.speechSynthesis as unknown as { __mock?: unknown } | undefined)?.__mock === true);
 
 /** Gỡ hẳn Web Speech khỏi window. */
 export async function removeSpeech(page: Page) {

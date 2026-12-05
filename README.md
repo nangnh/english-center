@@ -130,6 +130,28 @@ trong thư mục `test-results/` (giữ nguyên định dạng webm). Muốn t�
   trò tự chuyển sang hiện chữ, không phạt. Lời trong trò ("Ready?", "Go!",
   "Time's up!", "New record!") chỉ hiện chữ, không đọc to.
 
+### Luyện âm (`/sounds`)
+- Trên thẻ bài (trang chi tiết bài ở `/lessons`) có nút **Luyện âm …** kèm âm
+  của bài (vd "Luyện âm k", "Luyện âm qu"), dưới nút **Luyện nhanh 5 câu**. Nút
+  mở `/sounds/?unit=N`; nút ← quay về bài.
+- Mỗi lượt có 3 bước:
+  - **Meet**: xem chữ đích và các từ của bài, bấm loa để nghe từ. Bước này không
+    chấm điểm.
+  - **Find**: chọn tranh có âm của bài (3 tranh mỗi câu).
+  - **Odd one out**: chọn tranh không có âm của bài (3 tranh mỗi câu).
+- Âm được nghe qua **mp3 của từ** (vd kite, bike, kitten); chữ đích trong từ
+  được **tô màu**. Không có mp3 âm đứng riêng, không đọc tên chữ cái.
+- Bé chọn tranh rồi bấm **Kiểm tra**. Sai lần 1 thì được **thử lại** (không lộ
+  đáp án); lần 2 mới chấm và hiện đáp án kèm giải thích. Không giới hạn giờ.
+- Hết lượt bé nhận **1–3 sao** (3 sao khi đúng hết, 2 sao khi đúng ít nhất 60%).
+  Kết quả không ảnh hưởng điểm vòng, huy hiệu, mở khóa hay lịch sử lượt. Rời
+  trang hoặc tải lại giữa lượt thì lượt đó bị hủy, không lưu.
+- **Kết quả tốt nhất** mỗi bài (sao hiện cạnh nút Luyện âm) chỉ lưu **trên
+  thiết bị này**, ở khóa riêng `english-garden:phonics:v1`. Nút xóa dữ liệu ở
+  trang **Tiến bộ** xóa luôn khóa này.
+- Khi không phát được âm thanh, trang hiện **chữ của từ dưới mỗi tranh** cho
+  cả lượt (chưa tô chữ đích trước khi chấm), không trừ điểm.
+
 Cấu trúc MVP (8 vòng, 30 phút, mốc 150 điểm…) là **quyết định thiết kế riêng**,
 không phải cấu trúc hay quy chế thi IOE chính thức. Nội dung phù hợp lứa tuổi
 nên được phụ huynh/giáo viên duyệt trước khi dùng rộng rãi.

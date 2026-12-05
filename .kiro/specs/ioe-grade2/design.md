@@ -52,3 +52,35 @@ Run `2026-12-02-game-corner`, thiết kế B (Stitch). Khu cộng thêm: logic t
 - C-9: tên trò "Find the Pairs", "Listen and Find", "Quick Sentences", "Missing Word"; đề và lời ("Ready?", "Go!", "Time's up!", "New record!") ở `src/lib/games/strings.ts`; combo chỉ hiện "x2"/"x3" kèm lửa.
 - C-10: không đọc to chuỗi mới, không chạy `audio:gen`.
 - Phương án bị loại: thiết kế A; thêm trường vào progress (phải tăng schemaVersion + migration); thẻ thứ 5 trong nav "Lối vào khác" (phải đổi lưới 2×2 và test); cộng giây thưởng (giữ đúng 60 giây).
+
+## Luyện âm (04/12/2026)
+Run `2026-12-04-phonics-practice`, thiết kế B (Stitch, "sound journey"). Khu cộng thêm: kiểu ở `src/types/phonics.ts`, logic thuần ở `src/lib/phonics/`, UI ở `src/components/phonics/`, route `/sounds/`, dữ liệu `src/data/phonics.json` sinh bởi `scripts/content/generate-phonics.ts` từ `scripts/content/phonics-source.ts`. Không đổi engine, ngân hàng câu, vòng, đề thi thử, Góc chơi, `src/lib/audio.ts`, `src/lib/speech.ts`. Người dùng duyệt S/P như đề xuất của plan, C-1…C-14 trong `phonics-content-decisions.md` của run.
+- S-1: kết quả tốt nhất mỗi bài {sao, số đúng, tổng, thời điểm} lưu ở khóa riêng `english-garden:phonics:v1` (schemaVersion 1); hỏng/sai phiên bản thì về mặc định, không có localStorage thì dùng bộ nhớ tạm. Không đổi `english-garden:progress:v1`, không migration.
+- S-2: kiểu riêng `PhonicsSet`/`PhonicsItem`, file riêng `phonics.json`, không thuộc union `Question`, không vào `ALL_QUESTIONS`. Nhờ vậy `validateBank`, luyện nhanh theo bài, `examPool()`, Góc chơi, `ResultsClient` không thấy câu `ph-`.
+- S-3: sao tốt nhất (1–3) hiện cạnh nút "Luyện âm" trên trang bài, đọc sau mount; không thêm khối ở `/progress`. Nút xóa ở Tiến bộ xóa luôn khóa phonics. Không ảnh hưởng huy hiệu, mở khóa, điểm vòng bài, dấu hoàn thành bài.
+- S-4: rời trang/tải lại giữa lượt thì hủy lượt, không lưu; không dùng `active-lock:v1`. Lượt mới luôn bắt đầu từ Meet.
+- P-1: route `/sounds/?unit=N` (query, hợp `output: 'export'`); unit sai hoặc chưa có bộ âm thì báo tiếng Việt + link về `/lessons/`; nút ← về `/lessons/?unit=N`.
+- P-2: nút thứ ba dưới "Luyện nhanh 5 câu", nhãn "Luyện âm {x}" (x là chữ đích, vd "qu"), 🔤 `aria-hidden`.
+- P-3: Meet không chấm, "Tiếp" bật ngay. Find/Odd: sai lần 1 → thử lại, không lộ đáp án; lần 2 hoặc đúng mới chấm; đúng ở lần 2 vẫn đủ 10 điểm. Không đồng hồ. Sao: 3 khi đúng hết, 2 khi ≥ 60%, 1 còn lại (`src/lib/phonics/session.ts`).
+- P-4: lần đầu `playText` trả `unavailable` (hoặc không dựng được AudioEnv) thì bật chế độ thay thế cho cả lượt: thông báo "Không phát được âm thanh. Bé đọc chữ dưới tranh nhé.", hiện chữ dưới tranh, không trừ điểm.
+- P-5: dùng `playText(env, text)` qua `usePhonicsAudio`, không tự phát khi đổi bước; trẻ bấm loa để nghe.
+- P-6: nút/điều hướng tiếng Việt ("Tiếp", "Kiểm tra", "Thử lại", "Làm lại", "Về bài học"); tiêu đề, tên bước, đề, từ, giải thích tiếng Anh.
+- P-7: không cuộn ở 360×740 và 1440×760: bỏ mascot và chân trang, phản hồi ở thanh đáy, lưới tranh co theo `dvh`, 3 tranh 3 cột.
+- P-8: chọn tranh rồi bấm "Kiểm tra" (đổi ý được, chạm nhầm không bị tính sai).
+- C-1: chỉ phát mp3 của từ đã có; chữ/âm đích tô trên màn. Không mp3 âm đứng riêng, không phát chữ cái (`isBareSound` trong `src/lib/phonics/spoken.ts`).
+- C-2: âm đích theo phát âm Mỹ: p, k, s, r, qu /kw/, x /ks/, j /dʒ/, v, y /j/, z, i /aɪ/, a /eɪ/, n /n/ (không tính /ŋ/ của ng, nk), er /ər/, sh /ʃ/, t /t/ (không tính th). Tiêu đề "Sound {x}", không gạch chéo.
+- C-3: tô mọi chữ mang âm đích (popcorn hai p, yo-yos hai y, tent hai t); sliding/riding/driving chỉ tô i đầu.
+- C-4: Meet → Find "có âm" → Odd one out. Chống đoán (Q-1): 11 bài có từ khác bài vừa có chữ vừa có âm đích (trừ U5, U6, U7, U9, U15) thêm 1 câu Find có đáp án là từ khác bài, và câu Odd dùng 1 tranh của bài + 1 tranh khác bài có âm + 1 tranh không có âm. 35 câu phonics cũ trong `lesson-questions.json` giữ nguyên, không vào màn này.
+- C-5: Find = số từ của bài (+1 ở bài áp dụng C-4); Odd = 2 câu. Tổng 92 câu cho 16 bài.
+- C-6: 3 tranh mỗi câu.
+- C-7: nhiễu chỉ trong 49 từ bài học, qua bảng loại trừ 4 cột (chữ đích, âm đích viết khác chữ, âm gần, gọi tên tranh khác). Sửa riêng: U6 đổi nhiễu 3 câu Find (giữ kitten, kite ở 2 câu Odd); `ph-u14-f1` pasta → box; `ph-u13-o1` box → bike; U15, U16 không dùng jam, jelly, juice làm nhiễu.
+- C-8: chỉ hiển thị, không đọc to: "Sound {x}", "Meet" / "Find" / "Odd one out", đề Meet "Listen and look.", đề Find "Which picture has this sound?". Đề Odd "Find the odd one out." (đã có mp3).
+- C-9: giải thích sau khi chấm, chỉ hiển thị: `"{word}" has the "{x}" sound.` / `"{word}" does not have the "{x}" sound.`
+- C-10: không đọc to đề mới, không chạy `audio:gen` (0 mp3 mới).
+- C-11: độ khó Find âm đầu = 1, Find âm giữa/cuối = 2, Odd = 2.
+- C-12: chế độ thay thế hiện chữ dưới tranh cho cả lượt, không tô chữ đích trước khi chấm.
+- C-13: phản hồi tiếng Việt: thử lại "Chưa đúng. Thử lại nhé!"; sai lần 2 "Chưa đúng. Xem tranh có dấu ✓ nhé.".
+- C-14: chip âm cũ trên thẻ bài (`phonicsChip` trong `LessonsClient.tsx`) đổi sang chữ thường không gạch chéo, cùng nhãn với nút mới.
+- Validator: `validatePhonicsSets` nhận tùy chọn `crossLessonWords` (từ `PHONICS_SOURCES[].crossLessonWords`, truyền bởi generator). Tranh `hasSound` không thuộc bài chỉ hợp lệ khi từ nằm trong danh sách Q-1 của bài đó và chứa một chữ trong `rule.graphemes`; không truyền tùy chọn thì tranh có âm phải là từ của bài.
+- Ghi chú bảng loại trừ: `rule.excludedWords` trong `phonics-source.ts` gộp cả cột 1 (từ chứa chữ đích). Mọi từ khác bài C-4 đều thuộc cột 1, nên validator không so từ khác bài với bảng này; đã kiểm tay không từ khác bài nào nằm ở cột 2–4 hay mục C-7. Muốn validator tự kiểm thì tách cột 1 khỏi `excludedWords` (không đổi JSON); chưa làm.
+- Phương án bị loại: thiết kế A; mp3 âm đứng riêng (SSML phoneme hoặc "k, k, kite", cần mẫu nghe thử, ra mạng, TTS dễ đọc tên chữ); thêm `kind` mới vào union `Question` hoặc dùng lại picture-choice/odd-one-out trong `lesson-questions.json` (lọt vào luyện nhanh, đề thi thử Unit 1–4, phải sửa mọi switch theo kind); ghi lượt vào `progress.attempts` (id `ph-` không có trong `getQuestion`, làm hỏng `ResultsClient`, Tiến bộ, `boundHistory`).

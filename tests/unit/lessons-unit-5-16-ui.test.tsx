@@ -58,7 +58,7 @@ afterEach(() => {
 });
 
 describe("/lessons: 16 thẻ bài", () => {
-  it("đủ 16 thẻ theo thứ tự Unit 1→16, có số unit, titleEn, /phonics/, 'N từ mới'", () => {
+  it("đủ 16 thẻ theo thứ tự Unit 1→16, có số unit, titleEn, nhãn âm, 'N từ mới'", () => {
     render(<LessonsClient unitParam="" />);
     const cards = cardLinks();
     expect(cards).toHaveLength(16);
@@ -68,7 +68,9 @@ describe("/lessons: 16 thẻ bài", () => {
       const text = card.textContent ?? "";
       expect(text).toContain(`Unit ${unit}`);
       expect(within(card).getByText(title)).toHaveAttribute("lang", "en");
-      expect(within(card).getByText(`/${phonics}/`)).toBeTruthy();
+      // CR-02/CT-01 (run phonics-practice): nhãn âm chung, không "/…/"; U5 hiện "qu".
+      expect(within(card).getByText(phonics === "q" ? "qu" : phonics)).toHaveAttribute("lang", "en");
+      expect(text).not.toContain(`/${phonics}/`);
       expect(text).toContain(`${words} từ mới`);
     });
   });
